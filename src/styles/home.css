@@ -10,7 +10,7 @@ canvas {
   position: relative;
   width: 950px;
   height: 350px;
-  background-image: url('/img_escola/paisagem.jpg');
+  background-image: url('../assets/site/paisagem.jpg');
   background-repeat: no-repeat;
   background-size: cover;
 }
@@ -109,6 +109,12 @@ canvas {
   left: 50%;
   transform: translateX(-50%);
   perspective: 1000px;
+}
+
+.entrance-link {
+  position: absolute;
+  inset: 0;
+  display: block;
 }
 
 .door {

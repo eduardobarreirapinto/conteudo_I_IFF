@@ -2,10 +2,98 @@
 <html lang="pt-br">
 <head>
   <meta charset="UTF-8">
-  <meta http-equiv="refresh" content="0; url=/src/pages/index.html">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Educação Interativa — ambiente virtual de aprendizagem do IFF">
   <title>Educação Interativa</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+  <script src="https://kit.fontawesome.com/e73c7eb409.js" crossorigin="anonymous" defer></script>
+
+  <!-- Babylon.js — carregado apenas nas páginas que usam 3D -->
+  <script src="https://cdn.babylonjs.com/cannon.js" defer></script>
+  <script src="https://cdn.babylonjs.com/earcut.min.js" defer></script>
+  <script src="https://cdn.babylonjs.com/babylon.js" defer></script>
+  <script src="https://cdn.babylonjs.com/loaders/babylonjs.loaders.js" defer></script>
+
+  <link rel="stylesheet" href="./src/styles/global.css">
+  <link rel="stylesheet" href="./src/styles/home.css">
 </head>
 <body>
-  <p>Redirecionando... <a href="/src/pages/index.html">clique aqui</a> se não for redirecionado.</p>
+
+  <!-- Navbar injetada via JS -->
+
+  <div class="logos">
+    <img id="iff_logo" src="./src/assets/site/iff.jpg" data-app-asset="src/assets/site/iff.jpg" alt="Logo IFF">
+  </div>
+
+  <div class="house">
+    <div class="main">
+      <div class="btn letreiro">
+        <span>Ambiente Virtual</span>
+      </div>
+      <div class="roof"></div>
+      <div class="wrapper">
+        <a class="entrance-link" href="./src/pages/corredor.html" data-route="corridor" aria-label="Entrar no ambiente virtual 3D">
+          <canvas id="renderCanvas"></canvas>
+          <div id="left-door" class="door" aria-hidden="true">
+            <div class="shape"></div>
+            <div class="shape"></div>
+            <div id="left-knob" class="knob"></div>
+          </div>
+          <div id="right-door" class="door" aria-hidden="true">
+            <div class="shape"></div>
+            <div class="shape"></div>
+            <div id="right-knob" class="knob"></div>
+          </div>
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <section id="skills-section" aria-label="Cursos disponíveis">
+    <div class="container">
+      <div class="skills-container">
+        <img src="./src/assets/site/python-icon2.jpg" data-app-asset="src/assets/site/python-icon2.jpg" alt="Ícone Python">
+        <h2 id="python">
+          <a href="./src/features/learning/sala_de_aula_com_livro/sala_de_aula_livro_python.html" data-route="pythonBook">
+            Introdução à Programação com Python
+          </a>
+        </h2>
+        <p class="subtitle">Aprenda uma das linguagens de programação mais usadas da atualidade.</p>
+      </div>
+
+      <div class="skills-container">
+        <img src="./src/assets/site/web.png" data-app-asset="src/assets/site/web.png" alt="Ícone Web">
+        <h2 id="python">
+          <a href="./src/features/learning/sala_de_aula_com_livro/sala_de_aula_livro_web.html" data-route="webBook">
+            Programação de Aplicações Web
+          </a>
+        </h2>
+        <p class="subtitle">Aprenda a desenvolver aplicações web com HTML, CSS e Javascript.</p>
+      </div>
+    </div>
+  </section>
+
+  <script type="module">
+    import { renderNavbar } from './src/components/navbar.js';
+    import { initHomeScene } from './src/scenes/HomeScene.js';
+    import { appPath, routeHref } from './src/navigation/routes.js';
+
+    renderNavbar('home');
+    document.querySelectorAll('[data-route]').forEach((link) => {
+      link.href = routeHref(link.dataset.route);
+    });
+    document.querySelectorAll('[data-app-asset]').forEach((image) => {
+      image.src = appPath(image.dataset.appAsset);
+    });
+
+    // Aguarda Babylon.js estar disponível antes de iniciar a cena
+    window.addEventListener('load', () => {
+      if (typeof BABYLON !== 'undefined') {
+        initHomeScene('renderCanvas');
+      }
+    });
+  </script>
 </body>
 </html>

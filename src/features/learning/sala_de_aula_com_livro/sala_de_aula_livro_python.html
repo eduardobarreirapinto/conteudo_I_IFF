@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Livro Digital - Python</title>
+    <link rel="stylesheet" href="./css/sala_de_aula_livro_python.css">
+    <script src="https://kit.fontawesome.com/112d97f960.js" crossorigin="anonymous"></script>
+    <script type="module" src="./js/book_navigation.js"></script>
+</head>
+<body>
+    <div class="anterior">
+        <a href="../../../pages/corredor.html">
+            <i class="fas fa-arrow-left"></i>
+            <h3>Voltar</h3>
+        </a>
+    </div>
+    <section id="livro-basico" class="book-section" data-book="basico" aria-label="Livro de Python básico">
+    <div id="logos_I" class="logos-I">
+        <img class="iff-logo" src="./img/I.png" alt="Logo I">
+    </div>
+
+    <!--<input type="text" class="searchbar"></input>-->
+
+    <button id="prev-btn" class="prev-btn" type="button" aria-label="Página anterior do Básico">
+        <!--<i class="fas fa-arrow-circle-left"></i>-->
+        <i class="fa-solid fa-circle-arrow-left"></i>
+    </button>
+    <!-- The Book -->
+    <div id="book" class="book">
+
+        <div id="cont_pag" class="cont-pag">0</div>
+
+        <!-- Paper 1 -->
+        <div id="p1" class="paper">
+            <div class="front">
+                <div id="f1" class="front-content">
+                    <h2 class="book-title">Introdução à Programação com Python</h2>
+                    <img class="cover-img" src="./img/python-icon2.jpg" alt="Introdução à Programação com Python">
+                </div>
+            </div>
+            <div class="back">
+                <div id="b1" class="back-content">
+                    <h2>"A tecnologia sozinha não é suficiente. 
+                        É a tecnologia casada com as artes liberais,
+                         casada com as ciências humanas, que nos capacitará
+                          a criar a próxima geração de coisas." </h2>
+                    <div class="content">
+                        <p></p>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <!-- Paper 2 -->
+        <div id="p2" class="paper">
+            <div class="front">
+                <div id="f2" class="front-content">
+                    <div class="flex">
+                        <h2>Primeiros passos</h2>
+                        <div class="itens"><a href="../Curso_Interativo/introducao.html"><h3>Boas-vindas</h3></a></div>
+                        <div class="itens"><a href="../Curso_Interativo/bem_vindo_ao_python.html"><h3>O que é Python?</h3></a></div>
+                        <div class="itens"><a href="../Curso_Interativo/preparar_ambiente.html"><h3>Preparar o ambiente</h3></a></div>
+                        <div class="itens"><a href="../Curso_Interativo/primeiro_programa.html"><h3>Primeiro programa</h3></a></div>
+                        <div class="itens"><a href="../Curso_Interativo/comentarios.html"><h3>Comentários</h3></a></div>
+                    </div>
+                </div>
+            </div>
+            <div class="back">
+                <div id="b2" class="back-content">
+                        <h2>Programar é aprender a transformar ideias em instruções.</h2>
+                </div>
+            </div>
+        </div>
+        <!-- Paper 3 -->
+        <div id="p3" class="paper">
+            <div class="front">
+                <div id="f3" class="front-content">
+                    <div class="flex">
+                        <h2>Variáveis e dados</h2>
+                        <div class="itens"><a href="../Curso_Interativo/variaveis.html"><h3>Variáveis e tipos</h3></a></div>
+                        <div class="itens"><a href="../Curso_Interativo/operacoes_basicas.html"><h3>Operações matemáticas</h3></a></div>
+                        <div class="itens"><a href="../Curso_Interativo/strings.html"><h3>Textos (strings)</h3></a></div>
+                        <div class="itens"><a href="../Curso_Interativo/entrada_e_saida.html"><h3>Entrada e saída</h3></a></div>
+                    </div>
+                </div>
+            </div>
+            <div class="back">
+                <div id="b3" class="back-content">
+                    <h2>"Educação não transforma o mundo. Educação muda pessoas. Pessoas transformam o mundo."</h2>
+                </div>
+            </div>
+        </div>
+
+        <!-- Paper 4 -->
+        <div id="p4" class="paper">
+            <div class="front">
+                <div id="f4" class="front-content">
+                    <div class="flex">
+                        <h2>Decisões</h2>
+                        <div class="itens"><a href="../Curso_Interativo/boolean.html"><h3>Valores booleanos</h3></a></div>
+                        <div class="itens"><a href="../Curso_Interativo/condicional.html"><h3>Decisões com if</h3></a></div>
+                        <div class="itens"><a href="../Curso_Interativo/while.html"><h3>Repetição com while</h3></a></div>
+                    </div>
+                </div>
+            </div>
+            <div class="back">
+                <div id="b3" class="back-content">
+                    <h2>"A imaginação é mais importante que o conhecimento."</h2>
+                </div>
+            </div>
+        </div>
+        <!-- Paper 5 -->
+        <div id="p5" class="paper">
+            <div class="front">
+                <div id="f5" class="front-content">
+                    <div class="flex">
+                        <h2>Coleções e repetição</h2>
+                        <div class="itens"><a href="../Curso_Interativo/listas.html"><h3>Listas</h3></a></div>
+                        <div class="itens"><a href="../Curso_Interativo/for.html"><h3>Repetição com for</h3></a></div>
+                        <div class="itens"><a href="../Curso_Interativo/dicionarios.html"><h3>Dicionários</h3></a></div>
+                    </div>
+                </div>
+            </div>
+            <div class="back">
+                <div id="b3" class="back-content">
+                    <h2>"Não é o mais forte da espécie que sobrevive, nem o mais inteligente, mas o que melhor se adapta às mudanças."</h2>
+                </div>
+            </div>
+        </div>
+        <!-- Paper 6 -->
+        <div id="p6" class="paper">
+            <div class="front">
+                <div id="f6" class="front-content">
+                    <div class="flex">
+                        <h2>Funções</h2>
+                        <div class="itens"><a href="../Curso_Interativo/built_in.html"><h3>Funções prontas do Python</h3></a></div>
+                        <div class="itens"><a href="../Curso_Interativo/criando_funcoes.html"><h3>Criando funções</h3></a></div>
+                    </div>
+                </div>
+            </div>
+            <div class="back">
+                <div id="b3" class="back-content">
+                    <h2>"Nada na vida deve ser temido, somente compreendido."</h2>
+                </div>
+            </div>
+        </div>
+        <!-- Paper 7 -->
+        <div id="p7" class="paper">
+            <div class="front">
+                <div id="f7" class="front-content">
+                    <div class="flex">
+                        <h2>Projeto final</h2>
+                        <div class="itens"><a href="../Curso_Interativo/projeto_final_python_basico.html"><h3>Calculadora interativa</h3></a></div>
+                    </div>
+                </div>
+            </div>
+            <div class="back">
+                <div id="b3" class="back-content">
+                    <h2>"A inteligência artificial e a inteligência humana são complementares e não devem ser separadas."</h2>
+                </div>
+            </div>
+        </div>
+        <!-- Paper 8 -->
+        <div id="p8" class="paper">
+            <div class="front">
+                <div id="f8" class="front-content">
+                    <div class="flex">
+                        <h2>Fechamento</h2>
+                        <p>Você chegou ao final do Python Básico. Agora já pode combinar dados, decisões, repetições e funções em pequenos programas.</p>
+                    </div>
+                </div>
+            </div>
+            <div class="back">
+                <div id="b3" class="back-content">
+                    <h2>Continue praticando e use o livro intermediário para avançar.</h2>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <button id="next-btn" class="next-btn" type="button" aria-label="Próxima página do Básico">
+        <!--<i class="fas fa-arrow-circle-right"></i>-->
+        <i class="fa-solid fa-circle-arrow-right"></i>
+    </button>
+    <div id="logos_FF" class="logos-FF">
+        <img class="iff-logo" src="./img/FF.png" alt="Logo FF">
+    </div>
+    </section>
+
+    <section id="livro-intermediario" class="book-section book-section--intermediario" data-book="intermediario" aria-label="Livro de Python intermediário">
+        <div class="logos-I">
+            <img class="iff-logo" src="./img/I.png" alt="Logo I">
+        </div>
+        <button class="prev-btn" type="button" aria-label="Página anterior do Intermediário">
+            <i class="fa-solid fa-circle-arrow-left" aria-hidden="true"></i>
+        </button>
+        <div class="book">
+            <div class="cont-pag">1</div>
+
+            <div class="paper">
+                <div class="front">
+                    <div class="front-content">
+                        <h2 class="book-title">Programação com Python<br>Intermediário</h2>
+                        <img class="cover-img" src="./img/python-icon2.jpg" alt="Ilustração da linguagem Python">
+                    </div>
+                </div>
+                <div class="back">
+                    <div class="back-content book-quote">
+                        <h2>Continue procurando. Não se acomode.</h2>
+                        <p class="quote-source">Steve Jobs · tradução livre · <a href="https://news.stanford.edu/stories/2005/06/youve-got-find-love-jobs-says" target="_blank" rel="noopener noreferrer">discurso em Stanford, 2005</a></p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="paper">
+                <div class="front">
+                    <div class="front-content">
+                        <div class="flex">
+                            <h2>Ambientes de código</h2>
+                            <div class="itens"><a href="../Curso_Interativo/python_intermediario.html?tema=vscode"><h3>VS Code: instalar, configurar e usar</h3></a></div>
+                            <div class="itens"><a href="../Curso_Interativo/python_intermediario.html?tema=pycharm"><h3>PyCharm: instalar, configurar e usar</h3></a></div>
+                            <p>As duas aulas incluem interpretador, ambiente virtual, execução e depuração.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="back"><div class="back-content book-quote"><h2>Um erro que você entende vira uma pista para a próxima solução.</h2><p class="quote-source">Mensagem do curso</p></div></div>
+            </div>
+
+            <div class="paper">
+                <div class="front">
+                    <div class="front-content">
+                        <div class="flex">
+                            <h2>Dados em novas combinações</h2>
+                            <div class="itens"><a href="../Curso_Interativo/python_intermediario.html?tema=estruturas"><h3>Tuplas, conjuntos e estruturas aninhadas</h3></a></div>
+                            <div class="itens"><a href="../Curso_Interativo/python_intermediario.html?tema=estruturas"><h3>Compreensões e transformação de dados</h3></a></div>
+                            <div class="itens"><a href="../Curso_Interativo/python_intermediario.html?tema=funcoes"><h3>Funções com mais recursos</h3></a></div>
+                            <div class="itens"><a href="../Curso_Interativo/python_intermediario.html?tema=funcoes"><h3>Iteradores e geradores</h3></a></div>
+                        </div>
+                    </div>
+                </div>
+                <div class="back"><div class="back-content book-quote"><h2>Eu ainda amo software tanto quanto quando Paul Allen e eu começamos a Microsoft.</h2><p class="quote-source">Bill Gates · tradução livre · <a href="https://www.gatesnotes.com/meet-bill/tech-thinking/www.gatesnotes.com/meet-bill/tech-thinking/reader" target="_blank" rel="noopener noreferrer">Gates Notes, 2023</a></p></div></div>
+            </div>
+
+            <div class="paper">
+                <div class="front">
+                    <div class="front-content">
+                        <div class="flex">
+                            <h2>Projetos organizados</h2>
+                            <div class="itens"><a href="../Curso_Interativo/python_intermediario.html?tema=projetos"><h3>Módulos, pacotes e imports</h3></a></div>
+                            <div class="itens"><a href="../Curso_Interativo/python_intermediario.html?tema=projetos"><h3>Ambientes virtuais e dependências</h3></a></div>
+                            <div class="itens"><a href="../Curso_Interativo/python_intermediario.html?tema=excecoes"><h3>Exceções e validação</h3></a></div>
+                            <div class="itens"><a href="../Curso_Interativo/python_intermediario.html?tema=excecoes"><h3>Arquivos, CSV e JSON</h3></a></div>
+                        </div>
+                    </div>
+                </div>
+                <div class="back"><div class="back-content book-quote"><h2>Sempre há mais a construir; sempre existe um próximo capítulo.</h2><p class="quote-source">Mark Zuckerberg · tradução livre · <a href="https://about.fb.com/news/2021/10/founders-letter/" target="_blank" rel="noopener noreferrer">carta de fundador, 2021</a></p></div></div>
+            </div>
+
+            <div class="paper">
+                <div class="front">
+                    <div class="front-content">
+                        <div class="flex">
+                            <h2>Modelagem com objetos</h2>
+                            <div class="itens"><a href="../Curso_Interativo/python_intermediario.html?tema=objetos"><h3>Classes, atributos e métodos</h3></a></div>
+                            <div class="itens"><a href="../Curso_Interativo/python_intermediario.html?tema=objetos"><h3>Composição, herança e polimorfismo</h3></a></div>
+                            <div class="itens"><a href="../Curso_Interativo/python_intermediario.html?tema=qualidade"><h3>Estilo, tipos e documentação</h3></a></div>
+                            <div class="itens"><a href="../Curso_Interativo/python_intermediario.html?tema=qualidade"><h3>Testes automatizados e depuração</h3></a></div>
+                        </div>
+                    </div>
+                </div>
+                <div class="back"><div class="back-content book-quote"><h2>Seu código não precisa nascer perfeito: escreva, execute, aprenda e melhore.</h2><p class="quote-source">Mensagem do curso</p></div></div>
+            </div>
+
+            <div class="paper">
+                <div class="front">
+                    <div class="front-content">
+                        <div class="flex">
+                            <h2>Projeto integrador</h2>
+                            <div class="itens"><a href="../Curso_Interativo/python_intermediario.html?tema=projeto"><h3>Catálogo de biblioteca</h3></a></div>
+                            <div class="itens"><a href="../Curso_Interativo/python_intermediario.html?tema=projeto"><h3>Planejar e dividir em módulos</h3></a></div>
+                            <div class="itens"><a href="../Curso_Interativo/python_intermediario.html?tema=projeto"><h3>Salvar dados e tratar falhas</h3></a></div>
+                            <div class="itens"><a href="../Curso_Interativo/python_intermediario.html?tema=projeto"><h3>Refinar, testar e documentar</h3></a></div>
+                        </div>
+                    </div>
+                </div>
+                <div class="back"><div class="back-content book-quote"><h2>Se o projeto parece grande, divida-o em passos pequenos e avance.</h2><p class="quote-source">Mensagem do curso</p></div></div>
+            </div>
+
+            <div class="paper">
+                <div class="front">
+                    <div class="front-content">
+                        <div class="flex">
+                            <h2>Como aproveitar o livro</h2>
+                            <p>Abra um tema e avance pelos pontos da aula no seu ritmo.</p>
+                            <p>Digite os exemplos, altere os dados e observe o resultado.</p>
+                            <p>As missões práticas são pequenos passos para experimentar cada ferramenta.</p>
+                            <p>Guarde o projeto em uma pasta e retome de onde parou.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="back"><div class="back-content book-quote"><h2>Aprenda no seu ritmo: cada pequena descoberta conta.</h2><p class="quote-source">Mensagem do curso</p></div></div>
+            </div>
+
+            <div class="paper">
+                <div class="front">
+                    <div class="front-content">
+                        <div class="flex">
+                            <h2>Fechamento</h2>
+                            <p>Ao concluir, você terá praticado estruturas, funções, módulos, arquivos, objetos e qualidade de código.</p>
+                            <p>O objetivo é conseguir combinar essas ferramentas em programas úteis e compreensíveis.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="back"><div class="back-content book-quote"><h2>Escolha uma ideia sua e transforme-a em algo que outras pessoas possam usar.</h2><p class="quote-source">Mensagem do curso</p></div></div>
+            </div>
+        </div>
+        <button class="next-btn" type="button" aria-label="Próxima página do Intermediário">
+            <i class="fa-solid fa-circle-arrow-right" aria-hidden="true"></i>
+        </button>
+        <div class="logos-FF">
+            <img class="iff-logo" src="./img/FF.png" alt="Logo FF">
+        </div>
+    </section>
+
+</body>
+</html>

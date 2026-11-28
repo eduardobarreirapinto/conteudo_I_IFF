@@ -1,43 +1,64 @@
 # Educação Interativa — IFF
 
-Ambiente virtual interativo de aprendizagem para as disciplinas de Programação e Automação.
+Ambiente educacional estático com navegação pelo corredor 3D, livros digitais e aulas interativas. O projeto usa uma arquitetura multipágina (MPA): cada área tem uma URL própria, com rotas centrais e recursos agrupados por feature.
 
-## Estrutura
+## Executar localmente
 
-```
-src/
-├── components/        # Componentes reutilizáveis (navbar)
-├── pages/             # HTMLs das páginas (index, corredor, sobre, artigos)
-├── scenes/            # Lógica Babylon.js isolada por cena
-│   ├── HomeScene.js
-│   └── CorredorScene.js
-└── styles/            # CSS modular por página
-```
-
-## Desenvolvimento
+Requisitos: Node.js LTS e npm.
 
 ```bash
-npm install
+npm ci
 npm run dev
 ```
 
-Acesse `http://localhost:5173/src/pages/index.html`
+Abra a URL mostrada pelo Vite, normalmente `http://localhost:5173/`.
 
-## Build para produção
+## Build e publicação
 
 ```bash
+npm ci
+npm run build
+npm run preview
+```
+
+O build gera `dist/`. Publique o conteúdo dessa pasta em um host estático. O processo inclui páginas canônicas e endereços antigos de compatibilidade, além de verificar recursos 3D carregados durante a execução.
+
+Para hospedar em um subcaminho (por exemplo, GitHub Pages em `/repositorio/`), defina a base antes do build:
+
+```powershell
+$env:VITE_BASE_PATH = '/repositorio/'
 npm run build
 ```
 
-Os arquivos otimizados ficam em `dist/`. Faça deploy dessa pasta no Vercel, Netlify ou GitHub Pages.
-
-## Deploy rápido (Vercel)
-
 ```bash
-npx vercel
+VITE_BASE_PATH=/repositorio/ npm run build
 ```
 
-## Fluxo de navegação
+Use `/` para hospedagem na raiz do domínio.
 
-`index.html` → clica na porta → `corredor.html` → clica na porta esquerda → sala Python  
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;→ clica no PC gamer → jogos
+## Fluxo principal
+
+1. `index.html` é a entrada padrão do site e abre a página inicial.
+2. A porta leva a `src/pages/corredor.html`.
+3. O corredor abre livros e jogos nas features correspondentes.
+4. Os tópicos do livro abrem aulas em `src/features/learning/`.
+5. “Voltar ao Livro” restaura o nível, a folha e a posição de leitura da aba atual.
+
+Os endereços antigos (`corredor_escolar/`, `sala_de_aula_com_livro/`, `Curso_Interativo/` e `Curso_Interativo_Web/`) são aliases de compatibilidade para que links já compartilhados continuem abrindo.
+
+## Estrutura do código
+
+- `index.html`: entrada principal do Vite.
+- `src/pages/`: páginas institucionais e a página canônica do corredor.
+- `src/features/corridor/`: cena 3D, jogos e seus recursos.
+- `src/features/learning/`: livros e aulas agrupados como uma área de aprendizagem.
+- `src/assets/site/`: identidade visual e ícones do site.
+- `src/assets/shared/`: modelos e texturas usados por mais de uma área.
+- `src/navigation/`: caminhos canônicos e estado de retorno entre livro e aula.
+- `src/scenes/` e `src/styles/`: cena e estilos compartilhados da página inicial.
+- `scripts/verify-production-output.mjs`: valida a saída de produção.
+- `ARCHITECTURE.md`: decisões de arquitetura e orientação para os futuros laboratórios.
+
+## Dependências externas
+
+Vite é usado no desenvolvimento e no build. Algumas páginas ainda carregam Babylon.js e fontes por CDN; antes da publicação, fixe as versões e revise integridade, política de carregamento, acessibilidade, HTTPS e cabeçalhos do host.

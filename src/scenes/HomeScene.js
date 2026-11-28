@@ -1,3 +1,5 @@
+import { appPath } from '../navigation/routes.js';
+
 /**
  * HomeScene.js
  * Cena 3D estática da página inicial — sala de aula de entrada.
@@ -5,7 +7,7 @@
  * câmera fixa sem controles (decorativa).
  */
 
-const ASSET_BASE = '/img_escola/';
+const ASSET_BASE = appPath('src/assets/shared/');
 
 export function initHomeScene(canvasId) {
   const canvas = document.getElementById(canvasId);

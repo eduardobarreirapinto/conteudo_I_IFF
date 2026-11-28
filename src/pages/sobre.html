@@ -10,8 +10,8 @@
   <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
   <script src="https://kit.fontawesome.com/e73c7eb409.js" crossorigin="anonymous" defer></script>
 
-  <link rel="stylesheet" href="/src/styles/global.css">
-  <link rel="stylesheet" href="/src/styles/sobre.css">
+  <link rel="stylesheet" href="../styles/global.css">
+  <link rel="stylesheet" href="../styles/sobre.css">
 </head>
 <body>
 
@@ -32,12 +32,14 @@
   </section>
 
   <div class="logos">
-    <img id="iff_logo" src="/img_escola/iff.jpg" alt="Logo IFF">
+    <img id="iff_logo" src="../assets/site/iff.jpg" data-app-asset="src/assets/site/iff.jpg" alt="Logo IFF">
   </div>
 
   <script type="module">
-    import { renderNavbar } from '/src/components/navbar.js';
-    renderNavbar('sobre', '/');
+    import { appPath } from '../navigation/routes.js';
+    import { renderNavbar } from '../components/navbar.js';
+    renderNavbar('sobre');
+    document.querySelector('#iff_logo').src = appPath('src/assets/site/iff.jpg');
   </script>
 </body>
 </html>

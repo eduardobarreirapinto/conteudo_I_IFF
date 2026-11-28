@@ -1,26 +1,111 @@
+import { existsSync, readFileSync, readdirSync } from 'node:fs';
+import { dirname, extname, resolve, sep } from 'node:path';
+import { fileURLToPath } from 'node:url';
 import { defineConfig } from 'vite';
 
-export default defineConfig({
-  // Raiz dos arquivos estáticos públicos (imagens, modelos .glb, etc.)
-  publicDir: 'public',
+const projectRoot = dirname(fileURLToPath(import.meta.url));
+const ignoredDirectories = new Set([
+  '.git',
+  '.agents',
+  '.codex',
+  'coverage',
+  'dist',
+  'node_modules',
+  'public',
+]);
 
+function collectHtmlEntries(directory = projectRoot) {
+  const htmlFiles = [];
+
+  for (const entry of readdirSync(directory, { withFileTypes: true })) {
+    if (entry.isDirectory()) {
+      if (!ignoredDirectories.has(entry.name)) {
+        htmlFiles.push(...collectHtmlEntries(resolve(directory, entry.name)));
+      }
+      continue;
+    }
+
+    if (entry.isFile() && extname(entry.name).toLowerCase() === '.html') {
+      htmlFiles.push(resolve(directory, entry.name));
+    }
+  }
+
+  return htmlFiles;
+}
+
+// Modelos e texturas carregados por nome em runtime não são detectáveis pelo Vite.
+// Preserve somente os arquivos usados atualmente nas cenas e no jogo de memória.
+const runtimeAssets = [
+  'src/assets/site/iff.jpg',
+  'src/assets/site/python-icon2.jpg',
+  'src/assets/site/web.png',
+  'src/assets/shared/chao.jpg',
+  'src/assets/shared/textura_parede.jpg',
+  'src/assets/shared/teto.jpg',
+  'src/assets/shared/janela.jpg',
+  'src/assets/shared/janela1.jpg',
+  'src/assets/shared/janela2.jpg',
+  'src/assets/shared/aluno_digitando.glb',
+  'src/assets/shared/computador1.glb',
+  'src/assets/shared/gaming_pc.glb',
+  'src/assets/shared/planta1.glb',
+  'src/assets/shared/planta2.glb',
+  'src/features/corridor/assets/pet.glb',
+  'src/features/corridor/assets/porta.glb',
+  'src/features/corridor/assets/paisagem.jpg',
+  'src/features/corridor/assets/letreiro.jpg',
+  'src/features/corridor/jogos/img/I.png',
+  'src/features/corridor/jogos/img/iff.png',
+  'src/features/corridor/jogos/img/memoria.png',
+  'src/features/corridor/jogos/img/raciocinio.png',
+  'src/features/corridor/jogos/img/start.png',
+  'src/features/corridor/jogos/img/over.png',
+  'src/features/corridor/jogos/img/logo_babylon.jpg',
+  'src/features/corridor/jogos/img/logo_css.jpg',
+  'src/features/corridor/jogos/img/logo_git.png',
+  'src/features/corridor/jogos/img/logo_html.png',
+  'src/features/corridor/jogos/img/logo_java.png',
+  'src/features/corridor/jogos/img/logo_js.png',
+  'src/features/corridor/jogos/img/logo_python.jpg',
+  'src/features/corridor/jogos/img/logo_unity.png',
+  'src/features/corridor/jogos/img/logo_unreal.png',
+  'src/features/corridor/jogos/img/logo_vscode.png',
+  'src/features/corridor/jogos/img/cerebro.jpg',
+  'src/features/corridor/jogos/img/forca.jpg',
+];
+
+function runtimeAssetsPlugin() {
+  return {
+    name: 'preserve-runtime-assets',
+    apply: 'build',
+    generateBundle() {
+      for (const assetPath of runtimeAssets) {
+        const sourcePath = resolve(projectRoot, assetPath);
+        if (!existsSync(sourcePath)) {
+          this.error(`Asset de runtime ausente: ${assetPath}`);
+        }
+
+        this.emitFile({
+          type: 'asset',
+          fileName: assetPath.split(sep).join('/'),
+          source: readFileSync(sourcePath),
+        });
+      }
+    },
+  };
+}
+
+export default defineConfig({
+  root: projectRoot,
+  base: process.env.VITE_BASE_PATH || '/',
+  publicDir: 'public',
+  plugins: [runtimeAssetsPlugin()],
   build: {
     outDir: 'dist',
-    // Gera um entry point por página
-    rollupOptions: {
-      input: {
-        main:     'src/pages/index.html',
-        corredor: 'src/pages/corredor.html',
-        sobre:    'src/pages/sobre.html',
-        artigos:  'src/pages/artigos.html',
-      },
-    },
-  },
-
-  server: {
-    // Permite servir assets das pastas originais durante o dev
-    fs: {
-      allow: ['..'],
+    emptyOutDir: true,
+    rolldownOptions: {
+      // Inclui páginas canônicas e aliases legados no artefato de produção.
+      input: collectHtmlEntries(),
     },
   },
 });

@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Projeto final — Python Básico</title>
+    <link rel="stylesheet" href="./css/primeiro_programa.css">
+    <script type="module" src="./js/lesson_navigation.js"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Source+Code+Pro:wght@300&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+    <script src="https://kit.fontawesome.com/e73c7eb409.js" crossorigin="anonymous" defer></script>
+</head>
+<body>
+    <header>
+        <section class="section-header">
+            <div class="anterior">
+                <a href="../sala_de_aula_com_livro/sala_de_aula_livro_python.html">
+                    <i class="fas fa-arrow-left"></i>
+                    <h3>Voltar ao Livro Digital</h3>
+                </a>
+            </div>
+            <div class="botoes" aria-label="Progresso do projeto">
+                <div class="botao"></div>
+                <div class="botao"></div>
+                <div class="botao"></div>
+            </div>
+        </section>
+    </header>
+    <main>
+        <section id="conteudo-container" class="conteudo-container">
+            <div id="conteudo1">
+                <h3>Projeto: calculadora interativa</h3>
+                <p>Vamos combinar o que você já aprendeu para criar uma calculadora que soma, subtrai, multiplica e divide.</p>
+                <ol>
+                    <li>Receber dois números e a operação escolhida.</li>
+                    <li>Usar uma função para calcular o resultado.</li>
+                    <li>Mostrar a resposta e permitir outra operação.</li>
+                </ol>
+                <div class="obs">Missão em etapas curtas: primeiro organize a entrada, depois as decisões e, por fim, o laço que mantém a calculadora ativa.</div>
+            </div>
+            <div id="conteudo2" class="esconder" hidden>
+                <h3>Etapa 1 — criar a função</h3>
+                <p>A função recebe os dois números e o sinal. Cada condição escolhe o cálculo correspondente.</p>
+                <div class="codigo">
+                    <div class="linha-codigo"><span class="laranja">def</span> calcular(primeiro, operacao, segundo):</div>
+                    <div class="linha-codigo">&nbsp;&nbsp;&nbsp;&nbsp;<span class="laranja">if</span> operacao == <span class="string">"+"</span>:</div>
+                    <div class="linha-codigo">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="laranja">return</span> primeiro + segundo</div>
+                    <div class="linha-codigo">&nbsp;&nbsp;&nbsp;&nbsp;<span class="laranja">elif</span> operacao == <span class="string">"-"</span>:</div>
+                    <div class="linha-codigo">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="laranja">return</span> primeiro - segundo</div>
+                    <div class="linha-codigo">&nbsp;&nbsp;&nbsp;&nbsp;<span class="laranja">elif</span> operacao == <span class="string">"*"</span>:</div>
+                    <div class="linha-codigo">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="laranja">return</span> primeiro * segundo</div>
+                    <div class="linha-codigo">&nbsp;&nbsp;&nbsp;&nbsp;<span class="laranja">elif</span> operacao == <span class="string">"/"</span>:</div>
+                    <div class="linha-codigo">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="laranja">if</span> segundo == 0:</div>
+                    <div class="linha-codigo">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="laranja">return</span> <span class="string">"Não é possível dividir por zero."</span></div>
+                    <div class="linha-codigo">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="laranja">return</span> primeiro / segundo</div>
+                    <div class="linha-codigo">&nbsp;&nbsp;&nbsp;&nbsp;<span class="laranja">return</span> <span class="string">"Operação não reconhecida."</span></div>
+                </div>
+                <div class="obs">Observe a indentação: cada bloco que começa com <span class="negrito">if</span> ou <span class="negrito">elif</span> fica recuado quatro espaços.</div>
+            </div>
+            <div id="conteudo3" class="esconder" hidden>
+                <h3>Etapa 2 — programa completo</h3>
+                <p>Junte a função ao laço para usar a calculadora várias vezes. Salve o código em um arquivo e execute-o no Python.</p>
+                <div class="codigo">
+                    <div class="linha-codigo"><span class="laranja">def</span> calcular(primeiro, operacao, segundo):</div>
+                    <div class="linha-codigo">&nbsp;&nbsp;&nbsp;&nbsp;<span class="laranja">if</span> operacao == <span class="string">"+"</span>:</div>
+                    <div class="linha-codigo">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="laranja">return</span> primeiro + segundo</div>
+                    <div class="linha-codigo">&nbsp;&nbsp;&nbsp;&nbsp;<span class="laranja">elif</span> operacao == <span class="string">"-"</span>:</div>
+                    <div class="linha-codigo">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="laranja">return</span> primeiro - segundo</div>
+                    <div class="linha-codigo">&nbsp;&nbsp;&nbsp;&nbsp;<span class="laranja">elif</span> operacao == <span class="string">"*"</span>:</div>
+                    <div class="linha-codigo">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="laranja">return</span> primeiro * segundo</div>
+                    <div class="linha-codigo">&nbsp;&nbsp;&nbsp;&nbsp;<span class="laranja">elif</span> operacao == <span class="string">"/"</span>:</div>
+                    <div class="linha-codigo">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="laranja">if</span> segundo == 0:</div>
+                    <div class="linha-codigo">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="laranja">return</span> <span class="string">"Não é possível dividir por zero."</span></div>
+                    <div class="linha-codigo">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="laranja">return</span> primeiro / segundo</div>
+                    <div class="linha-codigo">&nbsp;&nbsp;&nbsp;&nbsp;<span class="laranja">return</span> <span class="string">"Operação não reconhecida."</span></div>
+                    <div class="linha-codigo"><span class="laranja">while</span> <span class="negrito">True</span>:</div>
+                    <div class="linha-codigo">&nbsp;&nbsp;&nbsp;&nbsp;operacao = input(<span class="string">"Operação (+, -, *, /) ou sair: "</span>)</div>
+                    <div class="linha-codigo">&nbsp;&nbsp;&nbsp;&nbsp;<span class="laranja">if</span> operacao.lower() == <span class="string">"sair"</span>:</div>
+                    <div class="linha-codigo">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="laranja">break</span></div>
+                    <div class="linha-codigo">&nbsp;&nbsp;&nbsp;&nbsp;primeiro = float(input(<span class="string">"Primeiro número: "</span>))</div>
+                    <div class="linha-codigo">&nbsp;&nbsp;&nbsp;&nbsp;segundo = float(input(<span class="string">"Segundo número: "</span>))</div>
+                    <div class="linha-codigo">&nbsp;&nbsp;&nbsp;&nbsp;resultado = calcular(primeiro, operacao, segundo)</div>
+                    <div class="linha-codigo">&nbsp;&nbsp;&nbsp;&nbsp;print(f<span class="string">"Resultado: {resultado}"</span>)</div>
+                </div>
+                <p>Agora você tem um programa que recebe dados, toma decisões, repete tarefas e usa uma função própria. Se quiser continuar, experimente acrescentar outras operações.</p>
+                <div class="obs">Esta primeira versão espera números válidos. No curso intermediário, você poderá aprender a lidar com entradas inválidas usando exceções.</div>
+            </div>
+        </section>
+    </main>
+    <footer>
+        <hr>
+        <section class="footer-container">
+            <div id="item-footer-voltar" class="item-footer-voltar">Voltar</div>
+            <div id="item-footer-continuar" class="item-footer-continuar">Continuar</div>
+        </section>
+    </footer>
+</body>
+</html>

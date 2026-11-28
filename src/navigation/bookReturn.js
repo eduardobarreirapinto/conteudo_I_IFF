@@ -1,0 +1,85 @@
+import { routeHref } from './routes.js';
+
+const STORAGE_KEY = 'educacao-interativa:retorno-livro:v1';
+const CONTEXT_VERSION = 1;
+const MAX_CONTEXT_AGE_MS = 8 * 60 * 60 * 1000;
+
+const BOOKS = Object.freeze({
+  basico: { sectionId: 'livro-basico', label: 'Livro Básico' },
+  intermediario: { sectionId: 'livro-intermediario', label: 'Livro Intermediário' },
+});
+
+function isLessonUrl(href) {
+  try {
+    const pathname = new URL(href, window.location.href).pathname.toLowerCase();
+    return pathname.includes('/curso_interativo/') || pathname.includes('/curso_interativo_web/');
+  } catch {
+    return false;
+  }
+}
+
+function readContext() {
+  try {
+    const context = JSON.parse(sessionStorage.getItem(STORAGE_KEY) || 'null');
+    if (
+      !context ||
+      context.version !== CONTEXT_VERSION ||
+      !BOOKS[context.bookId] ||
+      Date.now() - context.savedAt > MAX_CONTEXT_AGE_MS
+    ) {
+      sessionStorage.removeItem(STORAGE_KEY);
+      return null;
+    }
+    return context;
+  } catch {
+    return null;
+  }
+}
+
+export function attachBookReturnCapture(section, getPageState) {
+  section.addEventListener('click', (event) => {
+    const link = event.target?.closest?.('a[href]');
+    if (!link || !isLessonUrl(link.href)) return;
+
+    const bookId = section.dataset.book;
+    if (!BOOKS[bookId]) return;
+
+    const context = {
+      version: CONTEXT_VERSION,
+      bookId,
+      pageState: Number(getPageState()) || 1,
+      sectionViewportTop: section.getBoundingClientRect().top,
+      savedAt: Date.now(),
+    };
+
+    try {
+      sessionStorage.setItem(STORAGE_KEY, JSON.stringify(context));
+    } catch {
+      // A navegação da aula continua disponível se o armazenamento estiver bloqueado.
+    }
+  }, { capture: true });
+}
+
+export function attachLessonReturnLink() {
+  const link = document.querySelector('.anterior a[href*="sala_de_aula_livro_python.html"]');
+  const context = readContext();
+  if (!link || !context) return;
+
+  const book = BOOKS[context.bookId];
+  link.href = `${routeHref('pythonBook')}#${book.sectionId}`;
+
+  const label = link.querySelector('h3');
+  if (label) label.textContent = `Voltar ao ${book.label}`;
+}
+
+export function consumeBookReturnContext() {
+  const context = readContext();
+  if (!context) return null;
+
+  try {
+    sessionStorage.removeItem(STORAGE_KEY);
+  } catch {
+    // A restauração da página não depende da limpeza do armazenamento.
+  }
+  return context;
+}

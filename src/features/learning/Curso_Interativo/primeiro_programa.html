@@ -1,0 +1,118 @@
+﻿<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Treinamento Digital - Cursos</title>
+    <link rel="stylesheet" href="./css/primeiro_programa.css">
+    <script type="module" src="./js/lesson_navigation.js"></script>
+
+    <link rel="preconnect" href="https://fonts.gstatic.com">
+    <link href="https://fonts.googleapis.com/css2?family=Source+Code+Pro:wght@300&display=swap" rel="stylesheet">
+
+    <link rel="preconnect" href="https://fonts.gstatic.com">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+    <!--Já tenho conta no fontawesome. Entrar no kit e copiar essa linha que está abaixo-->
+    <script src="https://kit.fontawesome.com/e73c7eb409.js" crossorigin="anonymous" defer></script>
+    <!--Baixei e utilizei o plugin Live Server. Ele carrega as páginas sem precisar atualizar - control shift P-->
+    <!--A vida é uma excelente escola quue muito pouco ensina para quem não sabe programar
+    transfoormando informação em conhecimento-->
+</head>
+<body>
+    <header>
+        <section class="section-header">
+            <div class="anterior">
+                <a href="../sala_de_aula_com_livro/sala_de_aula_livro_python.html">
+                    <i class="fas fa-arrow-left"></i>
+                    <h3>Voltar ao Livro Digital</h3>
+                </a>
+            </div>
+            <div class="botoes">
+                <div id= "botao1" class="botao"></div>
+                <div id= "botao2" class="botao"></div>
+                <div id= "botao3" class="botao"></div>
+            </div>
+            
+        </section>
+
+    </header>
+    <main>
+        <section id="conteudo-container" class="conteudo-container">
+
+            <div id="conteudo1">
+                <h3>Primeiro programa em Python!</h3>
+                <p>
+                    - Abra o IDLE, incluído na instalação do Python 3, ou o editor que você usa para executar Python.
+                </p>
+                <p>
+                    - Se Python 3 ainda não estiver instalado, prepare o ambiente antes de continuar.
+                </p>
+                <p>
+                    - Escreveremos um programa curto que exibe “Olá, pessoal!".
+                </p>
+                <p>
+                    - Em Python, usamos a função <span  class="negrito">print()</span> para mostrar texto na tela. Digite o exemplo e pressione ENTER.
+                </p>
+                <div class="codigo">
+                    <div class="linha-codigo"><span class="seta">>>></span> <span class="funcao">print</span>(<span class="string">'Olá, pessoal!'</span>)</div>
+                    <div class="linha-codigo resposta">Olá, pessoal!</div>
+                </div>
+                <p>
+                    - Pronto: você executou sua primeira instrução em Python.
+                </p>
+                <p>
+                    - Agora, vamos imprimir múltiplas linhas
+                </p>
+                <div class="codigo">
+                    <div class="linha-codigo"><span class="seta">>>></span> <span class="funcao">print</span> (<span class="string">'Olá, pessoal!'</span>)</div>
+                    <div class="linha-codigo resposta">Olá, pessoal!</div>
+                    <div class="linha-codigo"><span class="seta">>>></span> <span class="funcao">print</span>(<span class="string">'Eu estou'</span>)</div>
+                    <div class="linha-codigo resposta"> Eu estou</div>
+                    <div class="linha-codigo"><span class="seta">>>></span> <span class="funcao">print</span>(<span class="string">'Aqui!'</span>)</div>
+                    <div class="linha-codigo resposta">Aqui!</div>
+                </div>
+                <div class="obs">
+                    - Python é uma linguagem interpretada, o que significa que cada linha é executada conforme é inserida.
+                </div>
+
+            </div>
+            <div id="conteudo2" class="esconder">
+                <h3>Um programa para dar sorte!!!</h3>
+                
+                <p>
+                    - Agora vamos salvar um programa em um arquivo e executá-lo novamente quando quisermos.
+                </p>
+                <p>
+                    - No IDLE, escolha <span class="negrito">File &gt; New File</span>, escreva o código e salve com o nome <span class="negrito">primeiro_programa.py</span>.
+                </p>
+                
+                <div class="codigo">
+                    <div class="linha-codigo"><span class="funcao">print</span>(<span class="string">"Olá!"</span>)</div>
+                    <div class="linha-codigo"><span class="funcao">print</span>(<span class="string">"Estou aprendendo Python."</span>)</div>
+                    
+                </div>
+                <p>
+                    - No IDLE, pressione <span class="negrito">F5</span> para executar o arquivo. Salve suas aulas em uma pasta para encontrá-las com facilidade.
+                </p>
+                <p>
+                    - O programa mostra as duas mensagens, uma por linha.
+                </p>
+                <div class="obs">
+                    Pequena conquista: seu código já está salvo e pode ser executado de novo.
+                </p>
+                
+            </div>
+            </section>
+
+    </main>
+    
+    <footer>
+        <hr>
+        <section class="footer-container">
+         <div id = "item-footer-voltar" class="item-footer-voltar">Voltar</div>
+         <div id = "item-footer-continuar" class="item-footer-continuar">Continuar</div>
+        </section>
+    </footer>
+</body>
+</html>
