@@ -5,7 +5,7 @@
 O site é uma aplicação estática multipágina (MPA), compilada com Vite. A entrada convencional fica na raiz em `index.html`; módulos e páginas de conteúdo vivem em `src/`. Essa organização deixa explícito o fluxo principal: entrada → página do corredor → feature de aprendizagem ou jogo.
 
 - `index.html`: entrada pública inicial.
-- `src/pages/`: páginas institucionais e `corredor.html`.
+- `src/pages/`: páginas institucionais, o corredor inicial e a sala `biblioteca.html`.
 - `src/features/corridor/`: módulo da cena Babylon.js, jogos e recursos 3D.
 - `src/features/learning/`: livros e aulas, agrupados em uma única feature de aprendizagem.
 - `src/assets/site/`: identidade visual e ícones do site.
@@ -15,6 +15,8 @@ O site é uma aplicação estática multipágina (MPA), compilada com Vite. A en
 - `src/scenes/` e `src/styles/`: cena e estilos compartilhados da página inicial.
 
 Os diretórios antigos na raiz contêm apenas páginas leves de redirecionamento. Eles preservam URLs previamente compartilhadas, mas não são mais a fonte dos conteúdos. Novas páginas devem entrar na árvore canônica de `src/` e ser ligadas pelo mapa de rotas quando atravessarem áreas.
+
+O corredor inicial reutiliza a cena Babylon.js para compor a sala Biblioteca. A porta Biblioteca abre `src/pages/biblioteca.html`; nessa sala, a porta lateral “Programação em Python” abre o livro de Python e a porta “Saída”, na parede oposta aos quadros, retorna ao corredor. As duas páginas compartilham geometria, controles e script; somente a configuração de portas, letreiro, retratos e objetos da sala muda.
 
 ## Navegação e retorno ao livro
 

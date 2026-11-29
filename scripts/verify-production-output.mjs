@@ -39,6 +39,9 @@ const requiredRuntimeAssets = [
   'src/features/corridor/assets/pet.glb',
   'src/features/corridor/assets/paisagem.jpg',
   'src/features/corridor/assets/letreiro.jpg',
+  'src/features/corridor/assets/portraits/bill-gates.png',
+  'src/features/corridor/assets/portraits/stephen-hawking.png',
+  'src/features/corridor/assets/portraits/nikola-tesla.png',
   'src/features/corridor/jogos/img/I.png',
   'src/features/corridor/jogos/img/memoria.png',
   'src/features/corridor/jogos/img/logo_python.jpg',
@@ -61,6 +64,7 @@ for (const path of [
   'index.html',
   'src/pages/index.html',
   'src/pages/corredor.html',
+  'src/pages/biblioteca.html',
   'corredor_escolar/corredor.html',
   'src/features/learning/sala_de_aula_com_livro/sala_de_aula_livro_python.html',
   'sala_de_aula_com_livro/sala_de_aula_livro_python.html',
@@ -74,5 +78,6 @@ for (const path of [
 const routeSource = readFileSync(resolve(projectRoot, 'src/navigation/routes.js'), 'utf8');
 assert.match(routeSource, /home:\s*'index\.html'/, 'A rota inicial deve apontar para o index.html da raiz.');
 assert.match(routeSource, /corridor:\s*'src\/pages\/corredor\.html'/, 'A porta deve abrir a página canônica do corredor.');
+assert.match(routeSource, /library:\s*'src\/pages\/biblioteca\.html'/, 'A porta Biblioteca deve abrir a sala de programação.');
 
 console.log(`Build de produção verificado: ${sourcePages.length} páginas e ${requiredRuntimeAssets.length} recursos de runtime.`);

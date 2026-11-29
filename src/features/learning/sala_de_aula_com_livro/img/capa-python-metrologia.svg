@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 270" role="img" aria-labelledby="title desc">
+  <title id="title">Instrumento de medição e calibração</title>
+  <desc id="desc">Um mostrador de precisão e uma escala representam calibração e incerteza.</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop stop-color="#edf6ff"/>
+      <stop offset="1" stop-color="#e7f6f2"/>
+    </linearGradient>
+    <linearGradient id="metal" x1="0" y1="0" x2="1" y2="1">
+      <stop stop-color="#7794b4"/>
+      <stop offset=".48" stop-color="#d8e3ec"/>
+      <stop offset="1" stop-color="#839bb2"/>
+    </linearGradient>
+    <filter id="shadow" x="-20%" y="-20%" width="140%" height="150%">
+      <feDropShadow dx="0" dy="7" stdDeviation="7" flood-color="#335b69" flood-opacity=".17"/>
+    </filter>
+  </defs>
+  <rect x="4" y="4" width="232" height="262" rx="24" fill="url(#bg)"/>
+  <circle cx="204" cy="47" r="18" fill="#fff" opacity=".65"/>
+  <circle cx="35" cy="225" r="16" fill="#fff" opacity=".6"/>
+  <g filter="url(#shadow)">
+    <rect x="28" y="33" width="184" height="202" rx="17" fill="#fff"/>
+    <rect x="43" y="47" width="154" height="23" rx="11.5" fill="#e9f4f1"/>
+    <circle cx="57" cy="58.5" r="4" fill="#3d9b86"/>
+    <text x="124" y="62" text-anchor="middle" fill="#3f766d" font-family="Arial,sans-serif" font-size="8" font-weight="700" letter-spacing="1">METROLOGIA</text>
+    <circle cx="120" cy="132" r="51" fill="url(#metal)" stroke="#657d98" stroke-width="2"/>
+    <circle cx="120" cy="132" r="40" fill="#fbfdff" stroke="#d4dfe8" stroke-width="2"/>
+    <path d="M91 104a40 40 0 0 1 58 0M84 132h8M148 132h8M92 160l6-6M142 110l6-6M98 110l-6-6M148 160l-6-6" fill="none" stroke="#57758e" stroke-width="2.5" stroke-linecap="round"/>
+    <path d="M120 132 143 108" stroke="#e58c4d" stroke-width="4" stroke-linecap="round"/>
+    <circle cx="120" cy="132" r="5" fill="#506b86"/>
+    <text x="120" y="153" text-anchor="middle" fill="#48627b" font-family="Arial,sans-serif" font-size="9" font-weight="700">0,02 mm</text>
+    <rect x="48" y="196" width="144" height="22" rx="7" fill="#f4f8fb" stroke="#dfe7ed"/>
+    <path d="M59 196v11M71 196v7M83 196v11M95 196v7M107 196v11M119 196v7M131 196v11M143 196v7M155 196v11M167 196v7M179 196v11" stroke="#527b8a" stroke-width="1.4"/>
+    <path d="M59 210h120" stroke="#79bba8" stroke-width="1.5"/>
+  </g>
+  <path d="M78 247h84" stroke="#5da995" stroke-width="4" stroke-linecap="round" opacity=".58"/>
+</svg>

@@ -1,0 +1,137 @@
+export default [
+  {
+    id: "colab_primeiro_notebook",
+    section: "Google Colab",
+    title: "Seu primeiro notebook",
+    intro: "Um notebook intercala células Markdown, que explicam as ideias, e células de código, que executam Python e mostram resultados. No Colab, Shift+Enter executa a célula atual e avança para a próxima.",
+    code: "# Célula Markdown: descreva aqui o objetivo do experimento.\n# Célula de código:\nmensagem = \"Olá, Colab!\"\nprint(mensagem)",
+    output: "Olá, Colab!",
+    mission: "Crie uma célula Markdown com o objetivo do seu notebook e altere a saudação na célula de código."
+  },
+  {
+    id: "colab_celulas_execucao",
+    section: "Google Colab",
+    title: "Células, ordem e estado",
+    intro: "As variáveis permanecem na memória do runtime entre execuções. A ordem importa: executar uma célula antes de criar uma variável usada nela causa erro; editar uma célula não atualiza resultados antigos automaticamente. Reiniciar o runtime limpa a memória.",
+    code: "# Célula 1: prepare os dados antes de executar a célula 2.\nvalores = [12, 15, 18]\n\n# Célula 2: execute novamente se os dados mudarem.\nmedia = sum(valores) / len(valores)\nprint(f\"Média: {media:.1f}\")",
+    output: "Média: 15.0",
+    mission: "Altere um valor e execute só a célula que calcula a média. Depois, tente executar primeiro a célula de cálculo em um runtime reiniciado."
+  },
+  {
+    id: "colab_arquivos_drive",
+    section: "Google Colab",
+    title: "Uploads, Drive e caminhos",
+    intro: "Um upload pelo navegador pode ser feito com `from google.colab import files; files.upload()`. Para acessar arquivos persistentes, monte o Drive com `from google.colab import drive; drive.mount('/content/drive')` e use caminhos como `/content/drive/MyDrive/dados/arquivo.csv`. O exemplo cria e lê um CSV temporário, sem depender de upload ou autenticação.",
+    code: "from pathlib import Path\nfrom tempfile import TemporaryDirectory\nimport csv\n\nwith TemporaryDirectory() as pasta:\n    caminho = Path(pasta) / \"amostra.csv\"\n    caminho.write_text(\"item,qtd\\ncaderno,3\\n\", encoding=\"utf-8\")\n    with caminho.open(encoding=\"utf-8\", newline=\"\") as arquivo:\n        linhas = list(csv.DictReader(arquivo))\n    print(caminho.name, linhas[0][\"qtd\"])",
+    output: "amostra.csv 3",
+    mission: "No Colab, envie um CSV ou monte o Drive e construa o caminho com `Path`. Confira se o arquivo existe antes de lê-lo."
+  },
+  {
+    id: "colab_instalar_importar",
+    section: "Google Colab",
+    title: "Instalar, importar e conferir versões",
+    intro: "Use `%pip install numpy` em uma célula do notebook apenas quando o pacote estiver ausente; depois importe a biblioteca e confira `np.__version__`. Registre a versão junto aos resultados, pois ambientes e dependências podem mudar. A linha de instalação abaixo é um comentário para manter o exemplo executável como Python comum.",
+    code: "# Em uma célula do Colab, se necessário: %pip install numpy\nimport numpy as np\n\nversao = np.__version__\nprint(\"Biblioteca importada:\", np.__name__)\nprint(\"Versão disponível:\", bool(versao))\n# Para ver o número exato neste ambiente: print(np.__version__)",
+    output: "Biblioteca importada: numpy\nVersão disponível: True",
+    mission: "Importe NumPy em uma sessão nova e consulte `np.__version__`. Se instalar um pacote, registre a versão usada no notebook."
+  },
+  {
+    id: "colab_reprodutibilidade",
+    section: "Google Colab",
+    title: "Reprodutibilidade",
+    intro: "Uma semente fixa permite repetir a mesma sequência pseudoaleatória no mesmo gerador e ambiente compatível. `default_rng` cria um gerador local; anote a semente e as chamadas usadas para produzir cada amostra.",
+    code: "import numpy as np\nrng = np.random.default_rng(42)\namostra = rng.random(3)\nprint(np.round(amostra, 3).tolist())",
+    output: "[0.774, 0.439, 0.859]",
+    mission: "Execute duas vezes com a mesma semente e compare os valores. Em seguida, altere a semente e compare a nova sequência."
+  },
+  {
+    id: "numpy_array_shape_dtype",
+    section: "NumPy",
+    title: "ndarray, forma e tipo",
+    intro: "`ndarray` armazena valores em uma estrutura multidimensional com um `dtype` comum. `shape` informa o tamanho de cada eixo, `ndim` conta os eixos e `size` conta os elementos.",
+    code: "import numpy as np\nnotas = np.array([[8, 7, 9], [6, 10, 8]], dtype=np.int32)\nprint(\"shape:\", notas.shape)\nprint(\"ndim:\", notas.ndim, \"size:\", notas.size)\nprint(\"dtype:\", notas.dtype)",
+    output: "shape: (2, 3)\nndim: 2 size: 6\ndtype: int32",
+    mission: "Crie um array de três linhas e duas colunas; confira `shape`, `ndim`, `size` e `dtype`."
+  },
+  {
+    id: "numpy_criacao",
+    section: "NumPy",
+    title: "Criar arrays e escolher dtype",
+    intro: "`array` converte sequências em arrays; `zeros` preenche com zeros, `arange` percorre valores até antes do limite final e `linspace` cria uma quantidade definida de pontos. Escolha o tipo conscientemente, por exemplo `int32` ou `float64`.",
+    code: "import numpy as np\ninteiros = np.arange(1, 5, dtype=np.int32)\nreais = np.linspace(0, 1, 3, dtype=np.float64)\nprint(inteiros.tolist(), inteiros.dtype)\nprint(reais.tolist(), reais.dtype)",
+    output: "[1, 2, 3, 4] int32\n[0.0, 0.5, 1.0] float64",
+    mission: "Gere números inteiros de 5 até 14 e crie cinco pontos igualmente espaçados entre 0 e 1. Confira os tipos."
+  },
+  {
+    id: "numpy_indexacao_fatiamento",
+    section: "NumPy",
+    title: "Indexação, fatias e cópias",
+    intro: "Em um array 2D, use primeiro o índice da linha e depois o da coluna. O limite final de uma fatia é excluído. Fatias básicas normalmente são views que compartilham memória com o array; `copy()` cria uma cópia independente.",
+    code: "import numpy as np\noriginal = np.array([[4, 5, 6], [7, 8, 9]])\nprint(\"elemento:\", original[0, 1])\nprint(\"última coluna:\", original[:, -1].tolist())\nview = original[1, :2]\ncopia = original[1, :2].copy()\nview[0] = 70\nprint(\"original após alterar a view:\", original.tolist())\nprint(\"cópia independente:\", copia.tolist())",
+    output: "elemento: 5\núltima coluna: [6, 9]\noriginal após alterar a view: [[4, 5, 6], [70, 8, 9]]\ncópia independente: [7, 8]",
+    mission: "Selecione a primeira coluna, crie uma cópia antes de alterá-la e compare com uma fatia que compartilha dados."
+  },
+  {
+    id: "numpy_mascaras",
+    section: "NumPy",
+    title: "Máscaras booleanas e where",
+    intro: "Uma comparação elemento a elemento cria uma máscara booleana que pode filtrar um array. `np.where(condição, valor_se_verdadeiro, valor_se_falso)` escolhe valores posição a posição. Ao combinar comparações, use `&` ou `|` com cada condição entre parênteses.",
+    code: "import numpy as np\npontos = np.array([4, 7, 2, 9])\naprovado = pontos >= 6\nprint(\"máscara:\", aprovado.tolist())\nprint(\"filtrados:\", pontos[aprovado].tolist())\nprint(\"where:\", np.where(aprovado, pontos, 0).tolist())",
+    output: "máscara: [False, True, False, True]\nfiltrados: [7, 9]\nwhere: [0, 7, 0, 9]",
+    mission: "Filtre valores entre 20 e 30 inclusive, combinando duas comparações com `&` e parênteses."
+  },
+  {
+    id: "numpy_operacoes_vetorizadas",
+    section: "NumPy",
+    title: "Ufuncs e operações vetorizadas",
+    intro: "Operações aritméticas e funções universais do NumPy (`ufuncs`) atuam elemento a elemento em arrays compatíveis, sem escrever um loop Python para cada posição. O resultado continua sendo um array e pode ser arredondado para exibição.",
+    code: "import numpy as np\nprecos = np.array([10.0, 15.0, 20.0])\ncom_desconto = precos * 0.9\nlimite = np.maximum(com_desconto, 12.0)\nprint(\"com desconto:\", np.round(com_desconto, 2).tolist())\nprint(\"mínimo de 12:\", limite.tolist())",
+    output: "com desconto: [9.0, 13.5, 18.0]\nmínimo de 12: [12.0, 13.5, 18.0]",
+    mission: "Converta um array de temperaturas Celsius para Fahrenheit com `c * 9 / 5 + 32`."
+  },
+  {
+    id: "numpy_broadcasting_eixo",
+    section: "NumPy",
+    title: "Broadcasting, eixos e reduções",
+    intro: "O broadcasting permite combinar dimensões iguais ou de tamanho 1, comparadas da direita para a esquerda. Em uma matriz 2D, `axis=0` reduz as linhas e produz um resultado por coluna; `axis=1` reduz as colunas e produz um resultado por linha.",
+    code: "import numpy as np\nmedidas = np.array([[10, 20, 30], [40, 50, 60]])\nbonus_por_coluna = np.array([1, 0, 2])\najustadas = medidas + bonus_por_coluna\nprint(ajustadas.tolist())\nprint(\"média por coluna:\", ajustadas.mean(axis=0).tolist())\nprint(\"média por linha:\", ajustadas.mean(axis=1).tolist())",
+    output: "[[11, 20, 32], [41, 50, 62]]\nmédia por coluna: [26.0, 35.0, 47.0]\nmédia por linha: [21.0, 51.0]",
+    mission: "Some um bônus por coluna e calcule médias por linha. Antes de operar, compare os `shape` dos arrays."
+  },
+  {
+    id: "numpy_reshape_concat",
+    section: "NumPy",
+    title: "reshape, stack e concatenate",
+    intro: "`reshape` muda a forma sem alterar a quantidade de elementos. `stack` combina arrays adicionando um eixo; `concatenate` une arrays ao longo de um eixo existente, cujos outros tamanhos precisam ser compatíveis.",
+    code: "import numpy as np\nvalores = np.arange(1, 7)\nmatriz = valores.reshape(2, 3)\nextra = np.array([[7, 8, 9]])\nempilhados = np.stack((matriz, matriz), axis=0)\nunidos = np.concatenate((matriz, extra), axis=0)\nprint(\"matriz:\", matriz.tolist())\nprint(\"shape após stack:\", empilhados.shape)\nprint(\"após concatenate:\", unidos.tolist())",
+    output: "matriz: [[1, 2, 3], [4, 5, 6]]\nshape após stack: (2, 2, 3)\napós concatenate: [[1, 2, 3], [4, 5, 6], [7, 8, 9]]",
+    mission: "Remodele oito valores em uma matriz 4 por 2; empilhe outra matriz e concatene linhas ou colunas compatíveis."
+  },
+  {
+    id: "numpy_estatistica_nan",
+    section: "NumPy",
+    title: "Estatística e valores ausentes",
+    intro: "`NaN` representa um valor numérico ausente e costuma se propagar em cálculos comuns. `isnan` localiza esses valores; `nanmean` e `nanmedian` os ignoram. Ignorar ausências deve ser uma decisão adequada aos dados, pois ausência não significa zero.",
+    code: "import numpy as np\nmedicoes = np.array([12.0, np.nan, 18.0, 20.0])\nprint(\"ausentes:\", int(np.isnan(medicoes).sum()))\nprint(\"média ignorando NaN:\", round(float(np.nanmean(medicoes)), 2))\nprint(\"mediana ignorando NaN:\", float(np.nanmedian(medicoes)))",
+    output: "ausentes: 1\nmédia ignorando NaN: 16.67\nmediana ignorando NaN: 18.0",
+    mission: "Calcule a média e a mediana ignorando um valor ausente e explique quando essa regra é apropriada."
+  },
+  {
+    id: "numpy_random_generator",
+    section: "NumPy",
+    title: "Gerador pseudoaleatório e seed",
+    intro: "`np.random.default_rng(seed)` cria um gerador local. A mesma semente e as mesmas chamadas repetem a sequência no mesmo ambiente compatível. `rng.integers(1, 7)` inclui 1 e exclui 7, intervalo útil para simular um dado.",
+    code: "import numpy as np\nrng = np.random.default_rng(42)\namostra = rng.random(3)\nprint(\"amostra arredondada:\", np.round(amostra, 3).tolist())\nprint(\"repetível:\", np.array_equal(amostra, np.random.default_rng(42).random(3)))",
+    output: "amostra arredondada: [0.774, 0.439, 0.859]\nrepetível: True",
+    mission: "Gere lançamentos de um dado com `rng.integers(1, 7, size=10)`; confira que os resultados vão de 1 a 6."
+  },
+  {
+    id: "numpy_linalg",
+    section: "NumPy",
+    title: "Álgebra linear: solve e matmul",
+    intro: "`@` faz o produto matricial (matmul). `np.linalg.solve(A, b)` resolve o sistema linear `A x = b`; é preferível a calcular uma inversa apenas para resolver o sistema. Confira a solução substituindo-a em `A @ x`.",
+    code: "import numpy as np\nA = np.array([[3.0, 1.0], [1.0, 2.0]])\nb = np.array([9.0, 8.0])\nx = np.linalg.solve(A, b)\nprint(\"solução:\", x.tolist())\nprint(\"A @ x:\", (A @ x).tolist())",
+    output: "solução: [2.0, 3.0]\nA @ x: [9.0, 8.0]",
+    mission: "Resolva outro sistema 2 por 2 com `np.linalg.solve` e confirme que `A @ x` recupera o vetor `b`."
+  }
+];

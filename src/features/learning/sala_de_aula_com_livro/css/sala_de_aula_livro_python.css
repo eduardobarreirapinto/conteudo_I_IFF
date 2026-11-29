@@ -247,14 +247,18 @@ button:hover i {
     margin-bottom: 20px;
 }
 
-/* Citações e mensagens do livro intermediário, inclusive na página com os dois livros. */
-.book-section--intermediario .book-quote {
+/* Citações e mensagens usadas nos livros intermediário e profissional. */
+.book-section--intermediario .book-quote,
+.book-section--dados .book-quote,
+.book-section--metrologia .book-quote {
     gap: 14px;
     padding: 24px;
     text-align: center;
 }
 
-.book-section--intermediario .book-quote h2 {
+.book-section--intermediario .book-quote h2,
+.book-section--dados .book-quote h2,
+.book-section--metrologia .book-quote h2 {
     margin: auto 0;
     font-size: 1.15em;
     font-weight: 650;
@@ -267,14 +271,18 @@ button:hover i {
     letter-spacing: 0.005em;
 }
 
-.book-section--intermediario .quote-source {
+.book-section--intermediario .quote-source,
+.book-section--dados .quote-source,
+.book-section--metrologia .quote-source {
     margin: 0 auto;
     color: #626b78;
     font-size: 0.72em;
     line-height: 1.45;
 }
 
-.book-section--intermediario .quote-source a {
+.book-section--intermediario .quote-source a,
+.book-section--dados .quote-source a,
+.book-section--metrologia .quote-source a {
     color: #3776ab;
     text-decoration: underline;
     text-underline-offset: 2px;

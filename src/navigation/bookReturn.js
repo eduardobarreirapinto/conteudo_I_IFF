@@ -7,12 +7,14 @@ const MAX_CONTEXT_AGE_MS = 8 * 60 * 60 * 1000;
 const BOOKS = Object.freeze({
   basico: { sectionId: 'livro-basico', label: 'Livro Básico' },
   intermediario: { sectionId: 'livro-intermediario', label: 'Livro Intermediário' },
+  dados: { sectionId: 'livro-dados', label: 'Livro de Ciência de Dados' },
+  metrologia: { sectionId: 'livro-metrologia', label: 'Livro de Metrologia' },
 });
 
 function isLessonUrl(href) {
   try {
     const pathname = new URL(href, window.location.href).pathname.toLowerCase();
-    return pathname.includes('/curso_interativo/') || pathname.includes('/curso_interativo_web/');
+    return pathname.includes('/curso_interativo/') || pathname.includes('/curso_interativo_web/') || pathname.includes('/curso_interativo_dados/') || pathname.includes('/curso_interativo_metrologia/');
   } catch {
     return false;
   }
@@ -61,7 +63,7 @@ export function attachBookReturnCapture(section, getPageState) {
 }
 
 export function attachLessonReturnLink() {
-  const link = document.querySelector('.anterior a[href*="sala_de_aula_livro_python.html"]');
+  const link = document.querySelector('a[href*="sala_de_aula_livro_python.html"]');
   const context = readContext();
   if (!link || !context) return;
 

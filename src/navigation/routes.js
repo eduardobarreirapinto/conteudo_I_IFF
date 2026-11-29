@@ -7,7 +7,10 @@ export const ROUTES = Object.freeze({
   articles: 'src/pages/artigos.html',
   about: 'src/pages/sobre.html',
   corridor: 'src/pages/corredor.html',
+  library: 'src/pages/biblioteca.html',
   pythonBook: 'src/features/learning/sala_de_aula_com_livro/sala_de_aula_livro_python.html',
+  pythonDataLessons: 'src/features/learning/Curso_Interativo_Dados/colab_dados.html',
+  pythonMetrologyLessons: 'src/features/learning/Curso_Interativo_Metrologia/metrologia.html',
   webBook: 'src/features/learning/sala_de_aula_com_livro/sala_de_aula_livro_web.html',
   games: 'src/features/corridor/jogos/jogos.html',
 });

@@ -1,4 +1,7 @@
+import { routeHref } from '../../navigation/routes.js';
+
 const BABYLON = window.BABYLON;
+const isLibraryRoom = /\/biblioteca\.html$/i.test(window.location.pathname);
 
     document.addEventListener("DOMContentLoaded", function () {
       var canvas = document.getElementById("renderCanvas");
@@ -31,6 +34,8 @@ const BABYLON = window.BABYLON;
             ground.checkCollisions = true;
             ground.physicsImpostor = new BABYLON.PhysicsImpostor(ground, BABYLON.PhysicsImpostor.BoxImpostor, { mass: 0, friction: 0.5, restitution: 0.7 }, scene);
             
+            if (!isLibraryRoom) {
+            // O personagem e sua estação de trabalho aparecem somente no corredor inicial.
             // Importe o modelo do aluno usando ImportMeshAsync
             const alunoPromise = BABYLON.SceneLoader.ImportMeshAsync("", "../assets/shared/", "aluno_digitando.glb", scene);
 
@@ -55,6 +60,7 @@ const BABYLON = window.BABYLON;
             }).catch((error) => {
                 console.error("Ocorreu um erro ao carregar o modelo: ", error);
             });           
+            }
 
             
             // // Importe o modelo do professor usando ImportMeshAsync
@@ -132,6 +138,8 @@ const BABYLON = window.BABYLON;
             //   console.error("Ocorreu um erro ao carregar o modelo: ", error);
             // });
 
+            if (!isLibraryRoom) {
+            // Plantas, cachorro e mesas decoram o corredor inicial, não a sala Biblioteca.
             // Importe o modelo 
             const planta1Promise = BABYLON.SceneLoader.ImportMeshAsync("", "../assets/shared/", "planta1.glb", scene);
 
@@ -232,6 +240,7 @@ const BABYLON = window.BABYLON;
             }).catch((error) => {
               console.error("Ocorreu um erro ao carregar o modelo: ", error);
             }); 
+            }
 
           // Importe o modelo usando ImportMeshAsync
           const portaEsquerdaPromise = BABYLON.SceneLoader.ImportMeshAsync("", "../features/corridor/assets/", "porta.glb", scene);
@@ -260,6 +269,7 @@ const BABYLON = window.BABYLON;
           });
 
           // Importe o modelo  usando ImportMeshAsync
+          if (!isLibraryRoom) {
           const portaDireitaPromise = BABYLON.SceneLoader.ImportMeshAsync("", "../features/corridor/assets/", "porta.glb", scene);
 
           // Quando o modelo for carregado (a promessa for resolvida), você pode acessar os meshes carregados
@@ -284,7 +294,10 @@ const BABYLON = window.BABYLON;
           }).catch((error) => {
             console.error("Ocorreu um erro ao carregar o modelo: ", error);
           });    
+          }
           
+          if (!isLibraryRoom) {
+          // Mesa de jogos e seu alvo de clique só existem no corredor inicial.
           // Importe o modelo  usando ImportMeshAsync
           const computadorGamerPromise = BABYLON.SceneLoader.ImportMeshAsync("", "../assets/shared/", "gaming_pc.glb", scene);
 
@@ -334,6 +347,7 @@ const BABYLON = window.BABYLON;
             // Por exemplo:
             window.location.href = "../features/corridor/jogos/jogos.html";
             })); 
+          }
  
             var paredeMaterial = new BABYLON.StandardMaterial("paredeMaterial", scene);
             paredeMaterial.diffuseTexture = new BABYLON.Texture("../assets/shared/textura_parede.jpg", scene);
@@ -370,6 +384,7 @@ const BABYLON = window.BABYLON;
             frontWall.physicsImpostor = new BABYLON.PhysicsImpostor(frontWall, BABYLON.PhysicsImpostor.BoxImpostor, { mass: 0, friction: 0.5, restitution: 0.7 }, scene);
             
             // Criar a textura "paisagem.jpg"
+            if (!isLibraryRoom) {
             var frontMaterial = new BABYLON.StandardMaterial("paredeMaterial", scene);
             frontMaterial.diffuseTexture = new BABYLON.Texture("../features/corridor/assets/paisagem.jpg", scene);
 
@@ -398,13 +413,64 @@ const BABYLON = window.BABYLON;
             console.log("Clique na porta detectado!");
             // Aqui você pode redirecionar para outra página, exibir informações, etc.
             // Por exemplo:
-            window.location.href = "../../index.html";
+            window.location.href = routeHref('home');
             })); 
+            }
                        
             var doorMaterial = new BABYLON.StandardMaterial("doorMaterial", scene);
             doorMaterial.diffuseTexture = new BABYLON.Texture("../features/corridor/assets/letreiro.jpg", scene);
             doorMaterial.diffuseTexture.vScale = 1;
             doorMaterial.diffuseTexture.uScale = 1;
+
+            if (isLibraryRoom) {
+              const exitDoorHitbox = BABYLON.MeshBuilder.CreateBox(
+                "libraryExitDoorHitbox",
+                { width: 1.35, height: 2.2, depth: 0.25 },
+                scene
+              );
+              exitDoorHitbox.position = new BABYLON.Vector3(0, 1.05, -4.67);
+              const exitDoorHitMaterial = new BABYLON.StandardMaterial("libraryExitDoorHitMaterial", scene);
+              exitDoorHitMaterial.alpha = 0;
+              exitDoorHitbox.material = exitDoorHitMaterial;
+              exitDoorHitbox.actionManager = new BABYLON.ActionManager(scene);
+              exitDoorHitbox.actionManager.registerAction(
+                new BABYLON.ExecuteCodeAction(BABYLON.ActionManager.OnPickTrigger, () => {
+                  window.location.href = routeHref('corridor');
+                })
+              );
+
+              const exitSignBack = BABYLON.MeshBuilder.CreateBox(
+                "libraryExitSignBack",
+                { width: 1.45, height: 0.34, depth: 0.08 },
+                scene
+              );
+              exitSignBack.position = new BABYLON.Vector3(0, 2.32, -4.91);
+              exitSignBack.material = doorMaterial;
+
+              const exitSign = BABYLON.MeshBuilder.CreatePlane(
+                "libraryExitSign",
+                {
+                  width: 1.35,
+                  height: 0.28,
+                  sideOrientation: BABYLON.Mesh.DOUBLESIDE
+                },
+                scene
+              );
+              exitSign.position = new BABYLON.Vector3(0, 2.32, -4.82);
+              // Alinha a face do texto com o interior da biblioteca para evitar a leitura espelhada.
+              exitSign.rotation.y = Math.PI;
+              exitSign.isPickable = false;
+              const exitSignTexture = BABYLON.GUI.AdvancedDynamicTexture.CreateForMesh(exitSign, 1024, 216);
+              const exitSignText = new BABYLON.GUI.TextBlock();
+              exitSignText.text = "Saída";
+              exitSignText.color = "white";
+              exitSignText.fontFamily = "Arial";
+              exitSignText.fontSize = 126;
+              exitSignText.fontWeight = "bold";
+              exitSignText.textHorizontalAlignment = BABYLON.GUI.Control.HORIZONTAL_ALIGNMENT_CENTER;
+              exitSignText.textVerticalAlignment = BABYLON.GUI.Control.VERTICAL_ALIGNMENT_CENTER;
+              exitSignTexture.addControl(exitSignText);
+            }
 
             var letreiroEsquerdo = BABYLON.MeshBuilder.CreateBox("leftDoor", { width: 0.1, height: .3, depth: 1.1 }, scene);
             letreiroEsquerdo.position.x = -4.95;
@@ -434,9 +500,32 @@ const BABYLON = window.BABYLON;
             console.log("Clique na porta detectado!");
             // Aqui você pode redirecionar para outra página, exibir informações, etc.
             // Por exemplo:
-            window.location.href = "../features/learning/sala_de_aula_com_livro/sala_de_aula_livro_python.html";
+            window.location.href = isLibraryRoom
+              ? routeHref('pythonBook')
+              : routeHref('library');
             })); 
 
+            if (isLibraryRoom) {
+              const backExitDoorPromise = BABYLON.SceneLoader.ImportMeshAsync(
+                "",
+                "../features/corridor/assets/",
+                "porta.glb",
+                scene
+              );
+              backExitDoorPromise.then((result) => {
+                const doorMesh = result.meshes?.[0];
+                if (!doorMesh) return;
+
+                doorMesh.position = new BABYLON.Vector3(0, 0, -4.86);
+                doorMesh.rotation = new BABYLON.Vector3(0, 0, 0);
+                doorMesh.scaling = new BABYLON.Vector3(1, 1, 1);
+                result.meshes.forEach((mesh) => { mesh.isPickable = false; });
+              }).catch((error) => {
+                console.error("Não foi possível carregar a porta de saída da biblioteca:", error);
+              });
+            }
+
+            if (!isLibraryRoom) {
             var letreiroDiretto = BABYLON.MeshBuilder.CreateBox("leftDoor", { width: 0.1, height: .3, depth: 1.1 }, scene);
             letreiroDiretto.position.x = 4.95;
             letreiroDiretto.position.y = 2.35;
@@ -468,6 +557,7 @@ const BABYLON = window.BABYLON;
             //window.location.href = "../features/learning/sala_de_aula_com_livro/sala_de_aula_livro_automacao.html";
             window.location.href = "#";
             })); 
+            }
 
            // Criar um plano para o letreiro
             var signWidth = 2;
@@ -481,16 +571,17 @@ const BABYLON = window.BABYLON;
             signEsquerdo.checkCollisions = true;
 
 
-            // Criar o texto 'Introdução à Programação'
+            // Identificar este letreiro como a biblioteca do corredor.
             var advancedTextureEsquerdo = BABYLON.GUI.AdvancedDynamicTexture.CreateForMesh(signEsquerdo);
             var textBlockEsquerdo = new BABYLON.GUI.TextBlock();
-            textBlockEsquerdo.text = "Programação";
+            textBlockEsquerdo.text = isLibraryRoom ? "Programação em Python" : "Biblioteca";
             textBlockEsquerdo.color = "white";
-            textBlockEsquerdo.fontSize = 85;
+            textBlockEsquerdo.fontSize = isLibraryRoom ? 56 : 85;
             textBlockEsquerdo.textHorizontalAlignment = BABYLON.GUI.Control.HORIZONTAL_ALIGNMENT_CENTER;
             textBlockEsquerdo.textVerticalAlignment = BABYLON.GUI.Control.VERTICAL_ALIGNMENT_CENTER;
             advancedTextureEsquerdo.addControl(textBlockEsquerdo);
             
+            if (!isLibraryRoom) {
             var signDireito = BABYLON.MeshBuilder.CreatePlane("sign", { width: signWidth, height: signHeight }, scene);
             signDireito.position.x = 4.85;
             signDireito.position.y = 2.35;
@@ -506,41 +597,81 @@ const BABYLON = window.BABYLON;
             textBlockDireito.textHorizontalAlignment = BABYLON.GUI.Control.HORIZONTAL_ALIGNMENT_CENTER;
             textBlockDireito.textVerticalAlignment = BABYLON.GUI.Control.VERTICAL_ALIGNMENT_CENTER;
             advancedTextureDireito.addControl(textBlockDireito);
+            }
             
-            var windowMaterial = new BABYLON.StandardMaterial("windowMaterial", scene);
-            windowMaterial.diffuseTexture = new BABYLON.Texture("../assets/shared/janela.jpg", scene);
+            if (isLibraryRoom) {
+                // Retratos e identificação formam a galeria temática da sala de programação.
+                const portraits = [
+                    { name: "BILL GATES", area: "SOFTWARE", image: "bill-gates.png", x: -2.45 },
+                    { name: "STEPHEN HAWKING", area: "FÍSICA TEÓRICA", image: "stephen-hawking.png", x: 0 },
+                    { name: "NIKOLA TESLA", area: "ENGENHARIA ELÉTRICA", image: "nikola-tesla.png", x: 2.45 }
+                ];
 
-            var windowWidth = 2; // Largura da janela
-            var windowHeight = 2; // Altura da janela
+                portraits.forEach((portrait, index) => {
+                    const frameMaterial = new BABYLON.StandardMaterial(`portraitFrameMaterial${index}`, scene);
+                    frameMaterial.diffuseColor = new BABYLON.Color3(0.12, 0.22, 0.22);
+                    frameMaterial.specularColor = new BABYLON.Color3(0.35, 0.35, 0.35);
 
-            var windowMesh = BABYLON.MeshBuilder.CreatePlane("windowMesh", { width: windowWidth, height: windowHeight }, scene);
-            windowMesh.position.z = 4.9; // Posição na frente da parede frontal
-            windowMesh.position.y = 1.5; // Altura em que a janela será colocada na parede
-            windowMesh.material = windowMaterial;
+                    const frame = BABYLON.MeshBuilder.CreateBox(`portraitFrame${index}`, {
+                        width: 1.56,
+                        height: 2.18,
+                        depth: 0.08
+                    }, scene);
+                    frame.position = new BABYLON.Vector3(portrait.x, 1.53, 4.92);
+                    frame.material = frameMaterial;
+                    frame.isPickable = false;
 
-            var windowMaterial1 = new BABYLON.StandardMaterial("windowMaterial1", scene);
-            windowMaterial1.diffuseTexture = new BABYLON.Texture("../assets/shared/janela1.jpg", scene);
+                    const pictureMaterial = new BABYLON.StandardMaterial(`portraitMaterial${index}`, scene);
+                    pictureMaterial.diffuseTexture = new BABYLON.Texture(
+                        `../features/corridor/assets/portraits/${portrait.image}`,
+                        scene
+                    );
+                    pictureMaterial.specularColor = BABYLON.Color3.Black();
 
-            var windowWidth1 = 2; // Largura da janela
-            var windowHeight1 = 2; // Altura da janela
+                    const picture = BABYLON.MeshBuilder.CreatePlane(`portrait${index}`, {
+                        width: 1.42,
+                        height: 2.02
+                    }, scene);
+                    picture.position = new BABYLON.Vector3(portrait.x, 1.53, 4.865);
+                    picture.material = pictureMaterial;
+                    picture.isPickable = false;
 
-            var windowMesh1 = BABYLON.MeshBuilder.CreatePlane("windowMesh1", { width: windowWidth1, height: windowHeight1 }, scene);
-            windowMesh1.position.z = 4.9; // Posição na frente da parede frontal
-            windowMesh1.position.y = 1.5; // Altura em que a janela será colocada na parede
-            windowMesh1.position.x = -2.5;
-            windowMesh1.material = windowMaterial1;
+                    const plaque = BABYLON.MeshBuilder.CreateBox(`portraitPlaque${index}`, {
+                        width: 1.56,
+                        height: 0.46,
+                        depth: 0.08
+                    }, scene);
+                    plaque.position = new BABYLON.Vector3(portrait.x, 0.27, 4.92);
+                    plaque.material = frameMaterial;
+                    plaque.isPickable = false;
 
-            var windowMaterial2 = new BABYLON.StandardMaterial("windowMaterial2", scene);
-            windowMaterial2.diffuseTexture = new BABYLON.Texture("../assets/shared/janela2.jpg", scene);
+                    const plaqueTexture = BABYLON.GUI.AdvancedDynamicTexture.CreateForMesh(plaque);
+                    const caption = new BABYLON.GUI.TextBlock();
+                    caption.text = portrait.name + "\n" + portrait.area;
+                    caption.color = "white";
+                    caption.fontFamily = "Arial";
+                    caption.fontSize = 27;
+                    caption.fontWeight = "bold";
+                    caption.textWrapping = true;
+                    caption.textHorizontalAlignment = BABYLON.GUI.Control.HORIZONTAL_ALIGNMENT_CENTER;
+                    caption.textVerticalAlignment = BABYLON.GUI.Control.VERTICAL_ALIGNMENT_CENTER;
+                    plaqueTexture.addControl(caption);
+                });
+            } else {
+                const posterImages = [
+                    { name: "windowMesh", image: "janela.jpg", x: 0 },
+                    { name: "windowMesh1", image: "janela1.jpg", x: -2.5 },
+                    { name: "windowMesh2", image: "janela2.jpg", x: 2.5 }
+                ];
 
-            var windowWidth2 = 2; // Largura da janela
-            var windowHeight2 = 2; // Altura da janela
-
-            var windowMesh2 = BABYLON.MeshBuilder.CreatePlane("windowMesh2", { width: windowWidth2, height: windowHeight2 }, scene);
-            windowMesh2.position.z = 4.9; // Posição na frente da parede frontal
-            windowMesh2.position.y = 1.5; // Altura em que a janela será colocada na parede
-            windowMesh2.position.x = 2.5;
-            windowMesh2.material = windowMaterial2;
+                posterImages.forEach((poster) => {
+                    const posterMaterial = new BABYLON.StandardMaterial(`${poster.name}Material`, scene);
+                    posterMaterial.diffuseTexture = new BABYLON.Texture(`../assets/shared/${poster.image}`, scene);
+                    const posterMesh = BABYLON.MeshBuilder.CreatePlane(poster.name, { width: 2, height: 2 }, scene);
+                    posterMesh.position = new BABYLON.Vector3(poster.x, 1.5, 4.9);
+                    posterMesh.material = posterMaterial;
+                });
+            }
 
             var ceilingMaterial = new BABYLON.StandardMaterial("ceilingMaterial", scene);
             ceilingMaterial.diffuseTexture = new BABYLON.Texture("../assets/shared/teto.jpg", scene);

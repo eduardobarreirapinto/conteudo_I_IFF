@@ -1,983 +1,109 @@
-/* Editor de código simulado para as aulas intermediárias. */
-.codigo.codigo-vscode {
-    padding: 0;
-    overflow: hidden;
-    border: 1px solid #c8ced8;
-    background-color: #ffffff;
-    box-shadow: 0 3px 10px rgba(31, 32, 75, 0.12);
-    font-family: 'Source Code Pro', Consolas, monospace;
+:root {
+    --course-page: #f5f4dc;
+    --course-paper: #ffffff;
+    --course-ink: #202124;
+    --course-muted: #5f6368;
+    --course-line: #d7d8dd;
+    --course-purple: #3937a5;
+    font-family: 'Poppins', 'Segoe UI', Arial, sans-serif;
+    color: var(--course-ink);
+    background: var(--course-page);
 }
 
-.vscode-titlebar,
-.vscode-tabbar,
-.vscode-status,
-.vscode-workbench {
-    font-family: 'Poppins', sans-serif;
-}
+* { box-sizing: border-box; }
+html, body { width: 100%; height: 100%; margin: 0; }
+body { display: flex; flex-direction: column; overflow: hidden; background: var(--course-page); }
+button, a { font: inherit; }
 
-.vscode-titlebar > *,
-.vscode-tabbar > *,
-.vscode-tab > *,
-.vscode-activity > *,
-.vscode-line,
-.vscode-line-number,
-.vscode-line code > *,
-.vscode-status > * {
-    background-color: transparent;
-}
-
-.vscode-titlebar {
-    height: 30px;
-    padding: 0 10px;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    color: #4b5563;
-    background-color: #e8edf5;
-    font-size: 0.72rem;
-}
-
-.vscode-window-dots {
-    display: flex;
-    gap: 5px;
-}
-
-.vscode-window-dots i {
-    width: 8px;
-    height: 8px;
-    border-radius: 50%;
-    background-color: #aeb8c7;
-}
-
-.vscode-window-title {
-    overflow: hidden;
-    text-overflow: ellipsis;
-    white-space: nowrap;
-}
-
-.vscode-window-menu {
-    font-size: 1.1rem;
-    line-height: 1;
-}
-
-.vscode-tabbar {
-    min-height: 35px;
-    padding-left: 8px;
-    display: flex;
-    align-items: stretch;
-    justify-content: space-between;
-    border-bottom: 1px solid #d8dee8;
-    color: #505a69;
-    background-color: #f2f4f8;
-    font-size: 0.75rem;
-}
-
-.vscode-tab {
-    display: inline-flex;
-    align-items: center;
-    gap: 7px;
-    padding: 0 12px;
-    border-top: 2px solid #2767b1;
-    background-color: #ffffff;
-}
-
-.vscode-tab b {
-    color: #3776ab;
-    font-size: 0.72rem;
-}
-
-.vscode-tab-close {
-    color: #7a8492;
-}
-
-.vscode-language {
-    align-self: center;
-    padding-right: 12px;
-    color: #697586;
-    font-size: 0.7rem;
-}
-
-.vscode-workbench {
-    min-height: 110px;
-    display: flex;
-    background-color: #ffffff;
-}
-
-.vscode-activity {
-    width: 38px;
-    flex: 0 0 38px;
-    padding-top: 10px;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 13px;
-    border-right: 1px solid #e2e6ed;
-    color: #697586;
-    background-color: #f7f8fa;
-    font-size: 0.9rem;
-}
-
-.vscode-code {
-    min-width: 0;
-    flex: 1;
-    padding: 10px 0;
-    overflow-x: auto;
-    color: #24292f;
-    background-color: #ffffff;
-    text-align: left;
-    font-family: 'Source Code Pro', Consolas, monospace;
-    font-size: 0.93rem;
-    line-height: 1.55;
-}
-
-.vscode-line {
-    min-height: 1.55em;
+.course-header { flex: 0 0 auto; position: relative; z-index: 5; background: var(--course-page); }
+.course-header-inner {
+    width: min(100%, 1080px);
+    min-height: 56px;
+    margin: 0 auto;
+    padding: 8px 22px;
     display: grid;
-    grid-template-columns: 42px max-content;
-    padding-right: 16px;
-    white-space: pre;
-}
-
-.vscode-line-number {
-    padding-right: 11px;
-    color: #9aa3b2;
-    text-align: right;
-    user-select: none;
-}
-
-.vscode-line code {
-    color: #24292f;
-    background-color: #ffffff;
-    font: inherit;
-    white-space: pre;
-}
-
-.editor-keyword {
-    color: #af00db;
-}
-
-.editor-string {
-    color: #a31515;
-}
-
-.editor-number {
-    color: #098658;
-}
-
-.editor-function {
-    color: #795e26;
-}
-
-.editor-comment {
-    color: #008000;
-}
-
-.vscode-status {
-    min-height: 23px;
-    padding: 2px 10px;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 8px;
-    color: #ffffff;
-    background-color: #365f91;
-    font-size: 0.64rem;
-}
-
-.link-curso {
-    color: rgb(57, 55, 165);
-    text-decoration: underline;
-    text-underline-offset: 2px;
-}
-
-.link-curso:hover {
-    color: rgb(216, 78, 105);
-}
-
-/* Tema escuro e estrutura inspirados no editor VS Code da referência. */
-.codigo.codigo-vscode {
-    overflow: hidden;
-    border: 1px solid #3a3d41;
-    border-radius: 8px;
-    background: #1e1e1e;
-    color: #d4d4d4;
-    box-shadow: 0 5px 16px rgba(20, 22, 28, 0.2);
-    font-family: Consolas, "Courier New", monospace;
-}
-
-.codigo.codigo-vscode * {
-    box-sizing: border-box;
-}
-
-.vscode-titlebar {
-    position: relative;
-    min-height: 34px;
-    height: auto;
-    padding: 0 10px;
-    justify-content: flex-start;
-    gap: 12px;
-    color: #cccccc;
-    background: #181818;
-    font-family: "Segoe UI", Arial, sans-serif;
-    font-size: 0.72rem;
-}
-
-.vscode-brand,
-.vscode-brand svg {
-    width: 20px;
-    height: 20px;
-    flex: 0 0 auto;
-}
-
-.vscode-brand svg {
-    fill: #29a9f3;
-}
-
-.vscode-menus {
-    display: flex;
-    align-items: center;
-    gap: 15px;
-    white-space: nowrap;
-    color: #c5c5c5;
-}
-
-.vscode-window-title {
-    position: absolute;
-    left: 50%;
-    max-width: 28%;
-    transform: translateX(-50%);
-    color: #a9a9a9;
-    text-align: center;
-}
-
-.vscode-window-controls {
-    margin-left: auto;
-    color: #b8b8b8;
-    font-family: "Segoe UI", Arial, sans-serif;
-    white-space: nowrap;
-}
-
-.vscode-restricted {
-    min-height: 29px;
-    padding: 5px 10px;
-    display: flex;
-    align-items: center;
-    gap: 9px;
-    color: #dedede;
-    background: #383838;
-    font-family: "Segoe UI", Arial, sans-serif;
-    font-size: 0.67rem;
-    line-height: 1.35;
-}
-
-.vscode-restricted > span:nth-child(2) {
-    min-width: 0;
-    flex: 1;
-}
-
-.vscode-shield {
-    color: #4daafc;
-    font-size: 1rem;
-    font-weight: 700;
-}
-
-.vscode-restricted-link {
-    flex: 0 0 auto;
-    color: #8fc7ff;
-    text-decoration: none;
-}
-
-.vscode-tabbar {
-    min-height: 35px;
-    padding-left: 0;
-    align-items: stretch;
-    border-bottom: 1px solid #1e1e1e;
-    color: #cccccc;
-    background: #252526;
-    font-family: "Segoe UI", Arial, sans-serif;
-    font-size: 0.76rem;
-}
-
-.vscode-tab {
-    min-height: 35px;
-    padding: 0 12px;
-    gap: 8px;
-    border-top: 1px solid #007acc;
-    border-right: 1px solid #1e1e1e;
-    background: #1e1e1e;
-    color: #d7d7d7;
-}
-
-.vscode-file-icon {
-    color: #59b6e6;
-    font-family: "Segoe UI", Arial, sans-serif;
-    font-size: 0.7rem;
-    font-weight: 700;
-}
-
-.vscode-tab-close,
-.vscode-tab-actions {
-    color: #a8a8a8;
-}
-
-.vscode-tab-actions {
-    align-self: center;
-    padding: 0 12px;
-    font-family: "Segoe UI", Arial, sans-serif;
-}
-
-.vscode-breadcrumbs {
-    min-height: 25px;
-    padding: 3px 14px 3px 57px;
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    overflow: hidden;
-    color: #cccccc;
-    background: #1e1e1e;
-    font-family: "Segoe UI", Arial, sans-serif;
-    font-size: 0.7rem;
-    white-space: nowrap;
-}
-
-.vscode-breadcrumbs b {
-    color: #858585;
-    font-weight: 400;
-}
-
-.vscode-breadcrumbs span:last-child {
-    overflow: hidden;
-    text-overflow: ellipsis;
-}
-
-.vscode-workbench {
-    min-height: 130px;
-    align-items: stretch;
-    background: #1e1e1e;
-}
-
-.vscode-activity {
-    width: 44px;
-    flex: 0 0 44px;
-    padding: 8px 0;
-    align-items: center;
-    gap: 7px;
-    border-right: 1px solid #333333;
-    color: #c5c5c5;
-    background: #1e1e1e;
-    font-size: 1rem;
-}
-
-.vscode-activity-icon {
-    width: 42px;
-    height: 40px;
-    display: grid;
-    place-items: center;
-    border-left: 2px solid transparent;
-    color: #aeb4bb;
-}
-
-.vscode-activity-icon.is-active {
-    border-left-color: #ffffff;
-    color: #ffffff;
-}
-
-.vscode-activity-icon svg {
-    width: 22px;
-    height: 22px;
-    fill: none;
-    stroke: currentColor;
-    stroke-linecap: round;
-    stroke-linejoin: round;
-    stroke-width: 1.6;
-}
-
-.vscode-code {
-    min-width: 0;
-    min-height: 130px;
-    padding: 7px 0 12px;
-    overflow: auto;
-    color: #d4d4d4;
-    background: #1e1e1e;
-    font-family: Consolas, "Courier New", monospace;
-    font-size: 0.9rem;
-    line-height: 1.55;
-}
-
-.vscode-line {
-    min-height: 1.55em;
-    grid-template-columns: 54px max-content;
-    padding-right: 16px;
-    color: #d4d4d4;
-    background: transparent;
-    white-space: pre;
-}
-
-.vscode-line:first-child {
-    background: #252526;
-}
-
-.vscode-line-number {
-    padding-right: 14px;
-    color: #858585;
-    background: transparent;
-}
-
-.vscode-line code {
-    color: #d4d4d4;
-    background: transparent;
-    font: inherit;
-}
-
-.editor-keyword {
-    color: #4ec9b0;
-}
-
-.editor-string {
-    color: #ce9178;
-}
-
-.editor-number {
-    color: #b5cea8;
-}
-
-.editor-function {
-    color: #dcdcaa;
-}
-
-.editor-comment {
-    color: #6a9955;
-}
-
-.vscode-status {
-    min-height: 22px;
-    padding: 3px 10px;
-    color: #ffffff;
-    background: #007acc;
-    font-family: "Segoe UI", Arial, sans-serif;
-    font-size: 0.65rem;
-}
-
-.vscode-status b {
-    margin-right: 4px;
-    font-weight: 600;
-}
-
-/* PyCharm usa uma estrutura própria: projeto à esquerda e arquivo à direita. */
-.codigo.pycharm-frame {
-    overflow: hidden;
-    border: 1px solid #393b40;
-    border-radius: 7px;
-    background: #1e1f22;
-    color: #c9cbd0;
-    box-shadow: 0 5px 16px rgba(20, 22, 28, 0.2);
-    font-family: "Segoe UI", Arial, sans-serif;
-}
-
-.codigo.pycharm-frame * {
-    box-sizing: border-box;
-}
-
-.pycharm-titlebar {
-    min-height: 40px;
-    padding: 0 12px;
-    display: flex;
+    grid-template-columns: 1fr auto 1fr;
     align-items: center;
     gap: 16px;
-    color: #c9cbd0;
-    background: #2b2d30;
-    font-size: 0.76rem;
-    white-space: nowrap;
+}
+.book-return { display: inline-flex; align-items: center; gap: 7px; width: fit-content; color: #514cc4; font-size: .84rem; font-weight: 600; text-decoration: none; white-space: nowrap; }
+.book-return:hover { color: #1a73e8; text-decoration: underline; text-underline-offset: 3px; }
+.book-return span { font-size: 1.15rem; }
+.course-title { margin: 0; color: #344155; font-size: .9rem; font-weight: 600; text-align: center; }
+.lesson-count { color: var(--course-muted); font-size: .76rem; text-align: right; }
+.course-progress { min-height: 31px; padding: 2px 14px 8px; display: flex; align-items: center; justify-content: center; border-bottom: 1px solid rgba(87, 88, 120, .18); }
+.botoes { display: flex; align-items: center; justify-content: center; gap: 12px; }
+.botoes button { width: clamp(30px, 4.5vw, 54px); height: 9px; margin: 0; padding: 0; border: 1px solid #29266f; border-radius: 999px; background: #4b49b7; cursor: pointer; }
+.botoes button:hover, .botoes button[aria-current="step"] { border-color: #fff; box-shadow: 0 0 0 2px rgba(57, 55, 165, .32); }
+.botoes button[aria-current="step"] { background: #34319e; }
+
+main { flex: 1 1 auto; min-height: 0; overflow-x: hidden; overflow-y: auto; padding: 24px 22px 36px; }
+.conteudo-container { width: min(100%, 1000px); min-height: 100%; margin: 0 auto; }
+.lesson-page { display: flex; flex-direction: column; gap: 17px; animation: lesson-in 200ms ease-out; }
+@keyframes lesson-in { from { opacity: 0; transform: translateY(5px); } to { opacity: 1; transform: translateY(0); } }
+.lesson-heading { display: flex; flex-direction: column; gap: 4px; }
+.lesson-section { margin: 0; color: #5f6368; font-size: .75rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; }
+.lesson-heading h1 { margin: 0; color: #202124; font-size: clamp(1.35rem, 2.7vw, 1.9rem); font-weight: 600; line-height: 1.28; }
+.lesson-explanation { padding: 17px 21px; border: 1px solid var(--course-line); border-radius: 11px; background: var(--course-paper); color: #35363a; font-size: .96rem; line-height: 1.7; }
+.lesson-explanation > :first-child { margin-top: 0; }
+.lesson-explanation > :last-child { margin-bottom: 0; }
+.lesson-explanation p { margin: .65em 0; }
+.lesson-explanation ul, .lesson-explanation ol { padding-left: 1.4em; }
+.lesson-explanation code, .mission-card code { padding: .08em .32em; border-radius: 4px; background: rgba(60, 64, 67, .09); font: 500 .88em Consolas, monospace; }
+.lesson-explanation a { color: #3937a5; text-underline-offset: 3px; }
+
+.lesson-cells { display: flex; flex-direction: column; gap: 12px; }
+.lesson-cells > h2 { margin: 0; color: #514cc4; font-size: 1rem; font-weight: 600; }
+.colab-cell { overflow: hidden; border: 1px solid #cdd0d8; border-radius: 10px; background: var(--course-paper); box-shadow: 0 2px 7px rgba(31, 32, 75, .08); }
+.cell-input { min-width: 0; padding: 13px 15px; display: grid; grid-template-columns: 68px minmax(0, 1fr); gap: 8px; align-items: start; }
+.cell-prompt { padding-top: 2px; color: #514cc4; font: 600 .77rem/1.6 Consolas, 'Courier New', monospace; text-align: right; white-space: nowrap; }
+.cell-input pre { min-width: 0; margin: 0; overflow-x: auto; color: #202124; font: 400 .88rem/1.65 Consolas, 'Courier New', monospace; tab-size: 4; white-space: pre; }
+.cell-input code { font: inherit; }
+.code-keyword { color: #8e24aa; font-weight: 500; }
+.code-string { color: #188038; }
+.code-number { color: #c5221f; }
+.code-comment { color: #5f6368; font-style: italic; }
+.code-function { color: #1967d2; }
+.cell-output { padding: 10px 15px 13px; display: grid; grid-template-columns: 68px minmax(0, 1fr); gap: 8px; border-top: 1px solid #e2e4ea; background: #fafaff; }
+.output-prompt { padding-top: 1px; color: #7c7d88; font: 500 .77rem/1.55 Consolas, 'Courier New', monospace; text-align: right; white-space: nowrap; }
+.output-content { min-width: 0; }
+.output-content h3 { margin: 0 0 5px; color: #514cc4; font-size: .74rem; font-weight: 700; }
+.output-content pre { min-width: 0; margin: 0; overflow-x: auto; color: #30323a; font: 400 .84rem/1.55 Consolas, 'Courier New', monospace; white-space: pre-wrap; }
+.mission-card { padding: 17px 21px; border-radius: 12px; background: #22204f; color: #fff; font-size: .92rem; line-height: 1.65; }
+.mission-card strong { display: inline-block; margin-right: 6px; color: #ffe082; }
+.simulation-note { margin: 0; color: var(--course-muted); font-size: .78rem; line-height: 1.55; }
+
+.lesson-footer { flex: 0 0 auto; z-index: 4; border-top: 1px solid rgba(87, 88, 120, .28); background: rgba(245, 244, 220, .97); }
+.footer-container { width: min(100%, 1080px); min-height: 70px; margin: 0 auto; padding: 10px 22px; display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+.footer-container button { min-width: 155px; min-height: 44px; margin: 0; padding: 9px 18px; border: 1px solid var(--course-purple); border-radius: 12px; cursor: pointer; font-size: .9rem; transition: background-color 150ms ease, color 150ms ease, transform 150ms ease; }
+.item-footer-voltar { background: #fff; color: var(--course-purple); }
+.item-footer-continuar { background: var(--course-purple); color: #fff; }
+.footer-container button:not(:disabled):hover { transform: translateY(-1px); }
+.item-footer-voltar:not(:disabled):hover { background: #f0efff; }
+.item-footer-continuar:not(:disabled):hover { background: #2d2a8b; }
+.footer-container button:disabled { border-color: #c5c8ce; background: #e8eaed; color: #777b80; cursor: not-allowed; }
+.footer-hint { color: var(--course-muted); font-size: .78rem; text-align: center; }
+
+@media (max-width: 720px) {
+    .course-header-inner { min-height: 49px; padding: 6px 12px; grid-template-columns: 1fr auto; gap: 8px; }
+    .book-return { gap: 4px; font-size: .74rem; }
+    .course-title { display: none; }
+    .lesson-count { font-size: .7rem; }
+    .botoes { gap: 7px; }
+    .botoes button { width: clamp(22px, 6vw, 39px); height: 8px; }
+    main { padding: 17px 13px 22px; }
+    .lesson-page { gap: 13px; }
+    .lesson-explanation { padding: 14px; font-size: .88rem; }
+    .cell-input, .cell-output { padding: 10px 9px; grid-template-columns: 54px minmax(0, 1fr); gap: 6px; }
+    .cell-prompt, .output-prompt { font-size: .68rem; }
+    .cell-input pre { font-size: .76rem; }
+    .output-content pre { font-size: .74rem; }
+    .mission-card { padding: 14px; font-size: .85rem; }
+    .footer-container { min-height: 66px; padding: 8px 12px; gap: 8px; }
+    .footer-container button { min-width: 0; min-height: 42px; padding: 8px 12px; font-size: .79rem; }
+    .footer-hint { display: none; }
 }
 
-.pycharm-app-icon {
-    width: 16px;
-    height: 16px;
-    display: grid;
-    flex: 0 0 auto;
-    place-items: center;
-    border: 1px solid #e8d86a;
-    color: #f4e96b;
-    font-size: 0.56rem;
-    font-weight: 700;
-    line-height: 1;
-}
-
-.pycharm-menu-icon {
-    color: #c9cbd0;
-    font-size: 1.15rem;
-}
-
-.pycharm-project-name,
-.pycharm-version-control {
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-}
-
-.pycharm-project-name b {
-    width: 19px;
-    height: 19px;
-    display: grid;
-    place-items: center;
-    border-radius: 4px;
-    background: #a94dac;
-    color: #ffffff;
-    font-size: 0.72rem;
-}
-
-.pycharm-project-name span,
-.pycharm-version-control span {
-    color: #9da0a6;
-}
-
-.pycharm-version-control {
-    padding-left: 3px;
-    color: #c9cbd0;
-}
-
-.pycharm-window-actions {
-    margin-left: auto;
-    color: #a7a9ae;
-}
-
-.pycharm-layout {
-    min-height: 190px;
-    display: grid;
-    grid-template-columns: minmax(185px, 30%) minmax(0, 1fr);
-    background: #1e1f22;
-}
-
-.pycharm-project-panel {
-    min-width: 0;
-    border-right: 1px solid #3b3d42;
-    background: #2b2d30;
-    color: #c9cbd0;
-    font-size: 0.72rem;
-}
-
-.pycharm-panel-heading {
-    min-height: 36px;
-    padding: 0 12px;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    color: #d4d5d8;
-    background: #2b2d30;
-    font-size: 0.76rem;
-}
-
-.pycharm-panel-heading span:last-child {
-    color: #9da0a6;
-    font-size: 0.7rem;
-}
-
-.pycharm-tree {
-    padding: 2px 0 10px;
-    overflow: hidden;
-}
-
-.pycharm-tree-row {
-    min-height: 24px;
-    padding: 2px 8px;
-    display: flex;
-    align-items: center;
-    gap: 7px;
-    overflow: hidden;
-    color: #c9cbd0;
-    white-space: nowrap;
-}
-
-.pycharm-tree-row > span:last-child,
-.pycharm-tree-row strong {
-    overflow: hidden;
-    text-overflow: ellipsis;
-}
-
-.pycharm-root strong {
-    color: #d5d6d9;
-    font-weight: 600;
-}
-
-.pycharm-project-path {
-    padding: 0 7px 3px 30px;
-    overflow: hidden;
-    color: #7f8792;
-    text-overflow: ellipsis;
-    white-space: nowrap;
-}
-
-.pycharm-indent {
-    padding-left: 28px;
-}
-
-.pycharm-secondary {
-    margin-top: 4px;
-}
-
-.pycharm-tree-row.is-selected {
-    background: #37393e;
-    color: #ffffff;
-}
-
-.tree-chevron {
-    width: 12px;
-    flex: 0 0 12px;
-    color: #aeb2b8;
-    text-align: center;
-}
-
-.tree-spacer {
-    width: 12px;
-    flex: 0 0 12px;
-}
-
-.tree-folder {
-    position: relative;
-    width: 14px;
-    height: 10px;
-    flex: 0 0 14px;
-    border: 1px solid #c7a45b;
-    border-radius: 2px;
-}
-
-.tree-folder::before {
-    position: absolute;
-    top: -4px;
-    left: 0;
-    width: 6px;
-    height: 3px;
-    border: 1px solid #c7a45b;
-    border-bottom: 0;
-    border-radius: 2px 2px 0 0;
-    content: "";
-}
-
-.tree-python {
-    color: #72b4d4;
-    font-size: 0.62rem;
-    font-weight: 700;
-}
-
-.tree-markdown,
-.tree-library {
-    color: #9aa4b2;
-    font-size: 0.65rem;
-}
-
-.pycharm-editor {
-    min-width: 0;
-    background: #1e1f22;
-}
-
-.pycharm-tabbar {
-    min-height: 38px;
-    padding-left: 10px;
-    display: flex;
-    align-items: stretch;
-    justify-content: space-between;
-    border-bottom: 1px solid #3b3d42;
-    background: #25262a;
-}
-
-.pycharm-tab {
-    min-width: 0;
-    padding: 0 12px;
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-    border-bottom: 2px solid #3574f0;
-    background: #1e1f22;
-    color: #d7d9de;
-    font-size: 0.75rem;
-}
-
-.pycharm-tab b {
-    color: #68b6df;
-    font-size: 0.66rem;
-}
-
-.pycharm-tab-close,
-.pycharm-tab-actions {
-    color: #9da0a6;
-}
-
-.pycharm-tab-actions {
-    padding: 0 10px;
-    align-self: center;
-}
-
-.pycharm-code {
-    min-height: 150px;
-    padding: 8px 0 14px;
-    overflow: auto;
-    background: #1e1f22;
-    color: #c9cbd0;
-    font-family: Consolas, "Courier New", monospace;
-    font-size: 0.83rem;
-    line-height: 1.6;
-}
-
-.pycharm-line {
-    min-height: 1.6em;
-    display: grid;
-    grid-template-columns: 48px max-content;
-    padding-right: 18px;
-    background: transparent;
-    white-space: pre;
-}
-
-.pycharm-line:first-child {
-    background: #242529;
-}
-
-.pycharm-line-number {
-    padding-right: 13px;
-    color: #6f737a;
-    background: transparent;
-    text-align: right;
-    user-select: none;
-}
-
-.pycharm-line code {
-    color: #c9cbd0;
-    background: transparent;
-    font: inherit;
-    white-space: pre;
-}
-
-.pycharm-frame .editor-keyword {
-    color: #cf8e6d;
-}
-
-.pycharm-frame .editor-string {
-    color: #6aab73;
-}
-
-.pycharm-frame .editor-number {
-    color: #6897bb;
-}
-
-.pycharm-frame .editor-function {
-    color: #ffc66d;
-}
-
-.pycharm-frame .editor-comment {
-    color: #808080;
-}
-
-.pycharm-status {
-    min-height: 23px;
-    padding: 4px 10px;
-    display: flex;
-    justify-content: space-between;
-    gap: 12px;
-    overflow: hidden;
-    color: #aeb2b8;
-    background: #303136;
-    font-family: "Segoe UI", Arial, sans-serif;
-    font-size: 0.62rem;
-    white-space: nowrap;
-}
-
-.pycharm-status span:last-child {
-    overflow: hidden;
-    text-overflow: ellipsis;
-}
-
-@media only screen and (max-width: 767px) {
-    .vscode-titlebar {
-        min-height: 30px;
-        gap: 8px;
-    }
-
-    .vscode-menus {
-        gap: 9px;
-        font-size: 0.66rem;
-    }
-
-    .vscode-menus span:nth-child(n + 6),
-    .vscode-window-title,
-    .vscode-restricted-link {
-        display: none;
-    }
-
-    .vscode-restricted {
-        font-size: 0.6rem;
-    }
-
-    .vscode-breadcrumbs {
-        padding-left: 45px;
-        gap: 5px;
-    }
-
-    .vscode-code {
-        font-size: 0.74rem;
-    }
-
-    .vscode-activity {
-        width: 36px;
-        flex-basis: 36px;
-    }
-
-    .vscode-activity-icon {
-        width: 34px;
-    }
-
-    .vscode-status {
-        font-size: 0.58rem;
-    }
-
-    .pycharm-titlebar {
-        gap: 9px;
-        font-size: 0.68rem;
-    }
-
-    .pycharm-version-control {
-        display: none;
-    }
-
-    .pycharm-layout {
-        grid-template-columns: minmax(112px, 35%) minmax(0, 1fr);
-    }
-
-    .pycharm-project-panel {
-        font-size: 0.63rem;
-    }
-
-    .pycharm-panel-heading {
-        padding: 0 8px;
-    }
-
-    .pycharm-project-path {
-        display: none;
-    }
-
-    .pycharm-code {
-        font-size: 0.68rem;
-    }
-
-    .pycharm-line {
-        grid-template-columns: 34px max-content;
-    }
-
-    /* Mantém o progresso visível nas telas estreitas do curso intermediário. */
-    .section-header {
-        height: 76px;
-    }
-
-    .section-header .anterior a {
-        top: 6px;
-        left: 3%;
-        gap: 6px;
-    }
-
-    .section-header .anterior i {
-        padding-right: 0;
-        font-size: 1rem;
-    }
-
-    .section-header .anterior h3 {
-        display: block;
-        font-size: 0.75rem;
-    }
-
-    .section-header .botoes {
-        top: 50px;
-        left: 50%;
-        width: min(86vw, 420px);
-        height: 14px;
-        display: flex;
-        justify-content: center;
-        gap: 12px;
-        transform: translateX(-50%);
-    }
-
-    .section-header .botoes .botao,
-    .section-header .botoes .nao-clicado {
-        width: auto;
-        min-width: 18px;
-        max-width: 70px;
-        height: 8px;
-        flex: 1 1 0;
-        margin: 0;
-        border: 1px solid #302c9d;
-        border-radius: 999px;
-        background-color: rgb(57, 55, 165);
-    }
-
-    .section-header .botoes .botao:hover,
-    .section-header .botoes .clicado {
-        border: 1px solid #ffffff;
-        background-color: rgb(57, 55, 165);
-        box-shadow: 0 0 0 2px rgba(57, 55, 165, 0.38);
-        cursor: pointer;
-    }
-}
-
-/* Layout exclusivo do intermediário: um único scroll entre cabeçalho e rodapé. */
-body {
-    height: 100vh;
-    min-height: 100vh;
-    overflow: hidden;
-}
-
-body header .section-header {
-    left: 0;
-    width: 100%;
-    background-color: beige;
-    z-index: 20;
-}
-
-.section-header .botoes {
-    width: min(38vw, 560px);
-    display: flex;
-    justify-content: center;
-    gap: 12px;
-}
-
-.section-header .botoes .botao,
-.section-header .botoes .nao-clicado {
-    width: auto;
-    min-width: 0;
-    flex: 1 1 0;
-    margin: 0;
-}
-
-main {
-    position: fixed;
-    top: 10vh;
-    right: 0;
-    bottom: 100px;
-    left: 0;
-    min-height: 0;
-    padding: 18px 0 24px;
-    overflow-x: hidden;
-    overflow-y: auto;
-    overscroll-behavior: contain;
-}
-
-main .conteudo-container {
-    height: auto;
-    min-height: 0;
-    padding-bottom: 24px;
-    overflow: visible;
-    position: static;
-}
-
-footer {
-    z-index: 30;
-    background-color: beige;
-}
-
-@media only screen and (max-width: 767px) {
-    .section-header .botoes {
-        width: min(86vw, 420px);
-    }
-
-    main {
-        top: 76px;
-        bottom: 88px;
-        padding-top: 16px;
-    }
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; }
 }
