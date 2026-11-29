@@ -242,6 +242,8 @@ const isLibraryRoom = /\/biblioteca\.html$/i.test(window.location.pathname);
             }); 
             }
 
+          // A biblioteca usa a parede esquerda para a estante, então a porta existe só no corredor.
+          if (!isLibraryRoom) {
           // Importe o modelo usando ImportMeshAsync
           const portaEsquerdaPromise = BABYLON.SceneLoader.ImportMeshAsync("", "../features/corridor/assets/", "porta.glb", scene);
 
@@ -267,6 +269,7 @@ const isLibraryRoom = /\/biblioteca\.html$/i.test(window.location.pathname);
           }).catch((error) => {
             console.error("Ocorreu um erro ao carregar o modelo: ", error);
           });
+          }
 
           // Importe o modelo  usando ImportMeshAsync
           if (!isLibraryRoom) {
@@ -425,10 +428,10 @@ const isLibraryRoom = /\/biblioteca\.html$/i.test(window.location.pathname);
             if (isLibraryRoom) {
               const exitDoorHitbox = BABYLON.MeshBuilder.CreateBox(
                 "libraryExitDoorHitbox",
-                { width: 0.25, height: 2.2, depth: 1.35 },
+                { width: 1.35, height: 2.2, depth: 0.25 },
                 scene
               );
-              exitDoorHitbox.position = new BABYLON.Vector3(4.67, 1.05, 0);
+              exitDoorHitbox.position = new BABYLON.Vector3(0, 1.05, -4.67);
               const exitDoorHitMaterial = new BABYLON.StandardMaterial("libraryExitDoorHitMaterial", scene);
               exitDoorHitMaterial.alpha = 0;
               exitDoorHitbox.material = exitDoorHitMaterial;
@@ -441,10 +444,10 @@ const isLibraryRoom = /\/biblioteca\.html$/i.test(window.location.pathname);
 
               const exitSignBack = BABYLON.MeshBuilder.CreateBox(
                 "libraryExitSignBack",
-                { width: 0.08, height: 0.34, depth: 1.45 },
+                { width: 1.45, height: 0.34, depth: 0.08 },
                 scene
               );
-              exitSignBack.position = new BABYLON.Vector3(4.91, 2.32, 0);
+              exitSignBack.position = new BABYLON.Vector3(0, 2.32, -4.91);
               exitSignBack.material = doorMaterial;
 
               // Uma face fica voltada para dentro e outra para fora, sempre com o texto legível.
@@ -459,6 +462,9 @@ const isLibraryRoom = /\/biblioteca\.html$/i.test(window.location.pathname);
                 signFace.isPickable = false;
 
                 const texture = BABYLON.GUI.AdvancedDynamicTexture.CreateForMesh(signFace, 1024, 216);
+                // A inversão horizontal deixa o texto legível em ambas as faces da placa.
+                texture.uScale = -1;
+                texture.uOffset = 1;
                 const label = new BABYLON.GUI.TextBlock();
                 label.text = "Saída";
                 label.color = "white";
@@ -472,16 +478,17 @@ const isLibraryRoom = /\/biblioteca\.html$/i.test(window.location.pathname);
 
               createExitSignFace(
                 "libraryExitSignInterior",
-                new BABYLON.Vector3(4.86, 2.32, 0),
-                -Math.PI / 2
+                new BABYLON.Vector3(0, 2.32, -4.86),
+                0
               );
               createExitSignFace(
                 "libraryExitSignExterior",
-                new BABYLON.Vector3(4.96, 2.32, 0),
-                Math.PI / 2
+                new BABYLON.Vector3(0, 2.32, -4.96),
+                Math.PI
               );
             }
 
+            if (!isLibraryRoom) {
             var letreiroEsquerdo = BABYLON.MeshBuilder.CreateBox("leftDoor", { width: 0.1, height: .3, depth: 1.1 }, scene);
             letreiroEsquerdo.position.x = -4.95;
             letreiroEsquerdo.position.y = 2.35;
@@ -514,6 +521,7 @@ const isLibraryRoom = /\/biblioteca\.html$/i.test(window.location.pathname);
               ? routeHref('pythonBook')
               : routeHref('library');
             })); 
+            }
 
             if (isLibraryRoom) {
               const backExitDoorPromise = BABYLON.SceneLoader.ImportMeshAsync(
@@ -526,8 +534,8 @@ const isLibraryRoom = /\/biblioteca\.html$/i.test(window.location.pathname);
                 const doorMesh = result.meshes?.[0];
                 if (!doorMesh) return;
 
-                doorMesh.position = new BABYLON.Vector3(4.86, 0, 0);
-                doorMesh.rotation = new BABYLON.Vector3(0, -Math.PI / 2, 0);
+                doorMesh.position = new BABYLON.Vector3(0, 0, -4.86);
+                doorMesh.rotation = new BABYLON.Vector3(0, 0, 0);
                 doorMesh.scaling = new BABYLON.Vector3(1, 1, 1);
                 result.meshes.forEach((mesh) => { mesh.isPickable = false; });
               }).catch((error) => {
@@ -574,6 +582,7 @@ const isLibraryRoom = /\/biblioteca\.html$/i.test(window.location.pathname);
             var signHeight = 1.8;
             var signDepth = 1;
 
+            if (!isLibraryRoom) {
             var signEsquerdo = BABYLON.MeshBuilder.CreatePlane("sign", { width: signWidth, height: signHeight }, scene);
             signEsquerdo.position.x = -4.85;
             signEsquerdo.position.y = 2.35;
@@ -584,15 +593,13 @@ const isLibraryRoom = /\/biblioteca\.html$/i.test(window.location.pathname);
             // Identificar este letreiro como a biblioteca do corredor.
             var advancedTextureEsquerdo = BABYLON.GUI.AdvancedDynamicTexture.CreateForMesh(signEsquerdo);
             var textBlockEsquerdo = new BABYLON.GUI.TextBlock();
-            textBlockEsquerdo.text = isLibraryRoom ? "Programação em Python" : "Biblioteca";
+            textBlockEsquerdo.text = "Biblioteca";
             textBlockEsquerdo.color = "white";
-            // Reduzir a fonte mantém o nome da sala dentro da placa física de 1,1 m.
-            textBlockEsquerdo.fontSize = isLibraryRoom ? 44 : 85;
+            textBlockEsquerdo.fontSize = 85;
             textBlockEsquerdo.textHorizontalAlignment = BABYLON.GUI.Control.HORIZONTAL_ALIGNMENT_CENTER;
             textBlockEsquerdo.textVerticalAlignment = BABYLON.GUI.Control.VERTICAL_ALIGNMENT_CENTER;
             advancedTextureEsquerdo.addControl(textBlockEsquerdo);
             
-            if (!isLibraryRoom) {
             var signDireito = BABYLON.MeshBuilder.CreatePlane("sign", { width: signWidth, height: signHeight }, scene);
             signDireito.position.x = 4.85;
             signDireito.position.y = 2.35;
@@ -653,10 +660,10 @@ const isLibraryRoom = /\/biblioteca\.html$/i.test(window.location.pathname);
                 const shelfWidthZ = 2.75;
                 const shelfHeight = 2.34;
                 const shelfDepthX = 0.48;
-                // O centro da estante ocupa o lugar da porta no fundo, com a frente voltada para a sala.
+                // A estante fica no lugar da porta Programação em Python, um pouco afastada da parede.
                 const shelfRoot = new BABYLON.TransformNode("libraryBookshelfRoot", scene);
-                shelfRoot.position = new BABYLON.Vector3(0, shelfCenterY, -4.69);
-                shelfRoot.rotation.y = Math.PI / 2;
+                shelfRoot.position = new BABYLON.Vector3(-4.54, shelfCenterY, 0);
+                shelfRoot.rotation.y = Math.PI;
 
                 const createShelfPart = (name, size, position, material) => {
                     const part = BABYLON.MeshBuilder.CreateBox(name, size, scene);
@@ -829,6 +836,9 @@ const isLibraryRoom = /\/biblioteca\.html$/i.test(window.location.pathname);
                     1024,
                     144
                 );
+                // Espelha a textura para o texto ficar legível de frente para quem entra na biblioteca.
+                pythonBooksPlaqueTexture.uScale = -1;
+                pythonBooksPlaqueTexture.uOffset = 1;
                 const pythonBooksPlaqueText = new BABYLON.GUI.TextBlock();
                 pythonBooksPlaqueText.text = "Livros de Python";
                 pythonBooksPlaqueText.color = "white";
