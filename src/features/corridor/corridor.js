@@ -977,15 +977,30 @@ const isDedicatedRoom = isLibraryRoom || isLaboratoryRoom;
                 const posterImages = [
                     { name: "windowMesh", image: "portrait-albert-einstein.png", x: 0 },
                     { name: "windowMesh1", image: "portrait-steve-jobs.png", x: -2.5 },
-                    { name: "windowMesh2", image: "portrait-professor-girafales.png", x: 2.5 }
+                    { name: "windowMesh2", image: "portrait-dr-brown.png", x: 2.5 }
                 ];
 
                 posterImages.forEach((poster) => {
+                    // Use a mesma moldura escura das galerias da Biblioteca e dos Laboratórios.
+                    const frameMaterial = new BABYLON.StandardMaterial(`${poster.name}FrameMaterial`, scene);
+                    frameMaterial.diffuseColor = new BABYLON.Color3(0.12, 0.22, 0.22);
+                    frameMaterial.specularColor = new BABYLON.Color3(0.35, 0.35, 0.35);
+
+                    const frame = BABYLON.MeshBuilder.CreateBox(`${poster.name}Frame`, {
+                        width: 1.56,
+                        height: 2.18,
+                        depth: 0.08
+                    }, scene);
+                    frame.position = new BABYLON.Vector3(poster.x, 1.53, 4.92);
+                    frame.material = frameMaterial;
+                    frame.isPickable = false;
+
                     const posterMaterial = new BABYLON.StandardMaterial(`${poster.name}Material`, scene);
                     posterMaterial.diffuseTexture = new BABYLON.Texture(`../assets/shared/${poster.image}`, scene);
                     const posterMesh = BABYLON.MeshBuilder.CreatePlane(poster.name, { width: 1.42, height: 2.02 }, scene);
-                    posterMesh.position = new BABYLON.Vector3(poster.x, 1.5, 4.9);
+                    posterMesh.position = new BABYLON.Vector3(poster.x, 1.53, 4.865);
                     posterMesh.material = posterMaterial;
+                    posterMesh.isPickable = false;
                 });
             }
 

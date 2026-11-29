@@ -87,7 +87,7 @@ function buildRoom(scene) {
   const windowConfigs = [
     { name: 'w0', tex: `${ASSET_BASE}portrait-albert-einstein.png`, x: 0, y: 1.5, z: 4.9 },
     { name: 'w1', tex: `${ASSET_BASE}portrait-steve-jobs.png`, x: -2.5, y: 1.5, z: 4.9 },
-    { name: 'w2', tex: `${ASSET_BASE}portrait-professor-girafales.png`, x: 2.5, y: 1.5, z: 4.9 },
+    { name: 'w2', tex: `${ASSET_BASE}portrait-dr-brown.png`, x: 2.5, y: 1.5, z: 4.9 },
   ];
 
   windowConfigs.forEach(({ name, tex, x, y, z }) => {
