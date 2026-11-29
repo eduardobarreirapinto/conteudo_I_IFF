@@ -425,10 +425,10 @@ const isLibraryRoom = /\/biblioteca\.html$/i.test(window.location.pathname);
             if (isLibraryRoom) {
               const exitDoorHitbox = BABYLON.MeshBuilder.CreateBox(
                 "libraryExitDoorHitbox",
-                { width: 1.35, height: 2.2, depth: 0.25 },
+                { width: 0.25, height: 2.2, depth: 1.35 },
                 scene
               );
-              exitDoorHitbox.position = new BABYLON.Vector3(0, 1.05, -4.67);
+              exitDoorHitbox.position = new BABYLON.Vector3(4.67, 1.05, 0);
               const exitDoorHitMaterial = new BABYLON.StandardMaterial("libraryExitDoorHitMaterial", scene);
               exitDoorHitMaterial.alpha = 0;
               exitDoorHitbox.material = exitDoorHitMaterial;
@@ -441,35 +441,45 @@ const isLibraryRoom = /\/biblioteca\.html$/i.test(window.location.pathname);
 
               const exitSignBack = BABYLON.MeshBuilder.CreateBox(
                 "libraryExitSignBack",
-                { width: 1.45, height: 0.34, depth: 0.08 },
+                { width: 0.08, height: 0.34, depth: 1.45 },
                 scene
               );
-              exitSignBack.position = new BABYLON.Vector3(0, 2.32, -4.91);
+              exitSignBack.position = new BABYLON.Vector3(4.91, 2.32, 0);
               exitSignBack.material = doorMaterial;
 
-              const exitSign = BABYLON.MeshBuilder.CreatePlane(
-                "libraryExitSign",
-                {
-                  width: 1.35,
-                  height: 0.28,
-                  sideOrientation: BABYLON.Mesh.DOUBLESIDE
-                },
-                scene
+              // Uma face fica voltada para dentro e outra para fora, sempre com o texto legível.
+              const createExitSignFace = (name, position, rotationY) => {
+                const signFace = BABYLON.MeshBuilder.CreatePlane(
+                  name,
+                  { width: 1.35, height: 0.28, sideOrientation: BABYLON.Mesh.FRONTSIDE },
+                  scene
+                );
+                signFace.position = position;
+                signFace.rotation.y = rotationY;
+                signFace.isPickable = false;
+
+                const texture = BABYLON.GUI.AdvancedDynamicTexture.CreateForMesh(signFace, 1024, 216);
+                const label = new BABYLON.GUI.TextBlock();
+                label.text = "Saída";
+                label.color = "white";
+                label.fontFamily = "Arial";
+                label.fontSize = 126;
+                label.fontWeight = "bold";
+                label.textHorizontalAlignment = BABYLON.GUI.Control.HORIZONTAL_ALIGNMENT_CENTER;
+                label.textVerticalAlignment = BABYLON.GUI.Control.VERTICAL_ALIGNMENT_CENTER;
+                texture.addControl(label);
+              };
+
+              createExitSignFace(
+                "libraryExitSignInterior",
+                new BABYLON.Vector3(4.86, 2.32, 0),
+                -Math.PI / 2
               );
-              exitSign.position = new BABYLON.Vector3(0, 2.32, -4.82);
-              // Alinha a face do texto com o interior da biblioteca para evitar a leitura espelhada.
-              exitSign.rotation.y = Math.PI;
-              exitSign.isPickable = false;
-              const exitSignTexture = BABYLON.GUI.AdvancedDynamicTexture.CreateForMesh(exitSign, 1024, 216);
-              const exitSignText = new BABYLON.GUI.TextBlock();
-              exitSignText.text = "Saída";
-              exitSignText.color = "white";
-              exitSignText.fontFamily = "Arial";
-              exitSignText.fontSize = 126;
-              exitSignText.fontWeight = "bold";
-              exitSignText.textHorizontalAlignment = BABYLON.GUI.Control.HORIZONTAL_ALIGNMENT_CENTER;
-              exitSignText.textVerticalAlignment = BABYLON.GUI.Control.VERTICAL_ALIGNMENT_CENTER;
-              exitSignTexture.addControl(exitSignText);
+              createExitSignFace(
+                "libraryExitSignExterior",
+                new BABYLON.Vector3(4.96, 2.32, 0),
+                Math.PI / 2
+              );
             }
 
             var letreiroEsquerdo = BABYLON.MeshBuilder.CreateBox("leftDoor", { width: 0.1, height: .3, depth: 1.1 }, scene);
@@ -516,8 +526,8 @@ const isLibraryRoom = /\/biblioteca\.html$/i.test(window.location.pathname);
                 const doorMesh = result.meshes?.[0];
                 if (!doorMesh) return;
 
-                doorMesh.position = new BABYLON.Vector3(0, 0, -4.86);
-                doorMesh.rotation = new BABYLON.Vector3(0, 0, 0);
+                doorMesh.position = new BABYLON.Vector3(4.86, 0, 0);
+                doorMesh.rotation = new BABYLON.Vector3(0, -Math.PI / 2, 0);
                 doorMesh.scaling = new BABYLON.Vector3(1, 1, 1);
                 result.meshes.forEach((mesh) => { mesh.isPickable = false; });
               }).catch((error) => {
@@ -610,7 +620,7 @@ const isLibraryRoom = /\/biblioteca\.html$/i.test(window.location.pathname);
                 const shelfBackMaterial = new BABYLON.StandardMaterial("libraryShelfBack", scene);
                 shelfBackMaterial.diffuseColor = new BABYLON.Color3(0.82, 0.84, 0.85);
 
-                const bookPalette = [
+                const bookColors = [
                     new BABYLON.Color3(0.12, 0.25, 0.42), // azul-marinho
                     new BABYLON.Color3(0.12, 0.38, 0.34), // verde-petróleo
                     new BABYLON.Color3(0.55, 0.18, 0.20), // vinho
@@ -618,22 +628,44 @@ const isLibraryRoom = /\/biblioteca\.html$/i.test(window.location.pathname);
                     new BABYLON.Color3(0.28, 0.39, 0.25), // verde
                     new BABYLON.Color3(0.37, 0.27, 0.48), // roxo
                     new BABYLON.Color3(0.72, 0.30, 0.38)  // rosa queimado
-                ].map((color, index) => {
-                    const material = new BABYLON.StandardMaterial(`libraryBookMaterial${index}`, scene);
-                    material.diffuseColor = color;
-                    material.specularColor = BABYLON.Color3.Black();
-                    return material;
+                ];
+                const bookPalette = bookColors.map((color, index) => {
+                    const cover = new BABYLON.StandardMaterial(`libraryBookCover${index}`, scene);
+                    cover.diffuseColor = color;
+                    cover.specularColor = new BABYLON.Color3(0.08, 0.08, 0.08);
+
+                    const spine = new BABYLON.StandardMaterial(`libraryBookSpine${index}`, scene);
+                    spine.diffuseColor = new BABYLON.Color3(
+                        Math.min(color.r * 1.18 + 0.04, 1),
+                        Math.min(color.g * 1.18 + 0.04, 1),
+                        Math.min(color.b * 1.18 + 0.04, 1)
+                    );
+                    spine.specularColor = new BABYLON.Color3(0.12, 0.12, 0.12);
+                    return { cover, spine };
                 });
+
+                const bookDetailMaterial = new BABYLON.StandardMaterial("libraryBookDetail", scene);
+                bookDetailMaterial.diffuseColor = new BABYLON.Color3(0.76, 0.64, 0.38);
+                bookDetailMaterial.specularColor = BABYLON.Color3.Black();
 
                 const shelfCenterX = 4.69;
                 const shelfCenterY = 1.30;
                 const shelfWidthZ = 2.75;
                 const shelfHeight = 2.34;
                 const shelfDepthX = 0.48;
+                // O centro da estante ocupa o lugar da porta no fundo, com a frente voltada para a sala.
+                const shelfRoot = new BABYLON.TransformNode("libraryBookshelfRoot", scene);
+                shelfRoot.position = new BABYLON.Vector3(0, shelfCenterY, -4.69);
+                shelfRoot.rotation.y = Math.PI / 2;
 
                 const createShelfPart = (name, size, position, material) => {
                     const part = BABYLON.MeshBuilder.CreateBox(name, size, scene);
-                    part.position = new BABYLON.Vector3(position.x, position.y, position.z);
+                    part.parent = shelfRoot;
+                    part.position = new BABYLON.Vector3(
+                        position.x - shelfCenterX,
+                        position.y - shelfCenterY,
+                        position.z
+                    );
                     part.material = material;
                     part.isPickable = false;
                     return part;
@@ -706,22 +738,127 @@ const isLibraryRoom = /\/biblioteca\.html$/i.test(window.location.pathname);
                             const baseY = row === 0
                                 ? shelfBottomY + 0.07
                                 : shelfBottomY + row * compartmentHeight + 0.0275;
-                            const bookMaterial = bookPalette[(row * 5 + column * 2 + index) % bookPalette.length];
+                            const bookMaterials = bookPalette[(row * 5 + column * 2 + index) % bookPalette.length];
+                            const bookCenterX = shelfCenterX - 0.095;
+                            const bookCenterY = baseY + bookHeight / 2;
+                            const bookCenterZ = cursorZ + bookWidth / 2;
 
                             createShelfPart(
-                                `libraryBookR${row}C${column}N${index}`,
+                                `libraryBookCoverR${row}C${column}N${index}`,
                                 { width: 0.19, height: bookHeight, depth: bookWidth },
                                 {
-                                    x: shelfCenterX - 0.095,
-                                    y: baseY + bookHeight / 2,
-                                    z: cursorZ + bookWidth / 2
+                                    x: bookCenterX,
+                                    y: bookCenterY,
+                                    z: bookCenterZ
                                 },
-                                bookMaterial
+                                bookMaterials.cover
+                            );
+
+                            // A lombada recebe relevo claro, pequenas faixas e uma etiqueta.
+                            createShelfPart(
+                                `libraryBookSpineR${row}C${column}N${index}`,
+                                { width: 0.009, height: bookHeight * 0.92, depth: bookWidth * 0.82 },
+                                { x: bookCenterX - 0.0995, y: bookCenterY, z: bookCenterZ },
+                                bookMaterials.spine
+                            );
+                            [0.12, 0.88].forEach((heightRatio, detailIndex) => {
+                                createShelfPart(
+                                    `libraryBookBandR${row}C${column}N${index}D${detailIndex}`,
+                                    { width: 0.012, height: 0.012, depth: bookWidth * 0.68 },
+                                    {
+                                        x: bookCenterX - 0.105,
+                                        y: baseY + bookHeight * heightRatio,
+                                        z: bookCenterZ
+                                    },
+                                    bookDetailMaterial
+                                );
+                            });
+                            createShelfPart(
+                                `libraryBookLabelR${row}C${column}N${index}`,
+                                { width: 0.012, height: 0.055, depth: bookWidth * 0.64 },
+                                { x: bookCenterX - 0.105, y: baseY + bookHeight * 0.52, z: bookCenterZ },
+                                bookDetailMaterial
                             );
                             cursorZ += bookWidth;
                         }
                     }
                 }
+
+                // A baia superior central é o atalho para o catálogo de livros de Python.
+                const pythonBooksSection = BABYLON.MeshBuilder.CreateBox(
+                    "pythonBooksSectionHitbox",
+                    { width: shelfDepthX, height: compartmentHeight, depth: 0.84 },
+                    scene
+                );
+                pythonBooksSection.position = new BABYLON.Vector3(
+                    0,
+                    shelfBottomY + compartmentHeight * 3 + compartmentHeight / 2 - shelfCenterY,
+                    0
+                );
+                pythonBooksSection.parent = shelfRoot;
+                const pythonBooksHitMaterial = new BABYLON.StandardMaterial("pythonBooksHitboxMaterial", scene);
+                pythonBooksHitMaterial.alpha = 0;
+                pythonBooksHitMaterial.disableDepthWrite = true;
+                pythonBooksSection.material = pythonBooksHitMaterial;
+                pythonBooksSection.isPickable = true;
+
+                // A plaquinha fica no espaço livre acima dos livros daquela seção.
+                const pythonBooksPlaqueBack = BABYLON.MeshBuilder.CreateBox(
+                    "pythonBooksPlaqueBack",
+                    { width: 0.035, height: 0.12, depth: 0.80 },
+                    scene
+                );
+                pythonBooksPlaqueBack.parent = shelfRoot;
+                pythonBooksPlaqueBack.position = new BABYLON.Vector3(4.445 - shelfCenterX, 2.335 - shelfCenterY, 0);
+                const pythonBooksPlaqueMaterial = new BABYLON.StandardMaterial("pythonBooksPlaqueMaterial", scene);
+                pythonBooksPlaqueMaterial.diffuseColor = new BABYLON.Color3(0.12, 0.20, 0.38);
+                pythonBooksPlaqueMaterial.specularColor = new BABYLON.Color3(0.16, 0.16, 0.16);
+                pythonBooksPlaqueBack.material = pythonBooksPlaqueMaterial;
+                pythonBooksPlaqueBack.isPickable = false;
+
+                const pythonBooksPlaque = BABYLON.MeshBuilder.CreatePlane(
+                    "pythonBooksPlaque",
+                    { width: 0.76, height: 0.105 },
+                    scene
+                );
+                pythonBooksPlaque.parent = shelfRoot;
+                pythonBooksPlaque.position = new BABYLON.Vector3(4.42 - shelfCenterX, 2.335 - shelfCenterY, 0);
+                pythonBooksPlaque.rotation.y = -Math.PI / 2;
+                const pythonBooksPlaqueTexture = BABYLON.GUI.AdvancedDynamicTexture.CreateForMesh(
+                    pythonBooksPlaque,
+                    1024,
+                    144
+                );
+                const pythonBooksPlaqueText = new BABYLON.GUI.TextBlock();
+                pythonBooksPlaqueText.text = "Livros de Python";
+                pythonBooksPlaqueText.color = "white";
+                pythonBooksPlaqueText.fontFamily = "Arial";
+                pythonBooksPlaqueText.fontSize = 72;
+                pythonBooksPlaqueText.fontWeight = "bold";
+                pythonBooksPlaqueText.textHorizontalAlignment = BABYLON.GUI.Control.HORIZONTAL_ALIGNMENT_CENTER;
+                pythonBooksPlaqueText.textVerticalAlignment = BABYLON.GUI.Control.VERTICAL_ALIGNMENT_CENTER;
+                pythonBooksPlaqueTexture.addControl(pythonBooksPlaqueText);
+                pythonBooksPlaque.isPickable = true;
+
+                const openPythonBooks = () => {
+                    window.location.href = routeHref("pythonBook");
+                };
+                [pythonBooksSection, pythonBooksPlaque].forEach((mesh) => {
+                    mesh.actionManager = new BABYLON.ActionManager(scene);
+                    mesh.actionManager.registerAction(
+                        new BABYLON.ExecuteCodeAction(BABYLON.ActionManager.OnPickTrigger, openPythonBooks)
+                    );
+                    mesh.actionManager.registerAction(
+                        new BABYLON.ExecuteCodeAction(BABYLON.ActionManager.OnPointerOverTrigger, () => {
+                            canvas.style.cursor = "pointer";
+                        })
+                    );
+                    mesh.actionManager.registerAction(
+                        new BABYLON.ExecuteCodeAction(BABYLON.ActionManager.OnPointerOutTrigger, () => {
+                            canvas.style.cursor = "default";
+                        })
+                    );
+                });
 
                 // Retratos e identificação formam a galeria temática da sala de programação.
                 const portraits = [
