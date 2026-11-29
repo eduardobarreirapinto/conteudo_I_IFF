@@ -592,15 +592,137 @@ const isLibraryRoom = /\/biblioteca\.html$/i.test(window.location.pathname);
             // Criar o texto 'Introdução à Programação'
             var advancedTextureDireito = BABYLON.GUI.AdvancedDynamicTexture.CreateForMesh(signDireito);
             var textBlockDireito = new BABYLON.GUI.TextBlock();
-            textBlockDireito.text = "Automação";
+            textBlockDireito.text = "Laboratórios";
             textBlockDireito.color = "white";
-            textBlockDireito.fontSize = 85;
+            // O novo letreiro é mais comprido que "Automação", então usa fonte menor para caber.
+            textBlockDireito.fontSize = 62;
             textBlockDireito.textHorizontalAlignment = BABYLON.GUI.Control.HORIZONTAL_ALIGNMENT_CENTER;
             textBlockDireito.textVerticalAlignment = BABYLON.GUI.Control.VERTICAL_ALIGNMENT_CENTER;
             advancedTextureDireito.addControl(textBlockDireito);
             }
             
             if (isLibraryRoom) {
+                // Estante procedural: peças simples mantêm o modelo leve e fácil de ajustar no código.
+                const shelfMaterial = new BABYLON.StandardMaterial("libraryShelfWhite", scene);
+                shelfMaterial.diffuseColor = new BABYLON.Color3(0.94, 0.95, 0.96);
+                shelfMaterial.specularColor = new BABYLON.Color3(0.18, 0.18, 0.18);
+
+                const shelfBackMaterial = new BABYLON.StandardMaterial("libraryShelfBack", scene);
+                shelfBackMaterial.diffuseColor = new BABYLON.Color3(0.82, 0.84, 0.85);
+
+                const bookPalette = [
+                    new BABYLON.Color3(0.12, 0.25, 0.42), // azul-marinho
+                    new BABYLON.Color3(0.12, 0.38, 0.34), // verde-petróleo
+                    new BABYLON.Color3(0.55, 0.18, 0.20), // vinho
+                    new BABYLON.Color3(0.78, 0.48, 0.12), // ocre
+                    new BABYLON.Color3(0.28, 0.39, 0.25), // verde
+                    new BABYLON.Color3(0.37, 0.27, 0.48), // roxo
+                    new BABYLON.Color3(0.72, 0.30, 0.38)  // rosa queimado
+                ].map((color, index) => {
+                    const material = new BABYLON.StandardMaterial(`libraryBookMaterial${index}`, scene);
+                    material.diffuseColor = color;
+                    material.specularColor = BABYLON.Color3.Black();
+                    return material;
+                });
+
+                const shelfCenterX = 4.69;
+                const shelfCenterY = 1.30;
+                const shelfWidthZ = 2.75;
+                const shelfHeight = 2.34;
+                const shelfDepthX = 0.48;
+
+                const createShelfPart = (name, size, position, material) => {
+                    const part = BABYLON.MeshBuilder.CreateBox(name, size, scene);
+                    part.position = new BABYLON.Vector3(position.x, position.y, position.z);
+                    part.material = material;
+                    part.isPickable = false;
+                    return part;
+                };
+
+                // Laterais e tampos definem o contorno branco da estante.
+                [-1, 1].forEach((side) => {
+                    createShelfPart(
+                        `libraryShelfSide${side}`,
+                        { width: shelfDepthX, height: shelfHeight, depth: 0.075 },
+                        { x: shelfCenterX, y: shelfCenterY, z: side * (shelfWidthZ / 2 - 0.0375) },
+                        shelfMaterial
+                    );
+                });
+
+                [0, shelfHeight - 0.07].forEach((offset, index) => {
+                    createShelfPart(
+                        `libraryShelfCap${index}`,
+                        { width: shelfDepthX, height: 0.07, depth: shelfWidthZ },
+                        { x: shelfCenterX, y: 0.13 + offset + 0.035, z: 0 },
+                        shelfMaterial
+                    );
+                });
+
+                // O painel traseiro claro dá profundidade sem esconder as lombadas dos livros.
+                createShelfPart(
+                    "libraryShelfBackPanel",
+                    { width: 0.035, height: shelfHeight - 0.07, depth: shelfWidthZ - 0.15 },
+                    { x: shelfCenterX + shelfDepthX / 2 - 0.025, y: shelfCenterY, z: 0 },
+                    shelfBackMaterial
+                );
+
+                const shelfBottomY = 0.13;
+                const shelfUsableHeight = shelfHeight - 0.14;
+                const compartmentHeight = shelfUsableHeight / 4;
+                for (let row = 1; row < 4; row += 1) {
+                    const y = shelfBottomY + row * compartmentHeight;
+                    createShelfPart(
+                        `libraryShelfHorizontal${row}`,
+                        { width: shelfDepthX, height: 0.055, depth: shelfWidthZ - 0.12 },
+                        { x: shelfCenterX, y, z: 0 },
+                        shelfMaterial
+                    );
+                }
+
+                // Duas divisórias criam três colunas, como na referência enviada.
+                [-1, 1].forEach((side) => {
+                    createShelfPart(
+                        `libraryShelfDivider${side}`,
+                        { width: shelfDepthX, height: shelfHeight - 0.14, depth: 0.055 },
+                        { x: shelfCenterX, y: shelfCenterY, z: side * 0.45 },
+                        shelfMaterial
+                    );
+                });
+
+                // Cada nicho recebe um pequeno conjunto determinístico de livros coloridos.
+                const columnCenters = [-0.88, 0, 0.88];
+                for (let row = 0; row < 4; row += 1) {
+                    for (let column = 0; column < columnCenters.length; column += 1) {
+                        const bookCount = 4 + ((row + column) % 2);
+                        const bookWidths = Array.from({ length: bookCount }, (_, index) =>
+                            0.105 + ((index + row + column) % 3) * 0.012
+                        );
+                        const groupWidth = bookWidths.reduce((total, width) => total + width, 0);
+                        let cursorZ = columnCenters[column] - groupWidth / 2;
+
+                        for (let index = 0; index < bookCount; index += 1) {
+                            const bookWidth = bookWidths[index];
+                            const bookHeight = 0.34 + ((index * 2 + row + column) % 4) * 0.035;
+                            const baseY = row === 0
+                                ? shelfBottomY + 0.07
+                                : shelfBottomY + row * compartmentHeight + 0.0275;
+                            const bookMaterial = bookPalette[(row * 5 + column * 2 + index) % bookPalette.length];
+
+                            createShelfPart(
+                                `libraryBookR${row}C${column}N${index}`,
+                                { width: 0.19, height: bookHeight, depth: bookWidth },
+                                {
+                                    x: shelfCenterX - 0.095,
+                                    y: baseY + bookHeight / 2,
+                                    z: cursorZ + bookWidth / 2
+                                },
+                                bookMaterial
+                            );
+                            cursorZ += bookWidth;
+                        }
+                    }
+                }
+
                 // Retratos e identificação formam a galeria temática da sala de programação.
                 const portraits = [
                     { name: "BILL GATES", area: "SOFTWARE", image: "bill-gates.png", x: -2.45 },
