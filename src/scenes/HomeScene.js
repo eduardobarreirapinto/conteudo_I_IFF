@@ -83,17 +83,17 @@ function buildRoom(scene) {
     wall.checkCollisions = true;
   });
 
-  // Janelas decorativas
+  // Retratos decorativos em arte poliédrica, no mesmo padrão da galeria.
   const windowConfigs = [
-    { name: 'w0', tex: `${ASSET_BASE}janela.jpg`,  x:    0, y: 1.5, z: 4.9 },
-    { name: 'w1', tex: `${ASSET_BASE}janela1.jpg`, x: -2.5, y: 1.5, z: 4.9 },
-    { name: 'w2', tex: `${ASSET_BASE}janela2.jpg`, x:  2.5, y: 1.5, z: 4.9 },
+    { name: 'w0', tex: `${ASSET_BASE}portrait-albert-einstein.png`, x: 0, y: 1.5, z: 4.9 },
+    { name: 'w1', tex: `${ASSET_BASE}portrait-steve-jobs.png`, x: -2.5, y: 1.5, z: 4.9 },
+    { name: 'w2', tex: `${ASSET_BASE}portrait-professor-girafales.png`, x: 2.5, y: 1.5, z: 4.9 },
   ];
 
   windowConfigs.forEach(({ name, tex, x, y, z }) => {
     const mat = new BABYLON.StandardMaterial(`${name}Mat`, scene);
     mat.diffuseTexture = new BABYLON.Texture(tex, scene);
-    const mesh = BABYLON.MeshBuilder.CreatePlane(name, { width: 2, height: 2 }, scene);
+    const mesh = BABYLON.MeshBuilder.CreatePlane(name, { width: 1.42, height: 2.02 }, scene);
     mesh.position.set(x, y, z);
     mesh.material = mat;
   });

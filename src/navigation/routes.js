@@ -8,6 +8,7 @@ export const ROUTES = Object.freeze({
   about: 'src/pages/sobre.html',
   corridor: 'src/pages/corredor.html',
   library: 'src/pages/biblioteca.html',
+  laboratory: 'src/pages/laboratorios.html',
   pythonBook: 'src/features/learning/sala_de_aula_com_livro/sala_de_aula_livro_python.html',
   pythonDataLessons: 'src/features/learning/Curso_Interativo_Dados/colab_dados.html',
   pythonMetrologyLessons: 'src/features/learning/Curso_Interativo_Metrologia/metrologia.html',
