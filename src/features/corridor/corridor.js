@@ -576,7 +576,8 @@ const isLibraryRoom = /\/biblioteca\.html$/i.test(window.location.pathname);
             var textBlockEsquerdo = new BABYLON.GUI.TextBlock();
             textBlockEsquerdo.text = isLibraryRoom ? "Programação em Python" : "Biblioteca";
             textBlockEsquerdo.color = "white";
-            textBlockEsquerdo.fontSize = isLibraryRoom ? 56 : 85;
+            // Reduzir a fonte mantém o nome da sala dentro da placa física de 1,1 m.
+            textBlockEsquerdo.fontSize = isLibraryRoom ? 44 : 85;
             textBlockEsquerdo.textHorizontalAlignment = BABYLON.GUI.Control.HORIZONTAL_ALIGNMENT_CENTER;
             textBlockEsquerdo.textVerticalAlignment = BABYLON.GUI.Control.VERTICAL_ALIGNMENT_CENTER;
             advancedTextureEsquerdo.addControl(textBlockEsquerdo);
