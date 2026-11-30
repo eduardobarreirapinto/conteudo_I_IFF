@@ -17,7 +17,8 @@
   <script src="https://cdn.babylonjs.com/loaders/babylonjs.loaders.js" defer></script>
 
   <link rel="stylesheet" href="./src/styles/global.css">
-  <link rel="stylesheet" href="./src/styles/home.css">
+  <!-- A fachada nova é reversível: a versão anterior permanece em src/styles/home.css. -->
+  <link rel="stylesheet" href="./src/styles/home-redesign.css">
 </head>
 <body>
 
@@ -86,6 +87,21 @@
     });
     document.querySelectorAll('[data-app-asset]').forEach((image) => {
       image.src = appPath(image.dataset.appAsset);
+    });
+
+    // Em telas sem hover, abre as folhas da porta antes de seguir para o corredor.
+    const entranceLink = document.querySelector('.entrance-link');
+    entranceLink?.addEventListener('click', (event) => {
+      const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const isMouseClick = window.matchMedia('(hover: hover) and (pointer: fine)').matches && event.detail > 0;
+      if (prefersReducedMotion || isMouseClick) return;
+
+      event.preventDefault();
+      if (entranceLink.dataset.navigationPending === 'true') return;
+
+      entranceLink.dataset.navigationPending = 'true';
+      entranceLink.classList.add('is-opening');
+      window.setTimeout(() => window.location.assign(entranceLink.href), 560);
     });
 
     // Aguarda Babylon.js estar disponível antes de iniciar a cena
