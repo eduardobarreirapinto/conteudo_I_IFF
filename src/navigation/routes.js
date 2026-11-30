@@ -10,6 +10,8 @@ export const ROUTES = Object.freeze({
   library: 'src/pages/biblioteca.html',
   laboratory: 'src/pages/laboratorios.html',
   pythonBook: 'src/features/learning/sala_de_aula_com_livro/sala_de_aula_livro_python.html',
+  statisticsBook: 'src/features/learning/sala_de_aula_com_livro/sala_de_aula_livro_estatistica.html',
+  mathematicsBook: 'src/features/learning/sala_de_aula_com_livro/sala_de_aula_livro_matematica.html',
   pythonDataLessons: 'src/features/learning/Curso_Interativo_Dados/colab_dados.html',
   pythonMetrologyLessons: 'src/features/learning/Curso_Interativo_Metrologia/metrologia.html',
   webBook: 'src/features/learning/sala_de_aula_com_livro/sala_de_aula_livro_web.html',

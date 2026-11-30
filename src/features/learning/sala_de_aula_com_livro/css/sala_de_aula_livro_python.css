@@ -6,6 +6,148 @@
     box-sizing: border-box;
     
 }
+
+/* Capas das salas complementares de Estatística e Matemática. */
+.book-section--estatistica,
+.book-section--matematica {
+    --book-ink: #344155;
+    --book-accent: #514cc4;
+    --book-line: #e4e7f1;
+}
+
+.book-section--estatistica .estatistica-capa,
+.book-section--matematica .matematica-capa {
+    gap: 12px;
+    padding: 24px 20px;
+    font-family: "Segoe UI", Arial, sans-serif;
+}
+
+.complementar-kicker {
+    margin: 0;
+    color: #35786f;
+    font-size: .68rem;
+    font-weight: 750;
+    letter-spacing: .12em;
+    line-height: 1.35;
+    text-align: center;
+}
+
+.book-section--estatistica .book-title,
+.book-section--matematica .book-title {
+    margin: 0;
+    color: #353b7b;
+    font-size: 1.75rem;
+    font-weight: 750;
+    line-height: 1.16;
+    text-align: center;
+}
+
+.complementar-subtitle {
+    margin: 0;
+    color: #586579;
+    font-size: .8rem;
+    font-weight: 600;
+    letter-spacing: .02em;
+    text-align: center;
+}
+
+.book-section--estatistica .complementar-cover,
+.book-section--matematica .complementar-cover {
+    width: min(185px, 64%);
+    height: auto;
+    max-height: 245px;
+    border-radius: 22px;
+    box-shadow: 0 12px 28px rgba(36, 47, 79, .15);
+}
+
+.book-section--estatistica .complementary-note,
+.book-section--matematica .complementary-note {
+    width: 100%;
+    height: 100%;
+    justify-content: center;
+    gap: 14px;
+    padding: 28px 24px;
+    background: linear-gradient(155deg, #fbfcff, #eef6f2);
+    font-family: "Segoe UI", Arial, sans-serif;
+    text-align: left;
+}
+
+.book-section--estatistica .complementary-note h2,
+.book-section--matematica .complementary-note h2 {
+    margin: 0;
+    background: none;
+    color: #353b7b;
+    font-size: 1.14rem;
+    font-weight: 700;
+    line-height: 1.45;
+    text-align: left;
+}
+
+.book-section--estatistica .complementary-note .quote-source,
+.book-section--matematica .complementary-note .quote-source {
+    margin: 0;
+    color: #465268;
+    font-size: .84rem;
+    line-height: 1.5;
+}
+
+.complementary-note .quote-source a {
+    color: #3776ab;
+    text-decoration: underline;
+    text-underline-offset: 2px;
+}
+
+.complementar-preview {
+    width: 100%;
+    padding: 16px;
+    border: 1px solid #d9dcf2;
+    border-left: 4px solid #e2ad4f;
+    border-radius: 10px;
+    background: #fff9e9;
+    color: #3d4a5d;
+}
+
+.complementar-status {
+    display: inline-block;
+    margin-bottom: 8px;
+    color: #8b5b11;
+    font-size: .67rem;
+    font-weight: 800;
+    letter-spacing: .1em;
+}
+
+.complementar-preview h3 {
+    margin: 0 0 8px;
+    color: #34357d;
+    font-size: .98rem;
+    line-height: 1.35;
+}
+
+.book-section--estatistica .front-content > .flex > .complementar-preview p,
+.book-section--matematica .front-content > .flex > .complementar-preview p,
+.book-section .front-content > .flex > p.complementar-hint {
+    margin: 0;
+    color: #465268;
+    font-size: .82rem;
+    line-height: 1.5;
+}
+
+.book-section .front-content > .flex > p.complementar-hint {
+    padding: 0;
+    border: 0;
+    background: transparent;
+    text-align: center;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .book-section--estatistica *,
+    .book-section--matematica * {
+        scroll-behavior: auto !important;
+        transition-duration: .01ms !important;
+        animation-duration: .01ms !important;
+        animation-iteration-count: 1 !important;
+    }
+}
 body{    
     min-height: 100vh;
     font-family: sans-serif;
@@ -922,6 +1064,8 @@ color: #FFF;
         scroll-behavior: auto !important;
     }
 }
+
+#livro-estatistica .back { display: flex; }
 
 @media only screen and (max-width: 767px) {
     * {

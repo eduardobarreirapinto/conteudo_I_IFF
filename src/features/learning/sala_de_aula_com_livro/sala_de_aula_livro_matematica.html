@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#f5f4dc">
+    <title>Livro de Matemática · Ambiente Virtual</title>
+    <link rel="stylesheet" href="./css/sala_de_aula_livro_python.css">
+    <script src="https://kit.fontawesome.com/112d97f960.js" crossorigin="anonymous"></script>
+    <script type="module" src="./js/book_navigation.js"></script>
+</head>
+<body>
+    <div class="anterior">
+        <a href="../../../pages/biblioteca.html" aria-label="Voltar à prateleira da biblioteca">
+            <i class="fa-solid fa-arrow-left" aria-hidden="true"></i>
+            <h3>Voltar à prateleira</h3>
+        </a>
+    </div>
+
+    <section id="livro-matematica" class="book-section book-section--matematica" data-book="matematica" aria-label="Sala de aula de Matemática">
+        <div class="logos-I">
+            <img class="iff-logo" src="./img/book-mark-i.svg" alt="Marca IFF">
+        </div>
+
+        <button class="prev-btn" type="button" aria-label="Página anterior do livro de Matemática">
+            <i class="fa-solid fa-circle-arrow-left" aria-hidden="true"></i>
+        </button>
+
+        <div class="book">
+            <div class="cont-pag" role="status" aria-live="polite" aria-atomic="true" aria-label="Página atual do livro de Matemática">1</div>
+
+            <div class="paper">
+                <div class="front">
+                    <div class="front-content matematica-capa">
+                        <p class="complementar-kicker">MATEMÁTICA · COLEÇÃO COMPLEMENTAR</p>
+                        <h1 class="book-title">Matemática para medir</h1>
+                        <p class="complementar-subtitle">Modelos · Medições · Sensores</p>
+                        <img class="cover-img complementar-cover" src="./img/capa-matematica.svg" alt="Ilustração de eixos cartesianos, uma reta e um ponto de medição">
+                    </div>
+                </div>
+                <div class="back">
+                    <div class="back-content book-quote complementary-note">
+                        <p class="complementar-kicker">BEM-VINDA, BEM-VINDO</p>
+                        <h2>A matemática ajuda a explicar como os dados se relacionam.</h2>
+                        <p class="quote-source">Nesta sala, ideias matemáticas ganharão forma em modelos, gráficos e aplicações à medição.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="paper">
+                <div class="front">
+                    <div class="front-content">
+                        <div class="flex">
+                            <h2>Primeiro livro da coleção</h2>
+                            <p>Esta sala segue o formato de livro interativo que você já conhece. O primeiro livro de Matemática será preparado aqui na próxima etapa.</p>
+                            <article class="complementar-preview">
+                                <span class="complementar-status">EM PREPARAÇÃO</span>
+                                <h3>Matemática aplicada à medição</h3>
+                                <p>Os capítulos, exemplos e atividades serão acrescentados quando começarmos esse livro.</p>
+                            </article>
+                            <p class="complementar-hint">Use as setas na tela ou as teclas ← e → para folhear.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="back">
+                    <div class="back-content book-quote complementary-note">
+                        <p class="complementar-kicker">SEU PRÓXIMO PASSO</p>
+                        <h2>Em breve, matemática para entender modelos e medições.</h2>
+                        <p class="quote-source"><a href="./sala_de_aula_livro_python.html#livro-metrologia">Conheça também o livro de Python aplicado à Metrologia.</a></p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <button class="next-btn" type="button" aria-label="Próxima página do livro de Matemática">
+            <i class="fa-solid fa-circle-arrow-right" aria-hidden="true"></i>
+        </button>
+
+        <div class="logos-FF">
+            <img class="iff-logo" src="./img/book-mark-ff.svg" alt="IFF">
+        </div>
+    </section>
+</body>
+</html>

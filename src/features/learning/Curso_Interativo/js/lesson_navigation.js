@@ -4,8 +4,9 @@ import { insertBasicCodeComments } from './basicCodeComments.js';
 export function initializeLessonNavigation() {
     attachLessonReturnLink();
     const isBasicPythonCourse = /\/curso_interativo\//i.test(window.location.pathname);
-    if (isBasicPythonCourse) {
-        insertBasicCodeComments(window.location.pathname.split('/').pop());
+    const isStatisticsCourse = /\/curso_interativo_estatistica\//i.test(window.location.pathname);
+    if (isBasicPythonCourse || isStatisticsCourse) {
+        if (isBasicPythonCourse) insertBasicCodeComments(window.location.pathname.split('/').pop());
         document.body.classList.add('lesson-shell-basic');
         const chromeStylesheet = document.createElement('link');
         chromeStylesheet.rel = 'stylesheet';
@@ -18,7 +19,7 @@ export function initializeLessonNavigation() {
         if (header) {
             const courseTitle = document.createElement('p');
             courseTitle.className = 'course-title';
-            courseTitle.textContent = 'Python Básico';
+            courseTitle.textContent = document.body.dataset.courseTitle || 'Python Básico';
             const lessonCount = document.createElement('span');
             lessonCount.className = 'lesson-count';
             lessonCount.setAttribute('aria-live', 'polite');

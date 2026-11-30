@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 500" role="img" aria-labelledby="title desc">
+  <title id="title">Capa ilustrada de Matemática</title>
+  <desc id="desc">Plano cartesiano com uma reta, uma curva e um ponto de medição destacado.</desc>
+  <defs>
+    <linearGradient id="paper" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#fff5df"/>
+      <stop offset="1" stop-color="#e7edff"/>
+    </linearGradient>
+    <pattern id="grid" width="42" height="42" patternUnits="userSpaceOnUse">
+      <path d="M42 0H0V42" fill="none" stroke="#9aa8c6" stroke-width="1.5" opacity=".38"/>
+    </pattern>
+  </defs>
+  <rect x="12" y="12" width="396" height="476" rx="30" fill="url(#paper)"/>
+  <rect x="56" y="88" width="308" height="308" rx="18" fill="url(#grid)"/>
+  <path d="M84 354H344M96 376V112" fill="none" stroke="#4c5972" stroke-width="5" stroke-linecap="round"/>
+  <path d="M116 324L312 150" fill="none" stroke="#514cc4" stroke-width="10" stroke-linecap="round"/>
+  <path d="M116 354C164 348 184 302 218 266C254 229 275 218 312 211" fill="none" stroke="#278b83" stroke-width="7" stroke-linecap="round"/>
+  <g fill="#e59a3b" stroke="#fff" stroke-width="6">
+    <circle cx="234" cy="219" r="15"/>
+  </g>
+  <path d="M234 219V354M96 219H234" fill="none" stroke="#e59a3b" stroke-width="3" stroke-dasharray="8 8"/>
+  <rect x="276" y="92" width="72" height="48" rx="14" fill="#fff" opacity=".8"/>
+  <path d="M293 116h38M312 97v38" stroke="#e59a3b" stroke-width="5" stroke-linecap="round"/>
+</svg>

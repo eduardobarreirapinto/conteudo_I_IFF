@@ -829,83 +829,79 @@ const isDedicatedRoom = isLibraryRoom || isLaboratoryRoom;
                     }
                 }
 
-                // A baia superior central é o atalho para o catálogo de livros de Python.
-                const pythonBooksSection = BABYLON.MeshBuilder.CreateBox(
-                    "pythonBooksSectionHitbox",
-                    { width: shelfDepthX, height: compartmentHeight, depth: 0.84 },
-                    scene
-                );
-                pythonBooksSection.position = new BABYLON.Vector3(
-                    0,
-                    shelfBottomY + compartmentHeight * 3 + compartmentHeight / 2 - shelfCenterY,
-                    0
-                );
-                pythonBooksSection.parent = shelfRoot;
-                const pythonBooksHitMaterial = new BABYLON.StandardMaterial("pythonBooksHitboxMaterial", scene);
-                pythonBooksHitMaterial.alpha = 0;
-                pythonBooksHitMaterial.disableDepthWrite = true;
-                pythonBooksSection.material = pythonBooksHitMaterial;
-                pythonBooksSection.isPickable = true;
+                const shelfFrontX = shelfCenterX - shelfDepthX / 2;
+                const topCompartmentCenterY = shelfBottomY + compartmentHeight * 3.5;
+                const plaqueY = shelfBottomY + shelfHeight - 0.135;
+                const catalogHitMaterial = new BABYLON.StandardMaterial("libraryCatalogHitboxMaterial", scene);
+                catalogHitMaterial.alpha = 0;
+                catalogHitMaterial.disableDepthWrite = true;
+                const catalogs = [
+                    { route: "mathematicsBook", title: "Matemática", color: [0.32, 0.19, 0.42] },
+                    { route: "pythonBook", title: "Livros de Python", color: [0.12, 0.20, 0.38] },
+                    { route: "statisticsBook", title: "Estatística", color: [0.10, 0.33, 0.28] }
+                ];
 
-                // A plaquinha fica no espaço livre acima dos livros daquela seção.
-                const pythonBooksPlaqueBack = BABYLON.MeshBuilder.CreateBox(
-                    "pythonBooksPlaqueBack",
-                    { width: 0.035, height: 0.12, depth: 0.80 },
-                    scene
-                );
-                pythonBooksPlaqueBack.parent = shelfRoot;
-                pythonBooksPlaqueBack.position = new BABYLON.Vector3(4.445 - shelfCenterX, 2.335 - shelfCenterY, 0);
-                const pythonBooksPlaqueMaterial = new BABYLON.StandardMaterial("pythonBooksPlaqueMaterial", scene);
-                pythonBooksPlaqueMaterial.diffuseColor = new BABYLON.Color3(0.12, 0.20, 0.38);
-                pythonBooksPlaqueMaterial.specularColor = new BABYLON.Color3(0.16, 0.16, 0.16);
-                pythonBooksPlaqueBack.material = pythonBooksPlaqueMaterial;
-                pythonBooksPlaqueBack.isPickable = false;
+                catalogs.forEach(({ route, title, color }, column) => {
+                    const z = columnCenters[column];
+                    const hitbox = createShelfPart(
+                        `${route}Hitbox`,
+                        { width: shelfDepthX, height: compartmentHeight, depth: 0.84 },
+                        { x: shelfCenterX, y: topCompartmentCenterY, z },
+                        catalogHitMaterial
+                    );
 
-                const pythonBooksPlaque = BABYLON.MeshBuilder.CreatePlane(
-                    "pythonBooksPlaque",
-                    { width: 0.76, height: 0.105 },
-                    scene
-                );
-                pythonBooksPlaque.parent = shelfRoot;
-                pythonBooksPlaque.position = new BABYLON.Vector3(4.42 - shelfCenterX, 2.335 - shelfCenterY, 0);
-                pythonBooksPlaque.rotation.y = -Math.PI / 2;
-                const pythonBooksPlaqueTexture = BABYLON.GUI.AdvancedDynamicTexture.CreateForMesh(
-                    pythonBooksPlaque,
-                    1024,
-                    144
-                );
-                // Espelha a textura para o texto ficar legível de frente para quem entra na biblioteca.
-                pythonBooksPlaqueTexture.uScale = -1;
-                pythonBooksPlaqueTexture.uOffset = 1;
-                const pythonBooksPlaqueText = new BABYLON.GUI.TextBlock();
-                pythonBooksPlaqueText.text = "Livros de Python";
-                pythonBooksPlaqueText.color = "white";
-                pythonBooksPlaqueText.fontFamily = "Arial";
-                pythonBooksPlaqueText.fontSize = 72;
-                pythonBooksPlaqueText.fontWeight = "bold";
-                pythonBooksPlaqueText.textHorizontalAlignment = BABYLON.GUI.Control.HORIZONTAL_ALIGNMENT_CENTER;
-                pythonBooksPlaqueText.textVerticalAlignment = BABYLON.GUI.Control.VERTICAL_ALIGNMENT_CENTER;
-                pythonBooksPlaqueTexture.addControl(pythonBooksPlaqueText);
-                pythonBooksPlaque.isPickable = true;
+                    const plaqueMaterial = new BABYLON.StandardMaterial(`${route}PlaqueMaterial`, scene);
+                    plaqueMaterial.diffuseColor = new BABYLON.Color3(...color);
+                    plaqueMaterial.specularColor = new BABYLON.Color3(0.16, 0.16, 0.16);
+                    createShelfPart(
+                        `${route}PlaqueBack`,
+                        { width: 0.035, height: 0.12, depth: 0.80 },
+                        { x: shelfFrontX - 0.005, y: plaqueY, z },
+                        plaqueMaterial
+                    );
 
-                const openPythonBooks = () => {
-                    window.location.href = routeHref("pythonBook");
-                };
-                [pythonBooksSection, pythonBooksPlaque].forEach((mesh) => {
-                    mesh.actionManager = new BABYLON.ActionManager(scene);
-                    mesh.actionManager.registerAction(
-                        new BABYLON.ExecuteCodeAction(BABYLON.ActionManager.OnPickTrigger, openPythonBooks)
+                    const plaque = BABYLON.MeshBuilder.CreatePlane(
+                        `${route}Plaque`,
+                        { width: 0.76, height: 0.105 },
+                        scene
                     );
-                    mesh.actionManager.registerAction(
-                        new BABYLON.ExecuteCodeAction(BABYLON.ActionManager.OnPointerOverTrigger, () => {
-                            canvas.style.cursor = "pointer";
-                        })
-                    );
-                    mesh.actionManager.registerAction(
-                        new BABYLON.ExecuteCodeAction(BABYLON.ActionManager.OnPointerOutTrigger, () => {
-                            canvas.style.cursor = "default";
-                        })
-                    );
+                    plaque.parent = shelfRoot;
+                    plaque.position = new BABYLON.Vector3(shelfFrontX - 0.030 - shelfCenterX, plaqueY - shelfCenterY, z);
+                    plaque.rotation.y = -Math.PI / 2;
+
+                    const plaqueTexture = BABYLON.GUI.AdvancedDynamicTexture.CreateForMesh(plaque, 1024, 144);
+                    // A estante está girada. Espelhar a textura mantém o texto legível de frente.
+                    plaqueTexture.uScale = -1;
+                    plaqueTexture.uOffset = 1;
+                    const plaqueText = new BABYLON.GUI.TextBlock();
+                    plaqueText.text = title;
+                    plaqueText.color = "white";
+                    plaqueText.fontFamily = "Arial";
+                    plaqueText.fontSize = 72;
+                    plaqueText.fontWeight = "bold";
+                    plaqueText.textHorizontalAlignment = BABYLON.GUI.Control.HORIZONTAL_ALIGNMENT_CENTER;
+                    plaqueText.textVerticalAlignment = BABYLON.GUI.Control.VERTICAL_ALIGNMENT_CENTER;
+                    plaqueTexture.addControl(plaqueText);
+
+                    [hitbox, plaque].forEach((mesh) => {
+                        mesh.isPickable = true;
+                        mesh.actionManager = new BABYLON.ActionManager(scene);
+                        mesh.actionManager.registerAction(
+                            new BABYLON.ExecuteCodeAction(BABYLON.ActionManager.OnPickTrigger, () => {
+                                window.location.href = routeHref(route);
+                            })
+                        );
+                        mesh.actionManager.registerAction(
+                            new BABYLON.ExecuteCodeAction(BABYLON.ActionManager.OnPointerOverTrigger, () => {
+                                canvas.style.cursor = "pointer";
+                            })
+                        );
+                        mesh.actionManager.registerAction(
+                            new BABYLON.ExecuteCodeAction(BABYLON.ActionManager.OnPointerOutTrigger, () => {
+                                canvas.style.cursor = "default";
+                            })
+                        );
+                    });
                 });
             }
 
