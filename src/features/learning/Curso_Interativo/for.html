@@ -1,237 +1,137 @@
-﻿<!DOCTYPE html>
-<html lang="pt-br">
+<!DOCTYPE html>
+<html lang="pt-BR">
 <head>
     <meta charset="UTF-8">
-    <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Treinamento Digital - Cursos</title>
+    <title>Repetição com for — Python Básico</title>
     <link rel="stylesheet" href="./css/for.css">
+    <link rel="stylesheet" href="./css/basicTracing.css">
     <script type="module" src="./js/lesson_navigation.js"></script>
-
-    <link rel="preconnect" href="https://fonts.gstatic.com">
-    <link href="https://fonts.googleapis.com/css2?family=Source+Code+Pro:wght@300&display=swap" rel="stylesheet">
-
-    <link rel="preconnect" href="https://fonts.gstatic.com">
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
-    <!--Já tenho conta no fontawesome. Entrar no kit e copiar essa linha que está abaixo-->
-    <script src="https://kit.fontawesome.com/e73c7eb409.js" crossorigin="anonymous" defer></script>
-    <!--Baixei e utilizei o plugin Live Server. Ele carrega as páginas sem precisar atualizar - control shift P-->
-    <!--A vida é uma excelente escola quue muito pouco ensina para quem não sabe programar
-    transfoormando informação em conhecimento-->
+    <script type="module" src="./js/basicTracing.js"></script>
 </head>
-<body>
+<body class="trace-lesson">
     <header>
         <section class="section-header">
             <div class="anterior">
                 <a href="../sala_de_aula_com_livro/sala_de_aula_livro_python.html">
-                    <i class="fas fa-arrow-left"></i>
-                    <h3>Voltar ao Livro Digital</h3>
+                    <span aria-hidden="true">←</span><h3>Voltar ao Livro Digital</h3>
                 </a>
             </div>
-            <div class="botoes">
-                <div id= "botao1" class="botao"></div>
-                <div id= "botao2" class="botao"></div>
-                <div id= "botao3" class="botao"></div>
-                <div id= "botao4" class="botao"></div>
-            </div>
-            
+            <nav class="botoes" aria-label="Páginas da aula"></nav>
         </section>
-
     </header>
-    <main>
-        <section id="conteudo-container" class="conteudo-container">
-
-            <div id="conteudo1">
-                <h3>FOR</h3>
-                <p>
-                    - Percorre um objeto iterável.
-                </p>
-                <p>
-                    - Exemplo de objetos iteráveis: Listas, Strings, e etc.
-                </p>
-                <p>
-                    - Vamos percorrer uma lista e imprimir seu elementos.
-                </p>
-                
-                <div class="codigo">
-                    <div class="linha-codigo">lista = [ <span class="string">'Eu'</span> , <span class="string">'sou'</span> , <span class="string">'Desenvolvedor'</span> , <span class="string">'Python'</span> ]</div>
-                    <div class="linha-codigo"><span class="laranja">for </span> i <span class="laranja">in</span> lista :</div>
-                    <div class="linha-codigo">&nbsp;&nbsp;&nbsp;&nbsp;<span class="funcao">print </span>( i )</div>
-                    
-                </div>  
-                <p>
-                    - O loop For itera sob a lista imprimindo todos os itens:
-                </p>
-                <div class="codigo">
-                    <div class="linha-codigo resposta"> Eu</div>
-                    <div class="linha-codigo resposta"> sou</div>
-                    <div class="linha-codigo resposta"> Desenvolvedor</div>
-                    <div class="linha-codigo resposta"> Python</div>
-                                        
+    <main aria-label="Repetição com for">
+        <div id="conteudo-container" class="conteudo-container">
+            <section id="conteudo1" class="trace-chapter">
+                <h2>Percorrer itens com for</h2>
+                <p>Use <code>for</code> para visitar um item por vez. Uma lista, um texto ou um intervalo de números pode fornecer esses itens. Chamamos de <strong>iterável</strong> algo que Python consegue percorrer dessa maneira.</p>
+                <p>Na primeira rodada, o nome depois de <code>for</code> recebe o primeiro item. Na segunda, recebe o próximo. O laço termina quando acabam os itens.</p>
+                <section class="trace-lab" aria-labelledby="trace-title-forLoop">
+                    <h3 id="trace-title-forLoop" class="trace-heading">Acompanhe a execução</h3>
+                    <p>Acompanhe qual título recebe o nome <code>titulo</code> em cada rodada. Que linha se executa uma única vez?</p>
+                    <pre class="trace-code" tabindex="0" aria-label="Código Python"><code>titulos = ["Atlas", "Contos", "Poesia"]
+for titulo in titulos:
+    print(titulo)
+print("Catálogo conferido")</code></pre>
+                    <div class="trace-controls" data-basic-trace="forLoop" hidden>
+                        <div class="trace-actions">
+                            <button type="button" data-trace-previous>Passo anterior</button>
+                            <button type="button" data-trace-next>Avançar um passo</button>
+                            <button type="button" data-trace-reset>Reiniciar</button>
+                        </div>
+                        <p class="trace-progress" role="status" data-trace-progress></p>
+                        <div class="trace-results">
+                            <div>
+                                <h4>Estado dos nomes</h4>
+                                <pre class="trace-output" data-trace-state></pre>
+                            </div>
+                            <div>
+                                <h4>Saída até aqui</h4>
+                                <pre class="trace-output" data-trace-output></pre>
+                            </div>
+                        </div>
+                    </div>
+                    <details>
+                        <summary>Ler o percurso do exemplo inicial</summary>
+                        <p>A lista fornece <code>Atlas</code>, <code>Contos</code> e <code>Poesia</code>. Cada um é exibido em uma linha. Quando os itens acabam, aparece <code>Catálogo conferido</code>. Essa última linha está fora do bloco do <code>for</code>.</p>
+                    </details>
+                </section>
+                <p>Por padrão, <code>print()</code> termina com uma quebra de linha. Com <code>end=" "</code>, termina com um espaço. Com <code>end=""</code>, não acrescenta nenhum caractere.</p>
+                <div class="trace-example">
+                    <h3 class="trace-heading">Exemplo</h3>
+                    <pre class="trace-code" tabindex="0" aria-label="Código Python"><code>for letra in "IFF":
+    print(letra, end="")
+print()</code></pre>
+                    <h4>Saída esperada</h4>
+                    <pre class="trace-output">IFF</pre>
                 </div>
-                <p>
-                    - Legal, mas como faço para a frase ficar na mesma linha ? ? ?.
-                </p>
-                <div class="obs">
-                    A função  print ( ) possui um parâmetro default end = '\n'.
-                </div>
-                <p>
-                    - Ok, vamos mudar esse parâmetro por um simples espaço em branco. Veja como fica:
-                </p>
-                <div class="codigo">
-                    <div class="linha-codigo">lista = [ <span class="string">'Eu'</span> , <span class="string">'sou'</span> , <span class="string">'Desenvolvedor'</span> , <span class="string">'Python'</span> ]</div>
-                    <div class="linha-codigo"><span class="laranja">for </span> i <span class="laranja">in</span> lista :</div>
-                    <div class="linha-codigo">&nbsp;&nbsp;&nbsp;&nbsp;<span class="funcao">print </span>( i , end = ' ')</div>
-                    
-                </div>  
-                <p>
-                    - O loop For itera sob a lista imprimindo todos os itens:
-                </p>
-                <div class="codigo">
-                    <div class="linha-codigo resposta"> Eu sou Desenvolvedor Python</div>
-                                                            
-                </div>
-                
-                <p>
-                    - <span class="negrito">Parabéns! Você é um desenvolvedor Python !</span> Mas ainda temos um bom caminho a seguir. Vamos lá.
-                </p>
-                
-            </div>
-            <div id="conteudo2" class="esconder">
-                <h3>FOR</h3>
-                <p>
-                    - Acabamos de iterar sob uma lista. Mas lembre que a função <span class="negrito">.range( )</span> devolve um objeto iterável.
-                </p>
-                <p>
-                    - Vamos iterar dob ela então:
-                </p>
-
-                <div class="codigo">
-                    <div class="linha-codigo"><span class="laranja">for </span> i <span class="laranja">in</span> <span class="funcao">range </span>( 3 ) :</div>
-                    <div class="linha-codigo">&nbsp;&nbsp;&nbsp;&nbsp;<span class="funcao">print </span>( <span class="string">' oi ' </span>)</div>
-                    
-                </div>  
-                <p>
-                    - O loop For itera sob a lista imprimindo todos os itens:
-                </p>
-                <div class="codigo">
-                    <div class="linha-codigo resposta"> oi</div>
-                    <div class="linha-codigo resposta"> oi</div>
-                    <div class="linha-codigo resposta"> oi</div>
-                                                            
-                </div>
-                <p>
-                    - Mais um exemplo:
-                </p>
-                <div class="codigo">
-                    <div class="linha-codigo"><span class="laranja">for </span> i <span class="laranja">in</span> <span class="funcao">range </span>( 3 ) :</div>
-                    <div class="linha-codigo">&nbsp;&nbsp;&nbsp;&nbsp;<span class="funcao">print </span>( i )</div>
-                    
-                </div>  
-                <p>
-                    - Itera sob o própio objeto range:
-                </p>
-                <div class="codigo">
-                    <div class="linha-codigo resposta"> 0</div>
-                    <div class="linha-codigo resposta"> 1</div>
-                    <div class="linha-codigo resposta"> 2</div>
-                                                            
-                </div>
-                
-                <div class="obs">
-                    A função .range( ) não necessita ser convertida para lista quando utilizada dentro do Loop For.
-                </div>              
-                
-            </div>
-            
-            <div id="conteudo3" class="esconder">
-                <h3>Listas e Strings</h3>
-                <p>
-                    - String pode ser interpretada como uma lista de caracteres <span class="negrito">IMUTÁVEIS</span>
-                </p>
-                <p>
-                    - Vamos iniciar utilizando uma lista
-                </p>
-                <p>
-                    - Podemos selecionar parte dessa lista através do fatiamento.
-                </p>
-                <p>
-                    - No fatiamento o primeiro parâmetro é incluso e o segundo não incluso.
-                </p>
-                <div class="codigo">
-                    <div class="linha-codigo">lista = <span class="string">[ 'Eu' , 'sou' , 'Mengão' ]</span></div>
-                    <div class="linha-codigo"><span class="funcao">print </span>( lista[ 1 ] )</div>
-                    <div class="linha-codigo"><span class="funcao">print </span>( lista[ 0 : 2 ] )</div>
-                    <div class="linha-codigo"><span class="funcao">print </span>( lista[  : 2 ] )</div>
-                    <div class="linha-codigo"><span class="funcao">print </span>( lista[ 1 : 2 ] )</div>
-                    <div class="linha-codigo"><span class="funcao">print </span>( lista[ 1 :  ] )</div>
-                    <div class="linha-codigo"><span class="funcao">print </span>( lista[  :  ] )</div>
-                    
-                </div>  
-                <p>
-                    - Observe o resultado e reflita.
-                </p>
-                <div class="codigo">
-                    <div class="linha-codigo resposta"> sou</div>
-                    <div class="linha-codigo resposta"> ['Eu', 'sou']</div>
-                    <div class="linha-codigo resposta"> ['Eu', 'sou']</div>
-                    <div class="linha-codigo resposta"> ['sou']</div>
-                    <div class="linha-codigo resposta"> ['sou', 'Mengão']</div>
-                    <div class="linha-codigo resposta"> ['Eu', 'sou', 'Mengão']</div>
-                </div>   
-                <p>
-                    - Bonitão, vamos mudar para string agora.
-                </p> 
-                <div class="codigo">
-                    <div class="linha-codigo">frase = <span class="string">'Eu sou Flamengo' </span></div>
-                    <div class="linha-codigo"><span class="funcao">print </span>( frase[ 1 ] )</div>
-                    <div class="linha-codigo"><span class="funcao">print </span>( frase[ 0 : 6 ] )</div>
-                    <div class="linha-codigo"><span class="funcao">print </span>( frase[  : 6 ] )</div>
-                    <div class="linha-codigo"><span class="funcao">print </span>( frase[ 7 : 14 ] )</div>
-                    <div class="linha-codigo"><span class="funcao">print </span>( frase[ 7 :  ] )</div>
-                    
-                </div>  
-                <p>
-                    - Resultado será semelhante ao comportamento de uma lista.
-                </p>
-                <div class="codigo">
-                    <div class="linha-codigo resposta"> u</div>
-                    <div class="linha-codigo resposta"> Eu sou</div>
-                    <div class="linha-codigo resposta"> Eu sou</div>
-                    <div class="linha-codigo resposta"> Flameng</div>
-                    <div class="linha-codigo resposta"> Flamengo</div>
-                                                            
-                </div>
-                <p>
-                    - e para finalizar:
-                </p>
-                <div class="codigo">
-                    <div class="linha-codigo">frase = <span class="string">'Mudei, agora sou sou Vascão' </span></div>
-                    <div class="linha-codigo"><span class="laranja">for </span> i <span class="laranja">in</span> <span class="funcao">frase :</div>
-                    <div class="linha-codigo">&nbsp;&nbsp;&nbsp;&nbsp;<span class="funcao">print </span>( i , end = '' )</div>
-                    
-                </div>  
-                
-                <div class="codigo">
-                    <div class="linha-codigo resposta"> Mudei, agora sou sou Vascão</div>                                                                                
-                </div>
-                <div class="obs">
-                   Vascão ? ? ? kkkkkkkkkkk
-                </div>
-                
-               
-                    
-            </div>
             </section>
+            <section id="conteudo2" class="trace-chapter">
+                <h2>Repetir com os números de range()</h2>
+                <p><code>range()</code> produz uma sequência de números que o <code>for</code> consegue percorrer. <code>range(3)</code> começa em <code>0</code> e para antes de <code>3</code>. Não é preciso converter o intervalo em lista antes de percorrê-lo.</p>
+                <div class="trace-example">
+                    <h3 class="trace-heading">Exemplo</h3>
+                    <pre class="trace-code" tabindex="0" aria-label="Código Python"><code>for numero in range(3):
+    print(numero)</code></pre>
+                    <h4>Saída esperada</h4>
+                    <pre class="trace-output">0
+1
+2</pre>
+                </div>
+                <p>Em <code>range(inicio, fim, passo)</code>, o fim é excluído e o passo diz quanto mudar de um número para o próximo. Use <code>list(range(...))</code> se quiser inspecionar os valores de um intervalo pequeno.</p>
+                <div class="trace-example">
+                    <h3 class="trace-heading">Exemplo</h3>
+                    <pre class="trace-code" tabindex="0" aria-label="Código Python"><code>print(list(range(2, 8, 2)))</code></pre>
+                    <h4>Saída esperada</h4>
+                    <pre class="trace-output">[2, 4, 6]</pre>
+                </div>
+                <section class="trace-mission">
+                    <h3 class="trace-heading">Sua missão</h3>
+                    <p>Sem executar, escreva os números de <code>range(5, 1, -1)</code>.</p>
+                    <details>
+                        <summary>Ver pista e resposta</summary>
+                        <p>Comece em 5 e subtraia 1 por rodada, parando antes de 1. Os números são <code>5, 4, 3, 2</code>.</p>
+                    </details>
+                </section>
+            </section>
+            <section id="conteudo3" class="trace-chapter">
+                <h2>Percorrer apenas uma parte</h2>
+                <p>Listas e strings são sequências ordenadas. Em ambas, os índices começam em <code>0</code>. Uma <strong>fatia</strong> como <code>itens[1:3]</code> começa no índice 1 e termina antes do índice 3. Se o início ou o fim for omitido, Python usa o começo ou o final da sequência.</p>
+                <p>Uma fatia de lista é outra lista. Uma fatia de string é outro texto. A string é imutável: você pode acessá-la por índice, mas não pode substituir um caractere nela diretamente.</p>
+                <div class="trace-example">
+                    <h3 class="trace-heading">Exemplo</h3>
+                    <pre class="trace-code" tabindex="0" aria-label="Código Python"><code>titulos = ["Atlas", "Contos", "Poesia", "Música"]
+print(titulos[1])
+print(titulos[1:3])
+print(titulos[:2])
+print("Python"[1:4])
 
+for titulo in titulos[:2]:
+    print(titulo)</code></pre>
+                    <h4>Saída esperada</h4>
+                    <pre class="trace-output">Contos
+['Contos', 'Poesia']
+['Atlas', 'Contos']
+yth
+Atlas
+Contos</pre>
+                </div>
+                <section class="trace-mission">
+                    <h3 class="trace-heading">Sua missão</h3>
+                    <p>Mude <code>titulos[:2]</code> por <code>titulos[2:]</code> na linha do <code>for</code>.</p>
+                    <details>
+                        <summary>Ver pista e resposta</summary>
+                        <p>O início passa a ser o índice 2 e não há fim explícito. O laço imprime <code>Poesia</code> e <code>Música</code>, nessa ordem.</p>
+                    </details>
+                </section>
+            </section>
+        </div>
     </main>
-    
     <footer>
-        <hr>
-        <section class="footer-container">
-         <div id = "item-footer-voltar" class="item-footer-voltar">Voltar</div>
-         <div id = "item-footer-continuar" class="item-footer-continuar">Continuar</div>
-        </section>
+        <div class="footer-container">
+            <button type="button" id="item-footer-voltar" class="item-footer-voltar">Voltar</button>
+            <button type="button" id="item-footer-continuar" class="item-footer-continuar">Continuar</button>
+        </div>
     </footer>
 </body>
 </html>

@@ -1,184 +1,141 @@
 <!DOCTYPE html>
-<html lang="pt-br">
+<html lang="pt-BR">
 <head>
     <meta charset="UTF-8">
-    <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Treinamento Digital - Cursos</title>
+    <title>Repetição com while — Python Básico</title>
     <link rel="stylesheet" href="./css/while.css">
+    <link rel="stylesheet" href="./css/basicTracing.css">
     <script type="module" src="./js/lesson_navigation.js"></script>
-
-    <link rel="preconnect" href="https://fonts.gstatic.com">
-    <link href="https://fonts.googleapis.com/css2?family=Source+Code+Pro:wght@300&display=swap" rel="stylesheet">
-
-    <link rel="preconnect" href="https://fonts.gstatic.com">
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
-    <!--Já tenho conta no fontawesome. Entrar no kit e copiar essa linha que está abaixo-->
-    <script src="https://kit.fontawesome.com/e73c7eb409.js" crossorigin="anonymous" defer></script>
-    <!--Baixei e utilizei o plugin Live Server. Ele carrega as páginas sem precisar atualizar - control shift P-->
-    <!--A vida é uma excelente escola quue muito pouco ensina para quem não sabe programar
-    transfoormando informação em conhecimento-->
+    <script type="module" src="./js/basicTracing.js"></script>
 </head>
-<body>
+<body class="trace-lesson">
     <header>
         <section class="section-header">
             <div class="anterior">
                 <a href="../sala_de_aula_com_livro/sala_de_aula_livro_python.html">
-                    <i class="fas fa-arrow-left"></i>
-                    <h3>Voltar ao Livro Digital</h3>
+                    <span aria-hidden="true">←</span><h3>Voltar ao Livro Digital</h3>
                 </a>
             </div>
-            <div class="botoes">
-                <div id= "botao1" class="botao"></div>
-                <div id= "botao2" class="botao"></div>
-                <div id= "botao3" class="botao"></div>
-                <div id= "botao4" class="botao"></div>
-            </div>
-            
+            <nav class="botoes" aria-label="Páginas da aula"></nav>
         </section>
-
     </header>
-    <main>
-        <section id="conteudo-container" class="conteudo-container">
-
-            <div id="conteudo1">
-                <h3>WHILE</h3>
-                <p>
-                    - Bloco de código roda enquanto a expressão for verdadeira.
-                </p>
-                <p>
-                    - No IDLE, abra um novo arquivo ( New File ou Ctrl N ) e digite o código abaixo.
-                </p>
-                
-                <div class="codigo">
-                    <div class="linha-codigo"> i = 1</div>
-                    <div class="linha-codigo"><span class="laranja">while </span> i &lt;= 5 :</div>
-                    <div class="linha-codigo">&nbsp;&nbsp;&nbsp;&nbsp;<span class="funcao">print </span>(<span class="string">' O pai tá ON ! '</span> )</div>
-                    <div class="linha-codigo">&nbsp;&nbsp;&nbsp;&nbsp;<span class="funcao">i + = 1</div>
-                    <div class="linha-codigo"></span><span class="funcao">print </span>( <span class="string">' O pai tá OFF ! '</span>)</div>
-                   
-                </div>  
-                <p>
-                    - Para executar o código pressione F5.
-                </p>
-                <div class="codigo">
-                    <div class="linha-codigo resposta"> O pai tá ON !</div>
-                    <div class="linha-codigo resposta"> O pai tá ON !</div>
-                    <div class="linha-codigo resposta"> O pai tá ON !</div>
-                    <div class="linha-codigo resposta"> O pai tá ON !</div>
-                    <div class="linha-codigo resposta"> O pai tá ON !</div>
-                    <div class="linha-codigo resposta"> O pai tá OFF !</div>
-                                        
-                </div>
-
-                <div class="obs">
-                    i + = 1 é uma forma abreviada de i = i + 1
-                </div>
-                <p>
-                    - Olhe o que acontece quando:
-                </p>
-                <div class="codigo">
-                    <div class="linha-codigo"><span class="laranja">while </span> 5 = = 5 :</div>
-                    <div class="linha-codigo">&nbsp;&nbsp;&nbsp;&nbsp;<span class="funcao">print </span>(<span class="string">' O pai tá ON para SEMPRE! '</span> )</div>
-                    
-                   
-                </div>  
-                <p>
-                    - Pressione F5.
-                </p>
-                <div class="codigo">
-                    <div class="linha-codigo resposta"> O pai tá ON para SEMPRE!</div>
-                    <div class="linha-codigo resposta"> O pai tá ON para SEMPRE!!</div>
-                    <div class="linha-codigo resposta"> O pai tá ON para SEMPRE!</div>
-                    <div class="linha-codigo resposta"> O pai tá ON para SEMPRE!</div>
-                    <div class="linha-codigo resposta"> O pai tá ON para SEMPRE!</div>
-                    <div class="linha-codigo resposta"> O pai tá ON para SEMPRE!</div>
-                    <div class="linha-codigo resposta"> ...</div>
-                                        
-                </div>
-                
-                <div class="obs">
-                    Deu ruim né? Para sair aperte Ctrl + C
-                </div>
-                <div class="obs">
-                    Cuidado com os Loops infinitos. 
-                </div> 
-                <div class="obs">
-                    O loop WHILE executará um bloco de código ENQUANTO a expressão for TRUE. 
-                </div> 
-            </div>
-            <div id="conteudo2" class="esconder">
-                <h3>BREAK</h3>
-                <p>
-                    - Sai do loop prematuramente. Observe:
-                </p>
-
-                <div class="codigo">
-                    <div class="linha-codigo">cont = 0</div>
-                    <div class="linha-codigo"><span class="laranja">while True </span>  :</div>
-                    <div class="linha-codigo">&nbsp;&nbsp;&nbsp;&nbsp;<span class="funcao">print </span>( cont )</div>
-                    <div class="linha-codigo">&nbsp;&nbsp;&nbsp;&nbsp; cont + = 1</div>  
-                    <div class="linha-codigo">&nbsp;&nbsp;&nbsp;&nbsp;<span class="laranja">if </span> cont > = 2 :</div>
-                    <div class="linha-codigo">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="funcao">print </span>( <span class="string">' Saindo do Loop ' </span>)</div>
-                    <div class="linha-codigo">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="laranja">break</div>
-                    <div class="linha-codigo"><span class="funcao">print </span>( <span class="string">' Fim do programa ! ' </span>)</div>
-                       
-                </div>
-
-                <div class="codigo">
-                    <div class="linha-codigo resposta"> 0</div>
-                    <div class="linha-codigo resposta"> 1</div>
-                    <div class="linha-codigo resposta"> Saindo do Loop</div>
-                    <div class="linha-codigo resposta"> Fim do programa !</div>
-                    
-                </div>
-                
-                             
-                
-            </div>
-            
-            <div id="conteudo3" class="esconder">
-                <h3>CONTINUE</h3>
-                <p>
-                    - Sai do loop prematuramente. Observe:
-                </p>
-
-                <div class="codigo">
-                    <div class="linha-codigo">cont = 0</div>
-                    <div class="linha-codigo"><span class="laranja">while True </span>  :</div>
-                    <div class="linha-codigo">&nbsp;&nbsp;&nbsp;&nbsp; cont + = 1</div>  
-                    <div class="linha-codigo">&nbsp;&nbsp;&nbsp;&nbsp;<span class="laranja">if </span> cont = = 2 :</div>                    
-                    <div class="linha-codigo">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="funcao">print </span>( <span class="string">' Dois ' </span>)</div>
-                    <div class="linha-codigo">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="laranja">continue</div>
-                    <div class="linha-codigo">&nbsp;&nbsp;&nbsp;&nbsp;<span class="laranja">if </span> cont > = 4 :</div>                    
-                    <div class="linha-codigo">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="funcao">print </span>( <span class="string">' Saindo do loop While ' </span>)</div>
-                    <div class="linha-codigo">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="laranja">break</div>
-                    <div class="linha-codigo">&nbsp;&nbsp;&nbsp;&nbsp;<span class="funcao">print </span>( <span class="string"> cont </span>)</div>
-                    <div class="linha-codigo"><span class="funcao">print </span>( <span class="string">' Fim do programa ! ' </span>)</div>
-                       
-                </div>
-
-                <div class="codigo">
-                    <div class="linha-codigo resposta"> 1</div>
-                    <div class="linha-codigo resposta"> Dois</div>
-                    <div class="linha-codigo resposta"> 3</div>
-                    <div class="linha-codigo resposta"> Saindo do Loop While</div>
-                    <div class="linha-codigo resposta"> Fim do programa !</div>
-                    
-                </div>
-               
-                    
-            </div>
+    <main aria-label="Repetição com while">
+        <div id="conteudo-container" class="conteudo-container">
+            <section id="conteudo1" class="trace-chapter">
+                <h2>Repetir enquanto a condição for verdadeira</h2>
+                <p>Use <code>while</code> quando a repetição depender de uma condição. Python verifica a condição antes de cada rodada. Se ela começar falsa, o bloco roda zero vezes.</p>
+                <p>No exemplo, <code>contador += 1</code> significa <code>contador = contador + 1</code>. A atualização faz a contagem chegar ao ponto de parada.</p>
+                <section class="trace-lab" aria-labelledby="trace-title-whileLoop">
+                    <h3 id="trace-title-whileLoop" class="trace-heading">Acompanhe a execução</h3>
+                    <p>Escolha um limite. Veja quando o programa testa a condição e quando muda o contador.</p>
+                    <pre class="trace-code" tabindex="0" aria-label="Código Python"><code>limite = 3
+contador = 1
+while contador &lt;= limite:
+    print(contador)
+    contador += 1
+print("Fim da contagem")</code></pre>
+                    <div class="trace-controls" data-basic-trace="whileLoop" hidden>
+                        <label class="trace-choice" for="trace-example-whileLoop">Limite da contagem
+                            <select id="trace-example-whileLoop">
+                                <option value="0">0</option>
+                                <option value="1">1</option>
+                                <option value="3" selected>3</option>
+                            </select>
+                        </label>
+                        <div class="trace-actions">
+                            <button type="button" data-trace-previous>Passo anterior</button>
+                            <button type="button" data-trace-next>Avançar um passo</button>
+                            <button type="button" data-trace-reset>Reiniciar</button>
+                        </div>
+                        <p class="trace-progress" role="status" data-trace-progress></p>
+                        <div class="trace-results">
+                            <div>
+                                <h4>Estado dos nomes</h4>
+                                <pre class="trace-output" data-trace-state></pre>
+                            </div>
+                            <div>
+                                <h4>Saída até aqui</h4>
+                                <pre class="trace-output" data-trace-output></pre>
+                            </div>
+                        </div>
+                    </div>
+                    <details>
+                        <summary>Ler o percurso do exemplo inicial</summary>
+                        <p>Com limite 3, o contador começa em 1. A condição dá <code>True</code> para 1, 2 e 3, e a saída mostra esses três números, cada um em uma linha. Ao chegar a 4, a condição dá <code>False</code>. O programa sai do laço e imprime <code>Fim da contagem</code>.</p>
+                    </details>
+                </section>
+                <section class="trace-mission">
+                    <h3 class="trace-heading">Sua missão</h3>
+                    <p>Qual será a primeira linha impressa com limite 0?</p>
+                    <details>
+                        <summary>Ver pista e resposta</summary>
+                        <p>O primeiro teste, <code>1 &lt;= 0</code>, já dá <code>False</code>. Só aparece <code>Fim da contagem</code>.</p>
+                    </details>
+                </section>
             </section>
-
+            <section id="conteudo2" class="trace-chapter">
+                <h2>Reconhecer um laço sem fim</h2>
+                <p>Se a condição continuar verdadeira e o bloco nunca executar uma instrução de saída, o laço não termina por conta própria. No primeiro exemplo da aula, isso aconteceria se o contador nunca mudasse.</p>
+                <div class="trace-example">
+                    <h3 class="trace-heading">Exemplo</h3>
+                    <pre class="trace-code" tabindex="0" aria-label="Código Python"><code># Leia sem executar: a condição é sempre verdadeira.
+while 5 == 5:
+    print("Repetindo")</code></pre>
+                    <h4>Início da saída, que continuaria</h4>
+                    <pre class="trace-output">Repetindo
+Repetindo
+…</pre>
+                </div>
+                <p>Antes de rodar um <code>while</code>, identifique o que pode tornar a condição falsa ou provocar uma saída. Para interromper uma execução acidental no terminal, use <kbd>Ctrl</kbd>+<kbd>C</kbd>. Em um editor, use o botão de parar.</p>
+            </section>
+            <section id="conteudo3" class="trace-chapter">
+                <h2>Sair de um laço com break</h2>
+                <p><code>break</code> encerra o laço mais próximo imediatamente. Um <code>while True</code> pode ser útil quando uma instrução de saída dentro do bloco determina quando parar.</p>
+                <div class="trace-example">
+                    <h3 class="trace-heading">Exemplo</h3>
+                    <pre class="trace-code" tabindex="0" aria-label="Código Python"><code>contador = 0
+while True:
+    print(contador)
+    contador += 1
+    if contador &gt;= 2:
+        print("Saindo do laço")
+        break
+print("Fim do programa")</code></pre>
+                    <h4>Saída esperada</h4>
+                    <pre class="trace-output">0
+1
+Saindo do laço
+Fim do programa</pre>
+                </div>
+            </section>
+            <section id="conteudo4" class="trace-chapter">
+                <h2>Pular para a próxima rodada com continue</h2>
+                <p><code>continue</code> pula as instruções restantes da rodada. Em um <code>while</code>, o próximo passo é voltar ao teste da condição.</p>
+                <div class="trace-example">
+                    <h3 class="trace-heading">Exemplo</h3>
+                    <pre class="trace-code" tabindex="0" aria-label="Código Python"><code>contador = 0
+while contador &lt; 4:
+    contador += 1
+    if contador == 2:
+        continue
+    print(contador)
+print("Fim do programa")</code></pre>
+                    <h4>Saída esperada</h4>
+                    <pre class="trace-output">1
+3
+4
+Fim do programa</pre>
+                </div>
+                <p>O contador foi atualizado antes do <code>continue</code>. Se ele só mudasse depois, o laço poderia ficar preso repetindo o teste com <code>contador = 2</code>.</p>
+            </section>
+        </div>
     </main>
-    
     <footer>
-        <hr>
-        <section class="footer-container">
-         <div id = "item-footer-voltar" class="item-footer-voltar">Voltar</div>
-         <div id = "item-footer-continuar" class="item-footer-continuar">Continuar</div>
-        </section>
+        <div class="footer-container">
+            <button type="button" id="item-footer-voltar" class="item-footer-voltar">Voltar</button>
+            <button type="button" id="item-footer-continuar" class="item-footer-continuar">Continuar</button>
+        </div>
     </footer>
 </body>
 </html>

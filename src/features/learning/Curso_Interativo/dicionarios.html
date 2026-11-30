@@ -6,7 +6,9 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Treinamento Digital - Dicionários em Python</title>
     <link rel="stylesheet" href="./css/dicionarios.css">
+    <link rel="stylesheet" href="./css/collectionLabs.css">
     <script type="module" src="./js/lesson_navigation.js"></script>
+    <script type="module" src="./js/collectionLabs.js"></script>
 
     <link rel="preconnect" href="https://fonts.gstatic.com">
     <link href="https://fonts.googleapis.com/css2?family=Source+Code+Pro:wght@300&display=swap" rel="stylesheet">
@@ -38,10 +40,10 @@
             <div id="conteudo1">
                 <h3>O que são Dicionários em Python?</h3>
                 <p>
-                    - Dicionários são estruturas de dados em Python que armazenam pares de chave-valor.
+                    Um dicionário guarda informações em pares de <span class="negrito">chave: valor</span>. A chave identifica o dado; o valor contém a informação.
                 </p>
                 <p>
-                    - Eles são mutáveis, ou seja, seus valores podem ser alterados após a criação.
+                    Dicionários podem ser alterados depois de criados. Neste exemplo, os nomes das chaves são textos e os valores incluem texto e número.
                 </p>
                 <p>
                     - Veja um exemplo simples de um dicionário em Python:
@@ -56,7 +58,7 @@
             <div id="conteudo2" class="esconder">
                 <h3>Operações com Dicionários</h3>
                 <p>
-                    - Você pode acessar os valores em um dicionário usando suas chaves.
+                    Para consultar um valor, use a chave entre colchetes. Essa chave precisa existir no dicionário.
                 </p>
                 <p>
                     - Exemplo de acesso a valores em um dicionário:
@@ -64,6 +66,7 @@
                 <div class="codigo">
                     <div class="linha-codigo">dicionario = {'nome': 'João', 'idade': 25, 'cidade': 'São Paulo'}</div>
                     <div class="linha-codigo"><span class="funcao">print</span>(dicionario['nome']) <span class="resposta"># Saída: João</span></div>
+                    <div class="linha-codigo resposta">João</div>
                 </div>
                 <p>
                     - Exemplo de modificação de valores em um dicionário:
@@ -71,7 +74,63 @@
                 <div class="codigo">
                     <div class="linha-codigo">dicionario['idade'] = 26</div>
                     <div class="linha-codigo"><span class="funcao">print</span>(dicionario['idade']) <span class="resposta"># Saída: 26</span></div>
+                    <div class="linha-codigo resposta">26</div>
                 </div>
+                <p>Se a chave talvez não exista, <span class="negrito">get()</span> permite fornecer um valor alternativo sem interromper o programa:</p>
+                <div class="codigo">
+                    <div class="linha-codigo"><span class="funcao">print</span>(dicionario.get('turma', 'Não informada'))</div>
+                    <div class="linha-codigo resposta">Não informada</div>
+                </div>
+                <section class="collection-lab" data-collection-lab="dictionary" aria-labelledby="collection-dictionary-heading">
+                    <h4 id="collection-dictionary-heading">Laboratório de chaves e valores</h4>
+                    <p>Escolha uma chave para consultar seu valor ou guardar outro. Experimente primeiro a chave <code>turma</code> com colchetes e depois com <code>get()</code>. Compare a saída e os pares.</p>
+                    <div hidden>
+                        <form novalidate>
+                            <div class="collection-fields">
+                                <label>Operação
+                                    <select name="operation">
+                                        <option value="read">Consultar com colchetes</option>
+                                        <option value="get">Consultar com get()</option>
+                                        <option value="write">Guardar valor</option>
+                                    </select>
+                                </label>
+                                <label>Chave
+                                    <select name="key">
+                                        <option value="nome">nome</option>
+                                        <option value="idade">idade</option>
+                                        <option value="cidade">cidade</option>
+                                        <option value="turma">turma (ausente no início)</option>
+                                    </select>
+                                </label>
+                                <label data-field="value" hidden><span data-value-label>Novo valor</span>
+                                    <input name="value" type="text" maxlength="48">
+                                </label>
+                            </div>
+                            <div class="collection-actions">
+                                <button type="submit">Aplicar operação</button>
+                                <button type="button" data-clear>Restaurar exemplo</button>
+                            </div>
+                        </form>
+                        <div class="collection-code"><code data-command></code></div>
+                        <p role="status"></p>
+                        <div class="collection-snapshots">
+                            <div class="collection-snapshot" data-before>
+                                <h5>Antes da operação</h5>
+                                <dl class="collection-values"></dl>
+                                <p data-empty>Dicionário vazio.</p>
+                            </div>
+                            <div class="collection-snapshot" data-after>
+                                <h5>Depois da operação</h5>
+                                <dl class="collection-values"></dl>
+                                <p data-empty>Dicionário vazio.</p>
+                            </div>
+                        </div>
+                    </div>
+                    <details>
+                        <summary>Ler um exemplo do laboratório</summary>
+                        <p>Na ficha inicial de João, <code>cadastro[&quot;idade&quot;]</code> devolve <code>25</code>. A instrução <code>cadastro[&quot;idade&quot;] = 26</code> altera apenas o valor associado à chave <code>&quot;idade&quot;</code>. Se você guardar um valor em <code>&quot;turma&quot;</code>, o dicionário ganha um novo par.</p>
+                    </details>
+                </section>
             </div>
             <div id="conteudo3" class="esconder">
                 <h3>Uso de Dicionários</h3>
@@ -79,7 +138,7 @@
                     - Dicionários são frequentemente usados para armazenar dados relacionados.
                 </p>
                 <p>
-                    - Exemplo de uso de dicionário em uma função:
+                    Uma função pode receber valores e devolver um dicionário com os dados relacionados:
                 </p>
                 <div class="codigo">
                     <div class="linha-codigo"><span class="laranja">def</span> cria_dicionario(nome, idade, cidade):</div>
@@ -106,7 +165,7 @@
             <div id="conteudo4" class="esconder">
                 <h3>Iterando em Dicionários</h3>
                 <p>
-                    - É possível iterar sobre os pares de chave-valor de um dicionário usando um loop `for`.
+                    O método <span class="negrito">items()</span> permite percorrer cada par. No exemplo, <span class="negrito">chave</span> e <span class="negrito">valor</span> recebem uma parte do par a cada repetição.
                 </p>
                 <p>
                     - Exemplo de iteração em um dicionário:
@@ -115,10 +174,14 @@
                     <div class="linha-codigo">dicionario = {'nome': 'João', 'idade': 25, 'cidade': 'São Paulo'}</div>
                     <div class="linha-codigo"><span class="laranja">for</span> chave, valor <span class="laranja">in</span> dicionario.items():</div>
                     <div class="linha-codigo">&nbsp;&nbsp;&nbsp;&nbsp;<span class="funcao">print</span>(f'{chave}: {valor}')</div>
+                    <div class="linha-codigo resposta">nome: João</div>
+                    <div class="linha-codigo resposta">idade: 25</div>
+                    <div class="linha-codigo resposta">cidade: São Paulo</div>
                 </div>
                 <p>
-                    - Isso imprimirá cada par de chave-valor em uma nova linha.
+                    A ordem de exibição acompanha a ordem em que as chaves foram inseridas neste dicionário.
                 </p>
+                <div class="obs">Missão: acrescente uma chave <span class="negrito">'curso'</span> e um valor de sua escolha. Antes de executar, preveja como o novo par aparecerá.</div>
             </div>
             </section>
     </main>

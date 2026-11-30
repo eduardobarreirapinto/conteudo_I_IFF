@@ -1,6 +1,7 @@
 import lessons from '../python_intermediario_lessons.js';
 import { attachLessonReturnLink } from '../../../../navigation/bookReturn.js';
 import { LESSON_CODE_COMMENTS } from '../../shared/lessonCodeComments.js';
+import { mountIntermediateLab } from './intermediateLabs.js';
 
 const escapeHtml = (value) => String(value ?? '')
     .replaceAll('&', '&amp;')
@@ -47,6 +48,7 @@ const topicPrefixes = Object.freeze({
 const container = document.querySelector('#conteudo-container');
 const indicators = document.querySelector('.botoes');
 const count = document.querySelector('.lesson-count');
+const announcement = document.querySelector('.lesson-announcement');
 const backButton = document.querySelector('#item-footer-voltar');
 const nextButton = document.querySelector('#item-footer-continuar');
 
@@ -81,9 +83,13 @@ if (container && Array.isArray(lessons) && lessons.length > 0) {
 
         return `
             <article class="colab-cell" aria-label="Célula de código ${cellNumber} e sua saída esperada">
+                <div class="cell-tools">
+                    <button type="button" data-copy-cell="${index}" aria-label="Copiar código da célula ${cellNumber}">Copiar código</button>
+                    <span class="cell-copy-status" role="status"></span>
+                </div>
                 <div class="cell-input">
                     <span class="cell-prompt" aria-hidden="true">In&nbsp;[${cellNumber}]:</span>
-                    <pre><code>${highlightPython(code)}</code></pre>
+                    <pre tabindex="0" aria-label="Código da célula ${cellNumber}"><code>${highlightPython(code)}</code></pre>
                 </div>
                 <div class="cell-output">
                     <span class="output-prompt" aria-hidden="true">Out&nbsp;[${cellNumber}]:</span>
@@ -112,6 +118,7 @@ if (container && Array.isArray(lessons) && lessons.length > 0) {
                     <h2>Vamos experimentar</h2>
                     ${cellMarkup}
                 </section>
+                <div data-intermediate-lab hidden></div>
                 <aside class="mission-card">
                     <strong>Missão prática</strong>
                     <span>${inlineCode(lesson.mission)}</span>
@@ -119,12 +126,27 @@ if (container && Array.isArray(lessons) && lessons.length > 0) {
                 <p class="simulation-note">A tela simula células de um notebook. Copie o código para o Colab e compare cada saída esperada depois de executar.</p>
             </article>`;
 
+        mountIntermediateLab(container.querySelector('[data-intermediate-lab]'), lesson.id);
+        for (const button of container.querySelectorAll('[data-copy-cell]')) {
+            button.addEventListener('click', async () => {
+                const cell = cells[Number(button.dataset.copyCell)];
+                const status = button.nextElementSibling;
+                try {
+                    await navigator.clipboard.writeText(String(cell.code ?? ''));
+                    status.textContent = 'Código copiado.';
+                } catch {
+                    status.textContent = 'Selecione o código da célula e copie manualmente.';
+                }
+            });
+        }
+
         const search = new URLSearchParams(window.location.search);
         search.set('tema', topic);
         search.set('aula', lesson.id);
         window.history.replaceState(null, '', `${window.location.pathname}?${search.toString()}`);
 
         if (count) count.textContent = `${index + 1} / ${topicLessons.length}`;
+        if (announcement) announcement.textContent = 'Etapa ' + (index + 1) + ' de ' + topicLessons.length + ': ' + lesson.title;
         if (backButton) backButton.disabled = index === 0;
         if (nextButton) {
             nextButton.disabled = index === topicLessons.length - 1;
@@ -137,7 +159,8 @@ if (container && Array.isArray(lessons) && lessons.length > 0) {
             });
         }
         document.title = `${lesson.title} · Python Intermediário`;
-        document.querySelector('main')?.scrollTo({ top: 0, behavior: 'smooth' });
+        const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        document.querySelector('main')?.scrollTo({ top: 0, behavior: reduceMotion ? 'instant' : 'smooth' });
     }
 
     if (indicators) {
@@ -162,7 +185,9 @@ if (container && Array.isArray(lessons) && lessons.length > 0) {
         if (currentIndex < topicLessons.length - 1) renderLesson(topicLessons[++currentIndex], currentIndex);
     });
     window.addEventListener('keydown', (event) => {
-        if (event.altKey || event.ctrlKey || event.metaKey || event.target instanceof HTMLInputElement) return;
+        if (event.altKey || event.ctrlKey || event.metaKey || event.defaultPrevented) return;
+        if (event.target instanceof Element &&
+            event.target.closest('.intermediate-lab, .colab-cell, input, textarea, select, [contenteditable]')) return;
         if (event.key === 'ArrowLeft' && currentIndex > 0) renderLesson(topicLessons[--currentIndex], currentIndex);
         if (event.key === 'ArrowRight' && currentIndex < topicLessons.length - 1) renderLesson(topicLessons[++currentIndex], currentIndex);
     });

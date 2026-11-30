@@ -69,6 +69,8 @@ export function initializeLessonNavigation() {
             page.classList.toggle('aparecer', isCurrent);
             page.classList.toggle('esconder', !isCurrent);
         });
+        const scrollableContent = container.closest('main');
+        if (scrollableContent) scrollableContent.scrollTop = 0;
 
         if (indicators) {
             Array.from(indicators.children).forEach((indicator, indicatorIndex) => {

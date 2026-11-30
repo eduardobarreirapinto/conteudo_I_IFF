@@ -4,20 +4,18 @@
     <meta charset="UTF-8">
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Treinamento Digital - Cursos</title>
+    <title>Listas em Python — Python Básico</title>
     <link rel="stylesheet" href="./css/listas.css">
+    <link rel="stylesheet" href="./css/collectionLabs.css">
     <script type="module" src="./js/lesson_navigation.js"></script>
+    <script type="module" src="./js/collectionLabs.js"></script>
 
     <link rel="preconnect" href="https://fonts.gstatic.com">
     <link href="https://fonts.googleapis.com/css2?family=Source+Code+Pro:wght@300&display=swap" rel="stylesheet">
 
     <link rel="preconnect" href="https://fonts.gstatic.com">
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
-    <!--Já tenho conta no fontawesome. Entrar no kit e copiar essa linha que está abaixo-->
     <script src="https://kit.fontawesome.com/e73c7eb409.js" crossorigin="anonymous" defer></script>
-    <!--Baixei e utilizei o plugin Live Server. Ele carrega as páginas sem precisar atualizar - control shift P-->
-    <!--A vida é uma excelente escola quue muito pouco ensina para quem não sabe programar
-    transfoormando informação em conhecimento-->
 </head>
 <body>
     <header>
@@ -45,57 +43,46 @@
 
             <div id="conteudo1">
                 <h3>Listas</h3>
-                <p>
-                    - É um tipo de objeto em Python. Veremos o que é objeto em capítulos futuros.
-                </p>
-                <p>
-                    - Uma lista serve para gravar itens de forma <span class="negrito"> indexada </span>.</p>
-                <p>
-                    - Para <span class="negrito"> recuperar </span> um item, é necessário indicar o índice entre colchetes.
-                </p>
-                <p>
-                    - Para <span class="negrito"> substituir </span> um item, é necessário atribuir outro item na posição apontada pelo índice ( entre colchetes ).
-                </p>
-                <p>
-                    - Observe a lista com três strings.
-                </p>
+                <p>Uma lista guarda itens em ordem. Cada item ocupa uma posição chamada <strong>índice</strong>; a contagem começa em zero.</p>
+                <p>Use o índice entre colchetes para consultar ou substituir um item.</p>
+                <p>Observe como o índice 0 aponta para o primeiro título e como a atribuição troca esse valor:</p>
                                                   
                 <div class="codigo">
-                    <div class="linha-codigo">lista = [<span class="string">' Laeta '</span> , <span class="string">' Diavi '</span> , <span class="string">' Dimci '</span>]</div>
-                    <div class="linha-codigo"><span class="funcao">print </span>( lista [ 0 ] )</div>
-                    <div class="linha-codigo"><span class="funcao">print </span>( lista [ 1 ] )</div>
-                    <div class="linha-codigo"><span class="funcao">print </span>( lista [ 2 ] )</div>
-                    <div class="linha-codigo">lista [ 0 ] = <span class="string">' Lavib '</span> </div>
-                    <div class="linha-codigo"><span class="funcao">print </span>( lista )</div>
-                    <div class="linha-codigo"><span class="funcao">print </span>( lista [ 0 ] )</div>
+                    <div class="linha-codigo">titulos = [<span class="string">"Atlas"</span>, <span class="string">"Contos"</span>, <span class="string">"Poesia"</span>]</div>
+                    <div class="linha-codigo"><span class="funcao">print</span>(titulos[0])</div>
+                    <div class="linha-codigo"><span class="funcao">print</span>(titulos[1])</div>
+                    <div class="linha-codigo"><span class="funcao">print</span>(titulos[2])</div>
+                    <div class="linha-codigo">titulos[0] = <span class="string">"Música"</span></div>
+                    <div class="linha-codigo"><span class="funcao">print</span>(titulos)</div>
+                    <div class="linha-codigo"><span class="funcao">print</span>(titulos[0])</div>
                     <div class="linha-codigo">lista_vazia = [  ]</div>
                     <div class="linha-codigo"><span class="funcao">print </span>( lista_vazia )</div>
                                         
                 </div>
 
                 <div class="codigo">
-                    <div class="linha-codigo resposta">Laeta</div>
-                    <div class="linha-codigo resposta">Diavi</div>
-                    <div class="linha-codigo resposta">Dimci</div>
-                    <div class="linha-codigo resposta">[' Lavib ' , ' Diavi ' , ' Dimci ']</div>
-                    <div class="linha-codigo resposta">Lavib</div>
-                    <div class="linha-codigo resposta">[ ]</div>
+                    <div class="linha-codigo resposta">Atlas</div>
+                    <div class="linha-codigo resposta">Contos</div>
+                    <div class="linha-codigo resposta">Poesia</div>
+                    <div class="linha-codigo resposta">['Música', 'Contos', 'Poesia']</div>
+                    <div class="linha-codigo resposta">Música</div>
+                    <div class="linha-codigo resposta">[]</div>
                     
                                         
                 </div>
                 <div class="obs">
-                    IMPORTANTE: o primeiro elemento da lista tem índice ZERO.
+                    O primeiro item da lista tem índice 0. Use nomes que ajudem a entender o que cada lista representa.
                 </div>                
 
             </div>
             <div id="conteudo2" class="esconder">
                 <h3>Listas</h3>
                 <p>
-                    - Pode incluir diferentes tipos de dados. Exemplo: inteiros, floats, strings, booleanos, listas e etc.
+                    Uma lista pode misturar tipos de dados, embora listas com itens do mesmo tipo sejam comuns. Ela também pode conter outra lista.
                 </p>                                                                  
                 <div class="codigo">
                     <div class="linha-codigo">x = 2</div>
-                    <div class="linha-codigo">y = [<span class="string"> ' Laeta ' </span> , 44 , <span class="laranja"> True</span> , [ 78.2 , <span class="string"> ' Laeta '</span> ] ,  x ]</div>
+                    <div class="linha-codigo">y = [<span class="string">"Lia"</span>, 44, <span class="laranja">True</span>, [78.2, <span class="string">"Lia"</span>], x]</div>
                     <div class="linha-codigo"><span class="funcao">print </span>( y [ 0 ] )</div>
                     <div class="linha-codigo"><span class="funcao">print </span>( y [ 1 ] )</div>
                     <div class="linha-codigo"><span class="funcao">print </span>( y [ 3 ] [ 1 ] )</div>
@@ -104,30 +91,29 @@
                 </div>
 
                 <div class="codigo">
-                    <div class="linha-codigo resposta">Laeta</div>
+                    <div class="linha-codigo resposta">Lia</div>
                     <div class="linha-codigo resposta">44</div>
-                    <div class="linha-codigo resposta">Laeta</div>
+                    <div class="linha-codigo resposta">Lia</div>
                                        
                                         
                 </div>
                 <div class="obs">
-                    Observe que na posição de índice 3 da lista y está outra lista [ 78 , ' Laeta ']. Logo, y [ 3 ] [ 1 ] devolve o elemento posicionado no índice 1 do elemento posicionado no índice 3 de y  .
-                     Complicado? Calma que não é. Com o tempo iremos nos acostumar com as listas multidimencionais.
+                    A lista dentro de <code>y</code> está no índice 3. Assim, <code>y[3][1]</code> consulta o índice 1 dessa lista interna e devolve <code>"Lia"</code>. Chamamos isso de lista aninhada.
                 </div>    
                 
                 <p>
-                    - Verificando a existência de algum item na lista atraves do operador <span class="laranja-1">in </span>.
+                    O operador <code>in</code> verifica se um item inteiro está na lista. Ele não procura automaticamente dentro de uma lista aninhada.
                 </p>                                                                  
                 <div class="codigo">
                     <div class="linha-codigo">x = 2</div>
-                    <div class="linha-codigo">y = [<span class="string"> ' Laeta ' </span> , 44 , <span class="laranja"> True</span> , [ 78.2 , <span class="string"> ' Laeta '</span> ] ,  x ]</div>
+                    <div class="linha-codigo">y = [<span class="string">"Lia"</span>, 44, <span class="laranja">True</span>, [78.2, <span class="string">"Lia"</span>], x]</div>
                     <div class="linha-codigo"><span class="funcao">print </span>( 44 <span class="laranja">in </span> y )</div>
                     <div class="linha-codigo"><span class="funcao">print </span>( 42 <span class="laranja">in </span> y )</div>
-                    <div class="linha-codigo"><span class="funcao">print </span>( <span class="laranja">not </span> 44 <span class="laranja">in </span> y )</div>
-                    <div class="linha-codigo"><span class="funcao">print </span>( <span class="laranja">not </span> 42 <span class="laranja">in </span> y )</div>
+                    <div class="linha-codigo"><span class="funcao">print</span>(not (44 in y))</div>
+                    <div class="linha-codigo"><span class="funcao">print</span>(not (42 in y))</div>
                     <div class="linha-codigo"><span class="funcao">print </span>( 2 <span class="laranja">in </span> y )</div>
                     <div class="linha-codigo"><span class="funcao">print </span>( 78.2 <span class="laranja">in </span> y )</div>
-                    <div class="linha-codigo"><span class="funcao">print </span>( [ 78.2 , <span class="string"> ' Laeta '</span> ] <span class="laranja">in </span> y )</div>
+                    <div class="linha-codigo"><span class="funcao">print</span>([78.2, <span class="string">"Lia"</span>] in y)</div>
                     
                     
                                         
@@ -144,14 +130,12 @@
             </div>
             <div id="conteudo3" class="esconder">
                 <h3>Métodos</h3>
+                <p>Uma lista é um valor que reúne outros valores em uma sequência. Os métodos são operações disponíveis para trabalhar com essa sequência.</p>
                 <p>
-                    - Você não sabe o que é um objeto ainda. Ok. Sem problemas. Mas já sabe que uma lista serve para armazenar itens.
+                    Um <strong>método</strong> é uma operação associada a um tipo de dado. Listas têm métodos como <code>append()</code> e <code>pop()</code>.
                 </p>
                 <p>
-                    - Um objeto tem a capacidade de executar funções. Essa funções são chamadas de métodos.  
-                </p>
-                <p>
-                    - Assim, uma lista, por ser um objeto, também é capaz de executar funções através de seus métodos. Observe.  
+                    Para chamar um método de uma lista, escreva o nome da lista, um ponto e o método.
                 </p>
                                                                                  
                 <div class="codigo">
@@ -162,15 +146,14 @@
                                         
                 </div>
                 <p>
-                    - O médodo <span class="negrito">.append( )</span> insere um item no final da lista. 
+                    O método <span class="negrito">append()</span> acrescenta um item ao final da lista original.
                 </p>
                 
                 <div class="codigo">
                     <div class="linha-codigo resposta">[ 1 , 2 , 3 , 4 , 5 , 6 , 7 ]</div>
                 </div>
                 <p>
-                    - O médodo <span class="negrito">.insert( )</span> insere um item em qualquer posição da lista. É necessário
-                    indicar o índice desejado.
+                    O método <span class="negrito">insert()</span> insere um item antes do índice informado. Os itens seguintes mudam de posição.
                 </p>
                 <div class="codigo">
                     <div class="linha-codigo">y = [ 1 , 2 , 3 , 4 , 5 , 6 , 7]</div>
@@ -182,7 +165,7 @@
                     <div class="linha-codigo resposta">[ 1 , 2 , 3 , 4 , 5 , 6 , 6.5 , 7 ]</div>    
                 </div>
                 <p>
-                    - E o médodo <span class="negrito">index</span> utilizado abaixo. Tente advinha o que ele faz.
+                    O método <span class="negrito">index()</span> devolve o índice da primeira ocorrência do valor informado.
                 </p>
                 <div class="codigo">
                     <div class="linha-codigo">y = [ 1 , 2 , 3 , 4 , 5 , 6 , 7]</div>
@@ -190,17 +173,17 @@
                     
                 </div>   
                 <p>
-                    - Fácil né. Devolve o índice da primeira ocorrência que acha um item de valor 3.
+                    Como a contagem começa em zero, o valor 3 está no índice 2.
                 </p>           
                 
                 <div class="codigo">
                     <div class="linha-codigo resposta">2</div>    
                 </div>
                 <p>
-                    - Mais um 'codegozinho' antes de seguir em frente.
+                    A função pronta <code>len()</code> informa quantos itens há na lista.
                 </p> 
                 <div class="codigo">
-                    <div class="linha-codigo"><span class="funcao">len </span>( y )</div>
+                    <div class="linha-codigo"><span class="funcao">print</span>(len(y))</div>
                     
                 </div>   
                        
@@ -209,22 +192,19 @@
                     <div class="linha-codigo resposta">7</div>    
                 </div>
                 <div class="obs">
-                    A função len( ) não é um método do objeto lista. É uma das diversas funções 'built-in' já carregadas pelo Python
-                    para uso. Ela devolve a quantidade de itens da lista.
+                    <code>len()</code> é uma função pronta do Python, não um método da lista. Ela conta os itens da lista ou os caracteres de um texto.
                 </div> 
                 <div class="obs">
-                    Já vimos anteriormente algumas funções 'built-in'. Não lembra ??? Você não pensou que converter para inteiro int ( ), float ( ) ou
-                     string str ( ) era mágica né.
+                    <code>int()</code>, <code>float()</code> e <code>str()</code> também são funções prontas que convertem valores.
                 </div>   
                 <div class="obs">
-                    Experimente agora no Idle como a função len ( ) se comporta com uma string. Exemplo: print ( len ('Curso'))
+                    Missão: altere <code>y</code> para <code>"Curso"</code> e preveja o resultado de <code>print(len(y))</code> antes de executar.
                 </div>         
             </div>
             <div id="conteudo4" class="esconder">
                 <h3>Métodos</h3>
                 <p>
-                    - O médodo <span class="negrito">.extend( )</span> concatena listas. Semelhante a somar listas.
-                     Exemplo: [ 1 , 2 , 3 ] + [ 4 , 5 , 6 ] <i class="fas fa-long-arrow-alt-right"></i> [ 1 , 2 , 3 , 4 , 5 , 6 ] .
+                    O método <code>extend()</code> acrescenta cada item de outra sequência. O operador <code>+</code> combina listas e cria uma nova lista. Por exemplo, <code>[1, 2, 3] + [4, 5, 6]</code> produz <code>[1, 2, 3, 4, 5, 6]</code>.
                 </p>
                 
                                                                                  
@@ -242,8 +222,7 @@
                                         
                 </div>
                 <p>
-                    - Perceba a diferença entre o método <span class="negrito">.extend( )</span>
-                     e o método <span class="negrito">.append( )</span>. 
+                    Compare: <code>extend()</code> acrescenta os itens um por um; <code>append()</code> acrescenta o argumento inteiro como um único item.
                 </p>
                                 
                 <div class="codigo">
@@ -252,8 +231,7 @@
                     <div class="linha-codigo resposta">[ 1 , 2 , 3 , 4 , 5 , 6 , [ 7 , 8  ] ]</div>
                 </div>
                 <p>
-                    - O método <span class="negrito">.pop( )</span> sem argumento, apaga e retorna o último valor. Com argumento, retorna 
-                    e apaga o item posicionado no índice apontado.
+                    <code>pop()</code> remove e devolve o último item. Com um índice, remove e devolve o item naquela posição.
                 </p>
                 <div class="codigo">
                     <div class="linha-codigo">y = [ 1 , 2 , 3 , 4 , 5 , 6 ]</div>
@@ -274,7 +252,7 @@
                 </div>
 
                 <p>
-                    - O método <span class="negrito">.remove( )</span> remove a primeira ocorrência do valor apontado no argumento.
+                    O método <code>remove()</code> apaga a primeira ocorrência do valor informado. Se o valor não existir, Python informa <code>ValueError</code>.
                 </p>
                 <div class="codigo">
                     <div class="linha-codigo">y = [ 1 , 2 , 3 , 4 , 5 , 6 ]</div>
@@ -288,34 +266,77 @@
                     <div class="linha-codigo resposta">[ 1 , 2 , 3 , 4 , 6 ]</div>
                     
                 </div>
-                <p>
-                    - Sei que é muita informação, mas antes de tomar uma água experimente esse trecho de código aqui:
-                </p>
+                <p>Multiplicar uma lista por um inteiro repete seus itens naquela ordem. Isso cria uma nova lista com as mesmas referências aos itens.</p>
                 <div class="codigo">
-                    <div class="linha-codigo">y = [ <span class="string">' Cansei ' </span> ]</div>
-                    <div class="linha-codigo"><span class="funcao">print </span>( y * 3 )</div>
+                    <div class="linha-codigo">tarefas = [<span class="string">"estudar"</span>]</div>
+                    <div class="linha-codigo"><span class="funcao">print</span>(tarefas * 3)</div>
                                                               
                                         
                 </div>
                 <div class="codigo">
-                    <div class="linha-codigo resposta">[' Cansei ', ' Cansei ', ' Cansei ']</div>
+                    <div class="linha-codigo resposta">['estudar', 'estudar', 'estudar']</div>
                     
                 </div>
                 <div class="obs">
-                    Tudo bem. Entendo que está cansado! Pode beber uma água e fazer um xixi! Você merece uma pausa.
+                    Faça uma pausa quando precisar. Você pode voltar a esta página e testar outra operação.
                     
                 </div> 
-                
+
+                <section class="collection-lab" data-collection-lab="list" aria-labelledby="collection-list-heading">
+                    <h4 id="collection-list-heading">Laboratório de índices e operações</h4>
+                    <p>Comece com três títulos. Preveja o que sua operação devolve e se a lista muda. Você pode usar um índice negativo: <code>-1</code> indica o último item. Na fatia, o índice final fica de fora.</p>
+                    <div hidden>
+                        <form novalidate>
+                            <div class="collection-fields">
+                                <label>Operação
+                                    <select name="operation">
+                                        <option value="read">Consultar por índice</option>
+                                        <option value="append">Acrescentar ao final</option>
+                                        <option value="replace">Alterar por índice</option>
+                                        <option value="pop">Retirar por índice</option>
+                                        <option value="slice">Fatiar</option>
+                                    </select>
+                                </label>
+                                <label data-field="index"><span data-index-label>Índice</span>
+                                    <input name="index" type="number" min="-99" max="99" step="1" value="0">
+                                </label>
+                                <label data-field="end" hidden>Índice final (excluído)
+                                    <input name="end" type="number" min="-99" max="99" step="1" value="2">
+                                </label>
+                                <label data-field="title" hidden>Título
+                                    <input name="title" type="text" maxlength="32" value="Música">
+                                </label>
+                            </div>
+                            <div class="collection-actions">
+                                <button type="submit">Aplicar operação</button>
+                                <button type="button" data-clear>Restaurar exemplo</button>
+                            </div>
+                        </form>
+                        <div class="collection-code"><code data-command></code></div>
+                        <p role="status"></p>
+                        <div class="collection-snapshots">
+                            <div class="collection-snapshot" data-before>
+                                <h5>Antes da operação</h5>
+                                <dl class="collection-values"></dl>
+                                <p data-empty>Lista vazia.</p>
+                            </div>
+                            <div class="collection-snapshot" data-after>
+                                <h5>Depois da operação</h5>
+                                <dl class="collection-values"></dl>
+                                <p data-empty>Lista vazia.</p>
+                            </div>
+                        </div>
+                    </div>
+                    <details>
+                        <summary>Ler um exemplo do laboratório</summary>
+                        <p>Com <code>[&quot;Atlas&quot;, &quot;Contos&quot;, &quot;Poesia&quot;]</code>, <code>titulos[1:3]</code> devolve <code>[&quot;Contos&quot;, &quot;Poesia&quot;]</code> e preserva a lista. Já <code>titulos.pop(1)</code> devolve <code>&quot;Contos&quot;</code> e deixa a lista <code>[&quot;Atlas&quot;, &quot;Poesia&quot;]</code>. Nesse caso, <code>&quot;Poesia&quot;</code> passa do índice 2 para o índice 1.</p>
+                    </details>
+                </section>
             </div>
-            
             <div id="conteudo5" class="esconder">
-                <h3>Range</h3>
-                <p>
-                    - É um função ' built-in ' que devolve uma sequência de números.
-                </p>
-                <p>
-                    - Geralmente ela é utilizada em conjunto com a função ' built-in ' de conversão para lista <span class="negrito">list ( )</span>.
-                </p>
+                <h3>Sequências com range()</h3>
+                <p><code>range()</code> descreve uma sequência de números para percorrer. Com um argumento, começa em 0 e para antes do limite.</p>
+                <p>Use <code>list()</code> para visualizar os valores de um intervalo pequeno.</p>
                                                                   
                 <div class="codigo">
                     <div class="linha-codigo">lista = <span class="funcao"> list </span> ( <span class="funcao"> range</span> ( 5 )  )</div>
@@ -327,8 +348,7 @@
                 </div>   
                 
                 <p>
-                    - Sem <span class="negrito">list ( )</span> a função <span class="negrito">range ( )</span> devolve apenas o objeto iterável.
-                     Ficará mais claro na próxima seção de LOOP FOR.
+                    Sem <code>list()</code>, <code>range()</code> não mostra todos os números como uma lista; ele descreve o intervalo que o laço poderá percorrer.
                 </p>
                                                                   
                <div class="codigo">
@@ -340,11 +360,11 @@
                                         
                 </div>
                 <p>
-                    - Com dois argumentos <i class="fas fa-long-arrow-alt-right"></i> <span class="negrito">range ( início incluso , fim não incluso )</span>
+                    Com dois argumentos, <code>range(inicio, fim)</code> inclui o início e para antes do fim.
                  
                 </p>
                 <p>
-                    - Observe
+                    Veja os valores produzidos:
                 </p>
                                                                   
                <div class="codigo">
@@ -356,10 +376,10 @@
                                         
                 </div>
                 <p>
-                    - Podemos configurar o intervalo do range e a sequência dos passos.
+                    Um terceiro argumento define o passo entre os números.
                 </p>
                 <p>
-                    - Três argumentos <i class="fas fa-long-arrow-alt-right"></i> <span class="negrito">range ( início incluso , fim não incluso , passos )</span>
+                    Em <code>range(inicio, fim, passo)</code>, o fim continua excluído.
                  
                 </p>
                                                                                   
@@ -372,7 +392,7 @@
                                         
                 </div>
                 <div class="obs">
-                    IMPORTANTE: o primeiro elemento da lista tem índice ZERO.
+                    O primeiro item de qualquer lista tem índice 0. Em <code>range(0, 10, 2)</code>, o resultado para antes de 10 e avança de dois em dois.
                 </div> 
                 
             </div>

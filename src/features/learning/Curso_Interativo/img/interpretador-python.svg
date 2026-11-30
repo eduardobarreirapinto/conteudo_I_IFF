@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 340" role="img" aria-labelledby="title desc">
+  <title id="title">O caminho de uma instrução</title>
+  <desc id="desc">Um diagrama mostra instruções entrando no interpretador Python e uma saída aparecendo na tela.</desc>
+  <rect x="3" y="3" width="714" height="334" rx="28" fill="#f3f6fb"/>
+  <g font-family="Arial, sans-serif" text-anchor="middle" fill="#344155">
+    <rect x="34" y="99" width="176" height="132" rx="18" fill="#fff" stroke="#d7deea" stroke-width="4"/>
+    <text x="122" y="133" font-size="20" font-weight="700">INSTRUÇÕES</text>
+    <rect x="72" y="157" width="98" height="12" rx="6" fill="#e6b54f"/><rect x="72" y="181" width="74" height="12" rx="6" fill="#5c9c94"/><rect x="72" y="205" width="113" height="10" rx="5" fill="#a5aac8"/>
+    <path d="M228 165h63" fill="none" stroke="#7884a2" stroke-width="8" stroke-linecap="round"/><path d="m279 147 20 18-20 18" fill="none" stroke="#7884a2" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+    <rect x="304" y="78" width="184" height="174" rx="26" fill="#3f438b"/>
+    <circle cx="396" cy="135" r="29" fill="#ffd166"/><path d="M383 131c5-7 12-7 17 0m-17 13c5 7 12 7 17 0" fill="none" stroke="#3f438b" stroke-width="5" stroke-linecap="round"/>
+    <text x="396" y="192" font-size="20" font-weight="700" fill="#fff">INTERPRETADOR</text>
+    <text x="396" y="222" font-size="15" fill="#e1e2ff">lê e executa o código</text>
+    <path d="M506 165h63" fill="none" stroke="#7884a2" stroke-width="8" stroke-linecap="round"/><path d="m557 147 20 18-20 18" fill="none" stroke="#7884a2" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+    <rect x="588" y="99" width="98" height="132" rx="18" fill="#fff" stroke="#d7deea" stroke-width="4"/>
+    <rect x="606" y="128" width="62" height="44" rx="6" fill="#394166"/><path d="M616 149h42" stroke="#86d8bd" stroke-width="7" stroke-linecap="round"/><path d="M606 184h62" stroke="#7d89a5" stroke-width="7" stroke-linecap="round"/>
+    <text x="637" y="270" font-size="18" font-weight="700">SAÍDA</text>
+  </g>
+</svg>

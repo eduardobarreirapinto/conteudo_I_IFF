@@ -1,186 +1,134 @@
-﻿<!DOCTYPE html>
-<html lang="pt-br">
+<!DOCTYPE html>
+<html lang="pt-BR">
 <head>
     <meta charset="UTF-8">
-    <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Treinamento Digital - Cursos</title>
+    <title>Decisões com if — Python Básico</title>
     <link rel="stylesheet" href="./css/condicional.css">
+    <link rel="stylesheet" href="./css/basicTracing.css">
     <script type="module" src="./js/lesson_navigation.js"></script>
-
-    <link rel="preconnect" href="https://fonts.gstatic.com">
-    <link href="https://fonts.googleapis.com/css2?family=Source+Code+Pro:wght@300&display=swap" rel="stylesheet">
-
-    <link rel="preconnect" href="https://fonts.gstatic.com">
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
-    <!--Já tenho conta no fontawesome. Entrar no kit e copiar essa linha que está abaixo-->
-    <script src="https://kit.fontawesome.com/e73c7eb409.js" crossorigin="anonymous" defer></script>
-    <!--Baixei e utilizei o plugin Live Server. Ele carrega as páginas sem precisar atualizar - control shift P-->
-    <!--A vida é uma excelente escola quue muito pouco ensina para quem não sabe programar
-    transfoormando informação em conhecimento-->
+    <script type="module" src="./js/basicTracing.js"></script>
 </head>
-<body>
+<body class="trace-lesson">
     <header>
         <section class="section-header">
             <div class="anterior">
                 <a href="../sala_de_aula_com_livro/sala_de_aula_livro_python.html">
-                    <i class="fas fa-arrow-left"></i>
-                    <h3>Voltar ao Livro Digital</h3>
+                    <span aria-hidden="true">←</span><h3>Voltar ao Livro Digital</h3>
                 </a>
             </div>
-            <div class="botoes">
-                <div id= "botao1" class="botao"></div>
-                <div id= "botao2" class="botao"></div>
-                <div id= "botao3" class="botao"></div>
-                <div id= "botao4" class="botao"></div>
-            </div>
-            
+            <nav class="botoes" aria-label="Páginas da aula"></nav>
         </section>
-
     </header>
-    <main>
-        <section id="conteudo-container" class="conteudo-container">
-
-            <div id="conteudo1">
-                <h3>IF</h3>
-                <p>
-                    - Se uma expressão for avaliada como <span class="laranja-1">True</span>, algumas instruções serão executadas. 
-                    Caso contrário, eles não são realizados.
-                </p>
-                <p>
-                    - No IDLE, abra um novo arquivo ( New File ou Ctrl N ) e digite o código abaixo.
-                </p>
-                
-                <div class="codigo">
-                    <div class="linha-codigo"><span class="laranja">if </span> 2 &gt; 1 :</div>
-                    <div class="linha-codigo">&nbsp;&nbsp;&nbsp;&nbsp;<span class="funcao">print </span>(<span class="string">' 2 é maior que 1 '</span> )</div>
-                    <div class="linha-codigo">&nbsp;&nbsp;&nbsp;&nbsp;</span><span class="funcao">print </span>( <span class="string">' Fim do programa! '</span>)</div>
-                   
-                </div>  
-                <p>
-                    - Para executar o código pressione F5.
-                </p>
-                <div class="codigo">
-                    <div class="linha-codigo resposta"> 2 é maior que 1</div>
-                    <div class="linha-codigo resposta"> Fim do programa!</div>
-                                        
+    <main aria-label="Decisões com if">
+        <div id="conteudo-container" class="conteudo-container">
+            <section id="conteudo1" class="trace-chapter">
+                <h2>Uma condição com if</h2>
+                <p>Um programa pode escolher quais instruções executar. <code>if</code> avalia uma condição. O bloco abaixo roda quando ela é verdadeira (<code>True</code>).</p>
+                <p>Escreva dois pontos depois da condição e recue as linhas do bloco com quatro espaços. A primeira linha sem esse recuo volta ao fluxo de fora do <code>if</code>.</p>
+                <div class="trace-example">
+                    <h3 class="trace-heading">Exemplo</h3>
+                    <pre class="trace-code" tabindex="0" aria-label="Código Python"><code>valor = 103
+if valor &gt; 100:
+    print("Maior que 100")
+print("Fim da consulta")</code></pre>
+                    <h4>Saída esperada</h4>
+                    <pre class="trace-output">Maior que 100
+Fim da consulta</pre>
                 </div>
-                <p>
-                    - Outro exemplo com <span class="negrito">IF aninhado</span>. Copie e cole o código abaixo.
-                </p>
-                <div class="codigo"> 
-                    <div class="linha-codigo">valor = 103</div>
-                    <div class="linha-codigo"><span class="laranja">if </span> valor &gt; 100 :</div>    
-                    <div class="linha-codigo">&nbsp;&nbsp;&nbsp;&nbsp;</span><span class="funcao">print </span>( <span class="string">' Maior que 100 '</span> )</div>
-                    <div class="linha-codigo">&nbsp;&nbsp;&nbsp;&nbsp;</span><span class="laranja">if </span> valor &lt;= 105 :</div>        
-                    <div class="linha-codigo">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="funcao">print </span>( <span class="string">' Entre 100 e 105 '</span> )</div>
-                    
-                </div>
-                <p>
-                    - Pressione F5.
-                </p>
-                <div class="codigo">
-                    <div class="linha-codigo resposta"> Maior que 100</div>
-                    <div class="linha-codigo resposta"> Entre 100 e 105</div>
-                    
-                </div>
-                
-                <div class="obs">
-                    Python não utiliza  { } para  separar blocos de códigos como em outras linguagens de progração. No Python, é obrigatório
-                     o uso de INDENTAÇÃO ( convencionalmente usa-se 4 espaços ou TAB ).
-                </div>
-                <div class="obs">
-                    Não se esqueça do : após a expressão.
-                </div> 
-            </div>
-            <div id="conteudo2" class="esconder">
-                <h3>ELSE</h3>
-                <p>
-                    - Executa quando a expressão do <span class="laranja-1">If</span> for <span class="laranja-1">False</span>
-                    . 
-                </p>
-
-                <div class="codigo">
-                    <div class="linha-codigo">x = 341</div>
-                    <div class="linha-codigo"><span class="laranja">if </span> x == 300 :</div>
-                    <div class="linha-codigo">&nbsp;&nbsp;&nbsp;&nbsp;<span class="funcao">print </span>( <span class="string">' Sim '</span> )</div>
-                    <div class="linha-codigo"><span class="laranja">else </span>:</div>   
-                    <div class="linha-codigo">&nbsp;&nbsp;&nbsp;&nbsp;<span class="funcao">print </span>( <span class="string">' Não '</span> )</div>
-                        
-                </div>
-
-                <div class="codigo">
-                    <div class="linha-codigo resposta"> Não</div>
-                    
-                </div>
-                
-                <div class="obs">
-                    IF e ELSE possuem a mesma indentação.
-                </div>              
-                
-            </div>
-            
-            <div id="conteudo3" class="esconder">
-                <h3>ELIF</h3>
-                <p>
-                    - Observe o código abaixo:
-                </p>
-                <div class="codigo">
-                    <div class="linha-codigo">x = 341</div>
-                    <div class="linha-codigo"><span class="laranja">if </span> x == 300 :</div>
-                    <div class="linha-codigo">&nbsp;&nbsp;&nbsp;&nbsp;<span class="funcao">print </span>( <span class="string">' X vale 300 '</span> )</div>
-                    <div class="linha-codigo"><span class="laranja">else </span>:</div>   
-                    <div class="linha-codigo">&nbsp;&nbsp;&nbsp;&nbsp;<span class="laranja">if </span> x == 350 :</div>
-                    <div class="linha-codigo">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="funcao">print </span>( <span class="string">' X vale 350 '</span> )</div>
-                    <div class="linha-codigo">&nbsp;&nbsp;&nbsp;&nbsp;<span class="laranja">else </span>:</div> 
-                    <div class="linha-codigo">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="laranja">if </span> x == 341 :</div>
-                    <div class="linha-codigo">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="tab">----</span><span class="funcao">print </span>( <span class="string">' X vale 341 '</span> )</div>
-                </div>
-
-                <div class="codigo">
-                    <div class="linha-codigo resposta"> X vale 341</div>
-                                        
-                </div>
-                <p>
-                    - A sequência <span class="negrito">Else IF</span> é comum e permitida. Mas o código, devido a indentação,
-                     pode ficar confuso e 'inclinado' demais. Não acham?
-                </p>
-                <p>
-                    - No Python, existe a expressão <span class="negrito">ELIF</span> que substitui o <span class="negrito">ELSE IF</span>. 
-                    Assim, o código fica mais limpo e facilita a manutenção.
-                </p>
-                p>
-                    - A lógica do código abaixo é a mesma. Observe.
-
-                </p>
-                <div class="codigo">
-                    <div class="linha-codigo">x = 341</div>
-                    <div class="linha-codigo"><span class="laranja">if </span> x == 300 :</div>
-                    <div class="linha-codigo"><span class="tab">----</span><span class="funcao">print </span>( <span class="string">' X vale 300 '</span> )</div>
-                    <div class="linha-codigo"><span class="laranja">elif </span>x == 350 :</div>   
-                    <div class="linha-codigo"><span class="tab">----</span><span class="funcao">print </span>( <span class="string">' X vale 350 '</span> )</div>
-                    <div class="linha-codigo"><span class="laranja">elif </span>x == 341 :</div>
-                    <div class="linha-codigo"><span class="tab">----</span><span class="funcao">print </span>( <span class="string">' X vale 341 '</span> )</div>
-                </div>
-                
-                
-                <div class="codigo">
-                    <div class="linha-codigo resposta"> X vale 341</div>
-                                        
-                </div>
-               
-                    
-            </div>
+                <section class="trace-mission">
+                    <h3 class="trace-heading">Sua missão</h3>
+                    <p>Mude <code>valor</code> para <code>100</code> e preveja a saída.</p>
+                    <details>
+                        <summary>Ver pista e resposta</summary>
+                        <p>A comparação <code>100 &gt; 100</code> é falsa. Só aparece <code>Fim da consulta</code>, porque essa linha está fora do bloco.</p>
+                    </details>
+                </section>
             </section>
-
+            <section id="conteudo2" class="trace-chapter">
+                <h2>O outro caminho com else</h2>
+                <p>Com <code>else</code>, existe um bloco para quando a condição do <code>if</code> é falsa. Alinhe <code>if</code> e <code>else</code> no mesmo nível.</p>
+                <div class="trace-example">
+                    <h3 class="trace-heading">Exemplo</h3>
+                    <pre class="trace-code" tabindex="0" aria-label="Código Python"><code>livros = 0
+if livros &gt; 0:
+    print("Aceitar empréstimo")
+else:
+    print("Oferecer reserva")</code></pre>
+                    <h4>Saída esperada</h4>
+                    <pre class="trace-output">Oferecer reserva</pre>
+                </div>
+                <p>Um <code>if</code> também pode aparecer dentro de outro. No exemplo seguinte, o segundo teste só é feito depois que o primeiro passa.</p>
+                <div class="trace-example">
+                    <h3 class="trace-heading">Exemplo</h3>
+                    <pre class="trace-code" tabindex="0" aria-label="Código Python"><code>valor = 103
+if valor &gt; 100:
+    if valor &lt;= 105:
+        print("Acima de 100, até 105")</code></pre>
+                    <h4>Saída esperada</h4>
+                    <pre class="trace-output">Acima de 100, até 105</pre>
+                </div>
+            </section>
+            <section id="conteudo3" class="trace-chapter">
+                <h2>Mais de dois caminhos com elif</h2>
+                <p><code>elif</code> significa “senão, se”. Python testa as condições de cima para baixo e executa o primeiro bloco cuja condição seja verdadeira. O <code>else</code> final é opcional e só roda se nenhum teste anterior passar.</p>
+                <section class="trace-lab" aria-labelledby="trace-title-decisions">
+                    <h3 id="trace-title-decisions" class="trace-heading">Acompanhe a execução</h3>
+                    <p>Escolha uma quantidade e observe quais linhas são percorridas. Qual mensagem você espera antes de <code>Consulta encerrada</code>?</p>
+                    <pre class="trace-code" tabindex="0" aria-label="Código Python"><code>livros = 1
+if livros == 0:
+    print("Prateleira vazia")
+elif livros == 1:
+    print("Último exemplar")
+else:
+    print("Há exemplares")
+print("Consulta encerrada")</code></pre>
+                    <div class="trace-controls" data-basic-trace="decisions" hidden>
+                        <label class="trace-choice" for="trace-example-decisions">Quantidade de livros
+                            <select id="trace-example-decisions">
+                                <option value="0">0 livros</option>
+                                <option value="1" selected>1 livro</option>
+                                <option value="3">3 livros</option>
+                            </select>
+                        </label>
+                        <div class="trace-actions">
+                            <button type="button" data-trace-previous>Passo anterior</button>
+                            <button type="button" data-trace-next>Avançar um passo</button>
+                            <button type="button" data-trace-reset>Reiniciar</button>
+                        </div>
+                        <p class="trace-progress" role="status" data-trace-progress></p>
+                        <div class="trace-results">
+                            <div>
+                                <h4>Estado dos nomes</h4>
+                                <pre class="trace-output" data-trace-state></pre>
+                            </div>
+                            <div>
+                                <h4>Saída até aqui</h4>
+                                <pre class="trace-output" data-trace-output></pre>
+                            </div>
+                        </div>
+                    </div>
+                    <details>
+                        <summary>Ler o percurso do exemplo inicial</summary>
+                        <p>Com <code>livros = 1</code>, o primeiro teste é falso. O <code>elif</code> é verdadeiro e imprime <code>Último exemplar</code>. O <code>else</code> é pulado. No fim, o programa imprime <code>Consulta encerrada</code>.</p>
+                    </details>
+                </section>
+                <section class="trace-mission">
+                    <h3 class="trace-heading">Sua missão</h3>
+                    <p>A prateleira passou de 1 para 3 livros. Preveja as duas últimas mensagens e compare com o percurso.</p>
+                    <details>
+                        <summary>Ver pista e resposta</summary>
+                        <p>Os testes <code>3 == 0</code> e <code>3 == 1</code> são falsos. O <code>else</code> mostra <code>Há exemplares</code>. Depois vem <code>Consulta encerrada</code>.</p>
+                    </details>
+                </section>
+            </section>
+        </div>
     </main>
-    
     <footer>
-        <hr>
-        <section class="footer-container">
-         <div id = "item-footer-voltar" class="item-footer-voltar">Voltar</div>
-         <div id = "item-footer-continuar" class="item-footer-continuar">Continuar</div>
-        </section>
+        <div class="footer-container">
+            <button type="button" id="item-footer-voltar" class="item-footer-voltar">Voltar</button>
+            <button type="button" id="item-footer-continuar" class="item-footer-continuar">Continuar</button>
+        </div>
     </footer>
 </body>
 </html>

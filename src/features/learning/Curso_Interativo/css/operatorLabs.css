@@ -1,0 +1,125 @@
+.operator-lab > p {
+    max-width: 68ch;
+}
+
+.operator-interaction {
+    display: grid;
+    gap: .9rem;
+    margin-top: .85rem;
+}
+
+.operator-fields {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .75rem;
+}
+
+.operator-fields label {
+    display: grid;
+    gap: .3rem;
+    font-weight: 600;
+}
+
+.operator-interaction select,
+.operator-interaction button {
+    min-height: 44px;
+    border: 1px solid var(--trace-purple);
+    border-radius: 8px;
+    padding: .35rem .6rem;
+    color: var(--trace-purple);
+    background: #fff;
+    font: inherit;
+}
+
+.operator-interaction select {
+    min-width: 5em;
+}
+
+.operator-interaction button {
+    cursor: pointer;
+}
+
+.operator-interaction button[data-operator-next] {
+    color: #fff;
+    background: var(--trace-purple);
+}
+
+.operator-interaction button[aria-disabled="true"] {
+    border-color: #8788a7;
+    color: #55566b;
+    background: #eeeef5;
+    cursor: default;
+}
+
+.operator-interaction select,
+.operator-interaction button {
+    transition: box-shadow 150ms ease;
+}
+
+.operator-interaction button:not([aria-disabled="true"]):hover,
+.operator-interaction select:hover {
+    box-shadow: inset 0 0 0 2px currentColor;
+}
+
+.trace-lesson .operator-interaction p {
+    margin: 0;
+    padding: 0;
+}
+
+.operator-table {
+    width: 100%;
+    max-width: 44rem;
+    border-collapse: collapse;
+    table-layout: fixed;
+    text-align: left;
+}
+
+.operator-table th,
+.operator-table td {
+    border: 1px solid var(--trace-line);
+    padding: .45em;
+    overflow-wrap: anywhere;
+}
+
+.operator-table caption {
+    padding: .35em 0;
+    font-weight: 700;
+    text-align: left;
+}
+
+.operator-table td[data-truth="true"] {
+    color: #14493a;
+    background: #e5f5ed;
+}
+
+.operator-table td[data-truth="false"] {
+    color: #633220;
+    background: #f9ebe3;
+}
+
+.operator-states {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr));
+    gap: .65rem;
+}
+
+.operator-states > div {
+    border: 1px solid var(--trace-line);
+    border-radius: 8px;
+    padding: .65rem;
+    background: var(--trace-wash);
+}
+
+.operator-states code {
+    display: block;
+    margin-top: .35rem;
+    font-weight: 700;
+    overflow-wrap: anywhere;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .operator-interaction select,
+    .operator-interaction button {
+        transition: none;
+    }
+}

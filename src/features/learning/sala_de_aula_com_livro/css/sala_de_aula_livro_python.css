@@ -503,6 +503,321 @@ color: #FFF;
     outline-offset: 3px;
 }
 
+/* Guia visual e missões opcionais do Livro 1: as tarefas centrais ficam nas aulas. */
+#livro-basico .basic-cover-art {
+    width: min(250px, 76%);
+    height: auto;
+    max-height: 310px;
+    border-radius: 24px;
+    box-shadow: 0 14px 34px rgba(36, 47, 79, 0.14);
+}
+
+#livro-basico .basic-guide,
+#livro-basico .basic-mission {
+    width: 100%;
+    height: 100%;
+    padding: 30px 25px;
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    justify-content: center;
+    gap: 14px;
+    color: #344155;
+    background: linear-gradient(155deg, #fbfcff, #eef6f2);
+    text-align: left;
+    font-family: "Segoe UI", Arial, sans-serif;
+    overflow-y: auto;
+}
+
+#livro-basico .basic-guide h2,
+#livro-basico .basic-mission h2 {
+    margin: 0;
+    color: #353b7b;
+    background: none;
+    font-size: 1.24rem;
+    font-weight: 750;
+    line-height: 1.35;
+    text-align: left;
+    letter-spacing: 0;
+}
+
+#livro-basico .basic-eyebrow {
+    margin: 0;
+    color: #35786f;
+    font-size: .72rem;
+    font-weight: 750;
+    letter-spacing: .12em;
+    line-height: 1.3;
+    text-transform: uppercase;
+}
+
+#livro-basico .basic-guide > p:not(.basic-eyebrow),
+#livro-basico .basic-mission > p:not(.basic-eyebrow) {
+    margin: 0;
+    color: #465268;
+    font-size: .9rem;
+    line-height: 1.55;
+}
+
+#livro-basico .basic-cycle {
+    display: grid;
+    gap: 8px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+#livro-basico .basic-cycle li {
+    padding: 9px 11px;
+    border-left: 4px solid #78afa2;
+    border-radius: 8px;
+    background: #fff;
+    color: #344155;
+    font-size: .83rem;
+    line-height: 1.4;
+}
+
+#livro-basico .basic-cycle strong {
+    color: #353b7b;
+}
+
+#livro-basico .basic-mission .basic-prompt {
+    padding: 10px 12px !important;
+    border: 1px solid #d8e3f1 !important;
+    border-left: 4px solid #e7b354 !important;
+    border-radius: 9px;
+    background: #fff !important;
+    color: #344155 !important;
+    font-size: .82rem !important;
+    font-weight: 600 !important;
+}
+
+#livro-basico .front-content > .flex > .basic-outcome {
+    margin: 0;
+    padding: 0 2px;
+    border: 0;
+    background: transparent;
+    color: #586579;
+    font-size: .78rem;
+    font-weight: 600;
+    line-height: 1.4;
+    text-align: left;
+}
+
+#livro-basico .front-content > .flex > .basic-micro-mission {
+    margin: 0;
+    padding: 10px 12px;
+    border-left: 4px solid #e2ad4f;
+    border-radius: 9px;
+    background: #fff7e4;
+    color: #3f4a5d;
+    font-size: .82rem;
+    line-height: 1.45;
+}
+
+#livro-basico .front-content > .flex > .basic-micro-mission strong {
+    color: #34357d;
+}
+
+#livro-basico .front-content > .flex > .basic-study-cycle {
+    margin: 0;
+    padding: 9px 11px;
+    border: 1px solid #dce6df;
+    border-radius: 9px;
+    background: #f0f7f2;
+    color: #43536a;
+    font-size: .78rem;
+    line-height: 1.45;
+}
+
+#livro-basico .front-content > .flex > .basic-study-cycle strong {
+    color: #28776e;
+}
+
+.book-section .prev-btn:focus-visible,
+.book-section .next-btn:focus-visible {
+    border-radius: 50%;
+    outline: 3px solid #514cc4;
+    outline-offset: 4px;
+}
+
+#livro-intermediario .front-content > .flex > .intermediate-outcome {
+    margin: 0;
+    padding: 2px 3px;
+    border: 0;
+    background: transparent;
+    color: #586579;
+    font-size: .78rem;
+    font-weight: 600;
+    line-height: 1.45;
+}
+
+#livro-intermediario .front-content > .flex > .intermediate-mission {
+    margin: 0;
+    padding: 9px 11px;
+    border-left: 4px solid #e2ad4f;
+    border-radius: 9px;
+    background: #fff7e4;
+    color: #3f4a5d;
+    font-size: .78rem;
+    line-height: 1.45;
+}
+
+#livro-intermediario .front-content > .flex > .intermediate-mission strong {
+    color: #34357d;
+}
+
+.book-section--intermediario .book-quote.intermediate-back {
+    justify-content: center;
+    gap: 14px;
+    padding: 28px 24px;
+    background: linear-gradient(155deg, #fbfcff, #eef6f2);
+    text-align: left;
+    font-family: "Segoe UI", Arial, sans-serif;
+}
+
+.book-section--intermediario .intermediate-back .intermediate-eyebrow {
+    margin: 0;
+    color: #35786f;
+    font-size: .7rem;
+    font-weight: 750;
+    letter-spacing: .12em;
+    text-transform: uppercase;
+}
+
+.book-section--intermediario .intermediate-back h2 {
+    margin: 0;
+    background: none;
+    color: #353b7b;
+    font-size: 1.15rem;
+    font-weight: 700;
+    line-height: 1.45;
+    text-align: left;
+}
+
+.book-section--intermediario .intermediate-back .intermediate-back-note {
+    margin: 0;
+    color: #465268;
+    font-size: .88rem;
+    line-height: 1.55;
+}
+
+/* Capa, resultados de aprendizagem e missões do Livro 3: análise de dados. */
+#livro-dados .front-content {
+    font-family: "Segoe UI", Arial, sans-serif;
+    gap: 12px;
+    padding: 22px 16px;
+}
+
+#livro-dados .data-eyebrow {
+    margin: 0;
+    color: #35786f;
+    font-size: .68rem;
+    font-weight: 750;
+    letter-spacing: .12em;
+    line-height: 1.35;
+    text-align: center;
+    text-transform: uppercase;
+}
+
+#livro-dados .book-title {
+    margin: 0;
+    font-size: 1.8rem;
+    line-height: 1.2;
+}
+
+#livro-dados .cover-img {
+    width: min(200px, 65%);
+    height: 220px;
+    border-radius: 22px;
+}
+
+#livro-dados .data-cover-note {
+    width: 84%;
+    margin: 0;
+    color: #465268;
+    font-size: .82rem;
+    line-height: 1.5;
+    text-align: center;
+}
+
+#livro-dados .front-content > .flex > .data-outcome {
+    margin: 0;
+    padding: 9px 11px;
+    border: 1px solid #dce6df;
+    border-radius: 9px;
+    background: #f0f7f2;
+    color: #43536a;
+    font-size: .76rem;
+    font-weight: 500;
+    line-height: 1.48;
+}
+
+#livro-dados .front-content > .flex > .data-outcome strong {
+    color: #28776e;
+}
+
+#livro-dados .front-content > .flex > .data-outcome a {
+    color: #315e95;
+    text-decoration: underline;
+    text-underline-offset: 2px;
+}
+
+#livro-dados .front-content > .flex > .data-micro-mission {
+    margin: 0;
+    padding: 10px 12px;
+    border-left: 4px solid #e2ad4f;
+    border-radius: 9px;
+    background: #fff7e4;
+    color: #3f4a5d;
+    font-size: .76rem;
+    line-height: 1.48;
+}
+
+#livro-dados .front-content > .flex > .data-micro-mission strong {
+    color: #34357d;
+}
+
+#livro-dados .front-content > .flex > p > code {
+    padding: 1px 4px;
+    border-radius: 4px;
+    background: #e9edf7;
+    color: #353b7b;
+    font-family: Consolas, "Courier New", monospace;
+    font-size: .94em;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    #livro-basico .paper,
+    #livro-basico .front,
+    #livro-basico .back,
+    #livro-basico .book,
+    #livro-basico .prev-btn,
+    #livro-basico .next-btn,
+    #livro-basico .logos-I,
+    #livro-basico .logos-FF,
+    #livro-intermediario .paper,
+    #livro-intermediario .front,
+    #livro-intermediario .back,
+    #livro-intermediario .book,
+    #livro-intermediario .prev-btn,
+    #livro-intermediario .next-btn,
+    #livro-intermediario .logos-I,
+    #livro-intermediario .logos-FF,
+    #livro-dados .paper,
+    #livro-dados .front,
+    #livro-dados .back,
+    #livro-dados .book,
+    #livro-dados .prev-btn,
+    #livro-dados .next-btn,
+    #livro-dados .logos-I,
+    #livro-dados .logos-FF {
+        transition-duration: .01ms !important;
+        animation-duration: .01ms !important;
+        scroll-behavior: auto !important;
+    }
+}
+
 @media only screen and (max-width: 767px) {
     * {
         margin: 0;

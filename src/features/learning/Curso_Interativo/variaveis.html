@@ -1,144 +1,123 @@
-﻿<!DOCTYPE html>
-<html lang="pt-br">
+<!DOCTYPE html>
+<html lang="pt-BR">
 <head>
     <meta charset="UTF-8">
-    <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Treinamento Digital - Cursos</title>
+    <title>Variáveis e tipos — Python Básico</title>
     <link rel="stylesheet" href="./css/variaveis.css">
+    <link rel="stylesheet" href="./css/basicTracing.css">
     <script type="module" src="./js/lesson_navigation.js"></script>
-
-    <link rel="preconnect" href="https://fonts.gstatic.com">
-    <link href="https://fonts.googleapis.com/css2?family=Source+Code+Pro:wght@300&display=swap" rel="stylesheet">
-
-    <link rel="preconnect" href="https://fonts.gstatic.com">
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
-    <!--Já tenho conta no fontawesome. Entrar no kit e copiar essa linha que está abaixo-->
-    <script src="https://kit.fontawesome.com/e73c7eb409.js" crossorigin="anonymous" defer></script>
-    <!--Baixei e utilizei o plugin Live Server. Ele carrega as páginas sem precisar atualizar - control shift P-->
-    <!--A vida é uma excelente escola quue muito pouco ensina para quem não sabe programar
-    transfoormando informação em conhecimento-->
+    <script type="module" src="./js/basicTracing.js"></script>
 </head>
-<body>
+<body class="trace-lesson">
     <header>
         <section class="section-header">
             <div class="anterior">
                 <a href="../sala_de_aula_com_livro/sala_de_aula_livro_python.html">
-                    <i class="fas fa-arrow-left"></i>
-                    <h3>Voltar ao Livro Digital</h3>
+                    <span aria-hidden="true">←</span><h3>Voltar ao Livro Digital</h3>
                 </a>
             </div>
-            <div class="botoes">
-                <div id= "botao1" class="botao"></div>
-                <div id= "botao2" class="botao"></div>
-                <div id= "botao3" class="botao"></div>
-                <div id= "botao4" class="botao"></div>
-            </div>
-            
+            <nav class="botoes" aria-label="Páginas da aula"></nav>
         </section>
-
     </header>
-    <main>
-        <section id="conteudo-container" class="conteudo-container">
-
-            <div id="conteudo1">
-                <h3>Variáveis</h3>
-                <p>
-                    - Permite gravar um valor a um nome por atribuição ( = ).
-
-                </p>
-                <p>
-                    - A variável pode ser chamada posteriormente no programa. 
-                </p>
-                <p>
-                    - A atribuição não provoca nenhuma saída.
-                </p>
-                <div class="codigo">
-                    <div class="linha-codigo"><span class="seta">>>></span> x = 39</div>
-                    <div class="linha-codigo"><span class="seta">>>></span> <span class="funcao">print</span> ( x )</div>
-                    <div class="linha-codigo resposta">39</div>
-                    <div class="linha-codigo"><span class="seta">>>></span> <span class="funcao">print</span>( x + 10 )</div>
-                    <div class="linha-codigo resposta"> 49</div>
-                    <div class="linha-codigo"><span class="seta">>>></span> <span class="funcao">print</span> ( x )</div>
-                    <div class="linha-codigo resposta"> 39</div>
-                    <div class="linha-codigo"><span class="seta">>>></span> x = x + 39</div>
-                    <div class="linha-codigo"><span class="seta">>>></span> <span class="funcao">print</span> ( x )</div>
-                    <div class="linha-codigo resposta">49</div>
-                    <div class="linha-codigo"><span class="seta">>>></span> <span class="funcao">print</span>(<span class="string"> ' Isso agora é um texto -> ' </span> + <span class="funcao">str </span>( x ) )</div>
-                    <div class="linha-codigo resposta"> Isso agora é um texto -> 49</div>
-                    <div class="linha-codigo"><span class="seta">>>></span> num_Serie_Gerador = 12345</div>
-                    <div class="linha-codigo"><span class="seta">>>></span> num_Serie_Gerador = 54321</div>
-                    <div class="linha-codigo"><span class="seta">>>></span> <span class="funcao">print</span>( num_Serie_Gerador )</div>
-                    <div class="linha-codigo resposta"> 54321</div>
-                </div>
-                
-                
-            </div>
-            <div id="conteudo2" class="esconder">
-                <h3>Mais Variáveis</h3>
-                                
-                <div class="codigo">
-                    <div class="linha-codigo"><span class="seta">>>></span> num_Serie_Gerador = 12345</div>
-                    <div class="linha-codigo"><span class="seta">>>></span> num_Serie_Gerador = 54321</div>
-                    <div class="linha-codigo"><span class="seta">>>></span> <span class="funcao">print</span>( num_Serie_Gerador )</div>
-                    <div class="linha-codigo resposta"> 54321</div>
-                    <div class="linha-codigo"><span class="seta">>>></span> 1Multimetro =<span class="string"> 'Agilent'</span></div>
-                    <div class="linha-codigo resposta"><span class="seta"> SyntaxError: invalid syntax</span></div>
-                    <div class="linha-codigo"><span class="seta">>>></span> contador universal =<span class="string"></span>  '53132A'</span></div>
-                    <div class="linha-codigo resposta"><span class="seta"> SyntaxError: invalid syntax</span></div>
-                    
-                </div>
-                <div class="obs">
-                    Cuidado ao declarar uma variável !!! Não pode começar com números nem ter espaços.
-                </div>
-                <div class="obs">
-                    Cuidado!!!  'Laeta' é diferente( != ) de 'laeta'  (Case Sensitive)
-
-                </div>             
-                
-            </div>
-            
-            <div id="conteudo3" class="esconder">
-                <h3>Continuação</h3>
-                <div class="codigo">
-                    <div class="linha-codigo"><span class="seta">>>></span> nome = <span class="string">'Eduardo'</span></div>
-                    <div class="linha-codigo"><span class="seta">>>></span> nome</div>
-                    <div class="linha-codigo resposta">'Eduardo' </div> 
-                    <div class="linha-codigo"><span class="seta">>>></span> Eduardo</div>
-                    <div class="linha-codigo resposta"><span class="seta">NameError: name 'Eduardo' is not defined</span></div>
-                    <div class="linha-codigo"><span class="seta">>>></span> <span class="laranja">del</span> nome</span></div>
-                    <div class="linha-codigo"><span class="seta">>>></span> nome</div>
-                    <div class="linha-codigo resposta"><span class="seta">NameError: name 'nome' is not defined</span></div>
-                    <div class="linha-codigo"><span class="seta">>>></span> valor = <span class="funcao">input </span>( <span class="string"> ' Entre com o valor: ' </span>)</div>
-                    <div class="linha-codigo resposta">Entre com o valor: <span class="resposta-1">998.98</span> </div> 
-                    <div class="linha-codigo"><span class="seta">>>></span> valor</div>
-                    <div class="linha-codigo resposta">'998.98' </div>
-                </div> 
-                    
-            </div>
-            <div id="conteudo4" class="esconder" hidden>
-                <h3>Tipos básicos</h3>
-                <p>Uma variável guarda um valor. O tipo indica que espécie de valor ela guarda.</p>
-                <div class="codigo">
-                    <div class="linha-codigo">idade = 16 <span class="resposta"># int: número inteiro</span></div>
-                    <div class="linha-codigo">altura = 1.72 <span class="resposta"># float: número decimal</span></div>
-                    <div class="linha-codigo">nome = <span class="string">"Lia"</span> <span class="resposta"># str: texto</span></div>
-                    <div class="linha-codigo">estudando = <span class="laranja">True</span> <span class="resposta"># bool: verdadeiro ou falso</span></div>
-                    <div class="linha-codigo"><span class="funcao">print</span>(<span class="funcao">type</span>(idade))</div>
-                    <div class="linha-codigo resposta">&lt;class 'int'&gt;</div>
-                </div>
-                <div class="obs">A função <span class="negrito">input()</span> devolve texto. Para fazer cálculos com o valor recebido, converta-o com <span class="negrito">int()</span> ou <span class="negrito">float()</span>.</div>
-            </div>
+    <main aria-label="Variáveis e tipos">
+        <div id="conteudo-container" class="conteudo-container">
+            <section id="conteudo1" class="trace-chapter">
+                <h2>Variáveis e atribuição</h2>
+                <p>Uma variável é um nome associado a um valor. Em <code>x = 39</code>, o sinal <code>=</code> associa o nome à esquerda, <code>x</code>, ao valor escrito à direita.</p>
+                <p>Uma atribuição, sozinha, não produz saída. Use <code>print()</code> para ver o valor. Python calcula a expressão à direita de <code>=</code> antes de atualizar o nome à esquerda.</p>
+                <section class="trace-lab" aria-labelledby="trace-title-variables">
+                    <h3 id="trace-title-variables" class="trace-heading">Acompanhe a execução</h3>
+                    <p>Antes de avançar, tente prever em que momento o valor de <code>x</code> muda.</p>
+                    <pre class="trace-code" tabindex="0" aria-label="Código Python"><code>x = 39
+print(x + 10)
+print(x)
+x = x + 39
+print(x)</code></pre>
+                    <div class="trace-controls" data-basic-trace="variables" hidden>
+                        <div class="trace-actions">
+                            <button type="button" data-trace-previous>Passo anterior</button>
+                            <button type="button" data-trace-next>Avançar um passo</button>
+                            <button type="button" data-trace-reset>Reiniciar</button>
+                        </div>
+                        <p class="trace-progress" role="status" data-trace-progress></p>
+                        <div class="trace-results">
+                            <div>
+                                <h4>Estado dos nomes</h4>
+                                <pre class="trace-output" data-trace-state></pre>
+                            </div>
+                            <div>
+                                <h4>Saída até aqui</h4>
+                                <pre class="trace-output" data-trace-output></pre>
+                            </div>
+                        </div>
+                    </div>
+                    <details>
+                        <summary>Ler o percurso do exemplo inicial</summary>
+                        <p>A primeira linha associa <code>x</code> a <code>39</code>. A segunda imprime <code>49</code> sem mudar <code>x</code>. A terceira imprime <code>39</code>. A quarta calcula <code>39 + 39</code> e atualiza <code>x</code>. A última imprime <code>78</code>.</p>
+                    </details>
+                </section>
+                <section class="trace-mission">
+                    <h3 class="trace-heading">Sua missão</h3>
+                    <p>Troque a quarta linha por <code>x = x + 10</code>. Quais serão as três saídas?</p>
+                    <details>
+                        <summary>Ver pista e resposta</summary>
+                        <p>Só muda a saída depois da reatribuição. As três linhas serão <code>49</code>, <code>39</code> e <code>49</code>.</p>
+                    </details>
+                </section>
             </section>
-
+            <section id="conteudo2" class="trace-chapter">
+                <h2>Nomes que ajudam a ler</h2>
+                <p>Escolha nomes que indiquem o que o valor representa. Separe palavras com <code>_</code>, como em <code>numero_de_serie</code>. Nomes podem incluir dígitos depois do primeiro caractere e não podem conter espaços. Palavras da própria linguagem, como <code>if</code>, são reservadas.</p>
+                <p>Maiúsculas e minúsculas fazem diferença. <code>livros</code> e <code>Livros</code> seriam dois nomes distintos.</p>
+                <div class="trace-example">
+                    <h3 class="trace-heading">Exemplo</h3>
+                    <pre class="trace-code" tabindex="0" aria-label="Código Python"><code>numero_de_serie = 12345
+numero_de_serie = 54321
+print(numero_de_serie)</code></pre>
+                    <h4>Saída esperada</h4>
+                    <pre class="trace-output">54321</pre>
+                </div>
+                <p>Os nomes <code>1multimetro</code> e <code>contador universal</code> causam <code>SyntaxError</code>. Uma alternativa é <code>multimetro_1</code> ou <code>contador_universal</code>.</p>
+            </section>
+            <section id="conteudo3" class="trace-chapter">
+                <h2>Um nome precisa existir</h2>
+                <p>Aspas indicam um texto. Sem aspas, Python procura o nome e tenta encontrar o valor associado. Se o nome não estiver definido, Python informa um <code>NameError</code>.</p>
+                <div class="trace-example">
+                    <h3 class="trace-heading">Exemplo</h3>
+                    <pre class="trace-code" tabindex="0" aria-label="Código Python"><code>nome = "Lia"
+print(nome)
+print("nome")
+print(Lia)</code></pre>
+                    <h4>Saída e última linha do erro</h4>
+                    <pre class="trace-output">Lia
+nome
+NameError: name 'Lia' is not defined</pre>
+                </div>
+                <p><code>del nome</code> remove a associação com o nome. Se você acessá-lo depois, sem fazer outra atribuição, também receberá <code>NameError</code>.</p>
+            </section>
+            <section id="conteudo4" class="trace-chapter">
+                <h2>Tipos básicos</h2>
+                <p>O valor tem um tipo. <code>int</code> representa números inteiros, <code>float</code> representa números de ponto flutuante, <code>str</code> representa texto e <code>bool</code> representa <code>True</code> ou <code>False</code>.</p>
+                <div class="trace-example">
+                    <h3 class="trace-heading">Exemplo</h3>
+                    <pre class="trace-code" tabindex="0" aria-label="Código Python"><code>idade = 16
+altura = 1.72
+nome = "Lia"
+estudando = True
+print(type(idade))</code></pre>
+                    <h4>Saída esperada</h4>
+                    <pre class="trace-output">&lt;class 'int'&gt;</pre>
+                </div>
+                <p>Use ponto nos literais decimais, como em <code>1.72</code>. Uma entrada lida com <code>input()</code> chega como texto. Na aula de entrada e saída, você vai convertê-la com <code>int()</code> ou <code>float()</code>.</p>
+            </section>
+        </div>
     </main>
-    
     <footer>
-        <hr>
-        <section class="footer-container">
-         <div id = "item-footer-voltar" class="item-footer-voltar">Voltar</div>
-         <div id = "item-footer-continuar" class="item-footer-continuar">Continuar</div>
-        </section>
+        <div class="footer-container">
+            <button type="button" id="item-footer-voltar" class="item-footer-voltar">Voltar</button>
+            <button type="button" id="item-footer-continuar" class="item-footer-continuar">Continuar</button>
+        </div>
     </footer>
 </body>
 </html>

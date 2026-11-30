@@ -18,7 +18,7 @@
     </div>
     <section id="livro-basico" class="book-section" data-book="basico" aria-label="Livro de Python básico">
     <div id="logos_I" class="logos-I">
-        <img class="iff-logo" src="./img/I.png" alt="Logo I">
+        <img class="iff-logo" src="./img/book-mark-i.svg" alt="Marca IFF">
     </div>
 
     <!--<input type="text" class="searchbar"></input>-->
@@ -30,25 +30,27 @@
     <!-- The Book -->
     <div id="book" class="book">
 
-        <div id="cont_pag" class="cont-pag">0</div>
+        <div id="cont_pag" class="cont-pag" role="status" aria-live="polite" aria-atomic="true" aria-label="Página atual do livro Básico">0</div>
 
         <!-- Paper 1 -->
         <div id="p1" class="paper">
             <div class="front">
                 <div id="f1" class="front-content">
                     <h2 class="book-title">Introdução à Programação com Python</h2>
-                    <img class="cover-img" src="./img/python-icon2.jpg" alt="Introdução à Programação com Python">
+                    <img class="cover-img basic-cover-art" src="./img/capa-python-basico.svg" alt="Livro aberto, janela de código e caminho de uma ideia até o resultado">
                 </div>
             </div>
             <div class="back">
-                <div id="b1" class="back-content">
-                    <h2>"A tecnologia sozinha não é suficiente. 
-                        É a tecnologia casada com as artes liberais,
-                         casada com as ciências humanas, que nos capacitará
-                          a criar a próxima geração de coisas." </h2>
-                    <div class="content">
-                        <p></p>
-                    </div>
+                <div id="b1" class="back-content basic-guide">
+                    <p class="basic-eyebrow">Como estudar</p>
+                    <h2>Aprenda em ciclos pequenos.</h2>
+                    <ol class="basic-cycle">
+                        <li><strong>Observe</strong> o problema e o exemplo.</li>
+                        <li><strong>Preveja</strong> o que o código vai mostrar.</li>
+                        <li><strong>Execute</strong> e compare sua previsão.</li>
+                        <li><strong>Altere</strong> um dado e explique a diferença.</li>
+                    </ol>
+                    <p>Uma mensagem de erro é uma pista: leia, mude uma coisa e tente de novo.</p>
                 </div>
             </div>
         </div>
@@ -58,17 +60,23 @@
                 <div id="f2" class="front-content">
                     <div class="flex">
                         <h2>Primeiros passos</h2>
+                        <p class="basic-outcome">Prepare o ambiente, execute instruções e entenda como o Python transforma código em resultado.</p>
+                        <p class="basic-study-cycle"><strong>Como estudar:</strong> observe, preveja, execute e explique.</p>
                         <div class="itens"><a href="../Curso_Interativo/introducao.html"><h3>Boas-vindas</h3></a></div>
                         <div class="itens"><a href="../Curso_Interativo/bem_vindo_ao_python.html"><h3>O que é Python?</h3></a></div>
                         <div class="itens"><a href="../Curso_Interativo/preparar_ambiente.html"><h3>Preparar o ambiente</h3></a></div>
                         <div class="itens"><a href="../Curso_Interativo/primeiro_programa.html"><h3>Primeiro programa</h3></a></div>
                         <div class="itens"><a href="../Curso_Interativo/comentarios.html"><h3>Comentários</h3></a></div>
+                        <p class="basic-micro-mission"><strong>Experimente:</strong> mude a saudação e execute outra vez.</p>
                     </div>
                 </div>
             </div>
             <div class="back">
-                <div id="b2" class="back-content">
-                        <h2>Programar é aprender a transformar ideias em instruções.</h2>
+                <div id="basico-back-2" class="back-content basic-mission">
+                    <p class="basic-eyebrow">Missão curta</p>
+                    <h2>Mostre uma ideia na tela.</h2>
+                    <p>Escreva uma saudação com <code>print()</code>. Depois troque o texto e execute de novo.</p>
+                    <p class="basic-prompt">O computador fez exatamente o que você escreveu?</p>
                 </div>
             </div>
         </div>
@@ -78,16 +86,21 @@
                 <div id="f3" class="front-content">
                     <div class="flex">
                         <h2>Variáveis e dados</h2>
+                        <p class="basic-outcome">Guarde números e textos, faça contas e leia dados digitados por uma pessoa.</p>
                         <div class="itens"><a href="../Curso_Interativo/variaveis.html"><h3>Variáveis e tipos</h3></a></div>
                         <div class="itens"><a href="../Curso_Interativo/operacoes_basicas.html"><h3>Operações matemáticas</h3></a></div>
                         <div class="itens"><a href="../Curso_Interativo/strings.html"><h3>Textos (strings)</h3></a></div>
                         <div class="itens"><a href="../Curso_Interativo/entrada_e_saida.html"><h3>Entrada e saída</h3></a></div>
+                        <p class="basic-micro-mission"><strong>Experimente:</strong> atualize uma pontuação e preveja o novo valor.</p>
                     </div>
                 </div>
             </div>
             <div class="back">
-                <div id="b3" class="back-content">
-                    <h2>"Educação não transforma o mundo. Educação muda pessoas. Pessoas transformam o mundo."</h2>
+                <div id="basico-back-3" class="back-content basic-mission">
+                    <p class="basic-eyebrow">Missão curta</p>
+                    <h2>Atualize um placar.</h2>
+                    <p>Guarde uma pontuação em uma variável, some pontos e mostre o novo valor.</p>
+                    <p class="basic-prompt">Antes de executar, calcule o resultado no papel.</p>
                 </div>
             </div>
         </div>
@@ -98,15 +111,20 @@
                 <div id="f4" class="front-content">
                     <div class="flex">
                         <h2>Decisões</h2>
+                        <p class="basic-outcome">Compare valores e escolha qual instrução executar em cada situação.</p>
                         <div class="itens"><a href="../Curso_Interativo/boolean.html"><h3>Valores booleanos</h3></a></div>
                         <div class="itens"><a href="../Curso_Interativo/condicional.html"><h3>Decisões com if</h3></a></div>
                         <div class="itens"><a href="../Curso_Interativo/while.html"><h3>Repetição com while</h3></a></div>
+                        <p class="basic-micro-mission"><strong>Experimente:</strong> escreva duas regras para decidir se vai sair de casa.</p>
                     </div>
                 </div>
             </div>
             <div class="back">
-                <div id="b3" class="back-content">
-                    <h2>"A imaginação é mais importante que o conhecimento."</h2>
+                <div id="basico-back-4" class="back-content basic-mission">
+                    <p class="basic-eyebrow">Missão curta</p>
+                    <h2>Escolha um caminho.</h2>
+                    <p>Crie uma condição: se a mochila estiver pronta, sair; caso contrário, conferir a lista.</p>
+                    <p class="basic-prompt">Qual condição precisa ser verdadeira?</p>
                 </div>
             </div>
         </div>
@@ -116,15 +134,20 @@
                 <div id="f5" class="front-content">
                     <div class="flex">
                         <h2>Coleções e repetição</h2>
+                        <p class="basic-outcome">Organize vários valores e percorra cada item com um laço.</p>
                         <div class="itens"><a href="../Curso_Interativo/listas.html"><h3>Listas</h3></a></div>
                         <div class="itens"><a href="../Curso_Interativo/for.html"><h3>Repetição com for</h3></a></div>
                         <div class="itens"><a href="../Curso_Interativo/dicionarios.html"><h3>Dicionários</h3></a></div>
+                        <p class="basic-micro-mission"><strong>Experimente:</strong> percorra uma lista de três tarefas.</p>
                     </div>
                 </div>
             </div>
             <div class="back">
-                <div id="b3" class="back-content">
-                    <h2>"Não é o mais forte da espécie que sobrevive, nem o mais inteligente, mas o que melhor se adapta às mudanças."</h2>
+                <div id="basico-back-5" class="back-content basic-mission">
+                    <p class="basic-eyebrow">Missão curta</p>
+                    <h2>Organize uma coleção.</h2>
+                    <p>Monte uma lista de três tarefas e use <code>for</code> para exibir cada uma.</p>
+                    <p class="basic-prompt">Quantas vezes o bloco será executado?</p>
                 </div>
             </div>
         </div>
@@ -134,14 +157,19 @@
                 <div id="f6" class="front-content">
                     <div class="flex">
                         <h2>Funções</h2>
+                        <p class="basic-outcome">Use funções prontas e crie uma função para dividir um programa em partes reutilizáveis.</p>
                         <div class="itens"><a href="../Curso_Interativo/built_in.html"><h3>Funções prontas do Python</h3></a></div>
                         <div class="itens"><a href="../Curso_Interativo/criando_funcoes.html"><h3>Criando funções</h3></a></div>
+                        <p class="basic-micro-mission"><strong>Experimente:</strong> crie uma função que recebe um número e retorna o dobro.</p>
                     </div>
                 </div>
             </div>
             <div class="back">
-                <div id="b3" class="back-content">
-                    <h2>"Nada na vida deve ser temido, somente compreendido."</h2>
+                <div id="basico-back-6" class="back-content basic-mission">
+                    <p class="basic-eyebrow">Missão curta</p>
+                    <h2>Transforme passos em função.</h2>
+                    <p>Receba dois valores, calcule um resultado e devolva-o com <code>return</code>.</p>
+                    <p class="basic-prompt"><code>print()</code> mostra. <code>return</code> entrega um valor para o programa.</p>
                 </div>
             </div>
         </div>
@@ -151,13 +179,23 @@
                 <div id="f7" class="front-content">
                     <div class="flex">
                         <h2>Projeto final</h2>
+                        <p class="basic-outcome">Combine entrada, conversão, decisões, repetição e funções em uma calculadora de terminal. O desafio opcional ensina a recuperar entradas inválidas.</p>
                         <div class="itens"><a href="../Curso_Interativo/projeto_final_python_basico.html"><h3>Calculadora interativa</h3></a></div>
+                        <p class="basic-micro-mission"><strong>Experimente:</strong> teste cada operação, a divisão por zero e, no desafio, um texto onde se espera um número.</p>
                     </div>
                 </div>
             </div>
             <div class="back">
-                <div id="b3" class="back-content">
-                    <h2>"A inteligência artificial e a inteligência humana são complementares e não devem ser separadas."</h2>
+                <div id="basico-back-7" class="back-content basic-mission">
+                    <p class="basic-eyebrow">Roteiro do projeto</p>
+                    <h2>Construa, teste, melhore.</h2>
+                    <ul class="basic-cycle">
+                        <li>Implemente uma operação por vez.</li>
+                        <li>Teste as quatro operações e um divisor zero.</li>
+                        <li>Se concluir o desafio opcional, teste uma entrada inválida.</li>
+                        <li>Leia o resultado e procure um caso que faltou.</li>
+                    </ul>
+                    <p>A versão inicial espera números válidos. Validar entradas é uma próxima missão.</p>
                 </div>
             </div>
         </div>
@@ -167,13 +205,20 @@
                 <div id="f8" class="front-content">
                     <div class="flex">
                         <h2>Fechamento</h2>
-                        <p>Você chegou ao final do Python Básico. Agora já pode combinar dados, decisões, repetições e funções em pequenos programas.</p>
+                        <p>Você chegou ao final do Python Básico. Agora pode combinar dados, decisões, repetições e funções em pequenos programas.</p>
+                        <p class="basic-outcome">Próximas explorações opcionais:</p>
+                        <div class="itens"><a href="../Curso_Interativo/tuplas.html"><h3>Tuplas</h3></a></div>
+                        <div class="itens"><a href="../Curso_Interativo/conjuntos.html"><h3>Conjuntos</h3></a></div>
+                        <div class="itens"><a href="../Curso_Interativo/modulos.html"><h3>Módulos e organização</h3></a></div>
                     </div>
                 </div>
             </div>
             <div class="back">
-                <div id="b3" class="back-content">
-                    <h2>Continue praticando e use o livro intermediário para avançar.</h2>
+                <div id="basico-back-8" class="back-content basic-mission">
+                    <p class="basic-eyebrow">Próximo passo</p>
+                    <h2>Continue construindo.</h2>
+                    <p>Escolha um programa pequeno que ajude alguém. Planeje a entrada, as decisões, os dados e a saída antes de escrever o código.</p>
+                    <p class="basic-prompt">Seu primeiro rascunho pode ser simples. Amplie-o aos poucos.</p>
                 </div>
             </div>
         </div>
@@ -184,19 +229,19 @@
         <i class="fa-solid fa-circle-arrow-right"></i>
     </button>
     <div id="logos_FF" class="logos-FF">
-        <img class="iff-logo" src="./img/FF.png" alt="Logo FF">
+        <img class="iff-logo" src="./img/book-mark-ff.svg" alt="Marca IFF">
     </div>
     </section>
 
     <section id="livro-intermediario" class="book-section book-section--intermediario" data-book="intermediario" aria-label="Livro de Python intermediário">
         <div class="logos-I">
-            <img class="iff-logo" src="./img/I.png" alt="Logo I">
+            <img class="iff-logo" src="./img/book-mark-i.svg" alt="Marca IFF">
         </div>
         <button class="prev-btn" type="button" aria-label="Página anterior do Intermediário">
             <i class="fa-solid fa-circle-arrow-left" aria-hidden="true"></i>
         </button>
         <div class="book">
-            <div class="cont-pag">1</div>
+            <div class="cont-pag" role="status" aria-live="polite" aria-atomic="true" aria-label="Progresso do Livro Intermediário">1</div>
 
             <div class="paper">
                 <div class="front">
@@ -206,9 +251,10 @@
                     </div>
                 </div>
                 <div class="back">
-                    <div class="back-content book-quote">
-                        <h2>Continue procurando. Não se acomode.</h2>
-                        <p class="quote-source">Steve Jobs · tradução livre · <a href="https://news.stanford.edu/stories/2005/06/youve-got-find-love-jobs-says" target="_blank" rel="noopener noreferrer">discurso em Stanford, 2005</a></p>
+                    <div class="back-content book-quote intermediate-back">
+                        <p class="intermediate-eyebrow">Pergunta de partida</p>
+                        <h2>Que tarefa sua poderia ser mais simples com um programa?</h2>
+                        <p class="intermediate-back-note">Anote a pergunta. O projeto integrador vai ajudar a transformá-la em etapas.</p>
                     </div>
                 </div>
             </div>
@@ -223,11 +269,12 @@
                             <div class="itens"><a href="../Curso_Interativo/python_intermediario.html?tema=colab&amp;aula=colab_shift_enter_ordem"><h3>Executar células em ordem</h3></a></div>
                             <div class="itens"><a href="../Curso_Interativo/python_intermediario.html?tema=colab&amp;aula=colab_estado_runtime_reinicio"><h3>Runtime, estado e reinício</h3></a></div>
                             <div class="itens"><a href="../Curso_Interativo/python_intermediario.html?tema=colab&amp;aula=colab_drive_arquivos_limites"><h3>Salvar notebooks e usar arquivos</h3></a></div>
-                            <p>Pratique cada conceito com células e saídas esperadas.</p>
+                            <p class="intermediate-outcome">Você vai criar um notebook, organizar células, controlar a execução e guardar resultados.</p>
+                            <p class="intermediate-mission"><strong>Experimente:</strong> altere um valor, execute as células na ordem e depois reinicie o runtime.</p>
                         </div>
                     </div>
                 </div>
-                <div class="back"><div class="back-content book-quote"><h2>Um erro que você entende vira uma pista para a próxima solução.</h2><p class="quote-source">Mensagem do curso</p></div></div>
+                <div class="back"><div class="back-content book-quote intermediate-back"><p class="intermediate-eyebrow">Missão de Colab</p><h2>Reconstrua o estado de um notebook.</h2><p class="intermediate-back-note">Reinicie o runtime e execute tudo de cima para baixo. Marque quais células dependem de outras.</p></div></div>
             </div>
 
             <div class="paper">
@@ -235,15 +282,17 @@
                     <div class="front-content">
                         <div class="flex">
                             <h2>Dados em novas combinações</h2>
-                            <div class="itens"><a href="../Curso_Interativo/python_intermediario.html?tema=estruturas&amp;aula=estruturas_tuplas"><h3>Tuplas e conjuntos</h3></a></div>
+                            <p class="intermediate-outcome">Escolha a estrutura certa, transforme coleções e organize registros em conjuntos e dicionários.</p>
+                            <div class="itens"><a href="../Curso_Interativo/python_intermediario.html?tema=estruturas&amp;aula=estruturas_escolha"><h3>Comece: escolher estruturas de dados</h3></a></div>
                             <div class="itens"><a href="../Curso_Interativo/python_intermediario.html?tema=estruturas&amp;aula=estruturas_aninhadas"><h3>Registros e estruturas aninhadas</h3></a></div>
                             <div class="itens"><a href="../Curso_Interativo/python_intermediario.html?tema=estruturas&amp;aula=estruturas_compreensoes"><h3>Compreensões e transformação de dados</h3></a></div>
-                            <div class="itens"><a href="../Curso_Interativo/python_intermediario.html?tema=funcoes&amp;aula=funcoes_padrao_argumentos"><h3>Funções com parâmetros nomeados</h3></a></div>
+                            <div class="itens"><a href="../Curso_Interativo/python_intermediario.html?tema=funcoes&amp;aula=funcoes_contrato_parametros"><h3>Comece: funções como contratos</h3></a></div>
                             <div class="itens"><a href="../Curso_Interativo/python_intermediario.html?tema=funcoes&amp;aula=funcoes_geradores"><h3>Iteradores e geradores</h3></a></div>
+                            <p class="intermediate-mission"><strong>Experimente:</strong> modele um livro, filtre os disponíveis e calcule quantos registros restaram.</p>
                         </div>
                     </div>
                 </div>
-                <div class="back"><div class="back-content book-quote"><h2>Eu ainda amo software tanto quanto quando Paul Allen e eu começamos a Microsoft.</h2><p class="quote-source">Bill Gates · tradução livre · <a href="https://www.gatesnotes.com/meet-bill/tech-thinking/www.gatesnotes.com/meet-bill/tech-thinking/reader" target="_blank" rel="noopener noreferrer">Gates Notes, 2023</a></p></div></div>
+                <div class="back"><div class="back-content book-quote intermediate-back"><p class="intermediate-eyebrow">Missão de dados</p><h2>Transforme dados sem perder a pergunta.</h2><p class="intermediate-back-note">Comece com uma coleção pequena; filtre, ordene e compare o resultado com sua previsão.</p></div></div>
             </div>
 
             <div class="paper">
@@ -251,14 +300,16 @@
                     <div class="front-content">
                         <div class="flex">
                             <h2>Projetos organizados</h2>
+                            <p class="intermediate-outcome">Divida o código em módulos, instale dependências com cuidado, valide dados e trabalhe com arquivos.</p>
                             <div class="itens"><a href="../Curso_Interativo/python_intermediario.html?tema=modulos&amp;aula=modulos_imports_biblioteca"><h3>Módulos e imports</h3></a></div>
                             <div class="itens"><a href="../Curso_Interativo/python_intermediario.html?tema=modulos&amp;aula=modulos_pacotes_dependencias"><h3>Bibliotecas e dependências no Colab</h3></a></div>
-                            <div class="itens"><a href="../Curso_Interativo/python_intermediario.html?tema=excecoes&amp;aula=excecoes_validar"><h3>Exceções e validação</h3></a></div>
+                            <div class="itens"><a href="../Curso_Interativo/python_intermediario.html?tema=excecoes&amp;aula=excecoes_tratar"><h3>Comece: tratar exceções</h3></a></div>
                             <div class="itens"><a href="../Curso_Interativo/python_intermediario.html?tema=excecoes&amp;aula=excecoes_json"><h3>Arquivos, CSV e JSON</h3></a></div>
+                            <p class="intermediate-mission"><strong>Experimente:</strong> salve dois registros fictícios em JSON e carregue-os de volta.</p>
                         </div>
                     </div>
                 </div>
-                <div class="back"><div class="back-content book-quote"><h2>Sempre há mais a construir; sempre existe um próximo capítulo.</h2><p class="quote-source">Mark Zuckerberg · tradução livre · <a href="https://about.fb.com/news/2021/10/founders-letter/" target="_blank" rel="noopener noreferrer">carta de fundador, 2021</a></p></div></div>
+                <div class="back"><div class="back-content book-quote intermediate-back"><p class="intermediate-eyebrow">Missão de organização</p><h2>Separe o que o programa faz.</h2><p class="intermediate-back-note">Coloque funções reutilizáveis em módulos e registre como executar o notebook desde o início.</p></div></div>
             </div>
 
             <div class="paper">
@@ -266,14 +317,16 @@
                     <div class="front-content">
                         <div class="flex">
                             <h2>Modelagem com objetos</h2>
+                            <p class="intermediate-outcome">Modele dados e comportamentos com classes; use composição e regras para proteger o estado.</p>
                             <div class="itens"><a href="../Curso_Interativo/python_intermediario.html?tema=objetos&amp;aula=objetos_classes"><h3>Classes, atributos e métodos</h3></a></div>
                             <div class="itens"><a href="../Curso_Interativo/python_intermediario.html?tema=objetos&amp;aula=objetos_composicao"><h3>Composição e polimorfismo</h3></a></div>
                             <div class="itens"><a href="../Curso_Interativo/python_intermediario.html?tema=qualidade&amp;aula=qualidade_tipos_docs"><h3>Estilo, tipos e documentação</h3></a></div>
                             <div class="itens"><a href="../Curso_Interativo/python_intermediario.html?tema=qualidade&amp;aula=qualidade_unittest"><h3>Testes automatizados e depuração</h3></a></div>
+                            <p class="intermediate-mission"><strong>Experimente:</strong> modele um livro e escreva um teste para uma regra do catálogo.</p>
                         </div>
                     </div>
                 </div>
-                <div class="back"><div class="back-content book-quote"><h2>Seu código não precisa nascer perfeito: escreva, execute, aprenda e melhore.</h2><p class="quote-source">Mensagem do curso</p></div></div>
+                <div class="back"><div class="back-content book-quote intermediate-back"><p class="intermediate-eyebrow">Missão de qualidade</p><h2>Faça uma mudança pequena e confira o comportamento.</h2><p class="intermediate-back-note">Execute os testes antes e depois da refatoração. Se um deles falhar, use a mensagem como pista.</p></div></div>
             </div>
 
             <div class="paper">
@@ -281,14 +334,16 @@
                     <div class="front-content">
                         <div class="flex">
                             <h2>Projeto integrador</h2>
+                            <p class="intermediate-outcome">Construa um catálogo de livros que valida, busca, salva e carrega registros.</p>
                             <div class="itens"><a href="../Curso_Interativo/python_intermediario.html?tema=projeto&amp;aula=projeto_especificacao_modelo"><h3>Definir o catálogo de livros</h3></a></div>
                             <div class="itens"><a href="../Curso_Interativo/python_intermediario.html?tema=projeto&amp;aula=projeto_catalogo_operacoes"><h3>Adicionar e listar registros</h3></a></div>
                             <div class="itens"><a href="../Curso_Interativo/python_intermediario.html?tema=projeto&amp;aula=projeto_persistencia"><h3>Salvar e carregar JSON</h3></a></div>
                             <div class="itens"><a href="../Curso_Interativo/python_intermediario.html?tema=projeto&amp;aula=projeto_testes_fechamento"><h3>Validar, testar e concluir</h3></a></div>
+                            <p class="intermediate-mission"><strong>Experimente:</strong> escolha um requisito, implemente-o e acrescente um teste que o proteja.</p>
                         </div>
                     </div>
                 </div>
-                <div class="back"><div class="back-content book-quote"><h2>Se o projeto parece grande, divida-o em passos pequenos e avance.</h2><p class="quote-source">Mensagem do curso</p></div></div>
+                <div class="back"><div class="back-content book-quote intermediate-back"><p class="intermediate-eyebrow">Missão do projeto</p><h2>Entregue uma pequena parte funcional.</h2><p class="intermediate-back-note">Defina o próximo passo, escreva um teste e atualize o catálogo sem apagar os dados existentes.</p></div></div>
             </div>
 
             <div class="paper">
@@ -296,14 +351,15 @@
                     <div class="front-content">
                         <div class="flex">
                             <h2>Como aproveitar o livro</h2>
-                            <p>Abra um tema e avance pelas etapas no seu ritmo.</p>
-                            <p>Copie as células para o Colab, execute-as e compare cada resultado esperado.</p>
-                            <p>As missões práticas são pequenos passos para experimentar cada ferramenta.</p>
-                            <p>Guarde o projeto em uma pasta e retome de onde parou.</p>
+                            <p class="intermediate-outcome"><strong>Pré-requisito recomendado:</strong> conhecer variáveis, listas, condicionais, laços e funções básicas. <a href="#livro-basico">Revise no Livro 1</a> se precisar.</p>
+                            <p>São 45 aulas em oito seções. Abra uma seção e use a barra de etapas e os botões para percorrer todas as aulas daquele tema.</p>
+                            <p>Copie as células para o Colab, execute-as e compare cada resultado esperado antes de alterar o exemplo.</p>
+                            <p>Faça as missões práticas com dados fictícios. Anote a pergunta, o método e a conclusão em células de texto.</p>
+                            <p>O runtime é temporário. Salve notebooks e arquivos importantes no Drive ou baixe uma cópia.</p>
                         </div>
                     </div>
                 </div>
-                <div class="back"><div class="back-content book-quote"><h2>Aprenda no seu ritmo: cada pequena descoberta conta.</h2><p class="quote-source">Mensagem do curso</p></div></div>
+                <div class="back"><div class="back-content book-quote intermediate-back"><p class="intermediate-eyebrow">Ritmo recomendado</p><h2>Leia, preveja, execute e explique.</h2><p class="intermediate-back-note">Repita esse ciclo em cada aula. Se algo surpreender você, volte à menor célula que ajuda a entender o resultado.</p></div></div>
             </div>
 
             <div class="paper">
@@ -312,36 +368,39 @@
                         <div class="flex">
                             <h2>Fechamento</h2>
                             <p>Ao concluir, você terá praticado estruturas, funções, módulos, arquivos, objetos e qualidade de código.</p>
-                            <p>O objetivo é conseguir combinar essas ferramentas em programas úteis e compreensíveis.</p>
+                            <p>O objetivo é combinar essas ferramentas em programas úteis, reproduzíveis e compreensíveis.</p>
+                            <p class="intermediate-mission"><strong>Próximo passo:</strong> escolha um problema real, comece pelo menor requisito e construa sua solução em etapas.</p>
                         </div>
                     </div>
                 </div>
-                <div class="back"><div class="back-content book-quote"><h2>Escolha uma ideia sua e transforme-a em algo que outras pessoas possam usar.</h2><p class="quote-source">Mensagem do curso</p></div></div>
+                <div class="back"><div class="back-content book-quote intermediate-back"><p class="intermediate-eyebrow">Conclusão</p><h2>Seu conhecimento cresce quando você constrói, testa e compartilha.</h2><p class="intermediate-back-note">Documente as decisões, reconheça as limitações e deixe o próximo passo claro para outra pessoa.</p></div></div>
             </div>
         </div>
         <button class="next-btn" type="button" aria-label="Próxima página do Intermediário">
             <i class="fa-solid fa-circle-arrow-right" aria-hidden="true"></i>
         </button>
         <div class="logos-FF">
-            <img class="iff-logo" src="./img/FF.png" alt="Logo FF">
+            <img class="iff-logo" src="./img/book-mark-ff.svg" alt="Marca IFF">
         </div>
     </section>
 
     <section id="livro-dados" class="book-section book-section--dados" data-book="dados" aria-label="Livro de Python para ciência de dados: NumPy, pandas e Matplotlib">
         <div class="logos-I">
-            <img class="iff-logo" src="./img/I.png" alt="Logo I">
+            <img class="iff-logo" src="./img/book-mark-i.svg" alt="Marca IFF">
         </div>
         <button class="prev-btn" type="button" aria-label="Página anterior do livro de Ciência de Dados">
             <i class="fa-solid fa-circle-arrow-left" aria-hidden="true"></i>
         </button>
         <div class="book">
-            <div class="cont-pag">1</div>
+            <div class="cont-pag" role="status" aria-live="polite" aria-label="Página atual do Livro de Análise de Dados">1</div>
 
             <div class="paper">
                 <div class="front">
                     <div class="front-content">
+                        <p class="data-eyebrow">Da pergunta ao resultado reproduzível</p>
                         <h2 class="book-title">Python para Análise de Dados<br>NumPy · pandas · Matplotlib</h2>
                         <img class="cover-img" src="./img/capa-python-dados.svg" alt="Gráfico de análise de dados com tabela e tendência">
+                        <p class="data-cover-note">Um laboratório para transformar tabelas em evidências, gráficos claros e decisões bem explicadas.</p>
                     </div>
                 </div>
                 <div class="back"><div class="back-content book-quote"><h2>Dados ganham valor quando fazemos perguntas melhores e explicamos o que encontramos.</h2><p class="quote-source">Mensagem do curso</p></div></div>
@@ -355,6 +414,8 @@
                     <div class="itens"><a href="../Curso_Interativo_Dados/colab_dados.html?aula=colab_arquivos_drive"><h3>Arquivos, upload e Google Drive</h3></a></div>
                     <div class="itens"><a href="../Curso_Interativo_Dados/colab_dados.html?aula=colab_instalar_importar"><h3>Instalar, importar e conferir versões</h3></a></div>
                     <div class="itens"><a href="../Curso_Interativo_Dados/colab_dados.html?aula=colab_reprodutibilidade"><h3>Salvar, compartilhar e reproduzir</h3></a></div>
+                    <p class="data-outcome"><strong>Ao final:</strong> abrir um notebook, executar células em ordem e deixar registradas as etapas da análise.</p>
+                    <p class="data-micro-mission"><strong>Missão rápida:</strong> reinicie o ambiente e execute o notebook do começo ao fim. Se alguma célula falhar, descubra de qual estado anterior ela dependia.</p>
                 </div></div></div>
                 <div class="back"><div class="back-content book-quote"><h2>Um bom experimento começa quando você consegue repetir o caminho.</h2><p class="quote-source">Mensagem do curso</p></div></div>
             </div>
@@ -367,6 +428,8 @@
                     <div class="itens"><a href="../Curso_Interativo_Dados/colab_dados.html?aula=numpy_indexacao_fatiamento"><h3>Índices, fatias e cópias</h3></a></div>
                     <div class="itens"><a href="../Curso_Interativo_Dados/colab_dados.html?aula=numpy_mascaras"><h3>Máscaras booleanas e seleção</h3></a></div>
                     <div class="itens"><a href="../Curso_Interativo_Dados/colab_dados.html?aula=numpy_operacoes_vetorizadas"><h3>Ufuncs e cálculo vetorizado</h3></a></div>
+                    <p class="data-outcome"><strong>Ao final:</strong> ler <code>shape</code> e <code>dtype</code>, selecionar elementos com segurança e substituir cálculos repetidos por operações sobre arrays.</p>
+                    <p class="data-micro-mission"><strong>Missão rápida:</strong> guarde preços e quantidades em arrays separados, calcule o valor de cada item de uma vez e selecione os itens acima de um limite. Antes de executar, preveja o formato do resultado.</p>
                 </div></div></div>
                 <div class="back"><div class="back-content book-quote"><h2>Vetorização transforma operações repetitivas em ideias simples e legíveis.</h2><p class="quote-source">Mensagem do curso</p></div></div>
             </div>
@@ -379,6 +442,8 @@
                     <div class="itens"><a href="../Curso_Interativo_Dados/colab_dados.html?aula=numpy_estatistica_nan"><h3>Estatística, NaN e valores ausentes</h3></a></div>
                     <div class="itens"><a href="../Curso_Interativo_Dados/colab_dados.html?aula=numpy_random_generator"><h3>Amostragem e números aleatórios reprodutíveis</h3></a></div>
                     <div class="itens"><a href="../Curso_Interativo_Dados/colab_dados.html?aula=numpy_linalg"><h3>Álgebra linear essencial</h3></a></div>
+                    <p class="data-outcome"><strong>Ao final:</strong> combinar dimensões compatíveis, escolher o eixo de uma redução e distinguir operações elemento a elemento de produto matricial.</p>
+                    <p class="data-micro-mission"><strong>Missão rápida:</strong> imagine uma matriz com dias nas linhas e produtos nas colunas. Preveja o formato e o significado de somar por linha e por coluna; depois teste sua previsão.</p>
                 </div></div></div>
                 <div class="back"><div class="back-content book-quote"><h2>Entender a forma dos dados evita muitos erros antes mesmo de calcular.</h2><p class="quote-source">Mensagem do curso</p></div></div>
             </div>
@@ -390,6 +455,8 @@
                     <div class="itens"><a href="../Curso_Interativo_Dados/colab_dados.html?aula=pandas_leitura_inspecao"><h3>Ler CSV, inspecionar e entender tipos</h3></a></div>
                     <div class="itens"><a href="../Curso_Interativo_Dados/colab_dados.html?aula=pandas_loc_iloc"><h3>Selecionar com loc, iloc e at</h3></a></div>
                     <div class="itens"><a href="../Curso_Interativo_Dados/colab_dados.html?aula=pandas_filtros"><h3>Filtros, condições e ordenação</h3></a></div>
+                    <p class="data-outcome"><strong>Ao final:</strong> carregar uma tabela, inspecionar amostras e tipos, e selecionar linhas por rótulo, posição ou condição.</p>
+                    <p class="data-micro-mission"><strong>Missão rápida:</strong> escreva uma pergunta que a tabela possa responder. Confira nomes de colunas, tipos e primeiras linhas antes de criar qualquer filtro.</p>
                 </div></div></div>
                 <div class="back"><div class="back-content book-quote"><h2>Uma tabela bem compreendida já conta metade da história.</h2><p class="quote-source">Mensagem do curso</p></div></div>
             </div>
@@ -401,6 +468,8 @@
                     <div class="itens"><a href="../Curso_Interativo_Dados/colab_dados.html?aula=pandas_tipos_datas_texto"><h3>Tipos, texto e datas</h3></a></div>
                     <div class="itens"><a href="../Curso_Interativo_Dados/colab_dados.html?aula=pandas_colunas_agregadas"><h3>Colunas derivadas e apply com critério</h3></a></div>
                     <div class="itens"><a href="../Curso_Interativo_Dados/colab_dados.html?aula=pandas_groupby_agg"><h3>groupby, agg e tabelas resumo</h3></a></div>
+                    <p class="data-outcome"><strong>Ao final:</strong> tratar ausências e duplicatas com uma regra explícita, converter datas e criar métricas que possam ser explicadas.</p>
+                    <p class="data-micro-mission"><strong>Missão rápida:</strong> um pedido com receita ausente não equivale a um pedido gratuito com receita zero. Conte os registros incompletos, decida como tratá-los e anote como a decisão afeta o total.</p>
                 </div></div></div>
                 <div class="back"><div class="back-content book-quote"><h2>Limpar não é esconder problemas: é tornar as decisões explícitas.</h2><p class="quote-source">Mensagem do curso</p></div></div>
             </div>
@@ -412,7 +481,8 @@
                     <div class="itens"><a href="../Curso_Interativo_Dados/colab_dados.html?aula=pandas_pivot_melt"><h3>pivot_table, crosstab e melt</h3></a></div>
                     <div class="itens"><a href="../Curso_Interativo_Dados/colab_dados.html?aula=pandas_timeseries_export"><h3>Séries temporais, resample e exportação</h3></a></div>
                     <div class="itens"><a href="../Curso_Interativo_Dados/colab_dados.html?aula=pandas_outros_formatos"><h3>JSON, Excel e Parquet</h3></a></div>
-                    <p>Combine as ferramentas para criar uma análise que outras pessoas consigam reproduzir.</p>
+                    <p class="data-outcome"><strong>Ao final:</strong> juntar fontes sem multiplicar linhas por engano, conferir chaves e escolher o formato adequado para a tarefa.</p>
+                    <p class="data-micro-mission"><strong>Missão rápida:</strong> antes de unir duas tabelas, verifique se a chave é única em cada uma. Depois compare o número de linhas e investigue as chaves sem correspondência.</p>
                 </div></div></div>
                 <div class="back"><div class="back-content book-quote"><h2>Relacionar fontes com cuidado protege o significado dos números.</h2><p class="quote-source">Mensagem do curso</p></div></div>
             </div>
@@ -423,6 +493,8 @@
                     <div class="itens"><a href="../Curso_Interativo_Dados/colab_dados.html?aula=mpl_fig_axes"><h3>Figure, Axes e a interface orientada a objetos</h3></a></div>
                     <div class="itens"><a href="../Curso_Interativo_Dados/colab_dados.html?aula=mpl_line_bar_scatter"><h3>Linhas, barras e dispersão</h3></a></div>
                     <div class="itens"><a href="../Curso_Interativo_Dados/colab_dados.html?aula=mpl_hist_boxplot"><h3>Histogramas e boxplots</h3></a></div>
+                    <p class="data-outcome"><strong>Ao final:</strong> escolher linha, barras, dispersão ou distribuição a partir da pergunta e do tipo de variável.</p>
+                    <p class="data-micro-mission"><strong>Missão rápida:</strong> compare vendas ao longo do tempo e compare vendas entre categorias. Escolha um gráfico para cada pergunta e explique por que o outro formato poderia confundir.</p>
                 </div></div></div>
                 <div class="back"><div class="back-content book-quote"><h2>Um gráfico bom revela uma comparação sem obrigar o leitor a adivinhar.</h2><p class="quote-source">Mensagem do curso</p></div></div>
             </div>
@@ -434,6 +506,8 @@
                     <div class="itens"><a href="../Curso_Interativo_Dados/colab_dados.html?aula=mpl_formatting"><h3>Rótulos, escalas, legendas e anotações</h3></a></div>
                     <div class="itens"><a href="../Curso_Interativo_Dados/colab_dados.html?aula=mpl_incerteza"><h3>Barras de incerteza em medições</h3></a></div>
                     <div class="itens"><a href="../Curso_Interativo_Dados/colab_dados.html?aula=mpl_dates_savefig"><h3>Datas, layout e salvar figuras</h3></a></div>
+                    <p class="data-outcome"><strong>Ao final:</strong> rotular unidades e períodos, usar escala e legenda com honestidade e salvar figuras legíveis para compartilhar.</p>
+                    <p class="data-micro-mission"><strong>Missão rápida:</strong> mostre o mesmo resultado com escala linear e logarítmica. Identifique o que cada escala torna visível e rotule a escolha para que ninguém precise adivinhar.</p>
                 </div></div></div>
                 <div class="back"><div class="back-content book-quote"><h2>Visualizar é também decidir quais detalhes merecem atenção.</h2><p class="quote-source">Mensagem do curso</p></div></div>
             </div>
@@ -445,6 +519,8 @@
                     <div class="itens"><a href="../Curso_Interativo_Dados/colab_dados.html?aula=projeto_metricas"><h3>Definir métricas e comparar grupos</h3></a></div>
                     <div class="itens"><a href="../Curso_Interativo_Dados/colab_dados.html?aula=projeto_visualizacao"><h3>Criar gráficos que respondam à pergunta</h3></a></div>
                     <div class="itens"><a href="../Curso_Interativo_Dados/colab_dados.html?aula=projeto_validacao"><h3>Validar, registrar e compartilhar resultados</h3></a></div>
+                    <p class="data-outcome"><strong>Desafio final:</strong> analisar pedidos fictícios de uma livraria, comparar metas usando meses completos, informar a cobertura dos dados e defender uma conclusão com evidências.</p>
+                    <p class="data-micro-mission"><strong>Entrega:</strong> notebook reproduzível, métricas com denominador e cobertura explícitos, gráfico com título e unidades, e um parágrafo que separa achados, hipóteses e o que os dados não permitem afirmar.</p>
                 </div></div></div>
                 <div class="back"><div class="back-content book-quote"><h2>Conhecimento cresce quando você transforma uma análise em uma decisão clara.</h2><p class="quote-source">Mensagem do curso</p></div></div>
             </div>
@@ -452,10 +528,13 @@
             <div class="paper">
                 <div class="front"><div class="front-content"><div class="flex">
                     <h2>Como estudar com este livro</h2>
-                    <p>Cada etapa mostra um exemplo de notebook e a saída esperada para comparação.</p>
-                    <p>Reproduza cada célula no Colab, altere os dados e observe como a saída muda.</p>
-                    <p>Os exemplos são pequenos por escolha: primeiro compreenda a operação, depois combine as ferramentas.</p>
-                    <p>O projeto final reúne NumPy, pandas e Matplotlib em um fluxo de análise reproduzível.</p>
+                    <p>Este livro pressupõe noções de variáveis, listas, condições, laços, funções e importação de módulos. Se algum passo parecer novo, revise-o no Livro Básico antes de avançar.</p>
+                    <p><strong>Use o mesmo ciclo em cada aula:</strong> formule a pergunta → observe os dados → preveja a saída → execute → compare → explique o resultado com suas palavras.</p>
+                    <p>Em dados reais, registre a origem, o período, as unidades, os filtros e as decisões de limpeza. Verifique valores ausentes, duplicatas e chaves antes de confiar numa métrica; nunca esconda uma limitação importante.</p>
+                    <p>Use dados públicos ou autorizados, remova identificadores que não sejam necessários e pergunte quem pode estar ausente da amostra ou ser prejudicado por uma decisão baseada nela.</p>
+                    <p>Os exemplos são pequenos para tornar visível cada transformação. Depois, aumente os dados e teste casos-limite. O projeto final conecta NumPy, pandas e Matplotlib numa análise que outra pessoa possa reproduzir.</p>
+                    <p class="data-outcome"><strong>Documentação oficial:</strong> <a href="https://numpy.org/doc/stable/user/index.html" target="_blank" rel="noreferrer">NumPy</a> · <a href="https://pandas.pydata.org/docs/" target="_blank" rel="noreferrer">pandas</a> · <a href="https://matplotlib.org/stable/users/index.html" target="_blank" rel="noreferrer">Matplotlib</a></p>
+                    <p class="data-micro-mission"><strong>Regra de ouro:</strong> um gráfico bonito não corrige dados inadequados. Separe observação, interpretação e hipótese — e não transforme correlação em causa sem evidência.</p>
                 </div></div></div>
                 <div class="back"><div class="back-content book-quote"><h2>Uma análise confiável começa com uma pergunta clara, passa por dados bem tratados e termina em uma explicação honesta.</h2><p class="quote-source">Mensagem do curso</p></div></div>
             </div>
@@ -464,13 +543,13 @@
             <i class="fa-solid fa-circle-arrow-right" aria-hidden="true"></i>
         </button>
         <div class="logos-FF">
-            <img class="iff-logo" src="./img/FF.png" alt="Logo FF">
+            <img class="iff-logo" src="./img/book-mark-ff.svg" alt="Marca IFF">
         </div>
     </section>
 
     <section id="livro-metrologia" class="book-section book-section--metrologia" data-book="metrologia" aria-label="Livro de Python aplicado à metrologia profissional">
         <div class="logos-I">
-            <img class="iff-logo" src="./img/I.png" alt="Logo I">
+            <img class="iff-logo" src="./img/book-mark-i.svg" alt="Marca IFF">
         </div>
         <button class="prev-btn" type="button" aria-label="Página anterior do livro de Metrologia">
             <i class="fa-solid fa-circle-arrow-left" aria-hidden="true"></i>
@@ -605,7 +684,7 @@
             <i class="fa-solid fa-circle-arrow-right" aria-hidden="true"></i>
         </button>
         <div class="logos-FF">
-            <img class="iff-logo" src="./img/FF.png" alt="Logo FF">
+            <img class="iff-logo" src="./img/book-mark-ff.svg" alt="Marca IFF">
         </div>
     </section>
 

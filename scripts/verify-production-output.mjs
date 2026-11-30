@@ -32,7 +32,7 @@ const missingPages = sourcePages
 assert.deepEqual(missingPages, [], `Páginas ausentes em dist/: ${missingPages.join(', ')}`);
 
 const requiredRuntimeAssets = [
-  'src/assets/site/iff.jpg',
+  'src/assets/site/iff-modern.svg',
   'src/assets/site/python-icon2.jpg',
   'src/assets/site/web.png',
   'src/features/corridor/assets/porta.glb',
@@ -45,6 +45,8 @@ const requiredRuntimeAssets = [
   'src/features/corridor/assets/portraits/elon-musk.png',
   'src/features/corridor/assets/portraits/alan-turing.png',
   'src/features/corridor/assets/portraits/professor-girafales.png',
+  'src/features/learning/sala_de_aula_com_livro/img/book-mark-i.svg',
+  'src/features/learning/sala_de_aula_com_livro/img/book-mark-ff.svg',
   'src/features/corridor/jogos/img/I.png',
   'src/features/corridor/jogos/img/memoria.png',
   'src/features/corridor/jogos/img/logo_python.jpg',

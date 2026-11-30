@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Treinamento Digital - Cursos</title>
+    <title>Funções prontas do Python — Python Básico</title>
     <link rel="stylesheet" href="./css/built_in.css">
     <script type="module" src="./js/lesson_navigation.js"></script>
 
@@ -42,7 +42,7 @@
 
             <div id="conteudo1">
                 <h3>Funções prontas do Python</h3>
-                <p>Python já inclui funções úteis. Você pode chamá-las sem instalar ou importar nada.</p>
+                <p>Python já inclui funções úteis. Você pode chamá-las sem instalar ou importar nada. Elas recebem valores entre parênteses e devolvem resultados que podem ser exibidos ou reutilizados.</p>
                 <div class="codigo">
                     <div class="linha-codigo"><span class="funcao">len</span>(<span class="string">"Python"</span>)</div>
                     <div class="linha-codigo resposta">6 <span class="resposta"># quantidade de caracteres</span></div>
@@ -51,16 +51,15 @@
                     <div class="linha-codigo"><span class="funcao">sorted</span>([5, 1, 4])</div>
                     <div class="linha-codigo resposta">[1, 4, 5] <span class="resposta"># valores em ordem</span></div>
                 </div>
-                <div class="obs">Não precisa decorar uma lista. Aprenda algumas funções úteis e procure outras quando um problema pedir.</div>
+                <div class="obs"><span class="negrito">len()</span> conta itens ou caracteres; <span class="negrito">sum()</span> soma números; <span class="negrito">sorted()</span> devolve uma nova lista em ordem. Não é preciso decorar uma lista: aprenda algumas funções úteis e procure outras quando o problema pedir.</div>
             </div>
             <div id="conteudo2" class="esconder">
                 <h3>Peça ajuda ao Python</h3>
                 <p><span class="negrito">help()</span> abre a ajuda interativa no console. Para consultar uma função ou um tipo específico, passe seu nome.</p>
                 <div class="codigo">
                     <div class="linha-codigo"><span class="funcao">help</span>(<span class="funcao">str</span>)</div>
-                    <div class="linha-codigo resposta">Mostra a documentação do tipo str.</div>
                 </div>
-                <div class="obs">A ajuda do Python é uma referência rápida quando você esquecer como uma função funciona.</div>
+                <div class="obs">No console, <span class="negrito">help(str)</span> abre a ajuda detalhada do tipo de texto. O conteúdo pode ocupar várias linhas e variar conforme a versão do Python.</div>
             </div>
             <div id="conteudo3" class="esconder" hidden>
                 <h3>Junte as funções</h3>
@@ -72,6 +71,7 @@
                     <div class="linha-codigo resposta">Média: 8.333333333333334</div>
                 </div>
                 <div class="obs">Pequena conquista: você usou duas funções prontas para resolver uma tarefa real sem escrever o cálculo do zero.</div>
+                <p>Missão: altere a lista de notas, preveja a nova média e depois compare o resultado. O operador <span class="negrito">/</span> produz uma divisão, inclusive quando a média não é inteira.</p>
             </div>
             </section>
 

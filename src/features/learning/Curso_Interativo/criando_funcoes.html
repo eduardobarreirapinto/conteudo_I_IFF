@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Treinamento Digital - Cursos</title>
+    <title>Criando funções — Python Básico</title>
     <link rel="stylesheet" href="./css/criando_funcoes.css">
     <script type="module" src="./js/lesson_navigation.js"></script>
 
@@ -45,26 +45,26 @@
             <div id="conteudo1">
                 <h3>Criando Funções próprias</h3>
                 <p>
-                   - Até agora utilizamos as funções nativas do Python. E isso realmente é muito bom. 
+                    Funções prontas, como <span class="negrito">print()</span>, já vêm com Python. Também podemos criar funções para dar nome a uma tarefa e reutilizá-la.
                 </p>
                 <p>
-                    - Mas também podemos criar nossas próprias funções!!!
+                    A palavra-chave <span class="negrito">def</span> inicia a definição de uma função. O bloco indentado só é executado quando chamamos a função.
                 </p>
                 <p>
                     - Veja o exemplo abaixo:
                 </p>
                                   
                 <div class="codigo">
-                    <div class="linha-codigo"><span class="laranja">def</span> exemplo_Func (  ) :</div>
-                    <div class="linha-codigo">&nbsp;&nbsp;&nbsp;&nbsp;<span class="funcao">print </span>( <span class="string">"Curso"</span> )</div>
-                    <div class="linha-codigo">&nbsp;&nbsp;&nbsp;&nbsp;<span class="funcao">print </span>( <span class="string">"Python"</span> )</div>
-                    <div class="linha-codigo">exemplo_Func (  )</div>
-                    <div class="linha-codigo resposta">'Curso'</div>
-                    <div class="linha-codigo resposta">'Python'</div>
+                    <div class="linha-codigo"><span class="laranja">def</span> mostrar_mensagem():</div>
+                    <div class="linha-codigo">&nbsp;&nbsp;&nbsp;&nbsp;<span class="funcao">print</span>(<span class="string">"Curso"</span>)</div>
+                    <div class="linha-codigo">&nbsp;&nbsp;&nbsp;&nbsp;<span class="funcao">print</span>(<span class="string">"Python"</span>)</div>
+                    <div class="linha-codigo">mostrar_mensagem()</div>
+                    <div class="linha-codigo resposta">Curso</div>
+                    <div class="linha-codigo resposta">Python</div>
                     
                 </div>
                 <p>
-                    - Perceba que  <span class="sublinhado">é necessário definir uma função antes de chamá-la.</span> 
+                    Em um arquivo executado de cima para baixo, defina a função antes de chamá-la. Os parênteses em <span class="negrito">mostrar_mensagem()</span> fazem a chamada.
                 </p>
                 <p>
                     - Caso contrário, tomaremos um <span class="negrito">erro.</span>
@@ -90,19 +90,19 @@
                     - Agora iremos inserir argumentos em uma função.
                 </p>
                 <p>
-                    - Argumentos são os dados inseridos dentro do parênteses da função.
+                    Na definição, os nomes entre parênteses são <span class="negrito">parâmetros</span>. Na chamada, os valores enviados são <span class="negrito">argumentos</span>.
                 </p>
                 <p>
-                    - Podemos inserir um ou mais argumentos de acordo com a necessidade.
+                    Uma função pode receber um ou mais valores, de acordo com a tarefa.
                 </p>
                 <p>
-                    - O exemplo abaixo tem apenas um argumento que será concatenado com uma string (!!!).
+                    Aqui, <span class="negrito">arg</span> é parâmetro e o texto passado na chamada é argumento.
                 </p>
                 <div class="codigo">
                     <div class="linha-codigo"><span class="laranja">def</span> exemplo_Func ( arg ) :</div>
                     <div class="linha-codigo">&nbsp;&nbsp;&nbsp;&nbsp;<span class="funcao">print </span>( arg + <span class="string">"!!!"</span> )</div>
                     <div class="linha-codigo">exemplo_Func ( <span class="string">"Curso Python na Metrologia"</span> )</div>
-                    <div class="linha-codigo resposta">'Curso Python na Metrologia!!!'</div>
+                    <div class="linha-codigo resposta">Curso Python na Metrologia!!!</div>
                     
                 </div>
                 <p>
@@ -116,10 +116,10 @@
                     
                 </div>
                 <p>
-                    - Um erro muito comum que acontece quando criamos uma função é defenirmos uma variável dentro da função e tentar chamar essa variável fora dela.
+                    Uma variável criada dentro da função é local àquela função. Para usar o resultado fora dela, devolva-o com <span class="negrito">return</span>.
                 </p>
                 <p>
-                    - Observem esse tipo de erro abaixo para vocês já ficarem espertos quando criarem suas funções.
+                    Neste exemplo, <span class="negrito">x</span> não existe fora de <span class="negrito">exemplo()</span>, por isso a chamada abaixo gera <span class="negrito">NameError</span>.
                 </p>
                 <div class="codigo">
                     <div class="linha-codigo"><span class="laranja">def</span> exemplo ( a ) :</div>
@@ -130,18 +130,12 @@
                     
                 </div>
                 <div class="obs">
-                    Variável definida dentro da função não pode ser chamada fora !!!
+                    Para levar um valor para fora da função, use <span class="negrito">return</span> e guarde o resultado da chamada em uma variável. Missão: altere o argumento <span class="negrito">2</span> e acompanhe onde o novo valor fica disponível.
                 </div>
             </div>
             <div id="conteudo3" class="esconder">
                 <h3>Retorno</h3>
-                <p>
-                    - Funções podem retornar informação; 
-                </p>
-                <p>
-                    - Geralmente as funções recebem os dados de entrada (argumentos), processam esses dados( fazem cáculo, comparam e etc)
-e depois retornam o resultado                
-                </p>
+                <p>Uma função pode receber argumentos, processá-los e devolver um resultado com <span class="negrito">return</span>. Quem chamou a função pode guardar esse valor, exibi-lo ou usá-lo em outro cálculo.</p>
 
                 <div class="codigo">
                     <div class="linha-codigo"><span class="laranja">def</span> maior ( x , y ) :</div>
@@ -154,16 +148,16 @@ e depois retornam o resultado
                     <div class="linha-codigo resposta">3</div>                    
                     
                 </div>
-                <p>
-                    - Uma vez que o return foi acionado, a função se encerra. Observe o exemplo abaixo: 
-                </p>
+                <p><span class="negrito">return</span> devolve um valor para quem chamou a função; <span class="negrito">print()</span> exibe um valor na tela. No exemplo, a função devolve a soma e o programa que a chamou exibe o resultado:</p>
                 <div class="codigo">
-                    <div class="linha-codigo"><span class="laranja">def</span> soma ( x , y ) :</div>
+                    <div class="linha-codigo"><span class="laranja">def</span> somar(x, y):</div>
                     <div class="linha-codigo">&nbsp;&nbsp;&nbsp;&nbsp;<span class="laranja">return</span> x + y</div>
-                     <div class="linha-codigo">&nbsp;&nbsp;&nbsp;&nbsp;<span class="funcao">print </span>( x + y )</div>
+                    <div class="linha-codigo">resultado = somar(2, 4)</div>
+                    <div class="linha-codigo"><span class="funcao">print</span>(resultado)</div>
+                    <div class="linha-codigo resposta">6</div>
                 </div>
                 <div class="obs">
-                    A função print não será chamada. O código (dentro de uma função) após o return ter sido acionado não será mais lido pelo interpretador Python. Mas não fique triste por isso. Você vai superar! Vida que segue!
+                    <span class="negrito">return</span> encerra a execução da função naquele ponto. O valor devolvido pode ser reutilizado; <span class="negrito">print()</span> sozinho só mostra o valor e não o devolve para a chamada.
                 </div>
             </div>
             <div id="conteudo4" class="esconder">

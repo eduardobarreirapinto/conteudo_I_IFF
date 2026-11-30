@@ -312,3 +312,44 @@ box-shadow: none;
     
 }
 
+.concept-figure {
+    width: min(100%, 680px);
+    margin: 26px auto 0;
+    padding: 12px;
+    border: 1px solid #dfe4ee;
+    border-radius: 18px;
+    background: #fff;
+}
+
+.concept-figure .concept-art {
+    position: static;
+    width: 100%;
+    height: auto;
+    max-height: 320px;
+    margin: 0 auto;
+    padding: 0;
+    display: block;
+    transform: none;
+    border-radius: 12px;
+}
+
+.concept-figure figcaption {
+    padding: 10px 6px 3px;
+    color: #465268;
+    font-size: .9rem;
+    line-height: 1.5;
+}
+
+.obs a {
+    color: #34357d;
+    text-decoration: underline;
+    text-underline-offset: 2px;
+}
+
+.concept-figure + .obs { margin-top: 16px; }
+
+@media (max-width: 720px) {
+    .concept-figure { margin-top: 18px; }
+    .concept-figure .concept-art { max-height: 240px; }
+}
+

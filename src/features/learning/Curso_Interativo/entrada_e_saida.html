@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Treinamento Digital - Cursos</title>
+    <title>Entrada e saída — Python Básico</title>
     <link rel="stylesheet" href="./css/entrada_e_saida.css">
     <script type="module" src="./js/lesson_navigation.js"></script>
 
@@ -44,83 +44,87 @@
             <div id="conteudo1">
                 <h3>Saída</h3>
                 <p>
-                    - Os programas recebem dados , processam e produzem uma saída.
+                    Um programa pode receber dados, processá-los e produzir uma saída. A função <span class="negrito">print()</span> mostra um valor na tela.
                 </p>
                 <p>
-                    - A função de impressão <span  class="negrito">print ( )</span> produz uma saída. 
-                </p>
-                <p>
-                    - Exibe uma representação textual de algo na tela.
+                    O código usa aspas para delimitar o texto. A saída mostra o conteúdo, sem as aspas do código.
                 </p>
                 <div class="codigo">
                     <div class="linha-codigo"><span class="seta">>>></span> <span class="funcao">print</span> ( 7 + 6 )</div>
                     <div class="linha-codigo resposta">13</div>
                     <div class="linha-codigo"><span class="seta">>>></span> <span class="funcao">print</span>(<span class="string">' Olá\nInmetro! '</span>)</div>
-                    <div class="linha-codigo resposta"> Olá</div>
-                    <div class="linha-codigo resposta"> Inmetro!</div>
+                    <div class="linha-codigo resposta">Olá</div>
+                    <div class="linha-codigo resposta">Inmetro!</div>
                     
                 </div>
                 
                 <div class="obs">
-                    Reparem que com a função print as aspas somem!
+                    <span class="negrito">print()</span> exibe o conteúdo do texto. A quebra <span class="negrito">\n</span> inicia uma nova linha.
                 </div>
             </div>
             <div id="conteudo2" class="esconder">
                 <h3>Entrada</h3>
                 <p>
-                    - A função <span  class="negrito">input ( )</span> pega uma entrada do usuário. 
+                    A função <span class="negrito">input()</span> mostra uma pergunta opcional, espera a pessoa digitar e devolve o que foi digitado como texto (<span class="negrito">str</span>).
                 </p>
                 <p>
-                   - E a função retorna o que ele escreveu <span  class="negrito">como uma String</span> (automaticamente 'escapada');
+                   O valor fica guardado em uma variável para ser usado mais adiante.
                 </p>
                 
                 <div class="codigo">
-                    <div class="linha-codigo"><span class="seta">>>></span> <span class="funcao">print</span>(<span class="string">'Qual é o seu nome?'</span>)</div>
-                    <div class="linha-codigo resposta">Qual é o seu nome? <span class="resposta-1">Meu nome é\nEduardo</span> </div> 
-                    <div class="linha-codigo resposta">'Meu nome é\\nEduardo'</div>
+                    <div class="linha-codigo">nome = input(<span class="string">"Qual é o seu nome? "</span>)</div>
+                    <div class="linha-codigo">print(<span class="string">"Olá, "</span> + nome + <span class="string">"!"</span>)</div>
                     
                     
                 </div> 
                 <div class="obs">
-                    O texto dentro do parênteses de uma função é chamado de  argumento.
-                     Mais informações no capítulo sobre funções.
+                    Uma conversa possível no terminal: a resposta digitada aparece depois da pergunta; a linha seguinte é a saída de <span class="negrito">print()</span>.
                 </div>              
+                <div class="codigo">
+                    <div class="linha-codigo resposta">Qual é o seu nome? Lia</div>
+                    <div class="linha-codigo resposta">Olá, Lia!</div>
+                </div>
+                <div class="obs">Para fazer contas com uma entrada numérica, converta o texto com <span class="negrito">int()</span> ou <span class="negrito">float()</span>. A conversão funciona quando o texto contém um número válido.</div>
                 
             </div>
             
             <div id="conteudo3" class="esconder">
                 <h3>Continuação</h3>
                 <p>
-                    - <span class="negrito">PERGUNTA</span>: Como fazer ' 4 ' + ' 2 ' ser igual a ' 6 '?
+                    Como transformar dois textos numéricos em números para somá-los?
                 </p>
                 <div class="codigo">
-                    <div class="linha-codigo"><span class="seta">>>></span><span class="string">'4' </span>+<span class="string"> '2' </span></div>
-                    <div class="linha-codigo resposta"> '42' </div> 
+                    <div class="linha-codigo"><span class="seta">>>></span> <span class="string">'4'</span> + <span class="string">'2'</span></div>
+                    <div class="linha-codigo resposta">'42'</div> 
                     
                 </div> 
                 <p>
-                    - <span class="negrito">RESPOSTA</span>: Utilizando as funções de conversão.
+                    A soma acima junta textos. Converta cada texto para inteiro antes de somar:
                 </p>
                 
                 <div class="codigo">
-                    <div class="linha-codigo"><span class="seta">>>></span> <span class="funcao">str </span>( <span class="funcao">int </span>(<span class="string"> '4' </span>) +<span class="funcao"> int </span>(<span class="string"> '2' </span>) )</div>
-                    <div class="linha-codigo resposta">'6'</div>
+                    <div class="linha-codigo"><span class="seta">>>></span> <span class="funcao">int</span>(<span class="string">'4'</span>) + <span class="funcao">int</span>(<span class="string">'2'</span>)</div>
+                    <div class="linha-codigo resposta">6</div>
                     
                     
                 </div>  
                 <p>
-                    <i class="fas fa-exclamation-triangle"></i><span class="negrito">Converter para String ( texto ) <i class="fas fa-long-arrow-alt-right"></i>  str ( )</span>
+                    <i class="fas fa-exclamation-triangle"></i><span class="negrito">Converter para texto: str()</span>
 
                  </p>
                  <p>
-                    <i class="fas fa-exclamation-triangle"></i><span class="negrito">Converter para Float ( decimal ) <i class="fas fa-long-arrow-alt-right"></i>  float ( )
-                </span>
-
+                    <i class="fas fa-exclamation-triangle"></i><span class="negrito">Converter para número decimal: float()</span>
                 </p>
                 <p>
-                    <i class="fas fa-exclamation-triangle"></i><span class="negrito">Converter para Integer ( inteiros ) <i class="fas fa-long-arrow-alt-right"></i>  int ( )
-                </span>
+                    <i class="fas fa-exclamation-triangle"></i><span class="negrito">Converter para número inteiro: int()</span>
                </p>
+               <div class="codigo">
+                    <div class="linha-codigo"><span class="funcao">print</span>(<span class="funcao">float</span>(<span class="string">'4.2'</span>))</div>
+                    <div class="linha-codigo resposta">4.2</div>
+                    <div class="linha-codigo"><span class="funcao">print</span>(<span class="funcao">str</span>(6))</div>
+                    <div class="linha-codigo resposta">6</div>
+               </div>
+               <div class="obs">Para esta aula, escreva a parte decimal com ponto, como em <span class="negrito">'4.2'</span>. <span class="negrito">str()</span> converte um valor para texto; <span class="negrito">float()</span> converte texto numérico válido para decimal.</div>
                
                     
             </div>

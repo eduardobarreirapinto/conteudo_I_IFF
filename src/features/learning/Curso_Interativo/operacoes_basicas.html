@@ -1,134 +1,206 @@
-﻿<!DOCTYPE html>
-<html lang="pt-br">
+<!DOCTYPE html>
+<html lang="pt-BR">
 <head>
     <meta charset="UTF-8">
-    <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Treinamento Digital - Cursos</title>
+    <title>Operações matemáticas — Python Básico</title>
     <link rel="stylesheet" href="./css/operacoes_basicas.css">
+    <link rel="stylesheet" href="./css/basicTracing.css">
+    <link rel="stylesheet" href="./css/operatorLabs.css">
     <script type="module" src="./js/lesson_navigation.js"></script>
-
-    <link rel="preconnect" href="https://fonts.gstatic.com">
-    <link href="https://fonts.googleapis.com/css2?family=Source+Code+Pro:wght@300&display=swap" rel="stylesheet">
-
-    <link rel="preconnect" href="https://fonts.gstatic.com">
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
-    <!--Já tenho conta no fontawesome. Entrar no kit e copiar essa linha que está abaixo-->
-    <script src="https://kit.fontawesome.com/e73c7eb409.js" crossorigin="anonymous" defer></script>
-    <!--Baixei e utilizei o plugin Live Server. Ele carrega as páginas sem precisar atualizar - control shift P-->
-    <!--A vida é uma excelente escola quue muito pouco ensina para quem não sabe programar
-    transfoormando informação em conhecimento-->
+    <script type="module" src="./js/operatorLabs.js"></script>
 </head>
-<body>
+<body class="trace-lesson">
     <header>
         <section class="section-header">
             <div class="anterior">
                 <a href="../sala_de_aula_com_livro/sala_de_aula_livro_python.html">
-                    <i class="fas fa-arrow-left"></i>
-                    <h3>Voltar ao Livro Digital</h3>
+                    <span aria-hidden="true">←</span><h3>Voltar ao Livro Digital</h3>
                 </a>
             </div>
-            <div class="botoes">
-                <div id= "botao1" class="botao"></div>
-                <div id= "botao2" class="botao"></div>
-                <div id= "botao3" class="botao"></div>
-            </div>
-            
+            <nav class="botoes" aria-label="Páginas da aula"></nav>
         </section>
-
     </header>
-    <main>
-        <section id="conteudo-container" class="conteudo-container">
-
-            <div id="conteudo1">
-                <h3>Operações Básicas</h3>
-                <p>
-                   - Cálculos são feitos de forma direta no console do Python ( Idle ):
-                 </p>
-                  
-                <div class="codigo">
-                    <div class="linha-codigo"><span class="seta">>>></span> 2 + 2</div>
-                    <div class="linha-codigo resposta">4</div>
-                    <div class="linha-codigo"><span class="seta">>>></span> 2 + 2 - 1</div>
-                    <div class="linha-codigo resposta">3</div>
-                    <div class="linha-codigo"><span class="seta">>>></span> 2 * ( 2 + 3 )</div>
-                    <div class="linha-codigo resposta">10</div>
-                    <div class="linha-codigo"><span class="seta">>>></span>( - 7 + 2 ) * ( - 4 )</div>
-                    <div class="linha-codigo resposta">20</div>
+    <main aria-label="Operações matemáticas">
+        <div id="conteudo-container" class="conteudo-container">
+            <section id="conteudo1" class="trace-chapter">
+                <h2>Somar, subtrair e multiplicar</h2>
+                <p>Em Python, <code>+</code> soma, <code>-</code> subtrai e <code>*</code> multiplica. No console você pode digitar uma expressão diretamente. Se estiver usando um arquivo <code>.py</code>, use <code>print()</code> para ver os resultados.</p>
+                <div class="trace-example">
+                    <h3 class="trace-heading">Exemplo</h3>
+                    <pre class="trace-code" tabindex="0" aria-label="Código Python"><code>print(2 + 2)
+print(2 + 2 - 1)
+print(2 * (2 + 3))
+print((-7 + 2) * (-4))</code></pre>
+                    <h4>Saída esperada</h4>
+                    <pre class="trace-output">4
+3
+10
+20</pre>
                 </div>
-                <p>
-                    - Tente dividir um número por zero.
-                </p>
-                <div class="codigo">
-                    <div class="linha-codigo"><span class="seta">>>></span> 5 / 0</div>
-                    <div class="linha-codigo resposta"><span class="seta">ZeroDivisionError</span></div>
-                    
-                </div>
-                <div class="obs">
-                    Leia a indicação de erro com cuidado! Assim poderá reparar rapidamente seu código.
-                     Nesse caso, percebemos que existe uma divisão por zero.
-                </div>
-                <p>
-                    - Divisão entre dois <span class="negrito">inteiros</span> ( utilizando / e // . Perceba a diferença no resultado. 
-                    Na próxima página verá o porquê)
-                </p>
-                <p>
-                    - Cálculo com dois <span class="negrito">floats</span>( número com casas decimais )
-                </p>
-                <p>
-                    - Cálculo entre um float e um inteiro produz float.
-                </p>
-                <div class="codigo">
-                    <div class="linha-codigo"><span class="seta">>>></span> 10 / 2</div>
-                    <div class="linha-codigo resposta">5.0</div>
-                    <div class="linha-codigo"><span class="seta">>>></span> 10 // 2</div>
-                    <div class="linha-codigo resposta">5</div>
-                    <div class="linha-codigo"><span class="seta">>>></span> 6.0 * 7.0</div>
-                    <div class="linha-codigo resposta">42.0</div>
-                    <div class="linha-codigo"><span class="seta">>>></span> 4 + 3.62</div>
-                    <div class="linha-codigo resposta">7.62</div>
-                    
-                </div>
-                <div class="obs">
-                    Um float pode ser adicionado a um inteiro, porque o Python converte o inteiro em float. No entanto, essa conversão implícita é uma exceção.
-                    Normalmente, teremos que converter os valores manualmente se quiser operá-los.
-                    
-                </div>
-
-            </div>
-            <div id="conteudo2" class="esconder">
-                <h3>Exponenciação</h3>
-
-                <div class="codigo">
-                    <div class="linha-codigo"><span class="seta">>>></span> 2 ** 3 </div>
-                    <div class="linha-codigo resposta">8</div>
-                    <div class="linha-codigo"><span class="seta">>>></span> 9 ** (1 / 2)</div>
-                    <div class="linha-codigo resposta">3.0</div>
-                </div>
-
-                <h3>Quociente e Resto</h3>
-
-                <div class="codigo">
-                    <div class="linha-codigo"><span class="seta">>>></span> 15 // 6 </div>
-                    <div class="linha-codigo resposta">2</div>
-                    <div class="linha-codigo"><span class="seta">>>></span> 15 % 6</div>
-                    <div class="linha-codigo resposta">3</div>
-                    <div class="linha-codigo"><span class="seta">>>></span>2.5 % 2</div>
-                    <div class="linha-codigo resposta">0.5</div>
-                </div>            
-                
-                
-            </div>
+                <p>Python agrupa a multiplicação antes da soma. Use parênteses para agrupar a soma primeiro.</p>
+                <section class="trace-lab operator-lab" data-operator-lab="arithmetic" aria-labelledby="arithmetic-lab-title">
+                    <h3 id="arithmetic-lab-title" class="trace-heading">Laboratório de precedência</h3>
+                    <p>Use os mesmos números nas duas expressões. Preveja o resultado de cada uma e avance um passo por vez para ver onde os caminhos se separam.</p>
+                    <div class="operator-interaction" data-operator-controls hidden>
+                        <div class="operator-fields">
+                            <label>Primeiro número
+                                <select>
+                                    <option value="0">0</option>
+                                    <option value="1">1</option>
+                                    <option value="2" selected>2</option>
+                                    <option value="3">3</option>
+                                    <option value="4">4</option>
+                                    <option value="5">5</option>
+                                    <option value="6">6</option>
+                                    <option value="7">7</option>
+                                    <option value="8">8</option>
+                                    <option value="9">9</option>
+                                </select>
+                            </label>
+                            <label>Segundo número
+                                <select>
+                                    <option value="0">0</option>
+                                    <option value="1">1</option>
+                                    <option value="2">2</option>
+                                    <option value="3" selected>3</option>
+                                    <option value="4">4</option>
+                                    <option value="5">5</option>
+                                    <option value="6">6</option>
+                                    <option value="7">7</option>
+                                    <option value="8">8</option>
+                                    <option value="9">9</option>
+                                </select>
+                            </label>
+                            <label>Terceiro número
+                                <select>
+                                    <option value="0">0</option>
+                                    <option value="1">1</option>
+                                    <option value="2">2</option>
+                                    <option value="3">3</option>
+                                    <option value="4" selected>4</option>
+                                    <option value="5">5</option>
+                                    <option value="6">6</option>
+                                    <option value="7">7</option>
+                                    <option value="8">8</option>
+                                    <option value="9">9</option>
+                                </select>
+                            </label>
+                        </div>
+                        <div class="operator-states">
+                            <div>
+                                <h4>Sem parênteses</h4>
+                                <code data-value="usual"></code>
+                            </div>
+                            <div>
+                                <h4>Com parênteses</h4>
+                                <code data-value="grouped"></code>
+                            </div>
+                        </div>
+                        <div class="operator-fields">
+                            <button type="button" data-operator-previous>Passo anterior</button>
+                            <button type="button" data-operator-next>Avançar um passo</button>
+                            <button type="button" data-operator-reset>Voltar ao começo</button>
+                        </div>
+                        <p role="status"></p>
+                    </div>
+                    <details>
+                        <summary>Ler os passos do exemplo inicial</summary>
+                        <p><code>2 + 3 * 4</code>: multiplique <code>3 * 4</code> e depois calcule <code>2 + 12</code>. Resultado: <strong>14</strong>.</p>
+                        <p><code>(2 + 3) * 4</code>: some <code>2 + 3</code> e depois calcule <code>5 * 4</code>. Resultado: <strong>20</strong>.</p>
+                    </details>
+                </section>
+                <section class="trace-mission">
+                    <h3 class="trace-heading">Sua missão</h3>
+                    <p>Troque o primeiro número por 0 no laboratório. As duas expressões ficam iguais para qualquer escolha dos outros números?</p>
+                    <details>
+                        <summary>Ver pista e resposta</summary>
+                        <p>Sim. Sem parênteses, você soma 0 ao produto. Com parênteses, soma 0 ao segundo número antes de multiplicar. O 0 não altera uma soma.</p>
+                    </details>
+                </section>
             </section>
-
+            <section id="conteudo2" class="trace-chapter">
+                <h2>Dividir, encontrar o quociente e o resto</h2>
+                <p>Com números inteiros, <code>/</code> devolve uma divisão em ponto flutuante. <code>//</code> calcula a <strong>divisão pelo piso</strong>: o quociente é arredondado para baixo, na direção de números menores. Para dois inteiros, o resultado de <code>//</code> é um inteiro.</p>
+                <div class="trace-example">
+                    <h3 class="trace-heading">Exemplo</h3>
+                    <pre class="trace-code" tabindex="0" aria-label="Código Python"><code>print(10 / 2)
+print(10 // 2)
+print(7 / 2)
+print(7 // 2)
+print(-7 // 2)</code></pre>
+                    <h4>Saída esperada</h4>
+                    <pre class="trace-output">5.0
+5
+3.5
+3
+-4</pre>
+                </div>
+                <p>O operador <code>%</code> encontra o resto. Dividindo 15 em grupos de 6, cabem 2 grupos e sobram 3. O exemplo com divisor positivo também mostra que o quociente e o resto reconstituem o número original.</p>
+                <div class="trace-example">
+                    <h3 class="trace-heading">Exemplo</h3>
+                    <pre class="trace-code" tabindex="0" aria-label="Código Python"><code>print(15 // 6)
+print(15 % 6)
+print(2 * 6 + 3)
+print(2.5 % 2)</code></pre>
+                    <h4>Saída esperada</h4>
+                    <pre class="trace-output">2
+3
+15
+0.5</pre>
+                </div>
+                <p>Dividir por zero interrompe esse exemplo com <code>ZeroDivisionError</code>. O mesmo ocorre ao usar <code>//</code> ou <code>%</code> com divisor zero.</p>
+                <div class="trace-example">
+                    <h3 class="trace-heading">Exemplo</h3>
+                    <pre class="trace-code" tabindex="0" aria-label="Código Python"><code>print(5 / 0)</code></pre>
+                    <h4>Última linha da mensagem de erro</h4>
+                    <pre class="trace-output">ZeroDivisionError: division by zero</pre>
+                </div>
+                <section class="trace-mission">
+                    <h3 class="trace-heading">Sua missão</h3>
+                    <p>Há 23 livros para caixas de 5. Calcule quantas caixas ficam cheias e quantos livros sobram.</p>
+                    <details>
+                        <summary>Ver pista e resposta</summary>
+                        <p><code>23 // 5</code> dá <code>4</code> e <code>23 % 5</code> dá <code>3</code>. Confirme com <code>4 * 5 + 3</code>.</p>
+                    </details>
+                </section>
+            </section>
+            <section id="conteudo3" class="trace-chapter">
+                <h2>Potências e ponto flutuante</h2>
+                <p>O operador <code>**</code> eleva um número a uma potência. <code>2 ** 3</code> equivale a <code>2 * 2 * 2</code>. Para um número positivo, elevar a <code>1/2</code> calcula sua raiz quadrada.</p>
+                <div class="trace-example">
+                    <h3 class="trace-heading">Exemplo</h3>
+                    <pre class="trace-code" tabindex="0" aria-label="Código Python"><code>print(2 ** 3)
+print(9 ** (1 / 2))
+print(2 + 3 * 4 ** 2)</code></pre>
+                    <h4>Saída esperada</h4>
+                    <pre class="trace-output">8
+3.0
+50</pre>
+                </div>
+                <p>Nessa última expressão, a potência agrupa primeiro; depois vêm a multiplicação e a soma. <code>*, /, //, %</code> têm a mesma prioridade entre si. Operações de mesma prioridade são agrupadas da esquerda para a direita. Potências encadeadas agrupam da direita para a esquerda: <code>2 ** 3 ** 2</code> significa <code>2 ** (3 ** 2)</code>.</p>
+                <p><code>float</code> representa números em ponto flutuante. Use ponto como separador decimal em literais do código. Ao somar um inteiro e um <code>float</code>, o inteiro participa do cálculo como <code>float</code>. Alguns valores decimais, como <code>0.1</code>, são aproximados em ponto flutuante binário. A aproximação pode aparecer ao imprimir o resultado.</p>
+                <div class="trace-example">
+                    <h3 class="trace-heading">Exemplo</h3>
+                    <pre class="trace-code" tabindex="0" aria-label="Código Python"><code>print(6.0 * 7.0)
+print(4 + 3.62)
+print(0.1 + 0.2)
+print(round(0.1 + 0.2, 2))</code></pre>
+                    <h4>Saída esperada</h4>
+                    <pre class="trace-output">42.0
+7.62
+0.30000000000000004
+0.3</pre>
+                </div>
+                <p><code>round(valor, 2)</code> arredonda o valor para duas casas decimais, sem acrescentar zeros à exibição.</p>
+            </section>
+        </div>
     </main>
-    
     <footer>
-        <hr>
-        <section class="footer-container">
-         <div id = "item-footer-voltar" class="item-footer-voltar">Voltar</div>
-         <div id = "item-footer-continuar" class="item-footer-continuar">Continuar</div>
-        </section>
+        <div class="footer-container">
+            <button type="button" id="item-footer-voltar" class="item-footer-voltar">Voltar</button>
+            <button type="button" id="item-footer-continuar" class="item-footer-continuar">Continuar</button>
+        </div>
     </footer>
 </body>
 </html>

@@ -36,7 +36,7 @@ function collectHtmlEntries(directory = projectRoot) {
 // Modelos e texturas carregados por nome em runtime não são detectáveis pelo Vite.
 // Preserve somente os arquivos usados atualmente nas cenas e no jogo de memória.
 const runtimeAssets = [
-  'src/assets/site/iff.jpg',
+  'src/assets/site/iff-modern.svg',
   'src/assets/site/python-icon2.jpg',
   'src/assets/site/web.png',
   'src/assets/shared/chao.jpg',
@@ -60,6 +60,8 @@ const runtimeAssets = [
   'src/features/corridor/assets/portraits/elon-musk.png',
   'src/features/corridor/assets/portraits/alan-turing.png',
   'src/features/corridor/assets/portraits/professor-girafales.png',
+  'src/features/learning/sala_de_aula_com_livro/img/book-mark-i.svg',
+  'src/features/learning/sala_de_aula_com_livro/img/book-mark-ff.svg',
   'src/features/corridor/jogos/img/I.png',
   'src/features/corridor/jogos/img/iff.png',
   'src/features/corridor/jogos/img/memoria.png',

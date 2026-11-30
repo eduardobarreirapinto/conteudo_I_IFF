@@ -22,9 +22,8 @@ const BASIC_CODE_COMMENTS = Object.freeze({
         1: 'Em Python, # inicia um comentário: o interpretador ignora o texto até o fim da linha.',
         2: 'Um comentário ao lado do código explica a intenção sem alterar o valor calculado.',
         3: 'Para comentar várias linhas, cada linha precisa começar com #.',
-        4: 'Aspas triplas criam uma string de várias linhas; fora de uma função, isso não é comentário.',
-        5: 'A documentação entre aspas triplas dentro de uma função é uma docstring, acessível pela documentação.',
-        6: 'A docstring descreve a função; comentários comuns explicam trechos específicos da implementação.'
+        4: 'Um comentário pode explicar por que a função calcula essa área; 3.14 é uma aproximação de pi.',
+        5: 'A docstring vem primeiro dentro da função e documenta seu propósito; ela não é um comentário comum.'
     },
     'condicional.html': {
         1: 'if executa o bloco indentado somente quando a condição resulta em True.',
@@ -55,15 +54,18 @@ const BASIC_CODE_COMMENTS = Object.freeze({
         1: 'Um dicionário associa chaves a valores; neste exemplo, cada chave descreve um campo da pessoa.',
         2: 'A chave entre colchetes localiza o valor correspondente; nomes de chaves são sensíveis a maiúsculas.',
         3: 'Dicionários são mutáveis: atribuir a uma chave existente atualiza seu valor.',
-        4: 'A função monta e devolve um dicionário; return permite guardar o resultado em dados.',
-        5: 'Cada variável guarda um dicionário independente, mesmo quando os campos têm nomes iguais.',
-        6: 'items fornece pares chave e valor para percorrer os campos do dicionário.'
+        4: 'get() consulta uma chave que pode faltar e permite escolher um valor alternativo sem criar um novo par.',
+        5: 'A função monta e devolve um dicionário; return permite guardar o resultado em dados.',
+        6: 'Cada variável guarda um dicionário independente, mesmo quando os campos têm nomes iguais.',
+        7: 'items fornece pares chave e valor para percorrer os campos do dicionário.'
     },
     'entrada_e_saida.html': {
         1: 'print mostra valores; a sequência especial \\n inicia uma nova linha dentro do texto.',
-        2: 'A pergunta é exibida com print; a resposta abaixo é uma entrada simulada, pois este exemplo não chama input().',
-        3: 'Aspas fazem 4 e 2 serem textos; o operador + junta strings em vez de somar números.',
-        4: 'int converte cada texto em inteiro para somar; str converte a soma de volta em texto.'
+        2: 'input() mostra a pergunta, espera uma resposta e guarda o texto digitado em nome.',
+        3: 'A conversa mostra a entrada digitada pela pessoa e depois a saída produzida por print().',
+        4: 'Aspas fazem 4 e 2 serem textos; o operador + junta strings em vez de somar números.',
+        5: 'int converte cada texto em inteiro para somar; str converte a soma de volta em texto.',
+        6: 'float converte texto numérico válido em número decimal; str transforma um valor em texto.'
     },
     'for.html': {
         1: 'for visita cada item da lista; i recebe um item por repetição.',
@@ -100,7 +102,7 @@ const BASIC_CODE_COMMENTS = Object.freeze({
     'operacoes_basicas.html': {
         1: 'Python segue a ordem matemática das operações; parênteses deixam a ordem desejada explícita.',
         2: 'Dividir por zero não é permitido e gera ZeroDivisionError.',
-        3: '/ faz divisão real; // descarta a parte fracionária e devolve a divisão inteira.',
+        3: '/ faz divisão real; // arredonda o quociente para baixo, inclusive com números negativos.',
         4: '** calcula potência; elevar a 1/2 calcula a raiz quadrada neste exemplo.',
         5: '% devolve o resto da divisão, útil para verificar sobras e ciclos.'
     },
@@ -114,15 +116,19 @@ const BASIC_CODE_COMMENTS = Object.freeze({
     },
     'projeto_final_python_basico.html': {
         1: 'A função recebe dois valores e uma operação; if e elif escolhem qual cálculo realizar.',
-        2: 'Validar a divisão por zero evita erro; return devolve o resultado para quem chamou calcular.'
+        2: 'As chamadas testam soma, divisão por zero e um operador desconhecido; print exibe o valor devolvido.',
+        3: 'while mantém a calculadora disponível; break encerra o programa quando a pessoa digita sair.',
+        4: 'try tenta converter a entrada; except ValueError mostra a orientação e o laço pede outro valor.',
+        5: 'Use a função ler_numero no lugar de float(input()) para repetir a pergunta até receber um número válido.'
     },
     'strings.html': {
         1: 'Aspas simples e duplas criam strings; o tipo aceita texto, não realiza soma numérica.',
-        2: 'O apóstrofo fecha a string antes da hora; a barra invertida pode protegê-lo dentro do texto.',
+        2: 'As aspas duplas internas fecham a string antes da hora; use aspas simples por fora ou escape as internas.',
         3: 'A barra invertida escapa o apóstrofo para que ele seja interpretado como caractere do texto.',
         4: 'Aspas triplas permitem uma string em várias linhas; a quebra de linha também faz parte do valor.',
         5: 'Strings podem ser concatenadas com +; int e str precisam ser convertidos antes de misturar tipos.',
-        6: 'Uma string pode ser repetida por um inteiro; multiplicar duas strings gera TypeError.'
+        6: 'Uma string pode ser repetida por um inteiro; multiplicar duas strings gera TypeError.',
+        7: 'A letra f antes das aspas permite inserir o valor atual de uma variável entre chaves.'
     },
     'tuplas.html': {
         1: 'Parênteses agrupam valores ordenados; tuplas representam uma sequência que não será alterada.',
@@ -146,20 +152,110 @@ const BASIC_CODE_COMMENTS = Object.freeze({
     }
 });
 
+function addCopyControl(container, getSource) {
+    const tools = document.createElement('div');
+    tools.className = 'codigo-ferramentas';
+    const copyButton = document.createElement('button');
+    copyButton.type = 'button';
+    copyButton.className = 'codigo-copiar';
+    copyButton.textContent = 'Copiar código';
+    const feedback = document.createElement('span');
+    feedback.className = 'codigo-copiar-retorno';
+    feedback.setAttribute('role', 'status');
+    feedback.setAttribute('aria-live', 'polite');
+    tools.append(copyButton, feedback);
+    container.insertAdjacentElement('afterend', tools);
+
+    copyButton.addEventListener('click', async () => {
+        const source = getSource().trimEnd();
+        if (!source) {
+            feedback.textContent = 'Este bloco não contém código para copiar.';
+            return;
+        }
+
+        try {
+            if (navigator.clipboard?.writeText) {
+                await navigator.clipboard.writeText(source);
+            } else {
+                const temporary = document.createElement('textarea');
+                temporary.value = source;
+                temporary.setAttribute('readonly', '');
+                temporary.style.position = 'fixed';
+                temporary.style.opacity = '0';
+                document.body.append(temporary);
+                temporary.select();
+                const copied = document.execCommand('copy');
+                temporary.remove();
+                if (!copied) throw new Error('Clipboard unavailable');
+            }
+            feedback.textContent = 'Código copiado. Cole em um arquivo Python ou no console.';
+        } catch {
+            feedback.textContent = 'Não foi possível copiar. Selecione o código do exemplo manualmente.';
+        }
+    });
+}
+
 export function insertBasicCodeComments(pageName) {
     const comments = BASIC_CODE_COMMENTS[pageName];
-    if (!comments) return;
+    const blocks = Array.from(document.querySelectorAll('#conteudo-container .codigo'));
 
-    document.querySelectorAll('#conteudo-container .codigo').forEach((block, index) => {
-        const note = comments[index + 1];
-        if (!note) return;
+    blocks.forEach((block, index) => {
+        if (block.dataset.basicCodeReady === 'true') return;
+        block.dataset.basicCodeReady = 'true';
 
-        const commentLines = note.split('\n').map((line) => {
-            const commentLine = document.createElement('div');
-            commentLine.className = 'linha-codigo comentario-codigo';
-            commentLine.textContent = `# ${line}`;
-            return commentLine;
+        const note = comments?.[index + 1];
+        if (note && block.querySelector('.linha-codigo:not(.resposta)')) {
+            const commentLines = note.split('\n').map((line) => {
+                const commentLine = document.createElement('div');
+                commentLine.className = 'linha-codigo comentario-codigo';
+                commentLine.textContent = `# ${line}`;
+                return commentLine;
+            });
+            block.prepend(...commentLines);
+        }
+
+        const hasSourceCode = Boolean(block.querySelector('.linha-codigo:not(.resposta):not(.comentario-codigo)'));
+        const hasOutput = Boolean(block.querySelector('.linha-codigo.resposta'));
+        const hasTypedInput = Boolean(block.querySelector('.linha-codigo .resposta-1'));
+        block.setAttribute('role', 'group');
+        block.setAttribute('aria-label', hasSourceCode
+            ? (hasOutput ? 'Código Python e saída do exemplo' : 'Código Python do exemplo')
+            : (hasTypedInput ? 'Entrada digitada e saída de exemplo' : 'Saída esperada do exemplo'));
+
+        let previousWasOutput = false;
+        block.querySelectorAll('.linha-codigo').forEach((line) => {
+            const isOutput = line.classList.contains('resposta');
+            const isTypedInput = Boolean(line.querySelector('.resposta-1'));
+            if (isOutput && (!previousWasOutput || isTypedInput)) {
+                const text = line.textContent.trim();
+                const label = line.querySelector('.resposta-1')
+                    ? 'Entrada digitada'
+                    : /(?:Syntax|Name|Type|Value|ZeroDivision)Error\b/.test(text)
+                        ? 'Erro esperado'
+                        : 'Saída';
+                line.dataset.lineLabel = label;
+                const accessibleLabel = document.createElement('span');
+                accessibleLabel.className = 'lesson-sr-only';
+                accessibleLabel.textContent = `${label}: `;
+                line.prepend(accessibleLabel);
+            }
+            previousWasOutput = isOutput && !isTypedInput;
         });
-        block.prepend(...commentLines);
+
+        if (!hasSourceCode) return;
+        addCopyControl(block, () => Array.from(block.querySelectorAll('.linha-codigo'))
+                .filter((line) => !line.classList.contains('resposta') && !line.classList.contains('comentario-codigo'))
+                .map((line) => line.textContent
+                    .replace(/\u00a0/g, ' ')
+                    .replace(/^\s*>>>\s?/, '')
+                    .replace(/^\s*\.\.\.\s?/, ''))
+                .join('\n')
+        );
+    });
+
+    document.querySelectorAll('#conteudo-container pre.trace-code').forEach((block) => {
+        if (block.dataset.copyReady === 'true') return;
+        block.dataset.copyReady = 'true';
+        addCopyControl(block, () => block.querySelector('code')?.textContent ?? block.textContent);
     });
 }

@@ -3,10 +3,10 @@ export default [
     id: "colab_primeiro_notebook",
     section: "Google Colab",
     title: "Seu primeiro notebook",
-    intro: "Um notebook intercala células Markdown, que explicam as ideias, e células de código, que executam Python e mostram resultados. No Colab, Shift+Enter executa a célula atual e avança para a próxima.",
+    intro: "Um notebook guarda a pergunta, as instruções e a evidência obtida. No Colab, crie uma célula de texto para a pergunta e uma de código para o cálculo. Dentro de uma célula Python, `#` inicia um comentário. Use Shift+Enter para executar a célula selecionada e avançar.",
     code: "# Célula Markdown: descreva aqui o objetivo do experimento.\n# Célula de código:\nmensagem = \"Olá, Colab!\"\nprint(mensagem)",
     output: "Olá, Colab!",
-    mission: "Crie uma célula Markdown com o objetivo do seu notebook e altere a saudação na célula de código."
+    mission: "Escreva uma pergunta sobre algo que você consegue contar em um dia. Em outra célula, use `print` para mostrar a unidade da resposta (livros, minutos, visitas…)."
   },
   {
     id: "colab_celulas_execucao",
@@ -15,7 +15,7 @@ export default [
     intro: "As variáveis permanecem na memória do runtime entre execuções. A ordem importa: executar uma célula antes de criar uma variável usada nela causa erro; editar uma célula não atualiza resultados antigos automaticamente. Reiniciar o runtime limpa a memória.",
     code: "# Célula 1: prepare os dados antes de executar a célula 2.\nvalores = [12, 15, 18]\n\n# Célula 2: execute novamente se os dados mudarem.\nmedia = sum(valores) / len(valores)\nprint(f\"Média: {media:.1f}\")",
     output: "Média: 15.0",
-    mission: "Altere um valor e execute só a célula que calcula a média. Depois, tente executar primeiro a célula de cálculo em um runtime reiniciado."
+    mission: "Separe os dois trechos em células. Preveja a média se trocar 18 por 30. Edite a primeira célula e execute apenas a segunda: a saída continua 15,0. Agora execute ambas na ordem e explique por que obteve 19,0."
   },
   {
     id: "colab_arquivos_drive",
@@ -48,10 +48,10 @@ export default [
     id: "numpy_array_shape_dtype",
     section: "NumPy",
     title: "ndarray, forma e tipo",
-    intro: "`ndarray` armazena valores em uma estrutura multidimensional com um `dtype` comum. `shape` informa o tamanho de cada eixo, `ndim` conta os eixos e `size` conta os elementos.",
+    intro: "Leia esta tabela como duas pessoas avaliadas em três atividades. O primeiro número de `shape` conta pessoas e o segundo conta atividades. `ndim` dá a quantidade de eixos e `size` conta todas as notas. Um `ndarray` tem um `dtype` comum a todos os elementos.",
     code: "import numpy as np\nnotas = np.array([[8, 7, 9], [6, 10, 8]], dtype=np.int32)\nprint(\"shape:\", notas.shape)\nprint(\"ndim:\", notas.ndim, \"size:\", notas.size)\nprint(\"dtype:\", notas.dtype)",
     output: "shape: (2, 3)\nndim: 2 size: 6\ndtype: int32",
-    mission: "Crie um array de três linhas e duas colunas; confira `shape`, `ndim`, `size` e `dtype`."
+    mission: "Acrescente uma terceira pessoa com três notas. Antes de executar, preveja `shape`, `ndim` e `size`. Confira quais propriedades mudam e qual continua igual."
   },
   {
     id: "numpy_criacao",
@@ -75,7 +75,7 @@ export default [
     id: "numpy_mascaras",
     section: "NumPy",
     title: "Máscaras booleanas e where",
-    intro: "Uma comparação elemento a elemento cria uma máscara booleana que pode filtrar um array. `np.where(condição, valor_se_verdadeiro, valor_se_falso)` escolhe valores posição a posição. Ao combinar comparações, use `&` ou `|` com cada condição entre parênteses.",
+    intro: "Uma comparação elemento a elemento cria uma máscara booleana que pode filtrar um array. `np.where(condição, valor_se_verdadeiro, valor_se_falso)` escolhe valores posição a posição. Aqui, zero é um marcador de demonstração para notas abaixo do corte; na análise real, não confunda um valor substituído com um zero observado. Ao combinar comparações, use `&` ou `|` com cada condição entre parênteses.",
     code: "import numpy as np\npontos = np.array([4, 7, 2, 9])\naprovado = pontos >= 6\nprint(\"máscara:\", aprovado.tolist())\nprint(\"filtrados:\", pontos[aprovado].tolist())\nprint(\"where:\", np.where(aprovado, pontos, 0).tolist())",
     output: "máscara: [False, True, False, True]\nfiltrados: [7, 9]\nwhere: [0, 7, 0, 9]",
     mission: "Filtre valores entre 20 e 30 inclusive, combinando duas comparações com `&` e parênteses."
@@ -111,10 +111,10 @@ export default [
     id: "numpy_estatistica_nan",
     section: "NumPy",
     title: "Estatística e valores ausentes",
-    intro: "`NaN` representa um valor numérico ausente e costuma se propagar em cálculos comuns. `isnan` localiza esses valores; `nanmean` e `nanmedian` os ignoram. Ignorar ausências deve ser uma decisão adequada aos dados, pois ausência não significa zero.",
-    code: "import numpy as np\nmedicoes = np.array([12.0, np.nan, 18.0, 20.0])\nprint(\"ausentes:\", int(np.isnan(medicoes).sum()))\nprint(\"média ignorando NaN:\", round(float(np.nanmean(medicoes)), 2))\nprint(\"mediana ignorando NaN:\", float(np.nanmedian(medicoes)))",
-    output: "ausentes: 1\nmédia ignorando NaN: 16.67\nmediana ignorando NaN: 18.0",
-    mission: "Calcule a média e a mediana ignorando um valor ausente e explique quando essa regra é apropriada."
+    intro: "Um sensor deveria fornecer quatro leituras de temperatura em °C, mas perdeu a segunda. `np.nan` marca a lacuna neste array numérico. `nanmean` e `nanmedian` calculam as estatísticas usando as três leituras disponíveis. Se o sensor costuma falhar nos dias mais quentes, a média observada pode subestimar a do período.",
+    code: "import numpy as np\n\ntemperatura_c = np.array([12.0, np.nan, 18.0, 20.0])\nobservadas = temperatura_c[~np.isnan(temperatura_c)]\nprint(f\"Cobertura: {observadas.size}/{temperatura_c.size}\")\nprint(f\"Média observada: {np.nanmean(temperatura_c):.2f} °C\")\nprint(f\"Mediana observada: {np.nanmedian(temperatura_c):.1f} °C\")",
+    output: "Cobertura: 3/4\nMédia observada: 16.67 °C\nMediana observada: 18.0 °C",
+    mission: "Imagine descobrir que a leitura perdida foi 30 °C. Antes de calcular, diga se a nova média sobe ou desce. Recalcule a média das quatro leituras e compare com 16,67 °C; depois descreva o que mudou na cobertura."
   },
   {
     id: "numpy_random_generator",
@@ -123,15 +123,15 @@ export default [
     intro: "`np.random.default_rng(seed)` cria um gerador local. A mesma semente e as mesmas chamadas repetem a sequência no mesmo ambiente compatível. `rng.integers(1, 7)` inclui 1 e exclui 7, intervalo útil para simular um dado.",
     code: "import numpy as np\nrng = np.random.default_rng(42)\namostra = rng.random(3)\nprint(\"amostra arredondada:\", np.round(amostra, 3).tolist())\nprint(\"repetível:\", np.array_equal(amostra, np.random.default_rng(42).random(3)))",
     output: "amostra arredondada: [0.774, 0.439, 0.859]\nrepetível: True",
-    mission: "Gere lançamentos de um dado com `rng.integers(1, 7, size=10)`; confira que os resultados vão de 1 a 6."
+    mission: "Simule dez lançamentos com `rng.integers(1, 7, size=10)` e conte os resultados de cada face. Todos os resultados devem estar entre 1 e 6. Uma face pode faltar na amostra. Compare as frequências com as de mil lançamentos."
   },
   {
     id: "numpy_linalg",
     section: "NumPy",
     title: "Álgebra linear: solve e matmul",
-    intro: "`@` faz o produto matricial (matmul). `np.linalg.solve(A, b)` resolve o sistema linear `A x = b`; é preferível a calcular uma inversa apenas para resolver o sistema. Confira a solução substituindo-a em `A @ x`.",
-    code: "import numpy as np\nA = np.array([[3.0, 1.0], [1.0, 2.0]])\nb = np.array([9.0, 8.0])\nx = np.linalg.solve(A, b)\nprint(\"solução:\", x.tolist())\nprint(\"A @ x:\", (A @ x).tolist())",
-    output: "solução: [2.0, 3.0]\nA @ x: [9.0, 8.0]",
-    mission: "Resolva outro sistema 2 por 2 com `np.linalg.solve` e confirme que `A @ x` recupera o vetor `b`."
+    intro: "Uma papelaria vende três cadernos e uma caneta por R$ 9. Outro pedido tem um caderno e duas canetas por R$ 8. Cada linha de `A` descreve um pedido. As colunas correspondem, nessa ordem, a cadernos e canetas. Que preços unitários explicam os dois totais?\n\n`solve` resolve o sistema quando a matriz é quadrada e tem posto completo. Aqui, os dois pedidos trazem informações independentes. Use `@` para reconstruir os totais e `allclose` para compará-los com tolerância numérica.",
+    code: "import numpy as np\n\nA = np.array([[3.0, 1.0], [1.0, 2.0]])\nb = np.array([9.0, 8.0])\nprecos = np.linalg.solve(A, b)\nprint(f\"Caderno: R$ {precos[0]:.2f}; caneta: R$ {precos[1]:.2f}\")\nprint(\"Totais reconstruídos:\", (A @ precos).round(2).tolist())\nprint(\"Conferem?\", np.allclose(A @ precos, b))",
+    output: "Caderno: R$ 2.00; caneta: R$ 3.00\nTotais reconstruídos: [9.0, 8.0]\nConferem? True",
+    mission: "Se o segundo pedido for o dobro exato do primeiro (6 cadernos e 2 canetas por R$ 18), quantos preços você consegue determinar? Monte o sistema. As duas equações agora descrevem a mesma relação e `solve` pode indicar matriz singular."
   }
 ];

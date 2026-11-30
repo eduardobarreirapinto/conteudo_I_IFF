@@ -44,7 +44,7 @@ export default [
     id: 'colab_drive_arquivos_limites',
     section: 'Colab: primeiros passos',
     title: 'Salvar notebooks, arquivos e conhecer limites',
-    explanation: '<p>Notebooks do Colab podem ser salvos no Google Drive; use o menu Arquivo para salvar ou criar uma cópia e confira o indicador de salvamento. Também é possível baixar o notebook ou trabalhar a partir de arquivos do GitHub. Arquivos criados no disco local da máquina virtual são temporários; mantenha resultados importantes no Drive ou baixe uma cópia.</p><p>Para usar o Drive no Colab, a célula de montagem normalmente importa google.colab.drive e chama drive.mount com o caminho /content/drive. A montagem concede ao notebook acesso ao Drive autorizado, então leia o código executado e evite expor dados privados. Sessões, memória, armazenamento temporário, disponibilidade de aceleradores e duração têm limites que podem variar; não há garantia de hardware específico ou de uma sessão contínua. O exemplo abaixo só constrói caminhos, sem acessar uma conta.</p>',
+    explanation: '<p>Notebooks do Colab podem ser salvos no Google Drive; use o menu Arquivo para salvar ou criar uma cópia e confira o indicador de salvamento. Também é possível baixar o notebook ou trabalhar a partir de arquivos do GitHub. Arquivos criados no disco local da máquina virtual são temporários; mantenha resultados importantes no Drive ou baixe uma cópia.</p><p>Para usar o Drive no Colab, a célula de montagem normalmente importa google.colab.drive e chama drive.mount com o caminho /content/drive. A montagem concede ao notebook acesso ao Drive autorizado, então leia o código executado e evite expor dados privados. Sessões, memória, armazenamento temporário, disponibilidade de aceleradores e duração têm limites que podem variar; não há garantia de hardware específico ou de uma sessão contínua. Consulte a <a href="https://research.google.com/colaboratory/faq.html" target="_blank" rel="noopener noreferrer">FAQ oficial do Colab</a> para informações atuais: menus e condições do serviço podem mudar. O exemplo abaixo só constrói caminhos, sem acessar uma conta.</p>',
     cells: [
       { code: 'from pathlib import PurePosixPath\n\npasta_drive = PurePosixPath("/content/drive/MyDrive/aulas")\ncaminho = pasta_drive / "catalogo.json"\nprint("Caminho de exemplo:", caminho)\nprint("Nome do arquivo:", caminho.name)', output: 'Caminho de exemplo: /content/drive/MyDrive/aulas/catalogo.json\nNome do arquivo: catalogo.json' }
     ],
@@ -76,7 +76,7 @@ export default [
     title: 'Conjuntos e operações de grupos',
     explanation: '<p>Um conjunto remove duplicatas e permite testar pertencimento. Ele não representa uma ordem de apresentação. União, interseção e diferença ajudam a comparar grupos de inscrições ou etiquetas.</p><p>Quando a ordem for necessária para exibir um conjunto, ordene os valores explicitamente. O resultado de cada operação abaixo é apresentado como texto ordenado para ser previsível.</p>',
     cells: [
-      { code: 'python = {"Ana", "Caio", "Ana"}\nrobotica = {"Caio", "Bia"}\nprint("Todos:", ", ".join(sorted(python | robotica)))\nprint("Nos dois:", ", ".join(sorted(python & robotica)))\nprint("Ana está em Python?", "Ana" in python)', output: 'Todos: Ana, Bia, Caio\nNos dois: Caio\nAna está em Python? True' }
+      { code: 'python = {"Ana", "Caio", "Ana"}\nrobotica = {"Caio", "Bia"}\nprint("Todos:", ", ".join(sorted(python | robotica)))\nprint("Nos dois:", ", ".join(sorted(python & robotica)))\nprint("Só em Python:", ", ".join(sorted(python - robotica)))\nprint("Ana está em Python?", "Ana" in python)', output: 'Todos: Ana, Bia, Caio\nNos dois: Caio\nSó em Python: Ana\nAna está em Python? True' }
     ],
     mission: 'Compare dois conjuntos de participantes e mostre quem está nas duas atividades e quem está em apenas uma.'
   },
@@ -114,9 +114,10 @@ export default [
     id: 'estruturas_ordenacao',
     section: 'Estruturas de dados',
     title: 'Ordenar registros com uma chave',
-    explanation: '<p>sorted cria uma nova lista ordenada e aceita key para indicar o campo que define a comparação. O método sort altera a lista original. Para ordenar texto sem depender de diferenças entre maiúsculas e minúsculas, use str.casefold como chave.</p><p>Ordenação estável preserva a ordem relativa de itens empatados. Mostre os campos relevantes em vez de depender da representação completa de cada registro.</p>',
+    explanation: '<p>sorted cria uma nova lista ordenada e aceita key para indicar o campo que define a comparação. O método sort altera a lista original. Para ordenar texto sem diferenciar maiúsculas e minúsculas, use str.casefold como chave, por exemplo, key=str.casefold.</p><p>Ordenação estável preserva a ordem relativa de itens empatados. Mostre os campos relevantes em vez de depender da representação completa de cada registro.</p>',
     cells: [
-      { code: 'itens = [{"nome": "caderno", "preco": 12}, {"nome": "estojo", "preco": 25}, {"nome": "caneta", "preco": 3}]\npor_preco = sorted(itens, key=lambda item: item["preco"])\nprint("Ordem por preço:", ", ".join(item["nome"] for item in por_preco))', output: 'Ordem por preço: caneta, caderno, estojo' }
+      { code: 'itens = [{"nome": "caderno", "preco": 12}, {"nome": "estojo", "preco": 25}, {"nome": "caneta", "preco": 3}]\npor_preco = sorted(itens, key=lambda item: item["preco"])\nprint("Ordem por preço:", ", ".join(item["nome"] for item in por_preco))', output: 'Ordem por preço: caneta, caderno, estojo' },
+      { code: 'nomes = ["estojo", "Caderno", "caneta"]\noriginal = nomes\npor_nome = sorted(nomes, key=str.casefold)\nprint("Original:", ", ".join(original))\nprint("Nova lista:", ", ".join(por_nome))\nnomes.sort(key=str.casefold)\nprint("Após sort:", ", ".join(nomes))', output: 'Original: estojo, Caderno, caneta\nNova lista: Caderno, caneta, estojo\nApós sort: Caderno, caneta, estojo' }
     ],
     mission: 'Ordene seu catálogo por preço e, em outro resultado, por nome sem diferenciar caixa.'
   },
@@ -124,7 +125,7 @@ export default [
     id: 'funcoes_contrato_parametros',
     section: 'Funções e geradores',
     title: 'Funções como pequenos contratos',
-    explanation: '<p>Uma função reúne uma tarefa com nome, entradas e resultado esperado. Receba dados por parâmetros e retorne o resultado com return. Separar cálculo de apresentação permite reutilizar a função em diferentes partes do notebook.</p><p>Uma boa função costuma ter uma responsabilidade principal e nomes que expressem a ação. O chamador decide se imprime, salva ou transforma o valor retornado.</p>',
+    explanation: '<p>Uma função reúne uma tarefa com nome, entradas e resultado esperado. Receba dados por parâmetros e retorne o resultado com return. Separar cálculo de apresentação permite reutilizar a função em diferentes partes do notebook.</p><p>Uma boa função costuma ter uma responsabilidade principal e nomes que expressem a ação. Neste exemplo, calcular_media espera uma sequência com ao menos uma nota; o chamador decide se imprime, salva ou transforma o valor retornado.</p>',
     cells: [
       { code: 'def calcular_media(notas):\n    return sum(notas) / len(notas)\n\nmedia = calcular_media([8, 9, 10])\nprint("Média:", media)', output: 'Média: 9.0' }
     ],
@@ -144,9 +145,10 @@ export default [
     id: 'funcoes_args_kwargs',
     section: 'Funções e geradores',
     title: 'Argumentos variáveis e desempacotamento',
-    explanation: '<p>*args reúne argumentos posicionais adicionais em uma tupla; **kwargs reúne argumentos nomeados adicionais em um dicionário. São úteis em adaptadores e funções genéricas, mas assinaturas explícitas são mais claras quando os parâmetros são conhecidos.</p><p>O operador * também desempacota uma sequência em argumentos posicionais. Use-o quando o conteúdo da sequência já corresponde à chamada esperada.</p>',
+    explanation: '<p>*args reúne argumentos posicionais adicionais em uma tupla; **kwargs reúne argumentos nomeados adicionais em um dicionário. São úteis em adaptadores e funções genéricas, mas assinaturas explícitas são mais claras quando os parâmetros são conhecidos.</p><p>O operador * desempacota uma sequência em argumentos posicionais; ** desempacota um dicionário em argumentos nomeados. Use-os quando os dados já corresponderem à chamada esperada.</p>',
     cells: [
-      { code: 'def somar_todos(*valores):\n    return sum(valores)\n\nnotas = [7, 8, 10]\nprint("Soma:", somar_todos(*notas))', output: 'Soma: 25' }
+      { code: 'def somar_todos(*valores):\n    return sum(valores)\n\nnotas = [7, 8, 10]\nprint("Soma:", somar_todos(*notas))', output: 'Soma: 25' },
+      { code: 'def descrever_livro(**dados):\n    return dados["titulo"] + " — " + dados["autor"]\n\nparametros = {"titulo": "Python prático", "autor": "Lia"}\nprint(descrever_livro(**parametros))', output: 'Python prático — Lia' }
     ],
     mission: 'Crie uma função que receba qualquer quantidade de tempos de estudo e retorne o maior valor.'
   },
@@ -154,7 +156,7 @@ export default [
     id: 'funcoes_escopo_composicao',
     section: 'Funções e geradores',
     title: 'Escopo e composição de funções',
-    explanation: '<p>Variáveis criadas dentro de uma função são locais a ela. Prefira passar dados por parâmetros e devolver resultados com return a modificar variáveis globais. Isso torna os efeitos da função explícitos.</p><p>Compor funções significa usar o resultado de uma etapa como entrada da próxima. A cadeia abaixo normaliza texto antes de criar um identificador simples.</p>',
+    explanation: '<p>Variáveis criadas dentro de uma função são locais a ela. Prefira passar dados por parâmetros e devolver resultados com return a modificar variáveis globais. Isso torna os efeitos da função explícitos.</p><p>Compor funções significa usar o resultado de uma etapa como entrada da próxima. A cadeia abaixo remove espaços externos, reduz espaços repetidos e converte as letras para minúsculas antes de criar um identificador simples.</p>',
     cells: [
       { code: 'def limpar(texto):\n    return " ".join(texto.strip().lower().split())\n\ndef criar_slug(texto):\n    return limpar(texto).replace(" ", "-")\n\nprint(criar_slug("  Python   Intermediário  "))', output: 'python-intermediário' }
     ],
@@ -164,7 +166,7 @@ export default [
     id: 'funcoes_geradores',
     section: 'Funções e geradores',
     title: 'Geradores com yield',
-    explanation: '<p>Uma função geradora usa yield para produzir um valor e pausar sua execução. Na próxima iteração, ela continua do ponto em que parou. Isso evita criar uma lista inteira quando os valores podem ser processados um por vez.</p><p>Use uma lista quando precisar reutilizar os dados ou acessar posições arbitrárias; escolha um gerador para percorrer sequências sob demanda. O exemplo tem uma quantidade pequena apenas para tornar a saída visível.</p>',
+    explanation: '<p>Uma função geradora usa yield para produzir um valor e pausar sua execução. Na próxima iteração, ela continua do ponto em que parou. Isso evita criar uma lista inteira quando os valores podem ser processados um por vez.</p><p>Use uma lista quando precisar reutilizar os dados ou acessar posições arbitrárias; escolha um gerador para percorrer sequências sob demanda. Como o limite do exemplo é positivo, base também deve ser positiva: zero não avança o contador e um valor negativo o move no sentido oposto ao limite. A quantidade produzida é pequena para deixar a saída visível.</p>',
     cells: [
       { code: 'def multiplos(base, limite):\n    atual = base\n    while atual <= limite:\n        yield atual\n        atual += base\n\nprint(", ".join(map(str, multiplos(3, 12))))', output: '3, 6, 9, 12' }
     ],
@@ -214,7 +216,7 @@ export default [
     id: 'modulos_reprodutibilidade',
     section: 'Módulos e bibliotecas',
     title: 'Registrar versões e sementes',
-    explanation: '<p>Resultados ficam mais fáceis de reproduzir quando o notebook registra entradas, versões e decisões aleatórias. Uma semente fixa torna uma sequência pseudoaleatória repetível dentro de um gerador compatível, mas não garante equivalência entre todos os algoritmos e versões.</p><p>Prefira um gerador local a alterar o estado aleatório global. Guarde a semente junto com os parâmetros usados para produzir a amostra.</p>',
+    explanation: '<p>Resultados ficam mais fáceis de reproduzir quando o notebook registra entradas, versões e decisões aleatórias. Uma semente fixa torna uma sequência pseudoaleatória repetível no mesmo gerador e ambiente, mas não garante equivalência entre todos os algoritmos e versões.</p><p>Prefira um gerador local a alterar o estado aleatório global. Guarde a semente junto com os parâmetros usados para produzir a amostra e registre a versão do Python quando a comparação entre ambientes for importante.</p>',
     cells: [
       { code: 'import random\n\nrng = random.Random(42)\namostra = [rng.randint(1, 10) for _ in range(4)]\nprint("Semente: 42")\nprint("Amostra:", ", ".join(map(str, amostra)))', output: 'Semente: 42\nAmostra: 2, 1, 5, 4' }
     ],
@@ -364,7 +366,7 @@ export default [
     id: 'qualidade_unittest',
     section: 'Qualidade e testes',
     title: 'Organizar testes com unittest',
-    explanation: '<p>unittest organiza casos de teste em métodos e fornece comparações que descrevem melhor uma falha. No Colab, uma célula pode declarar a classe de teste e outra pode chamar unittest.main com argumentos apropriados; para uma demonstração compacta, execute o conjunto na mesma célula.</p><p>Separar lógica de input e print facilita criar testes repetíveis. O exemplo usa uma função pura e um carregador sem arquivos externos.</p>',
+    explanation: '<p>unittest organiza casos de teste em métodos de uma classe baseada em TestCase. O exemplo monta uma suíte e usa TextTestRunner para executar apenas os casos escolhidos; StringIO guarda o relatório do executor, e wasSuccessful() informa se todos passaram.</p><p>Separar a lógica de input e print facilita criar testes repetíveis. A busca é uma função pura: com os mesmos dados e termo, retorna o mesmo resultado sem ler arquivos nem alterar os registros.</p>',
     cells: [
       { code: 'import unittest\nfrom io import StringIO\n\ndef buscar_por_titulo(livros, trecho):\n    termo = trecho.casefold()\n    return [livro for livro in livros if termo in livro["titulo"].casefold()]\n\nclass TestBusca(unittest.TestCase):\n    def test_ignora_maiusculas(self):\n        dados = [{"titulo": "Python prático"}]\n        self.assertEqual(len(buscar_por_titulo(dados, "PYTHON")), 1)\n\nsuite = unittest.defaultTestLoader.loadTestsFromTestCase(TestBusca)\nresultado = unittest.TextTestRunner(verbosity=0, stream=StringIO()).run(suite)\nprint("Testes aprovados:", resultado.wasSuccessful())', output: 'Testes aprovados: True' }
     ],

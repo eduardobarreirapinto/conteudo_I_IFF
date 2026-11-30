@@ -29,6 +29,11 @@ body.lesson-shell-basic > main {
     overflow-y: auto;
 }
 
+/* Keep inactive lesson pages out of layout even when a page style sets display:flex/grid. */
+body.lesson-shell-basic main #conteudo-container > [hidden] {
+    display: none !important;
+}
+
 header.lesson-header .section-header,
 header.course-header .course-header-inner {
     width: min(100%, 1050px) !important;
@@ -186,6 +191,64 @@ body.lesson-shell-basic > footer hr { display: none; }
 body.lesson-shell-basic .codigo .comentario-codigo {
     color: #687080 !important;
     font-style: italic;
+}
+
+body.lesson-shell-basic .codigo-ferramentas {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 8px 12px;
+    margin: 0 0 12px;
+    background: transparent;
+}
+
+body.lesson-shell-basic .codigo-copiar {
+    min-height: 40px;
+    padding: 7px 12px;
+    border: 1px solid #3937a5;
+    border-radius: 9px;
+    background: #fff !important;
+    color: #34318b !important;
+    font: 600 .82rem/1.25 'Segoe UI', Arial, sans-serif;
+    cursor: pointer;
+}
+
+body.lesson-shell-basic .codigo-copiar:hover {
+    background: #f0efff !important;
+}
+
+body.lesson-shell-basic .codigo-copiar:focus-visible {
+    outline: 3px solid #1848a6;
+    outline-offset: 3px;
+}
+
+body.lesson-shell-basic .codigo-copiar-retorno {
+    color: #344155;
+    font: 400 .8rem/1.4 'Segoe UI', Arial, sans-serif;
+}
+
+body.lesson-shell-basic .codigo .linha-codigo[data-line-label]::before {
+    content: attr(data-line-label) ' · ';
+    display: inline-block;
+    margin-right: 5px;
+    color: #404865;
+    font: 700 .7rem/1.2 'Segoe UI', Arial, sans-serif;
+    text-transform: uppercase;
+    letter-spacing: .04em;
+    vertical-align: baseline;
+}
+
+.lesson-sr-only {
+    position: absolute !important;
+    width: 1px !important;
+    height: 1px !important;
+    padding: 0 !important;
+    margin: -1px !important;
+    overflow: hidden !important;
+    clip: rect(0, 0, 0, 0) !important;
+    white-space: nowrap !important;
+    border: 0 !important;
 }
 
 body.lesson-shell-basic > footer .footer-container,

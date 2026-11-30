@@ -1,0 +1,143 @@
+.collection-lab {
+    --collection-ink: #20294a;
+    --collection-accent: #38369e;
+    --collection-line: #afafcf;
+    --collection-tint: #f2f1ff;
+    margin: 1.4rem 0;
+    min-width: 0;
+    border: 1px solid var(--collection-line);
+    border-radius: 14px;
+    padding: clamp(.85rem, 3vw, 1.3rem);
+    color: var(--collection-ink);
+    background: #fff;
+}
+
+.collection-lab * {
+    background-color: transparent;
+}
+
+.collection-lab [hidden] {
+    display: none !important;
+}
+
+.collection-lab p {
+    line-height: 1.55;
+}
+
+.collection-lab details {
+    margin-top: .9rem;
+}
+
+.collection-lab summary {
+    min-height: 28px;
+    color: var(--collection-accent);
+    cursor: pointer;
+    font-weight: 600;
+}
+
+.collection-fields,
+.collection-snapshots {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 11rem), 1fr));
+    gap: .55rem;
+    margin-top: 1rem;
+}
+
+.collection-fields label {
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: .25rem;
+    font-weight: 600;
+}
+
+.collection-fields input,
+.collection-fields select,
+.collection-actions button {
+    min-width: 0;
+    min-height: 44px;
+    border: 1px solid var(--collection-accent);
+    border-radius: 8px;
+    padding: .35rem .6rem;
+    background: #fff;
+    color: var(--collection-ink);
+    font: inherit;
+}
+
+.collection-fields input,
+.collection-fields select {
+    width: 100%;
+}
+
+.collection-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .5rem;
+    margin: .85rem 0;
+}
+
+.collection-actions button {
+    cursor: pointer;
+}
+
+.collection-actions [type="submit"] {
+    color: #fff;
+    background: var(--collection-accent);
+}
+
+.collection-actions button:hover {
+    box-shadow: inset 0 0 0 2px currentColor;
+}
+
+.collection-lab :is(button, input, select, summary):focus-visible {
+    outline: 3px solid #1545a0;
+    outline-offset: 2px;
+}
+
+.collection-lab code {
+    font-family: Consolas, "Liberation Mono", monospace;
+}
+
+.collection-code,
+.collection-snapshot {
+    min-width: 0;
+    border-radius: 8px;
+    padding: .65rem;
+    overflow-wrap: anywhere;
+    background: var(--collection-tint);
+}
+
+.collection-snapshot h5 {
+    margin-bottom: .45rem;
+    font-size: .95rem;
+}
+
+.collection-lab .collection-values {
+    display: grid;
+    grid-template-columns: max-content minmax(0, 1fr);
+    gap: .15em .55em;
+    font-size: .92rem;
+}
+
+.collection-values dt {
+    font-weight: 600;
+}
+
+.collection-snapshot [data-empty] {
+    padding-top: 0;
+}
+
+.collection-snapshot-updated dd {
+    animation: collection-in 160ms ease-out;
+}
+
+@keyframes collection-in {
+    from { background-color: #dcd9ff; }
+    to { background-color: var(--collection-tint); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .collection-snapshot-updated dd {
+        animation: none;
+    }
+}

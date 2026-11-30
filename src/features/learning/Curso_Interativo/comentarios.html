@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Treinamento Digital - Comentários</title>
+    <title>Comentários e docstrings — Python Básico</title>
     <link rel="stylesheet" href="./css/comentarios.css">
     <script type="module" src="./js/lesson_navigation.js"></script>
 
@@ -61,27 +61,13 @@
             </div>
             <div id="conteudo2" class="esconder">
                 <h3>Comentários de Múltiplas Linhas</h3>
-                <p>
-                    - Para comentários mais longos, você pode usar comentários de múltiplas linhas.
-                </p>
-                <p>
-                    - Embora Python não tenha um símbolo específico para isso, você pode usar múltiplos <span class="sublinhado">#</span>.
-                </p>
+                <p>Para escrever um comentário que ocupa várias linhas, coloque <span class="sublinhado">#</span> no início de cada uma. O Python ignora essas linhas ao executar o programa.</p>
                 <div class="codigo">
                     <div class="linha-codigo"><span class="laranja"># Este é um comentário</span></div>
                     <div class="linha-codigo"><span class="laranja"># de múltiplas linhas</span></div>
                     <div class="linha-codigo"><span class="laranja"># explicando o próximo bloco de código</span></div>
                 </div>
-                <p>
-                    - Alternativamente, você pode usar strings de múltiplas linhas (docstrings) como comentários.
-                </p>
-                <div class="codigo">
-                    <div class="linha-codigo"><span class="laranja">"""</span></div>
-                    <div class="linha-codigo">Este é um comentário de</div>
-                    <div class="linha-codigo">múltiplas linhas usando</div>
-                    <div class="linha-codigo">uma string de múltiplas linhas.</div>
-                    <div class="linha-codigo"><span class="laranja">"""</span></div>
-                </div>
+                <div class="obs">Aspas triplas criam uma string de várias linhas; não são um tipo especial de comentário. Se uma string ficar sozinha no meio do programa, Python a avalia e descarta o valor. Use <span class="negrito">#</span> para comentários.</div>
             </div>
             <div id="conteudo3" class="esconder">
                 <h3>Boas Práticas de Comentários</h3>
@@ -109,18 +95,18 @@
             <div id="conteudo4" class="esconder">
                 <h3>Comentários e Docstrings</h3>
                 <p>
-                    - Docstrings são strings de documentação usadas para explicar o propósito de uma função, classe ou módulo.
+                    Docstrings são strings de documentação que explicam o propósito de uma função, classe ou módulo. Elas ficam como a primeira instrução dentro desse elemento.
                 </p>
                 <p>
-                    - Elas são colocadas logo abaixo da definição da função, classe ou módulo.
+                    Uma docstring pode ocupar uma ou várias linhas e pode ser consultada com <span class="negrito">help()</span>.
                 </p>
                 <div class="codigo">
-                    <div class="linha-codigo"><span class="laranja">def</span> minha_funcao():</div>
-                    <div class="linha-codigo">&nbsp;&nbsp;&nbsp;&nbsp;<span class="laranja">"""Esta função faz algo muito importante."""</span></div>
-                    <div class="linha-codigo">&nbsp;&nbsp;&nbsp;&nbsp;<span class="funcao">print</span>(<span class="string">"Executando a função"</span>)</div>
+                    <div class="linha-codigo"><span class="laranja">def</span> calcular_area(raio):</div>
+                    <div class="linha-codigo">&nbsp;&nbsp;&nbsp;&nbsp;<span class="laranja">"""Calcula a área de um círculo a partir do raio."""</span></div>
+                    <div class="linha-codigo">&nbsp;&nbsp;&nbsp;&nbsp;<span class="laranja">return</span> 3.14 * raio ** 2</div>
                 </div>
                 <div class="obs">
-                    Docstrings são acessíveis via a função help() e são uma excelente prática para documentar seu código.
+                    Em um console Python, <span class="negrito">help(calcular_area)</span> mostra essa descrição. Para este exemplo, 3.14 é uma aproximação de π.
                 </div>
             </div>
             </section>
