@@ -1,0 +1,194 @@
+.metrology-lab {
+    --metrology-ink: #20383f;
+    --metrology-accent: #17665c;
+    display: grid;
+    min-width: 0;
+    gap: 14px;
+    padding: clamp(14px, 3.5vw, 24px);
+    border: 1px solid #c7ded7;
+    border-radius: 16px;
+    color: var(--metrology-ink);
+    background: #f1faf6;
+    line-height: 1.55;
+}
+
+.metrology-lab :is(h2, p) {
+    margin: 0;
+}
+
+.metrology-lab h2 {
+    color: #174e49;
+    font-size: clamp(1.15rem, 3vw, 1.45rem);
+}
+
+.metrology-lab label {
+    font-weight: 650;
+}
+
+.metrology-controls {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 190px), 1fr));
+    gap: 12px;
+}
+
+.metrology-controls > div {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 6px 10px;
+}
+
+.metrology-controls label,
+.metrology-controls select {
+    grid-column: 1 / -1;
+}
+
+.metrology-controls :is(input, select) {
+    width: 100%;
+    min-height: 44px;
+    margin: 0;
+    color: inherit;
+    font: inherit;
+    accent-color: var(--metrology-accent);
+}
+
+.metrology-controls select {
+    padding-inline: 8px;
+    border: 1px solid #5e8d86;
+    border-radius: 6px;
+    background: #fff;
+}
+
+.metrology-reading {
+    min-width: 4ch;
+    font-weight: 650;
+    font-variant-numeric: tabular-nums;
+    text-align: end;
+}
+
+.metrology-plot {
+    padding: 12px;
+    border: 1px solid #c7ded7;
+    border-radius: 9px;
+    background: #fff;
+    font-size: 0.875rem;
+    font-weight: 600;
+}
+
+.metrology-track {
+    position: relative;
+    min-height: 19px;
+    margin-block: 3px 8px;
+    border-radius: 3px;
+    background: #e7eeeb;
+}
+
+.metrology-band,
+.metrology-marker {
+    position: absolute;
+    inset: 0 calc(100% - var(--to)) 0 var(--from);
+    border-radius: 3px;
+}
+
+.metrology-band[hidden] {
+    display: none;
+}
+
+.metrology-spec {
+    border: 2px dashed #315b60;
+    background: #d0e4e6;
+}
+
+.metrology-acceptance {
+    border: 1px solid #2b615b;
+    background: repeating-linear-gradient(135deg, #467b73 0 4px, #a9cfbf 4px 8px);
+}
+
+.metrology-interval {
+    border: 1px solid #2f466c;
+    background: #506c9c;
+}
+
+.metrology-point {
+    width: 4px;
+    transform: translateX(-50%);
+}
+
+.metrology-marker {
+    z-index: 1;
+    border: 1px solid #17273f;
+    background: #fff;
+}
+
+.metrology-axis {
+    display: flex;
+    justify-content: space-between;
+    gap: 6px;
+    font-size: .8rem;
+    font-weight: 500;
+}
+
+.metrology-table {
+    min-width: 0;
+}
+
+.metrology-table table {
+    width: 100%;
+    border-collapse: collapse;
+    table-layout: fixed;
+    background: #fff;
+    font-size: .875rem;
+}
+
+.metrology-table caption {
+    padding-block: 0 6px;
+    text-align: start;
+    font-weight: 700;
+}
+
+.metrology-table :is(th, td) {
+    padding: 6px;
+    border: 1px solid #c7ded7;
+    overflow-wrap: anywhere;
+    text-align: start;
+}
+
+.metrology-table thead {
+    background: #e2f1eb;
+}
+
+.metrology-feedback {
+    padding: 8px 11px;
+    border-inline-start: 4px solid var(--metrology-accent);
+    background: #e2f1eb;
+}
+
+.metrology-announce {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+}
+
+.metrology-lab summary,
+.metrology-lab a {
+    width: fit-content;
+    color: #174e49;
+    font-weight: 650;
+    text-underline-offset: 3px;
+}
+
+.metrology-lab summary {
+    cursor: pointer;
+}
+
+.metrology-lab details p {
+    margin-top: 6px;
+}
+
+.metrology-lab :is(input, select, summary, a):focus-visible {
+    outline: 3px solid var(--metrology-accent);
+    outline-offset: 3px;
+}

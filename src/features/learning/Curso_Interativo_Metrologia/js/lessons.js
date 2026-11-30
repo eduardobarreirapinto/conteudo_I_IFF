@@ -1,9 +1,44 @@
+// Os três exemplos são copiáveis isoladamente e usam o mesmo modelo de sensor.
+const ajusteSensor = String.raw`import numpy as np
+
+# Calibração simulada SIM-T01, referências em °C, tensões em V
+ref_C = np.array([0.0, 10.0, 20.0])
+cal_V = np.array([0.500, 0.600, 0.700])
+u_cal_V = np.full(3, 0.002)  # incerteza padrão atribuída a cada ponto
+(a, b), cov_ab = np.polyfit(ref_C, cal_V, deg=1, w=1/u_cal_V, cov="unscaled")`;
+
+const orcamentoSensor = ajusteSensor + String.raw`
+
+import math
+import pandas as pd
+
+# Três indicações do mesmo banho estável, sob repetibilidade
+dados = pd.DataFrame({"sequencia": [1, 2, 3],
+                      "bruto_V": [0.649, 0.650, 0.651],
+                      "status": ["OK", "OK", "OK"]})
+if not dados["status"].eq("OK").all() or not np.isfinite(dados["bruto_V"]).all():
+    raise ValueError("Revisar a aquisição antes de calcular.")
+if not dados["bruto_V"].between(cal_V.min(), cal_V.max()).all():
+    raise ValueError("Indicação fora da faixa de calibração.")
+n = len(dados)
+if n < 2:
+    raise ValueError("São necessárias duas ou mais repetições para estimar s.")
+media_V = dados["bruto_V"].mean()
+T = (media_V - b) / a
+u_rep_C = dados["bruto_V"].std(ddof=1) / (math.sqrt(n) * abs(a))
+u_leitor_C = 0.0025 / abs(a)  # u da correção comum do leitor em uso
+
+# Ordem da matriz de covariância: inclinação a, intercepto b
+sens = np.array([-T/a, -1/a])
+var_reta_C2 = sens @ cov_ab @ sens
+u_c = math.sqrt(u_rep_C**2 + u_leitor_C**2 + var_reta_C2)`;
+
 export default [
   {
     id: "metrologia_mensurando_unidades",
     section: "Fundamentos metrológicos",
     title: "Defina o mensurando antes de medir",
-    intro: `O mensurando é a grandeza que se pretende medir, definida com precisão para o uso. Dizer apenas comprimento pode ser ambíguo: temperatura, apoio e método também podem fazer parte da definição. Este exemplo usa uma barra fictícia e não descreve medição real.`,
+    intro: "Dois grupos medem a mesma barra. Um acabou de segurá-la nas mãos. O outro esperou que ela atingisse 20 °C. Que comprimento deve constar no relatório? O mensurando descreve a grandeza de interesse e as condições às quais o resultado se refere. Neste caso, queremos a distância entre duas faces a 20 °C. Antes de rodar o código, localize a grandeza, sua unidade e a condição de referência.",
     code: `mensurando = {
     "grandeza": "comprimento da barra entre as faces planas",
     "unidade": "m",
@@ -18,13 +53,13 @@ print("Método:", mensurando["metodo_simulado"])`,
 Unidade SI: m
 Condição: 20 °C
 Método: distância entre faces, alinhamento axial`,
-    mission: `Defina um mensurando para espessura, incluindo região da peça, unidade e condição ambiental relevante.`
+    mission: "Escreva a pergunta para uma peça cuja espessura varia entre a borda e o centro. Entregue a definição a um colega e peça que indique onde mediria. Revisem a definição até os dois escolherem a mesma região."
   },
   {
     id: "metrologia_formato_dados",
     section: "Fundamentos metrológicos",
     title: "Organize valores e metadados",
-    intro: `Um número isolado não permite reconstruir uma medição. Registre unidade, instante, identificação da execução, método e proveniência. Os registros são sintéticos e estão no código; nenhum arquivo externo é lido.`,
+    intro: "Uma colega abriu sua planilha e encontrou 20,14. Para interpretar o valor, ela precisa saber o que o sensor indicou, em que unidade, em qual instante e com qual método. Cada linha abaixo representa uma indicação fictícia. Em uma série que atravessa fusos, inclua o deslocamento UTC no horário.",
     code: `import pandas as pd
 
 registros = [
@@ -42,7 +77,7 @@ print("origem:", dados.loc[0, "origem"])`,
 linhas: 2
 unidades: ['°C']
 origem: fixture didática`,
-    mission: `Acrescente condição ambiental e status de validade. Defina o significado de cada campo.`
+    mission: "Acrescente condição ambiental, fuso e status de aquisição. Dê ao operador um código fictício. Ao compartilhar a planilha, identifique quais campos uma segunda pessoa precisa para refazer a análise e quais exporiam dados pessoais sem necessidade."
   },
   {
     id: "metrologia_validacao_entrada",
@@ -71,21 +106,18 @@ rejeições: [(2, 'não finito'), (3, 'fora da faixa didática')]`,
     id: "metrologia_certificado_leitura",
     section: "Fundamentos metrológicos",
     title: "Leia criticamente um resultado de calibração",
-    intro: `Leia ponto, unidade, incerteza declarada, fator e probabilidade de abrangência quando informados, além de método, condições e validade. Incerteza expandida não é correção automática. Este registro é fictício; não é certificado, evidência de rastreabilidade nem autorização de uso.`,
-    code: `registro = {
-    "ponto": 100.0, "unidade": "kPa", "U": 0.4, "k": 2.0,
-    "probabilidade": "aproximadamente 95%, sob modelo declarado",
-    "status": "exemplo sintético, sem validade metrológica",
-}
-print(f"Ponto: {registro['ponto']:.1f} {registro['unidade']}")
-print(f"U didática: {registro['U']:.1f} {registro['unidade']}")
-print("k informado:", registro["k"])
-print("Status:", registro["status"])`,
-    output: `Ponto: 100.0 kPa
-U didática: 0.4 kPa
-k informado: 2.0
-Status: exemplo sintético, sem validade metrológica`,
-    mission: `Monte registro de estudo. Marque como não informado o que não estiver disponível.`
+    intro: "Um manômetro indica 100,30 kPa quando a referência vale 100,00 kPa. Para estimar a pressão nesse ponto, que sinal deve ter a correção? Adotamos erro de indicação = indicação − referência. A correção aplicada tem o sinal oposto. O certificado fictício informa a incerteza expandida dessa correção e o fator usado. Dividir U por k fornece a incerteza padrão correspondente.\n\nA calibração estabelece a relação entre referência e indicação e permite usar essa relação para obter um resultado. Ajustar o instrumento altera sua resposta. Registre em que condição ele foi calibrado, especialmente se houve ajuste.\n\nA rastreabilidade metrológica pertence ao resultado. Para demonstrá-la, documente a cadeia de calibrações que o liga à referência e as incertezas de cada elo (VIM 2.41). O identificador do certificado permite localizar parte dessa evidência.",
+    code: String.raw`referencia = 100.00  # kPa no ponto do certificado fictício SIM-P01
+indicacao = 100.30  # kPa
+U, k = 0.40, 2.0    # U em kPa, k adimensional
+erro = indicacao - referencia
+correcao = -erro
+print(f"Erro de indicação: {erro:+.2f} kPa")
+print(f"Correção no ponto: {correcao:+.2f} kPa")
+print(f"Estimativa corrigida: {indicacao + correcao:.2f} kPa")
+print(f"u da correção: {U/k:.2f} kPa")`,
+    output: "Erro de indicação: +0.30 kPa\nCorreção no ponto: -0.30 kPa\nEstimativa corrigida: 100.00 kPa\nu da correção: 0.20 kPa",
+    mission: "Preveja a correção se o manômetro indicar 99,80 kPa no mesmo ponto. Identifique no registro quais são o instrumento, o ponto, a unidade e a referência. Que documentos e condições ainda precisaria conhecer para aplicar o resultado a outra medição?"
   },
   {
     id: "metrologia_si_conversoes",
@@ -102,7 +134,7 @@ print("checagem inversa:", comprimento_mm / Decimal("1000"), "m")`,
     output: `comprimento: 0.0125 m
 comprimento: 12.5000 mm
 checagem inversa: 0.0125 m`,
-    mission: `Converta 2500 µm para m e mm, anotando os fatores com unidade.`
+    mission: "Converta 2500 µm para m e mm. Uma incerteza padrão de 10 µm deve acompanhar a conversão. Confira voltando às unidades de origem. Por que a mudança da unidade preserva a incerteza relativa?"
   },
 
   {
@@ -119,13 +151,13 @@ print(f"n={len(leituras)}; média={media:.3f} mm")
 print(f"desvio padrão amostral s={s:.3f} mm")`,
     output: `n=3; média=10.000 mm
 desvio padrão amostral s=0.020 mm`,
-    mission: `Adicione repetições sob as mesmas condições e descreva quais condições foram mantidas.`
+    mission: "Imagine quadruplicar o número de leituras independentes, mantendo aproximadamente o mesmo desvio padrão. O que aconteceria com a incerteza padrão da média? Na aula de Tipo A, confira sua previsão com s/√n."
   },
   {
     id: "estat_reprodutibilidade",
     section: "Estatística de medições",
-    title: "Reprodutibilidade entre condições",
-    intro: `Reprodutibilidade trata da dispersão quando condições mudam, como operador, dia ou sistema. Comparar grupos curtos é exploratório; estudo adequado planeja fatores, repetições e controle de referência. Séries sintéticas de dois operadores.`,
+    title: "O que mudou entre os dois grupos?",
+    intro: "Duas pessoas medem a mesma peça no mesmo laboratório com o mesmo aparelho em dias diferentes. Cada série pode caracterizar repetibilidade em seu próprio turno. Reunir séries em períodos maiores com mudanças de operador no mesmo local permite estudar precisão intermediária. Para investigar reprodutibilidade, planeje medidas com locais, operadores e sistemas distintos e registre as condições mantidas (VIM 2.20–2.25).",
     code: `import statistics
 
 grupos = {"A": [10.00, 10.01, 9.99], "B": [10.12, 10.13, 10.11]}
@@ -136,7 +168,7 @@ print(f"diferença B−A={delta:.3f} mm")`,
     output: `Operador A: média=10.000 mm; s=0.010 mm
 Operador B: média=10.120 mm; s=0.010 mm
 diferença B−A=0.120 mm`,
-    mission: `Planeje uma tabela balanceada com dois operadores e dois dias; explique por que a diferença não identifica a causa.`
+    mission: "Uma diferença de 0,120 mm entre as médias apareceu junto com a troca de dia e de operador. Desenhe um quadro em que ambos meçam nos dois dias. Depois proponha como adicionar um segundo laboratório e uma peça de referência estável."
   },
   {
     id: "estat_distribuicoes",
@@ -159,25 +191,26 @@ retangular: u=0.0173 mm (a/√3, a=0.030 mm)`,
     section: "Estatística de medições",
     title: "Investigue valores discrepantes",
     intro: `Ponto distante pode ser erro de registro, evento físico, mudança de condição ou amostra legítima. Regra de triagem não prova erro nem justifica remoção automática. Mediana e MAD sinalizam um ponto sintético para investigação.`,
-    code: `import statistics
+    code: String.raw`import statistics
 
-xs = [1.00, 1.01, 0.99, 1.02, 1.30]
+xs = [1.00, 1.01, 0.99, 1.02, 1.30]  # espessuras em mm
 med = statistics.median(xs)
-mad = statistics.median([abs(x - med) for x in xs])
-z = 0.6745 * abs(xs[-1] - med) / mad
-print(f"mediana={med:.2f}; MAD={mad:.2f}")
-print(f"z modificado do último ponto={z:.2f}")
-print("triagem (>3,5): investigar; manter bruto")`,
-    output: `mediana=1.01; MAD=0.01
-z modificado do último ponto=19.56
-triagem (>3,5): investigar; manter bruto`,
-    mission: `Mantenha dados brutos e registre a justificativa de qualquer exclusão analítica. Compare os resultados com e sem o ponto.`
+mad = statistics.median(abs(x - med) for x in xs)
+print(f"Mediana={med:.2f} mm; MAD={mad:.2f} mm")
+if mad == 0:
+    print("MAD zero: investigue a resolução e as repetições.")
+else:
+    z = 0.6745 * abs(xs[-1] - med) / mad
+    print(f"Escore modificado do último ponto={z:.2f}")
+    print("Investigar" if z > 3.5 else "Dentro do limiar de triagem")`,
+    output: "Mediana=1.01 mm; MAD=0.01 mm\nEscore modificado do último ponto=19.56\nInvestigar",
+    mission: "Substitua as quatro primeiras leituras por 1,00 mm e repita a triagem. Por que a divisão falharia? Descreva um vestígio do ensaio que ajudaria a decidir como tratar o quinto valor e conserve o registro original."
   },
   {
     id: "estat_controle",
     section: "Estatística de medições",
     title: "Acompanhe estabilidade com limites de controle",
-    intro: `Limites de controle descrevem variação do processo segundo método e linha de base; não são limites de especificação. Um sinal fictício pede investigação, mas não determina sozinho a causa.`,
+    intro: "Um laboratório mede a mesma peça de controle em quatro turnos. Uma linha de base estável, obtida antes destes turnos, forneceu média de 10,00 mm e desvio padrão histórico de 0,02 mm. Para este exercício com leituras individuais, adotamos um sinal quando uma indicação ultrapassa média ± 3 desvios padrão. Localize o primeiro sinal e descreva o que gostaria de saber sobre aquele turno.",
     code: `indicacoes = [10.01, 9.99, 10.02, 10.08]
 lc, li, ls = 10.00, 9.94, 10.06
 sinais = [i for i, x in enumerate(indicacoes, 1) if x < li or x > ls]
@@ -187,14 +220,14 @@ print("interpretação: investigar, sem conclusão causal")`,
     output: `linha central=10.00 mm; limites=9.94 a 10.06 mm
 pontos fora dos limites de controle: [4]
 interpretação: investigar, sem conclusão causal`,
-    mission: `Desenhe a carta e indique que limites de controle não representam especificação do produto.`
+    mission: "O quarto ponto é 10,08 mm e a tolerância de uma peça produzida, em outro procedimento, seria 9,90 a 10,10 mm. Explique por que o quarto ponto da peça de controle pede investigação mesmo assim. A linha de base deve vir de observações anteriores estáveis."
   },
 
   {
     id: "cal_modelo_linear",
     section: "Modelos de calibração",
     title: "Ajuste um modelo de calibração linear",
-    intro: `Modelo linear relaciona indicação y à referência x, como y=a·x+b. Ajuste depende dos dados, da faixa e das hipóteses. Pares sintéticos em mm.`,
+    intro: "Ao colocar uma referência de 0 mm, o indicador mostra 0,10 mm. Em 10 mm mostra 10,12 mm. A reta indicação = a × referência + b permite separar uma parcela constante b de uma mudança de escala a. Ambos os eixos estão em mm, b em mm e a é adimensional. Admitimos incerteza da referência desprezível frente à da resposta neste exercício.",
     code: `import statistics
 
 referencia = [0.0, 5.0, 10.0]
@@ -205,13 +238,13 @@ print(f"indicação = {a:.3f} × referência + {b:.3f}")
 print(f"indicação prevista em 7.5 mm: {a * 7.5 + b:.3f} mm")`,
     output: `indicação = 1.002 × referência + 0.100
 indicação prevista em 7.5 mm: 7.615 mm`,
-    mission: `Ajuste outro conjunto sintético e declare qual variável é referência e qual é indicação.`
+    mission: "Antes de calcular, preveja se a indicação a 7,5 mm estará acima ou abaixo da referência. Depois use a equação inversa para recuperar a referência a partir de 7,615 mm. Qual informação ainda falta para afirmar a incerteza dessa estimativa?"
   },
   {
     id: "cal_regressao_ponderada",
     section: "Modelos de calibração",
     title: "Pondere pontos com incertezas diferentes",
-    intro: `Na regressão ponderada, menor incerteza padrão pode dar maior peso. Para incertezas padrão independentes na resposta, o objetivo usa pesos 1/u². \`numpy.polyfit\` recebe w=1/u, pois eleva os pesos ao quadrado. Ponderação não corrige modelo inadequado.`,
+    intro: "Os três pares de comprimentos estão em mm. O ponto central tem o dobro da incerteza padrão dos outros dois. Quanto deve pesar seu desvio ao ajustar a reta? Suponha referências com incerteza desprezível e erros independentes na indicação. O ajuste minimiza a soma de (resíduo/u)². Em `np.polyfit`, `w=1/u` multiplica cada resíduo antes de elevá-lo ao quadrado.",
     code: `import numpy as np
 
 x = np.array([0.0, 1.0, 2.0])
@@ -222,32 +255,35 @@ print(f"slope={a:.3f}; intercept={b:.4f}")
 print(f"previsão em x=1: {a + b:.4f}")`,
     output: `slope=0.950; intercept=0.0167
 previsão em x=1: 0.9667`,
-    mission: `Compare com ajuste não ponderado e explique a origem das incertezas usadas nos pesos.`
+    mission: "A reta ponderada prevê aproximadamente 0,967 mm em x = 1 mm. Retire o argumento w e compare. Qual previsão chega mais perto do ponto central de 1,1 mm? Explique com a razão entre os pesos quadráticos."
   },
   {
     id: "cal_residuos",
     section: "Modelos de calibração",
     title: "Diagnostique os resíduos",
-    intro: `Resíduo é a diferença entre indicação observada e prevista para a referência. Inspecione magnitude, sequência e padrão; tendência pode indicar falta de ajuste. Os coeficientes abaixo são fornecidos para exercício didático.`,
-    code: `import numpy as np
+    intro: "O modelo fornecido prevê a indicação y a partir da referência x, ambas em mm. Resíduo é y observado menos y previsto. Uma soma próxima de zero pode esconder desvios com sinais alternados. Leia cada ponto do gráfico e identifique em quais a reta subestima a indicação.",
+    code: String.raw`import numpy as np
+import matplotlib.pyplot as plt
 
 x = np.array([0.0, 1.0, 2.0, 3.0])
 y = np.array([1.1, 2.9, 5.2, 6.8])
 a, b = 2.0, 1.0
-r = y - (a * x + b)
-print("resíduos:", np.round(r, 2).tolist())
-print(f"soma dos resíduos={r.sum():.2f}")
-print("faixa:", f"{r.min():.2f} a {r.max():.2f}")`,
-    output: `resíduos: [0.1, -0.1, 0.2, -0.2]
-soma dos resíduos=0.00
-faixa: -0.20 a 0.20`,
-    mission: `Faça gráfico de resíduos contra referência e interprete-o como diagnóstico, não intervalo de incerteza.`
+r = y - (a*x + b)
+fig, ax = plt.subplots()
+ax.scatter(x, r)
+ax.set(title="Resíduos da reta", xlabel="Referência (mm)", ylabel="Resíduo (mm)")
+print("Resíduos (mm):", np.round(r, 2).tolist())
+print(f"Maior desvio absoluto observado: {np.abs(r).max():.2f} mm")
+plt.show()`,
+    output: "Resíduos (mm): [0.1, -0.1, 0.2, -0.2]\nMaior desvio absoluto observado: 0.20 mm",
+    chart: { type: "scatter", title: "Resíduos da reta", x: [0, 1, 2, 3], y: [0.1, -0.1, 0.2, -0.2], xLabel: "Referência (mm)", yLabel: "Resíduo (mm)" },
+    mission: "Troque a última indicação por 7,20 mm. Preveja o novo sinal antes de executar. Compare a maior magnitude com o resultado anterior e explique o que a soma dos resíduos deixou de mostrar."
   },
   {
     id: "cal_correcao_interpolacao",
     section: "Modelos de calibração",
     title: "Interpolações sem extrapolação silenciosa",
-    intro: `Interpolar estima entre pontos sob uma hipótese, como variação linear local. Extrapolar exige justificativa separada. A função rejeita pontos fora da faixa e soma correção à indicação simulada.`,
+    intro: "A tabela foi indexada por indicação em mm. A cada indicação xs corresponde uma correção cs, também em mm, a somar à leitura. Entre dois pontos admitimos que a correção varia linearmente. A função encontra o intervalo e calcula qual fração dele foi percorrida.",
     code: `import bisect
 
 xs, cs = [0.0, 5.0, 10.0], [0.10, 0.00, -0.10]
@@ -264,7 +300,7 @@ print(f"correção interpolada: {c:.3f} mm")
 print(f"resultado corrigido: {indicacao + c:.3f} mm")`,
     output: `correção interpolada: -0.050 mm
 resultado corrigido: 7.450 mm`,
-    mission: `Chame a função fora da faixa e confirme a mensagem explícita em vez de extrapolação.`
+    mission: "Sem executar, encontre a correção no meio do intervalo de 5 a 10 mm. Depois tente 10,1 mm. Explique quais novos dados de calibração precisaria obter para estender a aplicação."
   },
   {
     id: "cal_deriva_histerese",
@@ -305,7 +341,7 @@ hipótese: condição estável no ponto simulado`,
     id: "inc_tipo_a_b",
     section: "Orçamento de incerteza",
     title: "Separe avaliações Tipo A e Tipo B",
-    intro: `Tipo A e Tipo B são formas de avaliar componentes, não categorias de erro. Para n repetições independentes, a avaliação Tipo A da média é s/√n. Resolução com arredondamento em meia divisão pode ser retangular, u=d/(2√3), se essa hipótese for adequada.`,
+    intro: "Para a média de n leituras independentes de uma grandeza estável, podemos estimar a contribuição da repetibilidade por s/√n (Tipo A). Suponha também um visor digital de passo d. Se o erro de arredondamento for igualmente plausível entre −d/2 e +d/2, a contribuição padrão de resolução de uma leitura é d/√12 (Tipo B). O exemplo calcula as duas parcelas separadamente. Para combiná-las em um modelo da média, examine se a dispersão observada já inclui o arredondamento e quanto desse efeito se repete entre leituras.",
     code: `import math
 import statistics
 
@@ -319,7 +355,7 @@ print("hipótese B: arredondamento retangular de ±d/2")`,
     output: `Tipo A da média: 0.01155 mm
 Tipo B de resolução: 0.00289 mm
 hipótese B: arredondamento retangular de ±d/2`,
-    mission: `Inclua componente de referência sintética com distribuição, limite, unidade e origem.`
+    mission: "Se o visor passar de 0,01 mm para 0,10 mm por divisão, qual parcela aumenta dez vezes? Com três indicações idênticas, s pode valer zero. Que informação sobre o visor ainda precisa fazer parte da avaliação?"
   },
   {
     id: "inc_combinada",
@@ -343,82 +379,83 @@ hipótese: entradas independentes`,
     id: "inc_covariancia",
     section: "Orçamento de incerteza",
     title: "Inclua covariância quando houver dependência",
-    intro: `Para entradas correlacionadas, variância inclui 2cᵢcⱼcov(xᵢ,xⱼ). O sinal importa. Para soma de entradas com u1=0,2, u2=0,3 e ρ=0,5, covariância positiva aumenta variância frente à independência.`,
-    code: `import math
+    intro: "Duas entradas em mm compartilham uma referência. Conhecemos as incertezas padrão u₁, u₂ e supomos correlação ρ = 0,5. Na soma, o termo compartilhado entra como +2 cov, com cov = ρu₁u₂ em mm². Na diferença, a sensibilidade da segunda entrada muda de sinal. Preveja em qual modelo a contribuição comum se cancela parcialmente.",
+    code: String.raw`import math
 
 u1, u2, rho = 0.2, 0.3, 0.5
 cov = rho * u1 * u2
-u_corr = math.sqrt(u1**2 + u2**2 + 2 * cov)
-u_ind = math.sqrt(u1**2 + u2**2)
-print(f"covariância={cov:.3f}")
-print(f"u com correlação={u_corr:.3f}")
-print(f"u independente={u_ind:.3f}")`,
-    output: `covariância=0.030
-u com correlação=0.436
-u independente=0.361`,
-    mission: `Repita com ρ negativo e justifique correlação por origem compartilhada das entradas.`
+variancia_base = u1**2 + u2**2
+print(f"Covariância: {cov:.3f} mm²")
+print(f"u da soma: {math.sqrt(variancia_base + 2*cov):.3f} mm")
+print(f"u da diferença: {math.sqrt(variancia_base - 2*cov):.3f} mm")
+print(f"u se ρ = 0: {math.sqrt(variancia_base):.3f} mm")`,
+    output: "Covariância: 0.030 mm²\nu da soma: 0.436 mm\nu da diferença: 0.265 mm\nu se ρ = 0: 0.361 mm",
+    mission: "Mantenha as incertezas e inverta o sinal de ρ. Explique a troca de resultados. Que dados emparelhados ou informações sobre o padrão buscaria para justificar o valor de ρ?"
   },
   {
     id: "inc_expandida_dof",
     section: "Orçamento de incerteza",
     title: "Graus de liberdade e incerteza expandida",
-    intro: `U=k·u_c depende de fator escolhido para objetivo, distribuição e graus de liberdade. k=2 não é universal nem garante probabilidade específica. Estimamos ν_eff por Welch–Satterthwaite e declaramos k=2 como escolha didática.`,
-    code: `u1, nu1 = 0.03, 10
+    intro: "Queremos um intervalo bilateral com cerca de 95% de abrangência. Para este modelo linear, as duas estimativas independentes têm distribuições aproximadamente normais e seus desvios padrão foram estimados com 10 e 20 graus de liberdade. Welch–Satterthwaite aproxima os graus de liberdade efetivos de u_c. Na aproximação t de Student usamos o quantil 0,975, pois cada cauda recebe 2,5%.",
+    code: String.raw`from math import hypot, floor
+from scipy.stats import t
+
+u1, nu1 = 0.03, 10  # contribuição em mm, graus de liberdade
 u2, nu2 = 0.04, 20
-u_c = 0.05
+u_c = hypot(u1, u2)
 nu_eff = u_c**4 / (u1**4 / nu1 + u2**4 / nu2)
-k = 2.0  # escolha didática, não universal
-U = k * u_c
+nu_tabela = floor(nu_eff)  # convenção conservadora neste exercício
+k = t.ppf(0.975, df=nu_tabela)
 print(f"u_c={u_c:.3f} mm; ν_eff={nu_eff:.2f}")
-print(f"k escolhido={k:.2f}; U={U:.3f} mm")
-print("abrangência probabilística: não inferida")`,
-    output: `u_c=0.050 mm; ν_eff=29.90
-k escolhido=2.00; U=0.100 mm
-abrangência probabilística: não inferida`,
-    mission: `Defina critério para k em cenário específico e registre fonte, distribuição e graus de liberdade.`
+print(f"Student com {nu_tabela} graus de liberdade: k={k:.3f}")
+print(f"U={k*u_c:.3f} mm (abrangência aproximada de 95%)")`,
+    output: "u_c=0.050 mm; ν_eff=29.90\nStudent com 29 graus de liberdade: k=2.045\nU=0.102 mm (abrangência aproximada de 95%)",
+    mission: "Troque os 10 graus de liberdade da primeira contribuição por 3 e mantenha seus valores padrão. Explique por que u_c permanece igual e o intervalo se alarga. Confira o k original na linha 29, coluna 0,975, de uma tabela t."
   },
   {
     id: "inc_monte_carlo",
     section: "Orçamento de incerteza",
     title: "Propague distribuições por Monte Carlo",
-    intro: `Monte Carlo propaga distribuições de entrada pelo modelo. Resultado depende de modelo, distribuições, dependências e número de sorteios. Fixture determinístico traz três sorteios ilustrativos de normal hipotética e correção retangular. Três pontos ilustram a operação; não estimam distribuição final adequada.`,
-    code: `import numpy as np
+    intro: "Em cada ensaio virtual, sorteie um comprimento x de uma normal com média 10 mm e desvio padrão 0,10 mm, e uma correção c de uma uniforme entre −0,05 e +0,05 mm. As entradas são independentes neste modelo. Somar pares sorteados produz uma amostra de y = x + c. Os quantis 2,5% e 97,5% delimitam um intervalo central de abrangência estimada de 95%.\n\nAqui a soma possui solução analítica para a média e a variância. Use-a como referência. A semente permite repetir o experimento no mesmo ambiente. O erro numérico dos quantis diminui ao aumentar o número de sorteios e pode ser investigado repetindo a simulação.",
+    code: String.raw`import math
+import numpy as np
 
-# Sorteios fixos: x~N(10, 0.1²), c~U(-0.05, 0.05), em mm.
-x = np.array([9.9, 10.0, 10.1])
-c = np.array([-0.05, 0.00, 0.05])
+rng = np.random.default_rng(42)
+n = 100_000
+x = rng.normal(loc=10.0, scale=0.10, size=n)
+c = rng.uniform(low=-0.05, high=0.05, size=n)
 y = x + c
-print("saídas simuladas:", np.round(y, 2).tolist())
-print(f"média didática={y.mean():.2f} mm")
-print(f"desvio amostral={y.std(ddof=1):.2f} mm")`,
-    output: `saídas simuladas: [9.85, 10.0, 10.15]
-média didática=10.00 mm
-desvio amostral=0.15 mm`,
-    mission: `Use sorteios reprodutíveis de distribuições declaradas e compare quantis com resultado analítico quando possível.`
+inferior, superior = np.quantile(y, [0.025, 0.975])
+u_modelo = math.hypot(0.10, 0.05 / math.sqrt(3))
+print(f"Modelo: média=10.0 mm; u={u_modelo:.3f} mm")
+print(f"Simulação: média={y.mean():.1f} mm; u≈{y.std(ddof=1):.2f} mm")
+print(f"Intervalo central estimado: [{inferior:.1f}, {superior:.1f}] mm")`,
+    output: "Modelo: média=10.0 mm; u=0.104 mm\nSimulação: média=10.0 mm; u≈0.10 mm\nIntervalo central estimado: [9.8, 10.2] mm",
+    mission: "Exiba quatro casas decimais para os limites. Compare 1.000 e 100.000 sorteios com duas sementes em cada tamanho. Para reportar centésimos de mm, os dígitos que você pretende publicar se mantêm? Registre os limites observados."
   },
 
   {
     id: "dec_tolerancia_guardband",
     section: "Conformidade",
     title: "Especificação, decisão e guard band",
-    intro: `Especificação fornece limites; regra de decisão define como usar resultado e incerteza. Esta regra didática aceita se todo intervalo [y−U,y+U] estiver nos limites. A banda de guarda não é política normativa universal.`,
-    code: `resultado, U = 10.04, 0.05
-li, ls = 9.90, 10.10
-intervalo = (resultado - U, resultado + U)
-aceito = intervalo[0] >= li and intervalo[1] <= ls
-print(f"especificação: {li:.2f} a {ls:.2f} mm")
-print(f"intervalo usado: {intervalo[0]:.2f} a {intervalo[1]:.2f} mm")
-print("decisão didática:", "aceitar" if aceito else "não aceitar")`,
-    output: `especificação: 9.90 a 10.10 mm
-intervalo usado: 9.99 a 10.09 mm
-decisão didática: aceitar`,
-    mission: `Teste valor próximo ao limite e explique como a guarda altera a zona de aceitação.`
+    intro: "Uma peça deve medir entre 9,90 e 10,10 mm, inclusive. Antes da medição as partes combinaram aceitar apenas se todo o intervalo y ± U couber entre os limites. Com U fixo em 0,05 mm, isso reduz a zona de aceitação para 9,95 a 10,05 mm. A distância de 0,05 mm entre os limites de especificação e de aceitação é a banda de guarda escolhida neste caso.",
+    code: String.raw`from decimal import Decimal as D
+
+y, U = D("10.04"), D("0.05")
+li, ls = D("9.90"), D("10.10")
+aceito = li + U <= y <= ls - U
+print(f"Especificação: {li} a {ls} mm")
+print(f"Aceitação: {li + U} a {ls - U} mm")
+print(f"Intervalo usado: {y - U} a {y + U} mm")
+print("Decisão:", "aceitar" if aceito else "fora da zona de aceitação")`,
+    output: "Especificação: 9.90 a 10.10 mm\nAceitação: 9.95 a 10.05 mm\nIntervalo usado: 9.99 a 10.09 mm\nDecisão: aceitar",
+    mission: "Preveja os resultados para 10,05 e 10,06 mm antes de trocar a entrada. Ambas as indicações estão dentro da especificação. Qual delas pode ser aceita pela regra acordada? O que ocorreria se U aumentasse?"
   },
   {
     id: "dec_risco",
     section: "Conformidade",
     title: "Risco depende do modelo e da regra",
-    intro: `Estimamos risco condicional de aceitar quando valor verdadeiro é 10,12 mm, acima do limite 10,10 mm, sob erro normal centrado de desvio 0,02 mm e aceitação simples por indicação. O percentual depende das hipóteses e não é universal.`,
+    intro: "Considere agora apenas um limite superior de 10,10 mm e peças hipotéticas cujo valor é exatamente 10,12 mm. O erro de medição é normal, centrado, com desvio padrão de 0,02 mm. Qual fração dessas peças passaria se aceitássemos toda indicação até o limite? A função de distribuição acumulada fornece P(aceitar | valor da peça). Para obter a fração de peças fora da especificação entre todas as aceitas, seria necessário conhecer também a distribuição das peças produzidas.",
     code: `from statistics import NormalDist
 
 verdadeiro, limite, sigma = 10.12, 10.10, 0.02
@@ -427,27 +464,28 @@ print(f"P(aceitar | valor verdadeiro={verdadeiro:.2f} mm)={risco:.4f}")
 print(f"percentual condicional={100 * risco:.2f}%")`,
     output: `P(aceitar | valor verdadeiro=10.12 mm)=0.1587
 percentual condicional=15.87%`,
-    mission: `Recalcule com outro valor verdadeiro e regra; documente distribuição, limite e evento de aceitação.`
+    mission: "Adote um limite de aceitação de 10,08 mm. Recalcule a probabilidade de aceitar a peça de 10,12 mm. Para uma peça de 10,09 mm, calcule 1 − P(aceitar). Que tipo de decisão incorreta esse segundo número representa?"
   },
   {
     id: "dec_declaracao",
     section: "Conformidade",
     title: "Declare resultado e regra usados",
-    intro: `Declaração clara apresenta mensurando, resultado, unidade, incerteza e regra. Conclusão remete à especificação e política fornecida. Decisão didática não substitui procedimento validado nem certifica produto.`,
-    code: `resultado, U = 5.02, 0.03
-limites = (4.95, 5.10)
-intervalo = (resultado - U, resultado + U)
-regra = "aceitar se [resultado−U, resultado+U] ficar nos limites"
-decisao = "conforme pela regra didática" if intervalo[0] >= limites[0] and intervalo[1] <= limites[1] else "não conforme ou inconclusivo"
-print(f"mensurando: tensão simulada; resultado={resultado:.2f} V; U={U:.2f} V")
-print(f"especificação: {limites[0]:.2f} a {limites[1]:.2f} V")
-print("regra:", regra)
-print("declaração:", decisao)`,
-    output: `mensurando: tensão simulada; resultado=5.02 V; U=0.03 V
-especificação: 4.95 a 5.10 V
-regra: aceitar se [resultado−U, resultado+U] ficar nos limites
-declaração: conforme pela regra didática`,
-    mission: `Inclua identificador do método e explicite quando a conclusão for inconclusiva.`
+    intro: "O laboratório e o solicitante adotaram três resultados possíveis. Se o intervalo y ± U cabe inteiramente na especificação, declaramos conforme. Se fica inteiramente fora, declaramos não conforme. Nos demais casos, o resultado é inconclusivo. Os limites da especificação são inclusivos. Registre o critério antes de analisar o resultado e compare usando os valores de cálculo.",
+    code: String.raw`from decimal import Decimal as D
+
+li, ls = D("4.95"), D("5.10")
+U = D("0.03")  # V, k=2 adotado no exercício
+for y in [D("5.02"), D("5.10"), D("5.15")]:
+    inferior, superior = y - U, y + U
+    if li <= inferior and superior <= ls:
+        decisao = "conforme"
+    elif superior < li or inferior > ls:
+        decisao = "não conforme"
+    else:
+        decisao = "inconclusivo"
+    print(f"Tensão {y} V: [{inferior}, {superior}] V → {decisao}")`,
+    output: "Tensão 5.02 V: [4.99, 5.05] V → conforme\nTensão 5.10 V: [5.07, 5.13] V → inconclusivo\nTensão 5.15 V: [5.12, 5.18] V → não conforme",
+    mission: "Que decisão sai para 5,13 V, quando o intervalo toca o limite superior em um único ponto? Escreva uma declaração com resultado, U, k, especificação, regra e decisão. Explique que informação adicional poderia resolver o caso inconclusivo."
   },
   {
     id: "auto_scpi_parse",
@@ -473,8 +511,8 @@ indicação=12.340 V; status=OK (simulado)`,
     id: "auto_serial_read",
     section: "Automação de instrumentos",
     title: "Simule leitura serial com enquadramento",
-    intro: `Leitura serial real exige configuração e validação de protocolo. Este exemplo usa bytes fixos em classe local, sem porta, hardware, dependência ou comunicação externa. A mensagem bruta é preservada.`,
-    code: `import re
+    intro: "Os bytes chegam em um quadro terminado por quebra de linha. A cópia dos bytes originais preserva até o terminador para investigar uma leitura incompleta. Neste protocolo didático, status 0 indica leitura válida. Distinga um tempo de espera esgotado, um quadro parcial e uma leitura completa com status de erro.",
+    code: String.raw`import re
 
 class SerialFicticia:
     def __init__(self, linhas):
@@ -483,67 +521,83 @@ class SerialFicticia:
         return next(self.linhas, b"")
 
 porta = SerialFicticia([b"T=23.45;STATUS=0\n"])
-bruto = porta.readline().decode("ascii").strip()
-m = re.fullmatch(r"T=([-+]?\d+\.\d+);STATUS=(\d+)", bruto)
+bruto = porta.readline()
+if not bruto:
+    raise TimeoutError("nenhum byte recebido")
+if not bruto.endswith(b"\n"):
+    raise ValueError(f"quadro incompleto: {bruto!r}")
+m = re.fullmatch(rb"T=([-+]?\d+\.\d+);STATUS=(\d+)\r?\n", bruto)
 if m is None:
-    raise ValueError("quadro serial inválido")
-temperatura, status = float(m.group(1)), int(m.group(2))
+    raise ValueError(f"formato inesperado: {bruto!r}")
+temperatura, status = float(m[1]), int(m[2])
 if status != 0:
-    raise ValueError("status de erro no quadro")
-print("quadro bruto:", bruto)
-print(f"temperatura simulada={temperatura:.2f} °C; status={status}")`,
-    output: `quadro bruto: T=23.45;STATUS=0
-temperatura simulada=23.45 °C; status=0`,
-    mission: `Teste quadro malformado e status de erro; confirme que a mensagem recebida pode ser auditada.`
+    raise ValueError(f"status {status} no quadro {bruto!r}")
+print("Bytes recebidos:", repr(bruto))
+print(f"Temperatura simulada={temperatura:.2f} °C; status={status}")`,
+    output: "Bytes recebidos: b'T=23.45;STATUS=0\\n'\nTemperatura simulada=23.45 °C; status=0",
+    mission: "Apague o terminador da mensagem e observe a rejeição. Depois restaure-o e troque o status por 2. Em qual caso o quadro está completo e mesmo assim a leitura não deve entrar na média?"
   },
   {
     id: "auto_aquisicao_registro",
     section: "Automação de instrumentos",
     title: "Registre aquisição e mantenha o bruto",
-    intro: `Registro de aquisição preserva entrada bruta, valor parseado, unidade, tempo, execução e status. Estes fixtures locais têm timestamps inventados e não representam instrumento real.`,
-    code: `import json
+    intro: "Suponha que, no meio de uma aquisição, o instrumento envie um quadro incompleto e depois um status de erro. Quem revisar a execução deve recuperar os quatro textos e saber quais valores entraram no cálculo. Registre primeiro a mensagem recebida, o instante e a versão do interpretador. Depois acrescente o resultado da validação à mesma observação.",
+    code: String.raw`import math
 
-brutos = ["+2.500,0", "+2.510,0"]
+brutos = ["+2.500,0", "incompleto", "+2.900,3", "+2.510,0"]
 registros = []
 for i, bruto in enumerate(brutos, 1):
-    valor_texto, status_texto = bruto.split(",")
-    registros.append({
-        "run_id": "SIM-AQ-01", "sequencia": i,
-        "timestamp": f"2026-01-15T10:00:0{i}Z",
-        "bruto": bruto, "indicacao": float(valor_texto), "unidade": "V",
-        "status": int(status_texto), "origem": "fixture local simulado",
-    })
-print(json.dumps(registros[0], ensure_ascii=False, sort_keys=True))
-print("total de registros:", len(registros))`,
-    output: `{"bruto": "+2.500,0", "indicacao": 2.5, "origem": "fixture local simulado", "run_id": "SIM-AQ-01", "sequencia": 1, "status": 0, "timestamp": "2026-01-15T10:00:01Z", "unidade": "V"}
-total de registros: 2`,
-    mission: `Acrescente versão do parser e valide status antes de usar indicação; preserve bruto quando a validação falhar.`
+    linha = {"execucao": "SIM-AQ-01", "sequencia": i, "bruto": bruto,
+             "instante": f"2026-01-15T10:00:0{i}Z", "parser": "1.0",
+             "unidade": "V", "indicacao": None}
+    registros.append(linha)
+    try:
+        texto, status = bruto.split(",")
+        valor, codigo = float(texto), int(status)
+    except ValueError:
+        linha["estado"] = "formato inválido"
+        continue
+    if codigo != 0:
+        linha["estado"] = f"status {codigo}"
+    elif not math.isfinite(valor):
+        linha["estado"] = "valor não finito"
+    else:
+        linha.update(estado="OK", indicacao=valor)
+
+for linha in registros:
+    print(linha["sequencia"], linha["bruto"], "→", linha["estado"])
+validos = [r["indicacao"] for r in registros if r["estado"] == "OK"]
+print(f"Média das {len(validos)} leituras válidas: {sum(validos)/len(validos):.3f} V"
+      if validos else "Nenhuma leitura válida para a média.")`,
+    output: "1 +2.500,0 → OK\n2 incompleto → formato inválido\n3 +2.900,3 → status 3\n4 +2.510,0 → OK\nMédia das 2 leituras válidas: 2.505 V",
+    mission: "Substitua o quarto quadro por NaN,0. Antes de executar, quantos registros brutos continuarão disponíveis? Quantos contribuirão para a média? Depois experimente uma execução sem nenhuma leitura válida."
   },
 
   {
     id: "sw_validacao",
     section: "Qualidade e software",
     title: "Valide software com vetores de teste",
-    intro: `Vetores registram entradas e saídas esperadas para funções críticas. Verificam conversão e rejeição, mas não provam adequação metrológica do procedimento. A função converte volts para milivolts e rejeita entrada não finita.`,
-    code: `import math
+    intro: "Antes de usar uma função de conversão, registre seu domínio e alguns casos com respostas conhecidas. Para este leitor fictício o intervalo aceito é de −2 a +2 V, inclusive. Além da conversão, verifique se o código reage como previsto quando o valor ultrapassa o limite ou é indefinido.",
+    code: String.raw`import math
 
 def volts_para_milivolts(valor):
-    if not math.isfinite(valor):
-        raise ValueError("valor deve ser finito")
+    if not math.isfinite(valor) or not -2.0 <= valor <= 2.0:
+        raise ValueError("entrada inválida para a faixa de −2 a +2 V")
     return valor * 1000
 
-vetores = [(0.0, 0.0), (1.25, 1250.0), (-0.5, -500.0)]
-for entrada, esperado in vetores:
-    assert volts_para_milivolts(entrada) == esperado
-try:
-    volts_para_milivolts(float("nan"))
-except ValueError:
-    rejeicao_ok = True
-print(f"vetores aprovados: {len(vetores)}")
-print("entrada não finita rejeitada:", rejeicao_ok)`,
-    output: `vetores aprovados: 3
-entrada não finita rejeitada: True`,
-    mission: `Inclua vetor no limite da faixa e outro além dele; confira resultado e rejeição.`
+for entrada, esperado in [(-2.0, -2000.0), (0.0, 0.0), (1.25, 1250.0), (2.0, 2000.0)]:
+    obtido = volts_para_milivolts(entrada)
+    if obtido != esperado:
+        raise AssertionError(f"{entrada} V: esperado {esperado}, obtido {obtido} mV")
+for invalido in [2.001, float("nan")]:
+    try:
+        volts_para_milivolts(invalido)
+    except ValueError:
+        continue
+    raise AssertionError(f"Deveria rejeitar {invalido}")
+print("Conferidos: 4 conversões e 2 rejeições.")`,
+    output: "Conferidos: 4 conversões e 2 rejeições.",
+    mission: "Altere a função para usar < no limite superior. Qual caso deve acusar a mudança? Depois restaure a condição e adicione um caso abaixo de −2 V para cobrir a outra fronteira."
   },
   {
     id: "sw_auditoria_versionamento",
@@ -571,104 +625,87 @@ fixture preservado: [1.0, 1.1, 0.9]`,
     section: "Qualidade e software",
     title: "Gere um relatório rastreável",
     intro: `Relatório conecta resultado, unidade, dados, modelo, incerteza, regra e limitações. Automatizar reduz cópia manual, desde que os dados sejam verificados. Este texto sintético é montado em memória; não é relatório válido nem certificado.`,
-    code: `resultado, u, unidade = 20.15, 0.08, "°C"
-mensurando = "temperatura do fixture sintético"
-modelo = "média aritmética de três indicações simuladas"
-relatorio = (
-    f"Mensurando: {mensurando}\n"
-    f"Resultado: {resultado:.2f} {unidade}\n"
-    f"Incerteza padrão do exemplo: {u:.2f} {unidade}\n"
-    f"Modelo: {modelo}\n"
-    "Status: didático; não é certificado nem declaração de conformidade."
-)
-print(relatorio)`,
-    output: `Mensurando: temperatura do fixture sintético
-Resultado: 20.15 °C
-Incerteza padrão do exemplo: 0.08 °C
-Modelo: média aritmética de três indicações simuladas
-Status: didático; não é certificado nem declaração de conformidade.`,
+    code: String.raw`resultado, u, unidade = 20.15, 0.08, "°C"
+linhas = [
+    "Registro SIM-T03 | método didático TEM-01, versão 1",
+    "Mensurando: temperatura média da amostra durante as três leituras",
+    f"Estimativa: {resultado:.2f} {unidade}",
+    f"Incerteza padrão do exemplo: {u:.2f} {unidade}",
+    "Origem: dados fictícios fornecidos para praticar a redação",
+]
+print("\n".join(linhas))`,
+    output: "Registro SIM-T03 | método didático TEM-01, versão 1\nMensurando: temperatura média da amostra durante as três leituras\nEstimativa: 20.15 °C\nIncerteza padrão do exemplo: 0.08 °C\nOrigem: dados fictícios fornecidos para praticar a redação",
     mission: `Inclua faixa de validade, proveniência e regra de decisão; explicite limitações.`
   },
 
   {
     id: "proj_calibracao_sensor",
     section: "Projeto integrador",
-    title: "Calibre um sensor com dados sintéticos",
-    intro: `Comece por pares de referência e indicação, identifique variáveis e ajuste apenas na faixa observada. A tensão deste sensor sintético depende da temperatura de referência. Inverter o modelo estima temperatura, mas não valida sensor ou método real.`,
-    code: `import statistics
+    title: "Uma tensão de 0,650 V representa qual temperatura?",
+    intro: "Um laboratório didático quer saber se um banho térmico atende a 15,00 °C ± 0,50 °C. O sensor fornece tensão. Na calibração simulada, três temperaturas de referência produziram três tensões. O modelo é V = aT + b. Leia o sinal de a e estime de cabeça a temperatura correspondente a 0,650 V antes de inverter a reta.\n\nAs referências têm incerteza desprezível diante das respostas neste modelo. A cada tensão de calibração atribuímos, a partir de informação externa ao ajuste, u = 0,002 V e erros independentes. Por isso pedimos a matriz de covariância sem reescaloná-la pelos resíduos. Os três pontos alinhados permitem exercitar a inversão. Em uma calibração real, seriam necessários dados independentes para avaliar a adequação da reta.",
+    code: ajusteSensor + String.raw`
 
-temperatura_ref_C = [0.0, 10.0, 20.0]
-tensao_V = [0.500, 0.600, 0.700]
-ajuste = statistics.linear_regression(temperatura_ref_C, tensao_V)
-medicao_V = 0.650
-estimativa_C = (medicao_V - ajuste.intercept) / ajuste.slope
-print(f"V = {ajuste.slope:.3f} × T + {ajuste.intercept:.3f}")
-print(f"estimativa para {medicao_V:.3f} V: {estimativa_C:.1f} °C")
-print("faixa do ajuste: 0.0 a 20.0 °C")`,
-    output: `V = 0.010 × T + 0.500
-estimativa para 0.650 V: 15.0 °C
-faixa do ajuste: 0.0 a 20.0 °C`,
-    mission: `Use outro fixture, plote indicação contra referência e inverta apenas dentro da faixa observada.`
+V = 0.650
+if not cal_V.min() <= V <= cal_V.max():
+    raise ValueError("Indicação fora da faixa de calibração.")
+T = (V - b) / a
+print(f"Inclinação: {a:.3f} V/°C; intercepto: {b:.3f} V")
+print(f"Estimativa para {V:.3f} V: {T:.2f} °C")
+print(f"Covariância de a e b: {cov_ab[0, 1]:.1e} V²/°C")`,
+    output: "Inclinação: 0.010 V/°C; intercepto: 0.500 V\nEstimativa para 0.650 V: 15.00 °C\nCovariância de a e b: -2.0e-07 V²/°C",
+    mission: "Troque a medição por 0,680 V e depois por 0,720 V. Qual estimativa a tabela sustenta? Indique a faixa e a unidade de cada eixo num esboço da reta. Guarde os coeficientes e a covariância para a etapa seguinte."
   },
   {
     id: "proj_orcamento",
     section: "Projeto integrador",
-    title: "Propague a incerteza do sensor",
-    intro: `Para T=(V−b)/a, sensibilidades são ∂T/∂V=1/a, ∂T/∂b=−1/a e ∂T/∂a=−(V−b)/a². A combinação supõe entradas independentes e incertezas padrão atribuídas. Parâmetros ajustados podem ser correlacionados em aplicação real.`,
-    code: `import math
+    title: "Quanto da incerteza vem da reta?",
+    intro: "Na mesma montagem, estimamos a temperatura média do banho durante três indicações independentes sob condições estáveis. Resta uma correção estimada em zero, comum às três leituras do voltímetro em uso, com u = 0,0025 V. Assumimos que essa correção é independente do ruído de repetição e da calibração anterior, que usou outro leitor. A dispersão observada já inclui a digitalização deste exemplo.\n\nPara T = (V − b)/a, as sensibilidades de a e b são −T/a e −1/a. Na matriz cov_ab, a diagonal contém as variâncias e os outros dois elementos guardam a covariância fornecida pelo ajuste. A expressão sens @ cov_ab @ sens soma as duas contribuições quadráticas e o termo cruzado. Ela calcula, em °C², a parcela da variância de T devida à reta. Usamos a aproximação de primeira ordem na vizinhança de 15 °C.",
+    code: orcamentoSensor + String.raw`
 
-V, b, a = 0.650, 0.500, 0.010  # V, V, V/°C
-u_V, u_b, u_a = 0.002, 0.001, 0.0001
-c_V, c_b = 1 / a, -1 / a
-c_a = -(V - b) / a**2
-u_T = math.sqrt((c_V*u_V)**2 + (c_b*u_b)**2 + (c_a*u_a)**2)
-T = (V - b) / a
-print(f"T={T:.1f} °C")
-print(f"contribuições padrão: {abs(c_V*u_V):.3f}, {abs(c_b*u_b):.3f}, {abs(c_a*u_a):.3f} °C")
-print(f"u_c={u_T:.3f} °C (independência assumida)")`,
-    output: `T=15.0 °C
-contribuições padrão: 0.200, 0.100, 0.150 °C
-u_c=0.269 °C (independência assumida)`,
-    mission: `Inclua repetibilidade e covariância entre inclinação e intercepto, se houver; declare sensibilidades.`
+print(f"Temperatura estimada: {T:.2f} °C")
+print(f"Repetição da média: {u_rep_C:.4f} °C")
+print(f"Correção do leitor: {u_leitor_C:.4f} °C")
+print(f"Reta, incluindo a covariância: {math.sqrt(var_reta_C2):.4f} °C")
+print(f"Incerteza padrão combinada: {u_c:.4f} °C")`,
+    output: "Temperatura estimada: 15.00 °C\nRepetição da média: 0.0577 °C\nCorreção do leitor: 0.2500 °C\nReta, incluindo a covariância: 0.1354 °C\nIncerteza padrão combinada: 0.2901 °C",
+    mission: "Faça uma tabela com as três contribuições, suas unidades e a origem de cada valor. Qual delas diminuiria com mais repetições? Mesmo que essa parcela chegasse a zero, o dobro de u_c caberia na meia tolerância de 0,50 °C?"
   },
   {
     id: "proj_laboratorio_virtual",
     section: "Projeto integrador",
-    title: "Monte um laboratório virtual auditável",
-    intro: `Integre bruto, modelo, estatística, orçamento e regra fornecida. Fixtures, parâmetros, limites e fator k são explícitos. O gráfico fica em memória; nada vai a dispositivo ou arquivo. Resultado é didático e não certifica medição real.`,
-    code: `import math
-import numpy as np
-import pandas as pd
+    title: "Podemos liberar o banho a 15 °C?",
+    intro: "O objetivo é decidir sobre a temperatura média no sensor durante as três leituras. Um único sensor cobre esse ponto do banho. Para afirmar uniformidade em todo o volume seriam necessárias outras posições. A regra do exercício usa k = 2, sem atribuir probabilidade de abrangência. Aceitamos quando todo o intervalo cabe entre 14,50 e 15,50 °C, inclusive. Declaramos não conforme quando ele está inteiramente fora. Se houver sobreposição parcial, a decisão é inconclusiva.\n\nA célula reúne os mesmos dados brutos, a calibração e todas as parcelas do orçamento. Observe os extremos do intervalo antes de ler a decisão. Arredonde somente na apresentação.",
+    code: orcamentoSensor + String.raw`
+
 import matplotlib.pyplot as plt
 
-# Fixture sintético: V=0.010*T+0.500; resolução=0.001 V.
-brutos_V = np.array([0.649, 0.650, 0.651])
-temperaturas_C = (brutos_V - 0.500) / 0.010
-dados = pd.DataFrame({"bruto_V": brutos_V, "estimativa_C": temperaturas_C})
-media = dados["estimativa_C"].mean()
-s = dados["estimativa_C"].std(ddof=1)
-u_A = s / math.sqrt(len(dados))
-u_res = (0.001 / 2 / math.sqrt(3)) / 0.010
-u_c = math.sqrt(u_A**2 + u_res**2)  # independência assumida
-k = 2.0  # escolha didática explícita, não universal
+k = 2.0
 U = k * u_c
-limites = (14.5, 15.5)
-aceito = media - U >= limites[0] and media + U <= limites[1]
+li, ls = 14.50, 15.50
+inferior, superior = T - U, T + U
+if li <= inferior and superior <= ls:
+    decisao = "conforme"
+elif superior < li or inferior > ls:
+    decisao = "não conforme"
+else:
+    decisao = "inconclusivo"
+
+rotulos = ["Limite inferior", "Banho", "Limite superior"]
 fig, ax = plt.subplots()
-ax.plot(dados["bruto_V"], dados["estimativa_C"], marker="o")
-ax.set(xlabel="Indicação bruta (V)", ylabel="Temperatura estimada (°C)")
-ax.set_title("Fixture sintético; ±U usa k escolhido = 2")
-print(f"n={len(dados)}; média={media:.3f} °C; s={s:.3f} °C")
-print(f"u_c={u_c:.3f} °C; U={U:.3f} °C (k={k:.1f} escolhido)")
-print("regra: aceitar se [média−U, média+U] estiver nos limites")
-print("decisão:", "aceitar" if aceito else "não aceitar")
-print("gráfico preparado em memória; bruto preservado no DataFrame")`,
-    output: `n=3; média=15.000 °C; s=0.100 °C
-u_c=0.065 °C; U=0.129 °C (k=2.0 escolhido)
-regra: aceitar se [média−U, média+U] estiver nos limites
-decisão: aceitar
-gráfico preparado em memória; bruto preservado no DataFrame`,
-    mission: `Acrescente status de aquisição e versão do modelo. Valide registros, preserve bruto e documente hipóteses antes da decisão.`
+ax.errorbar(rotulos, [li, T, ls], yerr=[0, U, 0], fmt="o", capsize=5)
+ax.set(ylabel="Temperatura (°C)", title="Banho e especificação")
+fig.tight_layout()
+print(f"SIM-T01: {n} registros válidos; regra inclusiva, k={k:.1f}")
+print(f"Temperatura média: ({T:.2f} ± {U:.2f}) °C")
+print(f"Intervalo: [{inferior:.2f}, {superior:.2f}] °C")
+print(f"Especificação: [{li:.2f}, {ls:.2f}] °C | Decisão: {decisao}")
+plt.show()`,
+    output: `SIM-T01: 3 registros válidos; regra inclusiva, k=2.0
+Temperatura média: (15.00 ± 0.58) °C
+Intervalo: [14.42, 15.58] °C
+Especificação: [14.50, 15.50] °C | Decisão: inconclusivo`,
+    chart: { type: "errorbar", title: "Banho e especificação", x: [1, 2, 3], xTicks: ["Limite inferior", "Banho", "Limite superior"], y: [14.5, 15, 15.5], yError: [0, 0.58023, 0], yLabel: "Temperatura (°C)" },
+    mission: "O laboratório dispõe de um leitor cuja correção tem u = 0,001 V para o mesmo uso. Preveja se vale trocá-lo e altere apenas essa parcela. Entregue um parágrafo para cada cenário com o resultado, a faixa de aplicação, a decisão, a regra e a evidência que justificaria o valor de u adotado."
   }
 ];
 

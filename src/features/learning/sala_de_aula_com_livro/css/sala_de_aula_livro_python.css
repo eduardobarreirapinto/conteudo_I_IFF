@@ -787,6 +787,103 @@ color: #FFF;
     font-size: .94em;
 }
 
+/* Objetivos, missões e referências do Livro 4: Python aplicado à Metrologia. */
+#livro-metrologia .front-content {
+    gap: 12px;
+    padding: 22px 16px;
+    font-family: "Segoe UI", Arial, sans-serif;
+}
+
+#livro-metrologia .metrology-eyebrow {
+    margin: 0;
+    color: #35786f;
+    font-size: .68rem;
+    font-weight: 750;
+    letter-spacing: .12em;
+    line-height: 1.35;
+    text-align: center;
+    text-transform: uppercase;
+}
+
+#livro-metrologia .book-title {
+    margin: 0;
+    font-size: 1.7rem;
+    line-height: 1.2;
+}
+
+#livro-metrologia .cover-img {
+    width: min(205px, 66%);
+    height: 220px;
+    border-radius: 22px;
+}
+
+#livro-metrologia .metrology-cover-note {
+    width: 88%;
+    margin: 0;
+    color: #465268;
+    font-size: .82rem;
+    line-height: 1.5;
+    text-align: center;
+}
+
+#livro-metrologia .front-content > .flex > .metrology-outcome {
+    margin: 0;
+    padding: 9px 11px;
+    border: 1px solid #dce6df;
+    border-radius: 9px;
+    background: #f0f7f2;
+    color: #43536a;
+    font-size: .76rem;
+    font-weight: 500;
+    line-height: 1.48;
+}
+
+#livro-metrologia .front-content > .flex > .metrology-outcome strong {
+    color: #28776e;
+}
+
+#livro-metrologia .front-content > .flex > .metrology-mission {
+    margin: 0;
+    padding: 10px 12px;
+    border-left: 4px solid #e2ad4f;
+    border-radius: 9px;
+    background: #fff7e4;
+    color: #3f4a5d;
+    font-size: .76rem;
+    line-height: 1.48;
+}
+
+#livro-metrologia .front-content > .flex > .metrology-mission strong {
+    color: #34357d;
+}
+
+#livro-metrologia .front-content > .flex > .metrology-resources {
+    margin: 0;
+    padding: 10px 11px;
+    border: 1px solid #d9dcf2;
+    border-radius: 9px;
+    background: #f2f3ff;
+    color: #3d4a5d;
+    font-size: .74rem;
+    line-height: 1.6;
+}
+
+#livro-metrologia .metrology-resources strong {
+    color: #353b7b;
+}
+
+#livro-metrologia .metrology-resources a {
+    color: #315e95;
+    text-decoration: underline;
+    text-underline-offset: 2px;
+}
+
+#livro-metrologia .metrology-resources a:focus-visible {
+    border-radius: 3px;
+    outline: 2px solid #514cc4;
+    outline-offset: 2px;
+}
+
 @media (prefers-reduced-motion: reduce) {
     #livro-basico .paper,
     #livro-basico .front,
@@ -811,7 +908,15 @@ color: #FFF;
     #livro-dados .prev-btn,
     #livro-dados .next-btn,
     #livro-dados .logos-I,
-    #livro-dados .logos-FF {
+    #livro-dados .logos-FF,
+    #livro-metrologia .paper,
+    #livro-metrologia .front,
+    #livro-metrologia .back,
+    #livro-metrologia .book,
+    #livro-metrologia .prev-btn,
+    #livro-metrologia .next-btn,
+    #livro-metrologia .logos-I,
+    #livro-metrologia .logos-FF {
         transition-duration: .01ms !important;
         animation-duration: .01ms !important;
         scroll-behavior: auto !important;
