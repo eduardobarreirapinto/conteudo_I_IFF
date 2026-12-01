@@ -33,8 +33,8 @@ function collectHtmlEntries(directory = projectRoot) {
   return htmlFiles;
 }
 
-// Modelos e texturas carregados por nome em runtime não são detectáveis pelo Vite.
-// Preserve somente os arquivos usados atualmente nas cenas e no jogo de memória.
+// Recursos carregados por caminho em HTML ou em runtime não são detectáveis pelo Vite.
+// Preserve somente os arquivos visuais usados atualmente nas telas e nas cenas.
 const runtimeAssets = [
   'src/assets/site/iff-modern.svg',
   'src/assets/site/python-icon2.jpg',
@@ -62,6 +62,11 @@ const runtimeAssets = [
   'src/features/corridor/assets/portraits/professor-girafales.png',
   'src/features/learning/sala_de_aula_com_livro/img/book-mark-i.svg',
   'src/features/learning/sala_de_aula_com_livro/img/book-mark-ff.svg',
+  'src/features/learning/Curso_Interativo/img/trilha-python.svg',
+  'src/features/learning/Curso_Interativo/img/interpretador-python.svg',
+  'src/features/learning/Curso_Interativo/img/ide-colab.svg',
+  'src/features/learning/Curso_Interativo/img/ide-pycharm.svg',
+  'src/features/learning/Curso_Interativo/img/ide-vscode.svg',
   'src/features/corridor/jogos/img/I.png',
   'src/features/corridor/jogos/img/iff.png',
   'src/features/corridor/jogos/img/memoria.png',

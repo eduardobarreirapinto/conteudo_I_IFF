@@ -1,0 +1,132 @@
+/* Apresentação arejada para o roteiro de instalação e uso das ferramentas. */
+.lesson-shell-basic main .conteudo-container.env-content {
+    width: min(980px, calc(100% - 36px));
+    height: auto;
+    min-height: 0;
+    margin: 24px auto 34px;
+    padding: clamp(22px, 4vw, 52px);
+    border: 1px solid #e2e3ed;
+    border-radius: 24px;
+    background: #fffdf8;
+    box-shadow: 0 14px 36px rgba(41, 43, 79, .08);
+    color: #26334a;
+    line-height: 1.72;
+}
+
+.lesson-shell-basic .env-content,
+.lesson-shell-basic .env-content * {
+    background-color: transparent;
+}
+
+.lesson-shell-basic .env-content > [hidden] { display: none !important; }
+.lesson-shell-basic .env-content h2,
+.lesson-shell-basic .env-content h3 { color: #303185; line-height: 1.3; }
+.lesson-shell-basic .env-content h2 { margin: 0 0 14px; font-size: clamp(1.55rem, 3vw, 2.2rem); }
+.lesson-shell-basic .env-content h3 { margin: 22px 0 9px; font-size: 1.1rem; }
+.lesson-shell-basic .env-content p { margin: 12px 0; padding: 0; }
+.lesson-shell-basic .env-content a { color: #3837a5; font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
+.lesson-shell-basic .env-content a:focus-visible,
+.lesson-shell-basic .env-content summary:focus-visible { outline: 3px solid #198c84; outline-offset: 3px; border-radius: 4px; }
+
+.env-eyebrow {
+    margin: 0 0 10px !important;
+    color: #167c78;
+    font-size: .73rem;
+    font-weight: 700;
+    letter-spacing: .13em;
+}
+.env-goal,
+.env-note,
+.env-card,
+.env-challenge {
+    margin: 18px 0;
+    padding: 18px 20px;
+    border: 1px solid #dfe6e4;
+    border-radius: 15px;
+    background: #f2f8f5 !important;
+}
+.env-note { border-left: 5px solid #e7a33f; background: #fff7e8 !important; }
+.env-goal { border-left: 5px solid #498b83; }
+.env-card h3:first-child,
+.env-challenge h3:first-child { margin-top: 0; }
+.env-card-highlight { background: #f2f1ff !important; border-color: #dedcfb; }
+.env-check-list,
+.env-steps { margin: 12px 0; padding: 0 0 0 1.4rem; }
+.env-check-list { list-style: disc; }
+.env-steps { list-style: decimal; }
+.env-check-list li,
+.env-steps li { margin: 9px 0; padding-left: 4px; }
+.env-check-list > li {
+    border: 0;
+    box-shadow: none;
+    background: transparent !important;
+    color: inherit;
+    font: 400 1rem/1.65 'Poppins', sans-serif;
+    padding: 0 0 0 4px;
+}
+.env-steps > li { font: inherit; }
+.env-check-list li::marker,
+.env-steps li::marker { color: #438c82; font-weight: 700; }
+.env-grid { display: grid; gap: 14px; }
+.env-grid-two { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.env-content .env-grid .env-card { margin: 8px 0; }
+.env-content .env-grid .env-card h3 { margin-top: 0; }
+
+.lesson-shell-basic .env-content pre.trace-code {
+    overflow-x: auto;
+    margin: 14px 0;
+    padding: 17px 19px;
+    border: 1px solid #dedff0;
+    border-radius: 12px;
+    background: #22234b !important;
+    color: #f9f8ff;
+    font: 500 .93rem/1.7 'Source Code Pro', Consolas, monospace;
+    white-space: pre;
+}
+.lesson-shell-basic .env-content pre.trace-code code { background: transparent !important; color: inherit; font: inherit; }
+.env-content code {
+    padding: .08em .32em;
+    border-radius: 5px;
+    background: #f0eff8 !important;
+    color: #29286f;
+    font-family: 'Source Code Pro', Consolas, monospace;
+    font-size: .93em;
+}
+.env-content pre.trace-code code { padding: 0; }
+.env-content kbd {
+    padding: 2px 6px;
+    border: 1px solid #cbd0dc;
+    border-bottom-width: 2px;
+    border-radius: 5px;
+    background: #fff !important;
+    color: #30354a;
+    font: 600 .8em 'Segoe UI', sans-serif;
+}
+.env-result {
+    display: grid;
+    gap: 5px;
+    margin: 14px 0 20px;
+    padding: 13px 17px;
+    border-left: 4px solid #3e9c8f;
+    border-radius: 9px;
+    background: #eef8f3 !important;
+}
+.env-result code { background: transparent !important; color: #245b51; }
+.env-table-wrap { overflow-x: auto; margin: 16px 0; }
+.env-table { width: 100%; min-width: 620px; border-collapse: collapse; background: #fff !important; }
+.env-table caption { padding: 9px; color: #344155; font-weight: 700; text-align: left; }
+.env-table th,
+.env-table td { padding: 12px; border: 1px solid #d9dce6; background: #fff !important; text-align: left; vertical-align: top; }
+.env-table thead th { background: #eeeffc !important; color: #303185; }
+.env-table tbody th { color: #275b58; }
+.env-details { margin: 10px 0; padding: 13px 16px; border: 1px solid #dfe1ea; border-radius: 11px; background: #fafaff !important; }
+.env-details summary { color: #303185; font-weight: 600; cursor: pointer; }
+.env-details p { margin-bottom: 2px !important; }
+.env-links { padding: 14px; border-radius: 10px; background: #f4f3e7 !important; }
+
+@media (max-width: 720px) {
+    .lesson-shell-basic main .conteudo-container.env-content { width: calc(100% - 20px); margin: 12px auto 18px; padding: 22px 18px 28px; border-radius: 17px; }
+    .env-grid-two { grid-template-columns: 1fr; }
+    .env-goal, .env-note, .env-card, .env-challenge { padding: 15px; }
+    .lesson-shell-basic .env-content pre.trace-code { padding: 14px; font-size: .82rem; }
+}

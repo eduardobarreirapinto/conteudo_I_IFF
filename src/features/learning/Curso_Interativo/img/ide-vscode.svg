@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 520" role="img" aria-labelledby="title desc">
+  <title id="title">Ilustração demonstrativa do Visual Studio Code</title>
+  <desc id="desc">Editor com explorador de arquivos, código Python e terminal com a saída do programa.</desc>
+  <rect width="900" height="520" rx="24" fill="#f1f5fa"/>
+  <rect x="20" y="20" width="860" height="480" rx="18" fill="#1e1e1e" stroke="#141414" stroke-width="2"/>
+  <path d="M20 66h860" stroke="#343434" stroke-width="2"/>
+  <circle cx="48" cy="43" r="7" fill="#e76e68"/><circle cx="72" cy="43" r="7" fill="#e6bd52"/><circle cx="96" cy="43" r="7" fill="#63b77c"/>
+  <text x="355" y="49" font-family="Arial,sans-serif" font-size="14" fill="#cfd3d8">meus_programas — Visual Studio Code</text>
+  <rect x="21" y="67" width="55" height="431" fill="#252526"/>
+  <path d="M41 103l15-12 15 12-15 12zM41 151h30v27H41zM43 209l14-8 14 8v19H43z" fill="none" stroke="#9da3aa" stroke-width="3"/>
+  <rect x="77" y="67" width="220" height="431" fill="#252526"/>
+  <text x="97" y="102" font-family="Arial,sans-serif" font-size="13" font-weight="700" fill="#d9d9d9">EXPLORER</text>
+  <text x="97" y="139" font-family="Consolas,monospace" font-size="14" fill="#d9d9d9">▾ meus_programas</text>
+  <rect x="120" y="160" width="11" height="15" rx="2" fill="#83c6ef"/><path d="M123 164h5M123 168h5" stroke="#252526" stroke-width="1.5"/>
+  <text x="139" y="174" font-family="Consolas,monospace" font-size="14" fill="#83c6ef">main.py</text>
+  <rect x="298" y="67" width="582" height="285" fill="#1e1e1e"/>
+  <rect x="299" y="67" width="165" height="39" fill="#252526"/>
+  <text x="320" y="93" font-family="Arial,sans-serif" font-size="14" fill="#e0e0e0">main.py</text>
+  <text x="324" y="145" font-family="Consolas,monospace" font-size="17" fill="#858585">1</text>
+  <text x="357" y="145" font-family="Consolas,monospace" font-size="17" fill="#9cdcfe">temperatura</text><text x="467" y="145" font-family="Consolas,monospace" font-size="17" fill="#d4d4d4"> = 22</text>
+  <text x="324" y="181" font-family="Consolas,monospace" font-size="17" fill="#858585">2</text>
+  <text x="357" y="181" font-family="Consolas,monospace" font-size="17" fill="#dcdcaa">print</text><text x="405" y="181" font-family="Consolas,monospace" font-size="17" fill="#d4d4d4">(</text><text x="416" y="181" font-family="Consolas,monospace" font-size="17" fill="#ce9178">"Hoje faz", temperatura)</text>
+  <path d="M298 353h582" stroke="#444" stroke-width="2"/>
+  <text x="322" y="383" font-family="Arial,sans-serif" font-size="13" font-weight="700" fill="#d0d0d0">TERMINAL</text>
+  <text x="322" y="422" font-family="Consolas,monospace" font-size="15" fill="#9cdcfe">&gt; python main.py</text>
+  <text x="322" y="452" font-family="Consolas,monospace" font-size="15" fill="#d4d4d4">Hoje faz 22 graus</text>
+  <text x="42" y="478" font-family="Arial,sans-serif" font-size="13" fill="#b1b7c1">Ilustração didática — a interface real pode mudar.</text>
+</svg>

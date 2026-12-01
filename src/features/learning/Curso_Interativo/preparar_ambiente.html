@@ -2,14 +2,15 @@
 <html lang="pt-br">
 <head>
     <meta charset="UTF-8">
-    <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Aprenda a começar com Python no Google Colab, PyCharm e Visual Studio Code.">
     <title>Preparar o ambiente — Python Básico</title>
     <link rel="stylesheet" href="./css/primeiro_programa.css">
+    <link rel="stylesheet" href="./css/preparar_ambiente.css">
     <script type="module" src="./js/lesson_navigation.js"></script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link href="https://fonts.googleapis.com/css2?family=Source+Code+Pro:wght@300&display=swap" rel="stylesheet">
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Source+Code+Pro:wght@400;600&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
     <script src="https://kit.fontawesome.com/e73c7eb409.js" crossorigin="anonymous" defer></script>
 </head>
 <body>
@@ -17,38 +18,187 @@
         <section class="section-header">
             <div class="anterior">
                 <a href="../sala_de_aula_com_livro/sala_de_aula_livro_python.html">
-                    <i class="fas fa-arrow-left"></i>
+                    <i class="fas fa-arrow-left" aria-hidden="true"></i>
                     <h3>Voltar ao Livro Digital</h3>
                 </a>
             </div>
-            <div class="botoes" aria-label="Progresso da aula">
-                <div class="botao"></div>
-                <div class="botao"></div>
-                <div class="botao"></div>
-            </div>
+            <div class="botoes" aria-label="Progresso da aula"></div>
         </section>
     </header>
     <main>
-        <section id="conteudo-container" class="conteudo-container">
+        <section id="conteudo-container" class="conteudo-container env-content">
             <div id="conteudo1">
-                <h3>Prepare seu espaço de programação</h3>
-                <p>Você precisa de Python 3 instalado e de um editor para escrever e executar os exemplos.</p>
-                <ol>
-                    <li>Baixe Python 3 no <a href="https://www.python.org/downloads/" target="_blank" rel="noopener noreferrer">site oficial do Python</a>.</li>
-                    <li>Durante a instalação no Windows, marque “Add Python to PATH” se essa opção aparecer.</li>
-                    <li>Abra o IDLE, que acompanha a instalação, ou use outro editor configurado para Python.</li>
-                </ol>
-                <div class="obs">Se você estiver em um computador da escola ou do trabalho, use o ambiente já preparado pela instituição quando não puder instalar programas.</div>
-            </div>
-            <div id="conteudo2" class="esconder" hidden>
-                <h3>Confira se está pronto</h3>
-                <p>No IDLE, digite uma conta simples e pressione ENTER. O resultado deve aparecer logo abaixo.</p>
-                <div class="codigo">
-                    <div class="linha-codigo"><span class="seta">&gt;&gt;&gt;</span> 2 + 2</div>
-                    <div class="linha-codigo resposta">4</div>
+                <p class="env-eyebrow">PRIMEIROS PASSOS · AMBIENTE</p>
+                <h2>Seu espaço de programação</h2>
+                <p>Antes de cozinhar, organizamos a cozinha. Para programar, também precisamos de um espaço onde escrever, executar e observar o código.</p>
+                <div class="env-card env-card-highlight">
+                    <h3>Três peças, três trabalhos</h3>
+                    <ul class="env-check-list">
+                        <li><strong>Python (interpretador):</strong> lê e executa as instruções do programa.</li>
+                        <li><strong>Editor:</strong> é onde escrevemos e guardamos o código.</li>
+                        <li><strong>IDE ou ambiente de programação:</strong> reúne ferramentas para organizar, executar e investigar um projeto.</li>
+                    </ul>
                 </div>
-                <p>Se preferir usar o terminal do Windows, digite <span class="negrito">py --version</span> para conferir se o Python está disponível.</p>
-                <div class="obs">Pronto para começar: o próximo passo é criar e salvar seu primeiro programa.</div>
+                <p>Uma IDE não é a linguagem Python. Ela é como uma bancada de trabalho; Python é a linguagem que usamos nessa bancada. Algumas ferramentas incluem ou ajudam a instalar um interpretador. Em outras, instalamos o interpretador separadamente.</p>
+                <div class="env-note"><strong>Uma escolha simples para começar:</strong> o Colab funciona no navegador e não exige instalar Python no computador. PyCharm e VS Code são usados no computador e dão mais prática com arquivos e projetos locais.</div>
+                <p class="env-goal"><strong>Ao terminar esta aula, você conseguirá:</strong> abrir um notebook no Colab, criar e executar um arquivo no PyCharm e preparar o VS Code para Python.</p>
+            </div>
+
+            <div id="conteudo2" class="esconder" hidden>
+                <p class="env-eyebrow">FERRAMENTA 1 · NO NAVEGADOR</p>
+                <h2>Comece pelo Google Colab</h2>
+                <p>O <strong>Google Colab</strong> é um ambiente de notebooks que abre no navegador. Você escreve pequenos blocos de código, chamados <em>células</em>, e vê cada resultado logo abaixo. Para as primeiras atividades, não é preciso instalar Python no computador.</p>
+                <ol class="env-steps">
+                    <li>Abra <a href="https://colab.research.google.com/" target="_blank" rel="noopener noreferrer">colab.research.google.com</a> em um navegador atualizado.</li>
+                    <li>Entre na sua conta Google, se solicitado, e escolha a opção para criar um notebook novo.</li>
+                    <li>Clique no nome do notebook no alto da tela e dê um nome fácil de reconhecer, por exemplo <strong>Meu primeiro Python</strong>.</li>
+                    <li>Na célula de código, escreva a instrução abaixo. Não precisa digitar os sinais de crase que aparecem em outros materiais.</li>
+                </ol>
+                <pre class="trace-code"><code>print("Olá, mundo!")</code></pre>
+                <ol class="env-steps" start="5">
+                    <li>Execute a célula pelo botão de reprodução ao lado dela ou use <kbd>Shift</kbd> + <kbd>Enter</kbd>.</li>
+                    <li>Leia o resultado que aparece logo abaixo. Edite a saudação e execute outra vez.</li>
+                </ol>
+                <div class="env-result"><strong>Resultado esperado</strong><code>Olá, mundo!</code></div>
+                <p><strong>O que acabou de acontecer?</strong> <code>print()</code> pediu ao Python para mostrar o texto. O Colab enviou a célula para um ambiente de execução e colocou a resposta abaixo do código.</p>
+            </div>
+
+            <div id="conteudo3" class="esconder" hidden>
+                <p class="env-eyebrow">COLAB · CÉLULAS E ARQUIVOS</p>
+                <h2>Entenda o caderno do Colab</h2>
+                <p>Um notebook é um caderno digital: mistura explicações e código no mesmo documento. Isso é ótimo para experimentar uma ideia de cada vez.</p>
+                <div class="env-grid env-grid-two">
+                    <article class="env-card"><h3>Célula de código</h3><p>Executa instruções Python. O resultado aparece abaixo da célula. Você pode executar uma célula novamente depois de mudar o texto.</p></article>
+                    <article class="env-card"><h3>Célula de texto</h3><p>Guarda títulos, explicações e anotações. Ela não é executada como código; serve para documentar o que você está aprendendo.</p></article>
+                </div>
+                <h3>Experimente guardar uma informação</h3>
+                <pre class="trace-code"><code>nome = "Lia"
+print("Olá,", nome)</code></pre>
+                <div class="env-result"><strong>Resultado esperado</strong><code>Olá, Lia</code></div>
+                <p>O Colab costuma salvar notebooks na sua conta Google Drive. Verifique o indicador de salvamento e use <strong>Arquivo → Salvar uma cópia no Drive</strong> se precisar guardar uma cópia sua. Para enviar o trabalho, compartilhe somente com as pessoas certas e confira as permissões.</p>
+                <div class="env-note"><strong>Para lembrar:</strong> o Colab depende de internet e executa o código em uma sessão remota. Se a sessão parar, algumas variáveis podem desaparecer; salve o notebook. Para este livro, os exemplos simples não precisam de configurações especiais nem de acelerador gráfico.</div>
+                <p>Se os menus mudarem de lugar, procure as mesmas ideias: notebook, célula de código, executar e salvar. A aparência pode mudar com as atualizações.</p>
+            </div>
+
+            <div id="conteudo4" class="esconder" hidden>
+                <p class="env-eyebrow">FERRAMENTA 2 · PROJETOS NO COMPUTADOR</p>
+                <h2>Instale e prepare o PyCharm</h2>
+                <p>O <strong>PyCharm</strong> é um ambiente de desenvolvimento integrado voltado principalmente a Python. Ele reúne editor, arquivos do projeto, execução e ferramentas para encontrar problemas no código.</p>
+                <ol class="env-steps">
+                    <li>Abra o <a href="https://www.jetbrains.com/pycharm/download/" target="_blank" rel="noopener noreferrer">site oficial do PyCharm</a>. Leia as opções atuais de instalação e escolha a versão disponível para seu sistema.</li>
+                    <li>No Windows, macOS ou Linux, você pode usar o <a href="https://www.jetbrains.com/toolbox-app/" target="_blank" rel="noopener noreferrer">JetBrains Toolbox</a> para instalar e atualizar aplicativos JetBrains, ou baixar o instalador direto da página do PyCharm.</li>
+                    <li>Execute o instalador baixado e siga as instruções na tela. Se for um computador compartilhado, peça ajuda ao responsável antes de instalar.</li>
+                    <li>Abra o PyCharm. Na primeira abertura, aceite ou ajuste as configurações iniciais e escolha <strong>New Project</strong> (Novo Projeto).</li>
+                    <li>Escolha uma pasta simples para guardar o projeto, por exemplo <strong>Python/primeiro_projeto</strong>. Evite pastas cujo nome tenha acentos ou caminhos muito longos enquanto estiver começando.</li>
+                    <li>Na área <strong>Python Interpreter</strong>, mantenha a opção recomendada de ambiente virtual para o projeto ou selecione um Python já instalado. Se o PyCharm oferecer baixar/configurar um interpretador, siga o assistente.</li>
+                </ol>
+                <div class="env-note"><strong>Ambiente virtual:</strong> é uma caixinha separada para as ferramentas de um projeto. Neste começo, você pode aceitar a configuração sugerida e seguir em frente; mais adiante vamos estudar por que projetos diferentes podem precisar de pacotes diferentes.</div>
+                <p>Os nomes de botões podem variar um pouco entre versões. Procure as opções <strong>New Project</strong>, <strong>Python Interpreter</strong> e <strong>Create</strong>.</p>
+            </div>
+
+            <div id="conteudo5" class="esconder" hidden>
+                <p class="env-eyebrow">PYCHARM · SEU PRIMEIRO ARQUIVO</p>
+                <h2>Escreva, execute e leia a resposta</h2>
+                <ol class="env-steps">
+                    <li>Depois de criar o projeto, veja o painel de arquivos. Clique com o botão direito na pasta do projeto e crie um arquivo Python chamado <strong>main.py</strong> (ou use o arquivo inicial que o assistente tiver criado).</li>
+                    <li>Digite este programa:</li>
+                </ol>
+                <pre class="trace-code"><code>nome = "Lia"
+print("Olá,", nome)
+print("Seu primeiro arquivo está funcionando!")</code></pre>
+                <ol class="env-steps" start="3">
+                    <li>Salve com <kbd>Ctrl</kbd> + <kbd>S</kbd> no Windows/Linux ou <kbd>Command</kbd> + <kbd>S</kbd> no macOS.</li>
+                    <li>Clique no triângulo verde de execução perto do arquivo ou use o menu <strong>Run</strong> (Executar).</li>
+                    <li>Leia as linhas que apareceram no painel de execução, normalmente na parte inferior da janela.</li>
+                </ol>
+                <div class="env-result"><strong>Resultado esperado</strong><code>Olá, Lia<br>Seu primeiro arquivo está funcionando!</code></div>
+                <h3>Quando não funcionar de primeira</h3>
+                <ul class="env-check-list">
+                    <li>Confira se o arquivo termina em <code>.py</code>.</li>
+                    <li>Confira se o projeto tem um interpretador Python selecionado.</li>
+                    <li>Leia a primeira linha da mensagem de erro e compare o nome da linha indicada com o seu código.</li>
+                    <li>Salve o arquivo e execute de novo depois de corrigir.</li>
+                </ul>
+                <p>O PyCharm pode sublinhar problemas antes de executar. Um sublinhado é uma pista para investigar; leia a mensagem antes de mudar o código.</p>
+            </div>
+
+            <div id="conteudo6" class="esconder" hidden>
+                <p class="env-eyebrow">FERRAMENTA 3 · EDITOR EXTENSÍVEL</p>
+                <h2>Instale e configure o VS Code</h2>
+                <p>O <strong>Visual Studio Code (VS Code)</strong> é um editor de código que pode ganhar recursos para Python por meio de extensões. Para programar, precisamos de três coisas: o VS Code, o interpretador Python e a extensão oficial Python da Microsoft.</p>
+                <ol class="env-steps">
+                    <li>Baixe o VS Code pelo <a href="https://code.visualstudio.com/" target="_blank" rel="noopener noreferrer">site oficial</a> e instale a versão adequada ao seu sistema.</li>
+                    <li>Instale Python 3 pelo <a href="https://www.python.org/downloads/" target="_blank" rel="noopener noreferrer">site oficial do Python</a>, se ele ainda não estiver instalado. No Windows, se o instalador mostrar a opção <strong>Add Python to PATH</strong>, habilitá-la facilita chamar Python pelo terminal.</li>
+                    <li>Abra o VS Code e selecione o ícone de extensões na barra lateral. Pesquise <strong>Python</strong> e instale a extensão publicada por <strong>Microsoft</strong>. Confira o nome do publicador antes de instalar.</li>
+                    <li>Feche e abra novamente o VS Code se ele pedir. A extensão ajuda a escrever e executar Python, mas não substitui o interpretador.</li>
+                </ol>
+                <div class="env-card env-card-highlight"><h3>Editor, extensão e Python</h3><p>Imagine três peças de um brinquedo: o VS Code é a bancada; a extensão ensina a bancada a reconhecer recursos de Python; o interpretador é quem executa as instruções.</p></div>
+                <p><strong>Windows:</strong> no menu Iniciar, procure “Python” ou abra o terminal e tente <code>py --version</code>. Em alguns computadores, o comando é <code>python --version</code>.</p>
+                <p><strong>macOS/Linux:</strong> abra o Terminal e tente <code>python3 --version</code>. Use o método de instalação recomendado pela documentação oficial do seu sistema.</p>
+                <div class="env-note">Se a máquina da escola ou do trabalho não permitir instalar programas, use o Colab ou peça ao suporte de informática para preparar o ambiente. Não tente contornar as regras do dispositivo.</div>
+            </div>
+
+            <div id="conteudo7" class="esconder" hidden>
+                <p class="env-eyebrow">VS CODE · SEU PRIMEIRO ARQUIVO</p>
+                <h2>Abra uma pasta e rode Python</h2>
+                <ol class="env-steps">
+                    <li>Crie uma pasta chamada <strong>meus_programas</strong> em um lugar fácil de encontrar.</li>
+                    <li>No VS Code, escolha <strong>File → Open Folder</strong> (Arquivo → Abrir Pasta) e abra essa pasta.</li>
+                    <li>Crie um arquivo chamado <strong>main.py</strong>. Se o VS Code perguntar se você confia nos arquivos da pasta, só marque confiança se você souber de onde eles vieram.</li>
+                    <li>Use <kbd>Ctrl</kbd> + <kbd>Shift</kbd> + <kbd>P</kbd> (Windows/Linux) ou <kbd>Command</kbd> + <kbd>Shift</kbd> + <kbd>P</kbd> (macOS), procure <strong>Python: Select Interpreter</strong> e escolha a versão instalada. Se houver mais de uma opção, escolha a versão Python 3 que instalou.</li>
+                    <li>Escreva e salve o programa:</li>
+                </ol>
+                <pre class="trace-code"><code>temperatura = 22
+print("Hoje faz", temperatura, "graus")</code></pre>
+                <ol class="env-steps" start="6">
+                    <li>Use o botão de executar arquivo Python no alto à direita ou clique com o botão direito e escolha <strong>Run Python File in Terminal</strong>.</li>
+                    <li>Confira a resposta no terminal integrado. Ele é uma área de texto dentro do VS Code.</li>
+                </ol>
+                <div class="env-result"><strong>Resultado esperado</strong><code>Hoje faz 22 graus</code></div>
+                <p>Para conferir a instalação fora do editor, abra um terminal e digite <code>py --version</code> no Windows ou <code>python3 --version</code> no macOS/Linux. Uma versão Python 3 indica que o interpretador respondeu.</p>
+                <p>Se o comando de execução não aparecer, confira se a extensão Python está instalada, se o arquivo termina em <code>.py</code> e se um interpretador foi selecionado.</p>
+            </div>
+
+            <div id="conteudo8" class="esconder" hidden>
+                <p class="env-eyebrow">ESCOLHA CONSCIENTE · SOLUÇÃO DE PROBLEMAS</p>
+                <h2>Qual espaço combina com você?</h2>
+                <div class="env-table-wrap">
+                    <table class="env-table">
+                        <caption>Três caminhos para executar Python</caption>
+                        <thead><tr><th scope="col">Ferramenta</th><th scope="col">Você precisa de</th><th scope="col">Boa escolha quando...</th></tr></thead>
+                        <tbody>
+                            <tr><th scope="row">Google Colab</th><td>Navegador e internet; conta Google para salvar no Drive.</td><td>Quer começar rápido, usar notebooks e não pode instalar programas.</td></tr>
+                            <tr><th scope="row">PyCharm</th><td>Aplicativo instalado e um interpretador Python para o projeto.</td><td>Quer um ambiente completo, com projeto, arquivos e ferramentas reunidos.</td></tr>
+                            <tr><th scope="row">VS Code</th><td>VS Code, interpretador Python e extensão Python.</td><td>Quer um editor flexível para Python e outras linguagens.</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+                <p>Os exemplos e conceitos deste livro funcionam nas três ferramentas. A diferença principal é onde o código roda e como os arquivos ficam organizados.</p>
+                <details class="env-details"><summary>“O editor não encontrou Python.” O que faço?</summary><p>Confira se Python 3 foi instalado. Feche e reabra o editor. No VS Code, escolha <strong>Python: Select Interpreter</strong>; no PyCharm, veja a área <strong>Python Interpreter</strong> nas configurações do projeto. No Colab, a execução já vem preparada no notebook.</p></details>
+                <details class="env-details"><summary>“A tela não está igual ao passo a passo.”</summary><p>Os aplicativos mudam de aparência. Procure o nome da ação descrita — criar notebook, criar projeto, selecionar interpretador ou executar arquivo — e consulte a documentação oficial se o botão mudou de lugar.</p></details>
+                <details class="env-details"><summary>“Não posso instalar programas neste computador.”</summary><p>Use o Colab no navegador, se permitido, ou peça ajuda ao responsável pelo computador. Em ambientes compartilhados, respeite as regras de instalação e de uso da conta.</p></details>
+                <p class="env-links"><strong>Documentação oficial:</strong> <a href="https://colab.research.google.com/" target="_blank" rel="noopener noreferrer">Google Colab</a> · <a href="https://www.jetbrains.com/help/pycharm/installation-guide.html" target="_blank" rel="noopener noreferrer">instalação do PyCharm</a> · <a href="https://code.visualstudio.com/docs/python/python-tutorial" target="_blank" rel="noopener noreferrer">Python no VS Code</a>.</p>
+            </div>
+
+            <div id="conteudo9" class="esconder" hidden>
+                <p class="env-eyebrow">MISSÃO DE ENCERRAMENTO</p>
+                <h2>Faça o mesmo programa em três espaços</h2>
+                <p>Agora você vai comparar as ferramentas. O programa é pequeno de propósito: assim podemos prestar atenção em como cada ambiente organiza e executa o código.</p>
+                <pre class="trace-code"><code>animal = "capivara"
+print("Estou aprendendo Python com uma", animal + "!")</code></pre>
+                <div class="env-challenge">
+                    <h3>Desafio</h3>
+                    <ol class="env-steps">
+                        <li>Execute o código no Colab, em uma célula.</li>
+                        <li>Execute o mesmo código em um arquivo <code>main.py</code> no PyCharm.</li>
+                        <li>Execute o mesmo arquivo no VS Code.</li>
+                        <li>Troque <code>capivara</code> por um animal de sua escolha e rode outra vez.</li>
+                        <li>Explique em voz alta: onde você escreveu o código? Quem o executou? Onde apareceu a saída?</li>
+                    </ol>
+                </div>
+                <div class="env-result"><strong>Resultado inicial esperado</strong><code>Estou aprendendo Python com uma capivara!</code></div>
+                <p><strong>O que guardar:</strong> Colab é um notebook no navegador; PyCharm é uma IDE para trabalhar em projetos; VS Code é um editor extensível que precisa da extensão e do interpretador. Em qualquer um deles, o ciclo é parecido: escrever → executar → observar → melhorar.</p>
+                <div class="env-note"><strong>Próxima parada:</strong> na aula “Primeiro programa”, vamos criar instruções e ler cada resultado com calma.</div>
             </div>
         </section>
     </main>

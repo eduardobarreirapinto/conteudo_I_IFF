@@ -95,19 +95,36 @@ header i {
     transform: translateX(-50%);
 }
 
-#imagem-monty-python{
-    position: relative;
-    width: 100%;
-    height: 300px;
-    
+.lesson-shell-basic main .conteudo-container.ide-lesson-content {
+    width: min(1080px, calc(100% - 36px));
+    height: auto;
+    min-height: 100%;
+    padding: clamp(22px, 4vw, 48px);
+    border: 1px solid #e2e3ed;
+    border-radius: 22px;
+    background: #fffdf8;
+    box-shadow: 0 14px 36px rgba(41, 43, 79, .08);
 }
-#monty-python{
-    margin-top: 25px;
-    width: auto;
-    height: 150px;
-    position: absolute;
-    left:50%;
-    transform: translateX(-50%);
+
+.lesson-shell-basic .ide-lesson-content,
+.lesson-shell-basic .ide-lesson-content * { background-color: transparent; }
+.lesson-shell-basic .ide-lesson-content h3 { color: #303185; }
+.ide-eyebrow { color: #167c78; font-size: .73rem; font-weight: 700; letter-spacing: .13em; }
+.ide-demo-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 15px; margin: 20px 0; }
+.ide-demo-card { min-width: 0; padding: 15px; border: 1px solid #dfe2ed; border-radius: 15px; background: #f8f8ff !important; }
+.ide-demo-card:nth-child(3) { grid-column: 1 / -1; }
+.ide-demo-card h4 { margin: 0 0 10px; color: #303185; font-size: 1rem; }
+.ide-demo-card figure { margin: 0; }
+.ide-demo-card img { display: block; width: 100%; height: auto; border: 1px solid #dce1e9; border-radius: 10px; background: #f4f6fa !important; }
+.ide-demo-card figcaption { padding-top: 7px; color: #59677c; font-size: .76rem; line-height: 1.45; }
+.ide-demo-card p { margin: 10px 0 !important; font-size: .88rem; line-height: 1.55; }
+.ide-demo-card a { color: #3837a5; font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
+.ide-demo-card a:focus-visible { outline: 3px solid #198c84; outline-offset: 3px; }
+
+@media (max-width: 720px) {
+    .lesson-shell-basic main .conteudo-container.ide-lesson-content { width: calc(100% - 20px); padding: 22px 17px; }
+    .ide-demo-grid { grid-template-columns: 1fr; }
+    .ide-demo-card:nth-child(3) { grid-column: auto; }
 }
 
 .conteudo-container p{

@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 520" role="img" aria-labelledby="title desc">
+  <title id="title">Ilustração demonstrativa do PyCharm</title>
+  <desc id="desc">Janela de IDE mostrando arquivos de um projeto, editor Python e painel de execução.</desc>
+  <rect width="900" height="520" rx="24" fill="#f3f4f8"/>
+  <rect x="20" y="20" width="860" height="480" rx="18" fill="#22252d" stroke="#171920" stroke-width="2"/>
+  <path d="M20 66h860" stroke="#3a3e48" stroke-width="2"/>
+  <circle cx="48" cy="43" r="7" fill="#e76e68"/><circle cx="72" cy="43" r="7" fill="#e6bd52"/><circle cx="96" cy="43" r="7" fill="#63b77c"/>
+  <text x="132" y="49" font-family="Arial,sans-serif" font-size="15" fill="#e8eaf0">primeiro_projeto — PyCharm</text>
+  <rect x="21" y="67" width="201" height="431" fill="#292c35"/>
+  <text x="43" y="101" font-family="Arial,sans-serif" font-size="14" font-weight="700" fill="#dfe3ec">Project</text>
+  <text x="48" y="139" font-family="Consolas,monospace" font-size="14" fill="#a8b1c2">▾  primeiro_projeto</text>
+  <text x="71" y="172" font-family="Consolas,monospace" font-size="14" fill="#a8b1c2">▾  .venv</text>
+  <text x="71" y="205" font-family="Consolas,monospace" font-size="14" fill="#e7bd57">▣  main.py</text>
+  <text x="71" y="238" font-family="Consolas,monospace" font-size="14" fill="#a8b1c2">▣  README</text>
+  <rect x="223" y="68" width="657" height="287" fill="#20232a"/>
+  <rect x="223" y="68" width="205" height="38" fill="#2b2e37"/>
+  <text x="244" y="93" font-family="Arial,sans-serif" font-size="14" fill="#f0c85b">main.py</text>
+  <text x="247" y="143" font-family="Consolas,monospace" font-size="17" fill="#858d9b">1</text>
+  <text x="280" y="143" font-family="Consolas,monospace" font-size="17" fill="#e4aa66">nome</text><text x="325" y="143" font-family="Consolas,monospace" font-size="17" fill="#d9dce3"> = </text><text x="355" y="143" font-family="Consolas,monospace" font-size="17" fill="#80c58d">"Lia"</text>
+  <text x="247" y="179" font-family="Consolas,monospace" font-size="17" fill="#858d9b">2</text>
+  <text x="280" y="179" font-family="Consolas,monospace" font-size="17" fill="#c093e5">print</text><text x="335" y="179" font-family="Consolas,monospace" font-size="17" fill="#d9dce3">(</text><text x="344" y="179" font-family="Consolas,monospace" font-size="17" fill="#80c58d">"Olá,"</text><text x="402" y="179" font-family="Consolas,monospace" font-size="17" fill="#d9dce3">, nome)</text>
+  <path d="M223 356h657" stroke="#474b56" stroke-width="2"/>
+  <text x="247" y="387" font-family="Arial,sans-serif" font-size="14" font-weight="700" fill="#dfe3ec">Run</text>
+  <text x="247" y="425" font-family="Consolas,monospace" font-size="16" fill="#82cf91">Olá, Lia</text>
+  <text x="247" y="455" font-family="Consolas,monospace" font-size="14" fill="#b4bbc7">Process finished</text>
+  <text x="42" y="478" font-family="Arial,sans-serif" font-size="13" fill="#aab1bf">Ilustração didática — a interface real pode mudar.</text>
+</svg>

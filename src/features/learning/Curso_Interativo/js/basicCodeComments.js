@@ -188,7 +188,7 @@ function addCopyControl(container, getSource) {
                 temporary.remove();
                 if (!copied) throw new Error('Clipboard unavailable');
             }
-            feedback.textContent = 'Código copiado. Cole em um arquivo Python ou no console.';
+            feedback.textContent = 'Código copiado. Cole em uma célula do Colab ou em um arquivo Python.';
         } catch {
             feedback.textContent = 'Não foi possível copiar. Selecione o código do exemplo manualmente.';
         }
