@@ -38,7 +38,7 @@
             <div id="conteudo1">
                 <h3>O que são Conjuntos em Python?</h3>
                 <p>
-                    - Conjuntos são estruturas de dados em Python que armazenam coleções não ordenadas de itens únicos.
+                    - Um conjunto guarda itens sem repetições. Ele não promete uma ordem fixa para mostrar esses itens.
                 </p>
                 <p>
                     - Eles são mutáveis, ou seja, seus valores podem ser alterados após a criação.
@@ -50,7 +50,7 @@
                     <div class="linha-codigo"><span class="laranja">conjunto</span> = {1, 2, 3, 'a', 'b', 'c'}</div>
                 </div>
                 <p>
-                    - Conjuntos são definidos usando chaves `{}` e itens separados por vírgula.
+                    - Criamos um conjunto com chaves e separamos os itens por vírgula. Para criar um conjunto vazio, use <code>set()</code>; <code>{}</code> cria um dicionário vazio.
                 </p>
             </div>
             <div id="conteudo2" class="esconder">
@@ -64,16 +64,20 @@
                 <div class="codigo">
                     <div class="linha-codigo">conjunto1 = {1, 2, 3}</div>
                     <div class="linha-codigo">conjunto2 = {3, 4, 5}</div>
-                    <div class="linha-codigo"><span class="funcao">print</span>(conjunto1 | conjunto2) <span class="resposta">// Saída: {1, 2, 3, 4, 5}</span></div>
+                    <div class="linha-codigo"><span class="funcao">print</span>(sorted(conjunto1 | conjunto2))</div>
+                    <div class="linha-codigo resposta">[1, 2, 3, 4, 5]</div>
                 </div>
+                <p><code>|</code> reúne os itens dos dois conjuntos. <code>sorted()</code> mostra uma lista em ordem para facilitar a leitura; não altera os conjuntos originais.</p>
                 <p>
                     - Exemplo de interseção de conjuntos:
                 </p>
                 <div class="codigo">
                     <div class="linha-codigo">conjunto1 = {1, 2, 3}</div>
                     <div class="linha-codigo">conjunto2 = {3, 4, 5}</div>
-                    <div class="linha-codigo"><span class="funcao">print</span>(conjunto1 & conjunto2) <span class="resposta">// Saída: {3}</span></div>
+                    <div class="linha-codigo"><span class="funcao">print</span>(sorted(conjunto1 & conjunto2))</div>
+                    <div class="linha-codigo resposta">[3]</div>
                 </div>
+                <p><code>&amp;</code> mantém somente os itens que aparecem nos dois conjuntos.</p>
             </div>
             <div id="conteudo3" class="esconder">
                 <h3>Uso de Conjuntos</h3>
@@ -86,8 +90,10 @@
                 <div class="codigo">
                     <div class="linha-codigo">lista = [1, 2, 2, 3, 4, 4, 5]</div>
                     <div class="linha-codigo">conjunto = <span class="funcao">set</span>(lista)</div>
-                    <div class="linha-codigo"><span class="funcao">print</span>(conjunto) <span class="resposta">// Saída: {1, 2, 3, 4, 5}</span></div>
+                    <div class="linha-codigo"><span class="funcao">print</span>(sorted(conjunto))</div>
+                    <div class="linha-codigo resposta">[1, 2, 3, 4, 5]</div>
                 </div>
+                <p>A lista original tinha valores repetidos. O conjunto guardou cada valor uma única vez; <code>sorted()</code> organizou a exibição.</p>
                 <h3>Aplicações dos Conjuntos</h3>
                 <p>
                     - Conjuntos são úteis para operações de pertença e eliminação de duplicatas.
@@ -98,9 +104,10 @@
                 <div class="codigo">
                     <div class="linha-codigo">alunos = {'João', 'Maria', 'José'}</div>
                     <div class="linha-codigo">alunos_presentes = {'Maria', 'José'}</div>
-                    <div class="linha-codigo"><span class="funcao">print</span>(alunos - alunos_presentes)</div>
-                    <div class="linha-codigo"><span class="resposta">// Saída: {'João'}</span></div>
+                    <div class="linha-codigo"><span class="funcao">print</span>(sorted(alunos - alunos_presentes))</div>
+                    <div class="linha-codigo resposta">['João']</div>
                 </div>
+                <p><code>-</code> mantém o que está no primeiro conjunto e não aparece no segundo. Como a ordem de um conjunto pode variar, usamos <code>sorted()</code> quando queremos uma saída previsível.</p>
             </div>
             <div id="conteudo4" class="esconder">
                 <h3>Iterando em Conjuntos</h3>
@@ -116,7 +123,7 @@
                     <div class="linha-codigo">&nbsp;&nbsp;&nbsp;&nbsp;<span class="funcao">print</span>(item)</div>
                 </div>
                 <p>
-                    - Isso imprimirá cada elemento do conjunto em uma nova linha.
+                    - Isso imprimirá cada elemento do conjunto uma vez. A ordem das linhas pode mudar, porque conjuntos não têm posições fixas.
                 </p>
             </div>
             </section>

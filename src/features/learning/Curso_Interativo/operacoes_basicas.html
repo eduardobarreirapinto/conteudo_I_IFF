@@ -25,7 +25,7 @@
         <div id="conteudo-container" class="conteudo-container">
             <section id="conteudo1" class="trace-chapter">
                 <h2>Somar, subtrair e multiplicar</h2>
-                <p>Em Python, <code>+</code> soma, <code>-</code> subtrai e <code>*</code> multiplica. No console você pode digitar uma expressão diretamente. Se estiver usando um arquivo <code>.py</code>, use <code>print()</code> para ver os resultados.</p>
+                <p>Em Python, <code>+</code> soma, <code>-</code> subtrai e <code>*</code> multiplica. No Colab, copie o exemplo para uma célula de código e execute; em um arquivo <code>.py</code>, use <code>print()</code> para ver os resultados.</p>
                 <div class="trace-example">
                     <h3 class="trace-heading">Exemplo</h3>
                     <pre class="trace-code" tabindex="0" aria-label="Código Python"><code>print(2 + 2)
@@ -118,10 +118,20 @@ print((-7 + 2) * (-4))</code></pre>
                         <p>Sim. Sem parênteses, você soma 0 ao produto. Com parênteses, soma 0 ao segundo número antes de multiplicar. O 0 não altera uma soma.</p>
                     </details>
                 </section>
+                <div class="trace-example project-thread">
+                    <h3 class="trace-heading">Fio condutor · Atualize o placar</h3>
+                    <p>A equipe começa com 12 pontos, ganha 5 por uma resposta e perde 2 por usar uma dica. Cada atribuição atualiza o total.</p>
+                    <pre class="trace-code" tabindex="0" aria-label="Código Python que atualiza o placar"><code>pontos = 12
+pontos = pontos + 5
+pontos = pontos - 2
+print(pontos)</code></pre>
+                    <h4>Saída esperada</h4>
+                    <pre class="trace-output">15</pre>
+                </div>
             </section>
             <section id="conteudo2" class="trace-chapter">
                 <h2>Dividir, encontrar o quociente e o resto</h2>
-                <p>Com números inteiros, <code>/</code> devolve uma divisão em ponto flutuante. <code>//</code> calcula a <strong>divisão pelo piso</strong>: o quociente é arredondado para baixo, na direção de números menores. Para dois inteiros, o resultado de <code>//</code> é um inteiro.</p>
+                <p>Com números inteiros, <code>/</code> devolve uma divisão que pode ter casas decimais. <code>//</code> devolve o inteiro que fica imediatamente abaixo do resultado da divisão; por isso, o resultado de dois inteiros é outro inteiro.</p>
                 <div class="trace-example">
                     <h3 class="trace-heading">Exemplo</h3>
                     <pre class="trace-code" tabindex="0" aria-label="Código Python"><code>print(10 / 2)
@@ -136,6 +146,7 @@ print(-7 // 2)</code></pre>
 3
 -4</pre>
                 </div>
+                <p>Por que <code>-7 // 2</code> dá <code>-4</code>? Primeiro, <code>-7 / 2</code> é <code>-3.5</code>. Na reta numérica, <code>-4</code> fica à esquerda e é menor que <code>-3.5</code>, então esse é o inteiro escolhido por <code>//</code>.</p>
                 <p>O operador <code>%</code> encontra o resto. Dividindo 15 em grupos de 6, cabem 2 grupos e sobram 3. O exemplo com divisor positivo também mostra que o quociente e o resto reconstituem o número original.</p>
                 <div class="trace-example">
                     <h3 class="trace-heading">Exemplo</h3>
@@ -179,20 +190,17 @@ print(2 + 3 * 4 ** 2)</code></pre>
 50</pre>
                 </div>
                 <p>Nessa última expressão, a potência agrupa primeiro; depois vêm a multiplicação e a soma. <code>*, /, //, %</code> têm a mesma prioridade entre si. Operações de mesma prioridade são agrupadas da esquerda para a direita. Potências encadeadas agrupam da direita para a esquerda: <code>2 ** 3 ** 2</code> significa <code>2 ** (3 ** 2)</code>.</p>
-                <p><code>float</code> representa números em ponto flutuante. Use ponto como separador decimal em literais do código. Ao somar um inteiro e um <code>float</code>, o inteiro participa do cálculo como <code>float</code>. Alguns valores decimais, como <code>0.1</code>, são aproximados em ponto flutuante binário. A aproximação pode aparecer ao imprimir o resultado.</p>
-                <div class="trace-example">
-                    <h3 class="trace-heading">Exemplo</h3>
-                    <pre class="trace-code" tabindex="0" aria-label="Código Python"><code>print(6.0 * 7.0)
-print(4 + 3.62)
-print(0.1 + 0.2)
+                <p><code>float</code> representa números com parte decimal. Use ponto como separador decimal no código, como em <code>3.62</code>. Ao somar um inteiro e um <code>float</code>, o resultado é um <code>float</code>.</p>
+                <details class="trace-example">
+                    <summary class="trace-heading">Curiosidade opcional: por que 0.1 + 0.2 não aparece exatamente como 0.3?</summary>
+                    <p>O computador guarda muitos decimais como aproximações. Por isso, uma diferença muito pequena pode aparecer na tela. Arredondar a exibição ajuda quando queremos mostrar poucas casas.</p>
+                    <pre class="trace-code" tabindex="0" aria-label="Exemplo de aproximação decimal"><code>print(0.1 + 0.2)
 print(round(0.1 + 0.2, 2))</code></pre>
                     <h4>Saída esperada</h4>
-                    <pre class="trace-output">42.0
-7.62
-0.30000000000000004
+                    <pre class="trace-output">0.30000000000000004
 0.3</pre>
-                </div>
-                <p><code>round(valor, 2)</code> arredonda o valor para duas casas decimais, sem acrescentar zeros à exibição.</p>
+                    <p><code>round(valor, 2)</code> arredonda o valor para duas casas decimais, sem acrescentar zeros à exibição.</p>
+                </details>
             </section>
         </div>
     </main>

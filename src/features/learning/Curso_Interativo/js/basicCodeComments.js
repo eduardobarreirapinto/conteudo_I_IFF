@@ -22,8 +22,7 @@ const BASIC_CODE_COMMENTS = Object.freeze({
         1: 'Em Python, # inicia um comentário: o interpretador ignora o texto até o fim da linha.',
         2: 'Um comentário ao lado do código explica a intenção sem alterar o valor calculado.',
         3: 'Para comentar várias linhas, cada linha precisa começar com #.',
-        4: 'Um comentário pode explicar por que a função calcula essa área; 3.14 é uma aproximação de pi.',
-        5: 'A docstring vem primeiro dentro da função e documenta seu propósito; ela não é um comentário comum.'
+        4: 'Comentários explicam a intenção do código; prefira esclarecer por que algo foi feito, em vez de repetir o que a linha já mostra.'
     },
     'condicional.html': {
         1: 'if executa o bloco indentado somente quando a condição resulta em True.',
@@ -55,7 +54,7 @@ const BASIC_CODE_COMMENTS = Object.freeze({
         2: 'A chave entre colchetes localiza o valor correspondente; nomes de chaves são sensíveis a maiúsculas.',
         3: 'Dicionários são mutáveis: atribuir a uma chave existente atualiza seu valor.',
         4: 'get() consulta uma chave que pode faltar e permite escolher um valor alternativo sem criar um novo par.',
-        5: 'A função monta e devolve um dicionário; return permite guardar o resultado em dados.',
+        5: 'As chaves identificam os campos; atribuir outro valor a uma chave atualiza apenas esse campo.',
         6: 'Cada variável guarda um dicionário independente, mesmo quando os campos têm nomes iguais.',
         7: 'items fornece pares chave e valor para percorrer os campos do dicionário.'
     },
@@ -95,9 +94,8 @@ const BASIC_CODE_COMMENTS = Object.freeze({
     },
     'modulos.html': {
         1: 'Definir a função antes de usá-la evita NameError; a ordem das instruções importa.',
-        2: 'NameError significa que o nome ainda não existe no ponto em que foi chamado.',
-        3: 'import carrega outro arquivo Python como módulo; use módulo.função para indicar de onde vem a função.',
-        4: 'A docstring documenta a finalidade; a anotação de parâmetro não substitui a chamada da função.'
+        2: 'import carrega o arquivo placar.py como módulo; placar.adicionar_bonus indica o módulo e a função.',
+        5: 'Esta é a célula seguinte à criação do arquivo: agora a importação pode encontrar o módulo placar.'
     },
     'operacoes_basicas.html': {
         1: 'Python segue a ordem matemática das operações; parênteses deixam a ordem desejada explícita.',
@@ -204,7 +202,9 @@ export function insertBasicCodeComments(pageName) {
         block.dataset.basicCodeReady = 'true';
 
         const note = comments?.[index + 1];
-        if (note && block.querySelector('.linha-codigo:not(.resposta)')) {
+        const source = block.querySelector('.linha-codigo:not(.resposta)');
+        const startsWithCellMagic = source?.textContent.trimStart().startsWith('%%');
+        if (note && source && !startsWithCellMagic) {
             const commentLines = note.split('\n').map((line) => {
                 const commentLine = document.createElement('div');
                 commentLine.className = 'linha-codigo comentario-codigo';

@@ -66,12 +66,22 @@
                 <p>Uma função pronta pode simplificar um cálculo de várias etapas. Experimente trocar os números da lista.</p>
                 <div class="codigo">
                     <div class="linha-codigo">notas = [7, 8, 10]</div>
-                    <div class="linha-codigo">media = <span class="funcao">sum</span>(notas) / <span class="funcao">len</span>(notas)</div>
+                    <div class="linha-codigo">media = <span class="funcao">round</span>(<span class="funcao">sum</span>(notas) / <span class="funcao">len</span>(notas), 2)</div>
                     <div class="linha-codigo"><span class="funcao">print</span>(f<span class="string">"Média: {media}"</span>)</div>
-                    <div class="linha-codigo resposta">Média: 8.333333333333334</div>
+                    <div class="linha-codigo resposta">Média: 8.33</div>
                 </div>
-                <div class="obs">Pequena conquista: você usou duas funções prontas para resolver uma tarefa real sem escrever o cálculo do zero.</div>
-                <p>Missão: altere a lista de notas, preveja a nova média e depois compare o resultado. O operador <span class="negrito">/</span> produz uma divisão, inclusive quando a média não é inteira.</p>
+                <div class="obs">Pequena conquista: você usou funções prontas para resolver uma tarefa real sem escrever cada cálculo do zero.</div>
+                <p>Missão: altere a lista de notas, preveja a nova média e depois compare o resultado. <code>round(valor, 2)</code> arredonda o resultado para duas casas decimais para facilitar a leitura.</p>
+                <div class="obs"><strong>Fio do curso · resumo do placar:</strong> <code>sum()</code> pode somar os pontos de várias rodadas e <code>len()</code> conta quantas rodadas aconteceram.</div>
+                <div class="codigo">
+                    <div class="linha-codigo">pontos_por_rodada = [5, 10, 8]</div>
+                    <div class="linha-codigo">total = <span class="funcao">sum</span>(pontos_por_rodada)</div>
+                    <div class="linha-codigo">rodadas = <span class="funcao">len</span>(pontos_por_rodada)</div>
+                    <div class="linha-codigo"><span class="funcao">print</span>(f<span class="string">"{total} pontos em {rodadas} rodadas"</span>)</div>
+                </div>
+                <div class="codigo">
+                    <div class="linha-codigo resposta">23 pontos em 3 rodadas</div>
+                </div>
             </div>
             </section>
 

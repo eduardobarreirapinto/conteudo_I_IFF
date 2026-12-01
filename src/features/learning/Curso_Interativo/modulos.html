@@ -1,4 +1,4 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="pt-br">
 <head>
     <meta charset="UTF-8">
@@ -7,11 +7,8 @@
     <title>Módulos e organização — Python Básico</title>
     <link rel="stylesheet" href="./css/modulos.css">
     <script type="module" src="./js/lesson_navigation.js"></script>
-
-    <link rel="preconnect" href="https://fonts.gstatic.com">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
     <link href="https://fonts.googleapis.com/css2?family=Source+Code+Pro:wght@300&display=swap" rel="stylesheet">
-
-    <link rel="preconnect" href="https://fonts.gstatic.com">
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
     <script src="https://kit.fontawesome.com/e73c7eb409.js" crossorigin="anonymous" defer></script>
 </head>
@@ -20,140 +17,111 @@
         <section class="section-header">
             <div class="anterior">
                 <a href="../sala_de_aula_com_livro/sala_de_aula_livro_python.html">
-                    <i class="fas fa-arrow-left"></i>
+                    <i class="fas fa-arrow-left" aria-hidden="true"></i>
                     <h3>Voltar ao Livro Digital</h3>
                 </a>
             </div>
-            <div class="botoes">
-                <div id="botao1" class="botao"></div>
-                <div id="botao2" class="botao"></div>
-                <div id="botao3" class="botao"></div>
-                <div id="botao4" class="botao"></div>
-                <div id="botao5" class="botao"></div>
-            </div>
+            <div class="botoes" aria-label="Progresso da aula"></div>
         </section>
     </header>
     <main>
         <section id="conteudo-container" class="conteudo-container">
             <div id="conteudo1">
-                <h3>Módulos em Python</h3>
-                <p>
-                   - Um módulo é uma maneira de organizar a sua função e outros programas para utilizar reutiliza.
-                </p>
-                <p>
-                    - E isso realmente é muito bom. 
-                </p>
-                <p>
-                    - Mas também podemos criar nossos próprios módulos!!!
-                </p>
-                <p>
-                    - Veja o exemplo abaixo:
-                </p>
-                                  
+                <h3>Um arquivo pode guardar uma ferramenta</h3>
+                <p>Você já aprendeu a criar funções. Quando guardamos uma ou mais funções em um arquivo Python, esse arquivo pode ser usado como um <strong>módulo</strong>.</p>
+                <p>Imagine o placar de um jogo. Em vez de reescrever a conta do bônus em vários lugares, vamos guardar essa conta em <code>placar.py</code> e chamá-la quando precisarmos.</p>
+                <p>Crie um arquivo chamado <strong>placar.py</strong> e escreva nele:</p>
                 <div class="codigo">
-                    <div class="linha-codigo"><span class="laranja">def</span> exemplo_Func (  ) :</div>
-                    <div class="linha-codigo">&nbsp;&nbsp;&nbsp;&nbsp;<span class="funcao">print </span>( <span class="string">"Curso"</span> )</div>
-                    <div class="linha-codigo">&nbsp;&nbsp;&nbsp;&nbsp;<span class="funcao">print </span>( <span class="string">"Python"</span> )</div>
-                    <div class="linha-codigo">exemplo_Func (  )</div>
-                    <div class="linha-codigo resposta">'Curso'</div>
-                    <div class="linha-codigo resposta">'Python'</div>
-                    
+                    <div class="linha-codigo"><span class="laranja">def</span> adicionar_bonus(pontos, bonus):</div>
+                    <div class="linha-codigo">&nbsp;&nbsp;&nbsp;&nbsp;<span class="comentario">"""Devolve a pontuação com o bônus somado."""</span></div>
+                    <div class="linha-codigo">&nbsp;&nbsp;&nbsp;&nbsp;<span class="laranja">return</span> pontos + bonus</div>
                 </div>
-                <p>
-                    - Perceba que  <span class="sublinhado">é necessário definir uma função antes de chamá-la.</span> 
-                </p>
-                <p>
-                    - Caso contrário, tomaremos um <span class="negrito">erro.</span>
-                </p>                
-                <p>
-                    - Veja o exemplo abaixo.                    
-                </p>
-
-                <div class="codigo">
-                    <div class="linha-codigo">imprime (  )</div>
-                    <div class="linha-codigo"><span class="laranja">def</span> imprime ( ) :</div>
-                    <div class="linha-codigo">&nbsp;&nbsp;&nbsp;&nbsp;<span class="funcao">print </span>( <span class="string">"Curso Python"</span> )</div>                                      
-                    <div class="linha-codigo resposta"><span class="seta">NameError: name 'imprime' is not defined
-                    </div>
-                    
-                </div>
-                              
-
+                <p>Esse arquivo define a função, mas ainda não mostra nada na tela. Na próxima etapa, outro arquivo vai importar o módulo e usar a função.</p>
+                <div class="obs"><strong>Guarde a ideia:</strong> nome do arquivo <code>placar.py</code> → nome do módulo <code>placar</code>. Ao importar, escrevemos o nome sem a extensão <code>.py</code>.</div>
             </div>
+
             <div id="conteudo2" class="esconder">
-                <h3>Módulos em Python - Importando e Reutilizando Código</h3>
-                <p>
-                    - Agora iremos inserir importando e reutilizando código.
-                </p>
-                <p>
-                    - Uma das maneiras mais poderosas de usar módulos em Python é através do comando import.
-                </p>
-                <p>
-                    - Podemos importar módulos padrão do Python ou módulos que criamos.
-                </p>
-                <p>
-                    - O exemplo abaixo demonstra como importar um módulo próprio chamado meu_modulo.py:
-                </p>
+                <h3>Conecte dois arquivos no PyCharm ou VS Code</h3>
+                <p>Para o Python encontrar o módulo, no começo deixe os dois arquivos dentro da mesma pasta do projeto.</p>
+                <ol>
+                    <li>Crie ou abra uma pasta de projeto, por exemplo <strong>meu_jogo</strong>.</li>
+                    <li>Dentro dela, crie <strong>placar.py</strong> com a função da página anterior.</li>
+                    <li>Na mesma pasta, crie <strong>main.py</strong> com estas instruções:</li>
+                </ol>
                 <div class="codigo">
-                    <div class="linha-codigo"><span class="laranja">import</span> meu_modulo</div>
-                    <div class="linha-codigo">meu_modulo.minha_funcao()</div>
+                    <div class="linha-codigo"><span class="laranja">import</span> placar</div>
+                    <div class="linha-codigo"></div>
+                    <div class="linha-codigo">pontos = placar.adicionar_bonus(12, 5)</div>
+                    <div class="linha-codigo"><span class="funcao">print</span>(pontos)</div>
                 </div>
-                <p>
-                    - Isso executará a função minha_funcao() definida no arquivo meu_modulo.py.
-                </p>
-                <p>
-                    - Com módulos, podemos organizar melhor nosso código, reutilizar funcionalidades em diferentes partes do projeto e facilitar a manutenção.
-                </p>
+                <ol start="4">
+                    <li>Salve os dois arquivos e execute <strong>main.py</strong> pelo botão de execução do editor.</li>
+                    <li>O nome antes do ponto, <code>placar</code>, indica o módulo. Depois do ponto, <code>adicionar_bonus</code> indica a função que queremos usar.</li>
+                </ol>
+                <div class="codigo">
+                    <div class="linha-codigo resposta">17</div>
+                </div>
+                <p>O cálculo foi feito com 12 pontos e um bônus de 5. A saída aparece porque o arquivo principal chamou <code>print()</code>.</p>
+                <div class="obs">Se aparecer <code>ModuleNotFoundError</code>, confira se o nome do arquivo é exatamente <code>placar.py</code> e se ele está na mesma pasta que <code>main.py</code>.</div>
             </div>
+
             <div id="conteudo3" class="esconder">
-                <h3>Exercício: Criando e Utilizando Módulos</h3>
-                <p>
-                    - Agora é sua vez de praticar! Crie um arquivo chamado calculos.py com as seguintes funções:
-                </p>
-                <ul>
-                    <li>funcao_soma(a, b) - Retorna a soma de a e b.</li>
-                    <li>funcao_subtracao(a, b) - Retorna a subtração de a por b.</li>
-                    <li>funcao_multiplicacao(a, b) - Retorna o resultado da multiplicação de a por b.</li>
-                    <li>funcao_divisao(a, b) - Retorna o resultado da divisão de a por b.</li>
-                </ul>
-                <p>
-                    - Depois, crie um arquivo chamado main.py que importa o módulo calculos.py e utiliza todas as funções definidas.
-                </p>
-                <p>
-                    - Execute o main.py para verificar se as funções estão funcionando corretamente.
-                </p>
-            </div>
-            <div id="conteudo4" class="esconder">
-                <h3>Documentando Módulos em Python</h3>
-                <p>
-                    - Documentar módulos em Python é uma boa prática para facilitar o entendimento e o uso do código por outros desenvolvedores (ou por você mesmo no futuro).
-                </p>
-                <p>
-                    - Utilize docstrings para descrever o que cada função faz, quais são os parâmetros esperados e qual é o valor de retorno.
-                </p>
-                <p>
-                    - Veja um exemplo de como documentar uma função:
-                </p>
+                <h3>Faça a mesma experiência no Colab</h3>
+                <p>No Colab, cada célula é executada separadamente. Primeiro vamos criar o arquivo do módulo em uma célula própria.</p>
+                <p>Copie este bloco para uma célula de código e execute-a:</p>
                 <div class="codigo">
-                    <div class="linha-codigo"><span class="laranja">def</span> soma(a, b):</div>
-                    <div class="linha-codigo">&nbsp;&nbsp;&nbsp;&nbsp;<span class="comentario">"""Retorna a soma de dois números."""</span></div>
-                    <div class="linha-codigo">&nbsp;&nbsp;&nbsp;&nbsp;<span class="laranja">return</span> a + b</div>
+                    <div class="linha-codigo">%%writefile placar.py</div>
+                    <div class="linha-codigo"><span class="laranja">def</span> adicionar_bonus(pontos, bonus):</div>
+                    <div class="linha-codigo">&nbsp;&nbsp;&nbsp;&nbsp;<span class="comentario">"""Devolve a pontuação com o bônus somado."""</span></div>
+                    <div class="linha-codigo">&nbsp;&nbsp;&nbsp;&nbsp;<span class="laranja">return</span> pontos + bonus</div>
                 </div>
-                <p>
-                    - Ao documentar suas funções, você ajuda a si mesmo e aos outros a entenderem melhor o propósito e o uso de cada função no seu código.
-                </p>
+                <p><code>%%writefile</code> é um comando especial de notebook, não uma instrução Python. Ele guarda as linhas seguintes no arquivo <code>placar.py</code>.</p>
+                <p>Em uma <strong>segunda célula</strong>, importe e use o módulo:</p>
+                <div class="codigo">
+                    <div class="linha-codigo"><span class="laranja">import</span> placar</div>
+                    <div class="linha-codigo"></div>
+                    <div class="linha-codigo">pontos = placar.adicionar_bonus(12, 5)</div>
+                    <div class="linha-codigo"><span class="funcao">print</span>(pontos)</div>
+                    <div class="linha-codigo resposta">17</div>
+                </div>
+                <p>O resultado aparece abaixo da segunda célula. No Colab, o arquivo criado fica no espaço temporário da sessão. Se a sessão terminar, crie o arquivo outra vez ou salve o notebook no Drive.</p>
+                <div class="obs"><strong>Resumo:</strong> no editor local, salve dois arquivos na pasta do projeto e execute <code>main.py</code>. No Colab, crie <code>placar.py</code> em uma célula com <code>%%writefile</code> e faça a importação em outra.</div>
             </div>
+
+            <div id="conteudo4" class="esconder">
+                <h3>Use o mesmo módulo em outras rodadas</h3>
+                <p>Uma função de módulo pode ser chamada quantas vezes forem necessárias. Em <code>main.py</code> — ou em uma nova célula do Colab — experimente:</p>
+                <div class="codigo">
+                    <div class="linha-codigo"><span class="laranja">import</span> placar</div>
+                    <div class="linha-codigo"></div>
+                    <div class="linha-codigo">rodada_1 = placar.adicionar_bonus(12, 5)</div>
+                    <div class="linha-codigo">rodada_2 = placar.adicionar_bonus(20, 5)</div>
+                    <div class="linha-codigo"><span class="funcao">print</span>(rodada_1)</div>
+                    <div class="linha-codigo"><span class="funcao">print</span>(rodada_2)</div>
+                    <div class="linha-codigo resposta">17</div>
+                    <div class="linha-codigo resposta">25</div>
+                </div>
+                <p>As duas chamadas reutilizam a mesma função, mas enviam pontuações diferentes. Os parâmetros <code>pontos</code> e <code>bonus</code> recebem os valores enviados em cada chamada.</p>
+                <div class="obs"><strong>Missão:</strong> troque o bônus da segunda rodada por <code>10</code>. Antes de executar, preveja a nova saída. Depois, mude os pontos da primeira rodada.</div>
+            </div>
+
             <div id="conteudo5" class="esconder">
-                <h3>Conclusão</h3>
-                <p>
-                    - Módulos em Python são poderosos para organizar, reutilizar e documentar seu código.
-                </p>
-                <p>
-                    - Com eles, você pode criar bibliotecas de funções que podem ser compartilhadas e utilizadas em diferentes projetos.
-                </p>
-                <p>
-                    - Lembre-se de importar os módulos que você precisa e documentar suas funções para facilitar a manutenção e o trabalho em equipe.
-                </p>
+                <h3>Organize e confira seu módulo</h3>
+                <p>Um módulo bem nomeado deixa mais fácil encontrar e reutilizar suas funções. Use letras minúsculas, sem espaços nem acentos, por exemplo <code>placar.py</code>.</p>
+                <ul>
+                    <li><strong>Arquivo:</strong> contém o código que você quer reutilizar.</li>
+                    <li><strong>Importação:</strong> <code>import placar</code> carrega o módulo chamado <code>placar</code>.</li>
+                    <li><strong>Uso:</strong> <code>placar.adicionar_bonus(...)</code> indica primeiro o módulo, depois a função.</li>
+                </ul>
+                <p>A descrição entre aspas triplas no início da função é uma <strong>docstring</strong>. Ela explica para outras pessoas o que a função faz. Como você já viu funções, reconheça aqui o mesmo formato: <code>def</code>, parâmetros e <code>return</code>.</p>
+                <h3>Se o Python não encontrar o módulo</h3>
+                <ol>
+                    <li>Confira se o arquivo se chama <code>placar.py</code>, sem espaço ou letra diferente.</li>
+                    <li>No computador, confira se <code>placar.py</code> e <code>main.py</code> estão na mesma pasta.</li>
+                    <li>No Colab, execute primeiro a célula que começa com <code>%%writefile placar.py</code> e depois a célula de importação.</li>
+                    <li>Se acabou de alterar um módulo já importado no Colab, reinicie o ambiente de execução e rode as células em ordem.</li>
+                </ol>
+                <div class="obs"><strong>Você conseguiu:</strong> guardar uma função em um arquivo, importar esse módulo e reutilizar o código no placar. Esse é um primeiro passo para organizar projetos maiores.</div>
             </div>
         </section>
     </main>

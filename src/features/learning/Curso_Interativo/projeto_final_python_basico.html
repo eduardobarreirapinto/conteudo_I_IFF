@@ -32,8 +32,9 @@
     <main>
         <section id="conteudo-container" class="conteudo-container">
             <div id="conteudo1">
-                <h3>Projeto: calculadora de terminal</h3>
-                <p>Vamos combinar o que você aprendeu para criar uma calculadora que soma, subtrai, multiplica e divide. Ao final, você poderá digitar operações no terminal e decidir quando encerrar o programa.</p>
+                <h3>Projeto: calculadora interativa</h3>
+                <p>Vamos combinar o que você aprendeu para criar uma calculadora que soma, subtrai, multiplica e divide. Você pode executá-la em um arquivo Python local ou em uma célula do Colab; nos dois casos, as perguntas de <code>input()</code> vão esperar que você digite uma resposta.</p>
+                <p><strong>No Colab:</strong> copie o programa completo para uma célula, execute-a e responda aos campos que aparecerem abaixo dela. Depois de digitar uma operação, pressione Enter; a célula continuará perguntando até você digitar <code>sair</code>.</p>
                 <ol>
                     <li>Receber dois números e a operação escolhida.</li>
                     <li>Usar uma função para calcular o resultado.</li>
@@ -59,10 +60,12 @@
                     <div class="linha-codigo">&nbsp;&nbsp;&nbsp;&nbsp;<span class="laranja">return</span> <span class="string">"Operação não reconhecida."</span></div>
                 </div>
                 <div class="obs">Observe a indentação: cada bloco que começa com <span class="negrito">if</span> ou <span class="negrito">elif</span> fica recuado quatro espaços.</div>
-                <p>Experimente a função com três casos. As chamadas com <span class="negrito">print()</span> exibem o valor que a função devolveu:</p>
+                <p>Experimente a função com quatro casos. A divisão válida <code>8 / 2</code> resulta em <code>4.0</code>; a divisão por zero e o sinal desconhecido mostram mensagens diferentes.</p>
                 <div class="codigo">
                     <div class="linha-codigo"><span class="funcao">print</span>(calcular(8, <span class="string">"+"</span>, 3))</div>
                     <div class="linha-codigo resposta">11</div>
+                    <div class="linha-codigo"><span class="funcao">print</span>(calcular(8, <span class="string">"/"</span>, 2))</div>
+                    <div class="linha-codigo resposta">4.0</div>
                     <div class="linha-codigo"><span class="funcao">print</span>(calcular(8, <span class="string">"/"</span>, 0))</div>
                     <div class="linha-codigo resposta">Não é possível dividir por zero.</div>
                     <div class="linha-codigo"><span class="funcao">print</span>(calcular(8, <span class="string">"?"</span>, 3))</div>
@@ -71,7 +74,7 @@
             </div>
             <div id="conteudo3" class="esconder" hidden>
                 <h3>Etapa 2 — programa completo</h3>
-                <p>Junte a função ao laço para usar a calculadora várias vezes. Salve o código em um arquivo e execute-o no Python. Digite <span class="negrito">sair</span> para encerrar; <span class="negrito">lower()</span> permite reconhecer essa palavra mesmo quando você usa letras maiúsculas.</p>
+                <p>Junte a função ao laço para usar a calculadora várias vezes. Salve o código em um arquivo e execute-o no PyCharm ou VS Code, ou cole tudo em uma célula do Colab. Digite <span class="negrito">sair</span> para encerrar; <span class="negrito">lower()</span> permite reconhecer essa palavra mesmo quando você usa letras maiúsculas.</p>
                 <div class="codigo">
                     <div class="linha-codigo"><span class="laranja">def</span> calcular(primeiro, operacao, segundo):</div>
                     <div class="linha-codigo">&nbsp;&nbsp;&nbsp;&nbsp;<span class="laranja">if</span> operacao == <span class="string">"+"</span>:</div>
@@ -94,7 +97,7 @@
                     <div class="linha-codigo">&nbsp;&nbsp;&nbsp;&nbsp;resultado = calcular(primeiro, operacao, segundo)</div>
                     <div class="linha-codigo">&nbsp;&nbsp;&nbsp;&nbsp;print(f<span class="string">"Resultado: {resultado}"</span>)</div>
                 </div>
-                <p>Agora você tem um programa que recebe dados, toma decisões, repete tarefas e usa uma função própria. Teste uma entrada válida, uma divisão por zero, um sinal desconhecido e a opção de sair.</p>
+                <p>Agora você tem um programa que recebe dados, toma decisões, repete tarefas e usa uma função própria. No Colab, a célula ficará pausada até você responder a cada <code>input()</code>; no editor local, as perguntas aparecem no terminal. Teste uma soma, a divisão válida <code>8 / 2</code>, uma divisão por zero, um sinal desconhecido e a opção de sair.</p>
                 <div class="obs">Esta primeira versão espera números válidos. Digite decimais com ponto, como <span class="negrito">2.5</span>. Na próxima etapa, você pode acrescentar uma recuperação para entradas inválidas.</div>
             </div>
             <div id="conteudo4" class="esconder" hidden>

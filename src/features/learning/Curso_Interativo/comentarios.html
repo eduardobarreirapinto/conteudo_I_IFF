@@ -57,6 +57,8 @@
                     <div class="linha-codigo">x = 10 <span class="laranja"># Define a variável x com valor 10</span></div>
                     <div class="linha-codigo">y = 20 <span class="laranja"># Define a variável y com valor 20</span></div>
                     <div class="linha-codigo">z = x + y <span class="laranja"># Soma x e y e armazena o resultado em z</span></div>
+                    <div class="linha-codigo"><span class="funcao">print</span>(z)</div>
+                    <div class="linha-codigo resposta">30</div>
                 </div>
             </div>
             <div id="conteudo2" class="esconder">
@@ -75,7 +77,7 @@
                     - Mantenha seus comentários claros e concisos.
                 </p>
                 <p>
-                    - Comente o "porquê" e não o "como". 
+                    - Comente o “porquê” quando a intenção não estiver clara; evite apenas repetir o que a linha já diz.
                 </p>
                 <p>
                     - Use comentários para explicar partes complicadas do código.
@@ -84,29 +86,24 @@
                     - Evite comentários óbvios que não agregam valor.
                 </p>
                 <div class="codigo">
-                    <div class="linha-codigo"># Calcula a área do círculo</div>
-                    <div class="linha-codigo"><span class="laranja">def</span> calcula_area(raio):</div>
-                    <div class="linha-codigo">&nbsp;&nbsp;&nbsp;&nbsp;<span class="laranja">return</span> 3.14 * raio ** 2</div>
+                    <div class="linha-codigo">nome = <span class="string">"Lia"</span> <span class="comentario"># Guarda o nome usado na saudação</span></div>
+                    <div class="linha-codigo"><span class="funcao">print</span>(<span class="string">"Olá,"</span>, nome) <span class="comentario"># Mostra a mensagem</span></div>
+                    <div class="linha-codigo resposta">Olá, Lia</div>
                 </div>
                 <div class="obs">
-                    Comentários ajudam a documentar seu código, mas devem ser usados com moderação e sabedoria.
+                    O comentário explica uma escolha ou intenção. Não precisa explicar cada linha óbvia: use-o quando ajudar alguém a entender por que o código está ali.
                 </div>
             </div>
             <div id="conteudo4" class="esconder">
-                <h3>Comentários e Docstrings</h3>
+                <h3>Uma prévia: docstrings</h3>
                 <p>
-                    Docstrings são strings de documentação que explicam o propósito de uma função, classe ou módulo. Elas ficam como a primeira instrução dentro desse elemento.
+                    Mais adiante, quando você aprender funções, vai conhecer as <strong>docstrings</strong>: textos que explicam o propósito de uma função, classe ou módulo. Elas ficam no início desse elemento.
                 </p>
                 <p>
-                    Uma docstring pode ocupar uma ou várias linhas e pode ser consultada com <span class="negrito">help()</span>.
+                    Uma docstring pode ocupar uma ou várias linhas e pode ser consultada com <span class="negrito">help()</span>. Por enquanto, guarde a diferença: comentário começa com <code>#</code>; docstring é uma documentação escrita dentro de uma função ou outro elemento que estudaremos depois.
                 </p>
-                <div class="codigo">
-                    <div class="linha-codigo"><span class="laranja">def</span> calcular_area(raio):</div>
-                    <div class="linha-codigo">&nbsp;&nbsp;&nbsp;&nbsp;<span class="laranja">"""Calcula a área de um círculo a partir do raio."""</span></div>
-                    <div class="linha-codigo">&nbsp;&nbsp;&nbsp;&nbsp;<span class="laranja">return</span> 3.14 * raio ** 2</div>
-                </div>
                 <div class="obs">
-                    Em um console Python, <span class="negrito">help(calcular_area)</span> mostra essa descrição. Para este exemplo, 3.14 é uma aproximação de π.
+                    Você não precisa escrever nem executar uma docstring nesta aula. Primeiro vamos praticar comentários simples; as funções e sua documentação aparecem mais adiante no livro.
                 </div>
             </div>
             </section>

@@ -78,7 +78,7 @@
                     
                 </div> 
                 <div class="obs">
-                    Uma conversa possível no terminal: a resposta digitada aparece depois da pergunta; a linha seguinte é a saída de <span class="negrito">print()</span>.
+                    No console ou no terminal, a resposta digitada aparece depois da pergunta. No Colab, a célula pausa e mostra um campo para você digitar. Depois de pressionar Enter, a linha seguinte é a saída de <span class="negrito">print()</span>.
                 </div>              
                 <div class="codigo">
                     <div class="linha-codigo resposta">Qual é o seu nome? Lia</div>
@@ -124,6 +124,20 @@
                     <div class="linha-codigo"><span class="funcao">print</span>(<span class="funcao">str</span>(6))</div>
                     <div class="linha-codigo resposta">6</div>
                </div>
+               <h3>Junte entrada, conversão e conta</h3>
+               <p>Agora vamos atualizar o placar. A pessoa digita os pontos da rodada; <code>input()</code> recebe texto, <code>int()</code> converte esse texto em número e a soma acrescenta um bônus de 5 pontos.</p>
+               <div class="codigo">
+                    <div class="linha-codigo">pontos_digitados = input(<span class="string">"Pontos desta rodada: "</span>)</div>
+                    <div class="linha-codigo">pontos = <span class="funcao">int</span>(pontos_digitados)</div>
+                    <div class="linha-codigo">pontos_com_bonus = pontos + 5</div>
+                    <div class="linha-codigo"><span class="funcao">print</span>(<span class="string">"Placar com bônus:"</span>, pontos_com_bonus)</div>
+               </div>
+               <p>Digite <code>12</code> quando a pergunta aparecer:</p>
+               <div class="codigo">
+                    <div class="linha-codigo resposta">Pontos desta rodada: 12</div>
+                    <div class="linha-codigo resposta">Placar com bônus: 17</div>
+               </div>
+               <div class="obs">Execute as quatro linhas em uma célula do Colab ou em um arquivo Python. O Colab aguardará sua resposta no campo que aparece durante a execução; digite <code>12</code> e pressione Enter. Se digitar letras em vez de um número inteiro, <code>int()</code> mostrará um erro — vamos aprender a tratar erros em outro momento.</div>
                <div class="obs">Para esta aula, escreva a parte decimal com ponto, como em <span class="negrito">'4.2'</span>. <span class="negrito">str()</span> converte um valor para texto; <span class="negrito">float()</span> converte texto numérico válido para decimal.</div>
                
                     

@@ -73,6 +73,20 @@ print("Fim da contagem")</code></pre>
                         <p>O primeiro teste, <code>1 &lt;= 0</code>, já dá <code>False</code>. Só aparece <code>Fim da contagem</code>.</p>
                     </details>
                 </section>
+                <div class="trace-example">
+                    <h3 class="trace-heading">Fio do curso: somar pontos por rodada</h3>
+                    <p>A cada rodada, o placar recebe mais 5 pontos. O contador aumenta para que o laço pare depois da terceira rodada.</p>
+                    <pre class="trace-code" tabindex="0" aria-label="Código Python"><code>pontos = 0
+rodada = 1
+while rodada &lt;= 3:
+    pontos += 5
+    print(f"Rodada {rodada}: {pontos} pontos")
+    rodada += 1</code></pre>
+                    <h4>Saída esperada</h4>
+                    <pre class="trace-output">Rodada 1: 5 pontos
+Rodada 2: 10 pontos
+Rodada 3: 15 pontos</pre>
+                </div>
             </section>
             <section id="conteudo2" class="trace-chapter">
                 <h2>Reconhecer um laço sem fim</h2>
@@ -87,7 +101,7 @@ while 5 == 5:
 Repetindo
 …</pre>
                 </div>
-                <p>Antes de rodar um <code>while</code>, identifique o que pode tornar a condição falsa ou provocar uma saída. Para interromper uma execução acidental no terminal, use <kbd>Ctrl</kbd>+<kbd>C</kbd>. Em um editor, use o botão de parar.</p>
+                <p>Antes de rodar um <code>while</code>, identifique o que pode tornar a condição falsa ou provocar uma saída. Se um laço ficar repetindo no Colab, clique no botão quadrado de parar execução ao lado da célula. No terminal do computador, use <kbd>Ctrl</kbd>+<kbd>C</kbd>.</p>
             </section>
             <section id="conteudo3" class="trace-chapter">
                 <h2>Sair de um laço com break</h2>

@@ -41,9 +41,9 @@
         <section id="conteudo-container" class="conteudo-container">
 
             <div id="conteudo1">
-                <h3>Primeiro programa em Python!</h3>
+                <h3>Seu primeiro programa em Python</h3>
                 <p>Você pode fazer este primeiro teste em qualquer uma das ferramentas estudadas. No Colab, crie uma célula de código. No PyCharm ou no VS Code, escreva em um arquivo Python e use o botão de executar.</p>
-                <p>Python 3 usa a função <span class="negrito">print()</span> para mostrar uma mensagem. Escreva o exemplo; no Colab, execute a célula. No console interativo, pressione ENTER.</p>
+                <p>Python 3 usa a função <span class="negrito">print()</span> para mostrar uma mensagem. Escreva o exemplo; no Colab, execute a célula. No console interativo, pressione Enter.</p>
                 <div class="codigo">
                     <div class="linha-codigo"><span class="seta">>>></span> <span class="funcao">print</span>(<span class="string">'Olá, pessoal!'</span>)</div>
                     <div class="linha-codigo resposta">Olá, pessoal!</div>
@@ -51,22 +51,22 @@
                 <p>
                     <span class="negrito">Pronto:</span> você executou sua primeira instrução em Python.
                 </p>
-                <p>Agora, experimente várias instruções. Em uma célula do Colab ou em um arquivo Python, execute:</p>
+                <p>Agora, vamos começar um placar de jogo. Em uma célula do Colab ou em um arquivo Python, execute:</p>
                 <div class="codigo">
-                    <div class="linha-codigo"><span class="seta">>>></span> <span class="funcao">print</span> (<span class="string">'Olá, pessoal!'</span>)</div>
-                    <div class="linha-codigo resposta">Olá, pessoal!</div>
-                    <div class="linha-codigo"><span class="seta">>>></span> <span class="funcao">print</span>(<span class="string">'Eu estou'</span>)</div>
-                    <div class="linha-codigo resposta"> Eu estou</div>
-                    <div class="linha-codigo"><span class="seta">>>></span> <span class="funcao">print</span>(<span class="string">'Aqui!'</span>)</div>
-                    <div class="linha-codigo resposta">Aqui!</div>
+                    <div class="linha-codigo">jogador = <span class="string">"Lia"</span></div>
+                    <div class="linha-codigo">pontos = 12</div>
+                    <div class="linha-codigo"><span class="funcao">print</span>(<span class="string">"Jogador:"</span>, jogador)</div>
+                    <div class="linha-codigo"><span class="funcao">print</span>(<span class="string">"Pontos:"</span>, pontos)</div>
+                    <div class="linha-codigo resposta">Jogador: Lia</div>
+                    <div class="linha-codigo resposta">Pontos: 12</div>
                 </div>
                 <div class="obs">
-                    O botão <strong>Copiar código</strong> abaixo do exemplo remove os sinais do console para você colar somente o programa em uma célula do Colab ou em um arquivo <code>.py</code>.
+                    O botão <strong>Copiar código</strong> abaixo do exemplo copia as instruções sem as linhas de saída. Cole-as em uma célula do Colab ou em um arquivo <code>.py</code>.
                 </div>
 
             </div>
             <div id="conteudo2" class="esconder">
-                <h3>Um programa para dar sorte!!!</h3>
+                <h3>Guarde o placar para jogar de novo</h3>
                 <p>Um programa também pode ficar guardado para ser aberto e executado outra vez. Escolha o caminho que combina com seu ambiente:</p>
                 <div class="obs">
                     <p><strong>No PyCharm ou VS Code:</strong> crie um arquivo chamado <code>primeiro_programa.py</code> dentro da pasta do projeto, escreva o código abaixo e salve.</p>
@@ -74,15 +74,16 @@
                 </div>
                 
                 <div class="codigo">
-                    <div class="linha-codigo"><span class="funcao">print</span>(<span class="string">"Olá!"</span>)</div>
-                    <div class="linha-codigo"><span class="funcao">print</span>(<span class="string">"Estou aprendendo Python."</span>)</div>
-                    
+                    <div class="linha-codigo">jogador = <span class="string">"Lia"</span></div>
+                    <div class="linha-codigo">pontos = 12</div>
+                    <div class="linha-codigo"><span class="funcao">print</span>(jogador, <span class="string">"terminou com"</span>, pontos, <span class="string">"pontos."</span>)</div>
+                    <div class="linha-codigo resposta">Lia terminou com 12 pontos.</div>
                 </div>
                 <p>
-                    - No editor local, use o botão de execução para rodar <code>primeiro_programa.py</code>. No Colab, execute a célula com as duas instruções. Salve o arquivo ou o notebook para encontrá-lo depois.
+                    No editor local, salve como <code>primeiro_programa.py</code> e use o botão de execução. No Colab, execute a célula e salve o notebook no Drive para encontrá-lo depois.
                 </p>
                 <p>
-                    - O programa mostra as duas mensagens, uma por linha.
+                    Troque <code>12</code> por outro valor, preveja a nova saída e execute mais uma vez.
                 </p>
                 <div class="obs">
                     Pequena conquista: seu código já está salvo e pode ser executado de novo.

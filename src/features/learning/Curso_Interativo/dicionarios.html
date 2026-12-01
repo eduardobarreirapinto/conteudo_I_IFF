@@ -135,17 +135,16 @@
             <div id="conteudo3" class="esconder">
                 <h3>Uso de Dicionários</h3>
                 <p>
-                    - Dicionários são frequentemente usados para armazenar dados relacionados.
-                </p>
-                <p>
-                    Uma função pode receber valores e devolver um dicionário com os dados relacionados:
+                    Dicionários são úteis quando vários dados pertencem à mesma ficha. Cada chave identifica um valor que podemos consultar ou atualizar.
                 </p>
                 <div class="codigo">
-                    <div class="linha-codigo"><span class="laranja">def</span> cria_dicionario(nome, idade, cidade):</div>
-                    <div class="linha-codigo">&nbsp;&nbsp;&nbsp;&nbsp;<span class="laranja">return</span> {'nome': nome, 'idade': idade, 'cidade': cidade}</div>
-                    <div class="linha-codigo">dados = cria_dicionario('João', 25, 'São Paulo')</div>
-                    <div class="linha-codigo"><span class="funcao">print</span>(dados) <span class="resposta"># Saída: {'nome': 'João', 'idade': 25, 'cidade': 'São Paulo'}</span></div>
+                    <div class="linha-codigo">cadastro = {'nome': <span class="string">'Nina'</span>, 'cidade': <span class="string">'Campos'</span>}</div>
+                    <div class="linha-codigo">cadastro['cidade'] = <span class="string">'Macaé'</span></div>
+                    <div class="linha-codigo">cadastro['turma'] = <span class="string">'Python Básico'</span></div>
+                    <div class="linha-codigo"><span class="funcao">print</span>(cadastro)</div>
+                    <div class="linha-codigo resposta">{'nome': 'Nina', 'cidade': 'Macaé', 'turma': 'Python Básico'}</div>
                 </div>
+                <p>A primeira atribuição altera a cidade que já existia. A segunda cria um novo par, porque a chave <code>'turma'</code> ainda não estava na ficha.</p>
                 <h3>Aplicações dos Dicionários</h3>
                 <p>
                     - Dicionários são úteis para organizar dados de forma clara e acessível.

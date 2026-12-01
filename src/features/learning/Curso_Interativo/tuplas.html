@@ -38,10 +38,10 @@
             <div id="conteudo1">
                 <h3>O que são Tuplas em Python?</h3>
                 <p>
-                    - Tuplas são estruturas de dados em Python semelhantes a listas.
+                    - Uma tupla guarda vários valores em uma ordem, como uma lista.
                 </p>
                 <p>
-                    - Elas são imutáveis, ou seja, uma vez criadas, não podem ser modificadas.
+                    - Depois de criada, a tupla não permite trocar, acrescentar ou remover seus itens. Dizemos que ela é imutável.
                 </p>
                 <p>
                     - Veja um exemplo simples de uma tupla em Python:
@@ -50,28 +50,32 @@
                     <div class="linha-codigo"><span class="laranja">tupla</span> = (1, 2, 3, 'a', 'b', 'c')</div>
                 </div>
                 <p>
-                    - Tuplas são definidas usando parênteses `()` e itens separados por vírgula.
+                    - Em geral, criamos uma tupla com parênteses e separamos os itens por vírgula. Os parênteses ajudam a leitura; a vírgula é o que reúne os valores.
                 </p>
             </div>
             <div id="conteudo2" class="esconder">
                 <h3>Operações com Tuplas</h3>
                 <p>
-                    - Assim como listas, tuplas suportam indexação e fatiamento.
+                    - Assim como listas, tuplas permitem consultar posições e fatias. A contagem das posições começa em zero.
                 </p>
                 <p>
                     - Exemplo de indexação em uma tupla:
                 </p>
                 <div class="codigo">
                     <div class="linha-codigo">tupla = (1, 2, 3, 'a', 'b', 'c')</div>
-                    <div class="linha-codigo"><span class="funcao">print</span>(tupla[0]) <span class="resposta">// Saída: 1</span></div>
+                    <div class="linha-codigo"><span class="funcao">print</span>(tupla[0])</div>
+                    <div class="linha-codigo resposta">1</div>
                 </div>
+                <p>A saída fica em uma linha separada. O número dentro dos colchetes escolhe a posição: <code>0</code> é o primeiro item.</p>
                 <p>
                     - Exemplo de fatiamento em uma tupla:
                 </p>
                 <div class="codigo">
                     <div class="linha-codigo">tupla = (1, 2, 3, 'a', 'b', 'c')</div>
-                    <div class="linha-codigo"><span class="funcao">print</span>(tupla[1:4]) <span class="resposta">// Saída: (2, 3, 'a')</span></div>
+                    <div class="linha-codigo"><span class="funcao">print</span>(tupla[1:4])</div>
+                    <div class="linha-codigo resposta">(2, 3, 'a')</div>
                 </div>
+                <p>A fatia começa no índice 1 e para antes do índice 4. As aspas aparecem porque o Python mostra que <code>'a'</code> é um texto.</p>
             </div>
             <div id="conteudo3" class="esconder">
                 <h3>Uso de Tuplas</h3>
@@ -85,8 +89,10 @@
                     <div class="linha-codigo"><span class="laranja">def</span> retorna_coordenadas():</div>
                     <div class="linha-codigo">&nbsp;&nbsp;&nbsp;&nbsp;<span class="laranja">return</span> (10, 20)</div>
                     <div class="linha-codigo">x, y = retorna_coordenadas()</div>
-                    <div class="linha-codigo"><span class="funcao">print</span>(x, y) <span class="resposta">// Saída: 10 20</span></div>
+                    <div class="linha-codigo"><span class="funcao">print</span>(x, y)</div>
+                    <div class="linha-codigo resposta">10 20</div>
                 </div>
+                <p><code>return</code> entrega a tupla ao ponto em que a função foi chamada. Em <code>x, y = ...</code>, o primeiro valor vai para <code>x</code> e o segundo para <code>y</code>.</p>
                 <h3>Aplicações das Tuplas</h3>
                 <p>
                     - Tuplas são úteis em situações onde os dados não devem ser modificados após a criação.
@@ -99,9 +105,10 @@
                     <div class="linha-codigo">cores = ('vermelho', 'verde', 'azul')</div>
                     <div class="linha-codigo"><span class="funcao">print</span>(f"Tamanho da imagem: {dimensoes[0]}x{dimensoes[1]} pixels")</div>
                     <div class="linha-codigo"><span class="funcao">print</span>(f"Cores disponíveis: {', '.join(cores)}")</div>
-                    <div class="linha-codigo"><span class="resposta">// Tamanho da imagem: 800x600 pixels</span></div>
-                    <div class="linha-codigo"><span class="resposta">// Cores disponíveis: vermelho, verde, azul</span></div>
+                    <div class="linha-codigo resposta">Tamanho da imagem: 800x600 pixels</div>
+                    <div class="linha-codigo resposta">Cores disponíveis: vermelho, verde, azul</div>
                 </div>
+                <p>As linhas de saída estão separadas do código. O método <code>join()</code> junta os textos da tupla usando <code>', '</code> entre eles.</p>
             </div>
             <div id="conteudo4" class="esconder">
                 <h3>Iterando em Tuplas</h3>
