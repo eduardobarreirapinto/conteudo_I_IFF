@@ -1190,7 +1190,6 @@ color: #FFF;
     border-radius: 2px 9px 9px 2px;
     background: linear-gradient(90deg, rgba(82, 65, 35, .065), transparent 18px), linear-gradient(180deg, #fffefa 0%, #fcfaf4 100%);
     box-shadow: 0 3px 9px rgba(59, 44, 19, .055), inset 0 0 0 1px rgba(255, 255, 255, .72);
-    backface-visibility: hidden;
     transition: transform 720ms cubic-bezier(.22, .7, .25, 1), box-shadow 720ms cubic-bezier(.22, .7, .25, 1);
 }
 
