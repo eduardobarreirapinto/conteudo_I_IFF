@@ -1067,7 +1067,7 @@ color: #FFF;
 
 #livro-estatistica .back { display: flex; }
 
-@media only screen and (max-width: 767px) {
+@media only screen and (max-width: 810px) {
     * {
         margin: 0;
         padding: 0;
@@ -1152,4 +1152,215 @@ color: #FFF;
         transition: transform 0.5s;
     }
    
+}
+
+/* Acabamento leve de papel, lombada e virada das folhas. */
+.book-section {
+    position: relative;
+    perspective: 1800px;
+}
+
+.book {
+    isolation: isolate;
+    transform-style: preserve-3d;
+    filter: drop-shadow(0 15px 22px rgba(62, 51, 31, .12));
+}
+
+.book::before {
+    position: absolute;
+    z-index: -1;
+    inset: 5px -5px -5px 7px;
+    border: 1px solid #e9e4d9;
+    border-radius: 2px 9px 9px 2px;
+    background: repeating-linear-gradient(180deg, #fffefa 0 2px, #eee9dd 2.5px 3px);
+    box-shadow: 3px 6px 12px rgba(62, 51, 31, .08);
+    content: "";
+    pointer-events: none;
+}
+
+.paper {
+    transform-style: preserve-3d;
+    transition: filter 720ms cubic-bezier(.22, .7, .25, 1);
+}
+
+.front,
+.back {
+    overflow: hidden;
+    border: 1px solid #e9e4d9;
+    border-radius: 2px 9px 9px 2px;
+    background: linear-gradient(90deg, rgba(82, 65, 35, .065), transparent 18px), linear-gradient(180deg, #fffefa 0%, #fcfaf4 100%);
+    box-shadow: 0 3px 9px rgba(59, 44, 19, .055), inset 0 0 0 1px rgba(255, 255, 255, .72);
+    backface-visibility: hidden;
+    transition: transform 720ms cubic-bezier(.22, .7, .25, 1), box-shadow 720ms cubic-bezier(.22, .7, .25, 1);
+}
+
+.front-content,
+.back-content {
+    position: relative;
+    z-index: 1;
+}
+
+.flipped.paper {
+    filter: drop-shadow(5px 3px 7px rgba(57, 43, 22, .16));
+}
+
+.book-section .front-content > .flex,
+#livro-basico .basic-guide,
+#livro-basico .basic-mission {
+    scrollbar-color: rgba(75, 84, 112, .27) transparent;
+    scrollbar-width: thin;
+}
+
+.book-section .front-content > .flex {
+    background: linear-gradient(180deg, #fffefa 0%, #faf8f1 100%);
+}
+
+.book-section .front-content > .flex::-webkit-scrollbar,
+#livro-basico .basic-guide::-webkit-scrollbar,
+#livro-basico .basic-mission::-webkit-scrollbar {
+    width: 7px;
+}
+
+.book-section .front-content > .flex::-webkit-scrollbar-track,
+#livro-basico .basic-guide::-webkit-scrollbar-track,
+#livro-basico .basic-mission::-webkit-scrollbar-track {
+    background: transparent;
+    margin-block: 9px;
+}
+
+.book-section .front-content > .flex::-webkit-scrollbar-thumb,
+#livro-basico .basic-guide::-webkit-scrollbar-thumb,
+#livro-basico .basic-mission::-webkit-scrollbar-thumb {
+    border: 2px solid transparent;
+    border-radius: 99px;
+    background: rgba(75, 84, 112, .27);
+    background-clip: padding-box;
+}
+
+.book-section > .logos-I,
+.book-section > .logos-FF {
+    position: absolute;
+    z-index: 10;
+    top: 14px;
+    display: grid;
+    width: 54px;
+    height: 38px;
+    place-items: center;
+    opacity: .72;
+    pointer-events: none;
+    transition: none;
+}
+
+.book-section > .logos-I { left: max(18px, calc(50% - 540px)); }
+.book-section > .logos-FF { right: max(18px, calc(50% - 540px)); }
+
+.book-section .iff-logo {
+    width: 48px;
+    height: 34px;
+    object-fit: contain;
+}
+
+.book-section > .prev-btn,
+.book-section > .next-btn {
+    display: grid;
+    position: absolute;
+    z-index: 20;
+    top: 50%;
+    width: 46px;
+    height: 46px;
+    flex: 0 0 46px;
+    place-items: center;
+    margin: 0;
+    padding: 0;
+    border: 1px solid rgba(255, 255, 255, .82);
+    border-radius: 50%;
+    background: rgba(255, 255, 255, .72);
+    box-shadow: 0 5px 15px rgba(46, 51, 87, .12);
+    backdrop-filter: blur(4px);
+    transition: transform 500ms ease, background-color 180ms ease, box-shadow 180ms ease;
+}
+
+.book-section > .prev-btn {
+    left: max(6px, calc(50% - 405px));
+    transform: translateY(-50%);
+}
+
+.book-section > .next-btn {
+    right: max(6px, calc(50% - 405px));
+    transform: translateY(-50%);
+}
+
+.book-section > .prev-btn:hover,
+.book-section > .next-btn:hover {
+    background: #fff;
+    box-shadow: 0 7px 18px rgba(46, 51, 87, .16);
+}
+
+.book-section > .prev-btn i,
+.book-section > .next-btn i {
+    margin: 0;
+    color: #777d9b;
+    font-size: 1.65rem;
+    transition: color 180ms ease, transform 180ms ease;
+}
+
+.book-section > .prev-btn:hover i,
+.book-section > .next-btn:hover i {
+    color: #514cc4;
+}
+
+.book-section .cont-pag {
+    right: 13px;
+    bottom: 10px;
+    min-width: 24px;
+    padding: 3px 7px;
+    border-radius: 99px;
+    background: rgba(245, 242, 232, .82);
+    color: #77766d;
+    font-size: .72rem;
+    text-align: center;
+    font-variant-numeric: tabular-nums;
+}
+
+@media only screen and (max-width: 810px) {
+    .book-section > .logos-I,
+    .book-section > .logos-FF {
+        display: none;
+    }
+
+    .book {
+        filter: drop-shadow(0 10px 16px rgba(62, 51, 31, .1));
+    }
+
+    .book::before {
+        inset: 4px -3px -4px 5px;
+    }
+
+    .book-section > .prev-btn,
+    .book-section > .next-btn {
+        position: relative;
+        top: auto;
+        left: auto;
+        right: auto;
+        transform: none;
+        width: 46px;
+        height: 46px;
+        flex-basis: 46px;
+    }
+
+    .book-section > .prev-btn i,
+    .book-section > .next-btn i {
+        font-size: 1.45rem;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .book-section .paper,
+    .book-section .front,
+    .book-section .back,
+    .book-section .book,
+    .book-section .prev-btn,
+    .book-section .next-btn {
+        transition-duration: .01ms !important;
+    }
 }

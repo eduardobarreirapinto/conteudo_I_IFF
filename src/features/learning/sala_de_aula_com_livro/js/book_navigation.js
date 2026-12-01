@@ -6,8 +6,6 @@ import { attachBookReturnCapture, consumeBookReturnContext } from '../../../../n
     function createBookController(section) {
         const previousButton = section.querySelector('.prev-btn');
         const nextButton = section.querySelector('.next-btn');
-        const leftLogo = section.querySelector('.logos-I');
-        const rightLogo = section.querySelector('.logos-FF');
         const book = section.querySelector('.book');
         const pageNumber = section.querySelector('.cont-pag');
         const papers = Array.from(section.querySelectorAll('.paper'));
@@ -29,12 +27,8 @@ import { attachBookReturnCapture, consumeBookReturnContext } from '../../../../n
         }
 
         function openBook() {
-            if (window.innerWidth <= 767) return;
+            if (window.innerWidth <= 810) return;
             book.style.transform = 'translateX(50%)';
-            if (previousButton) previousButton.style.transform = 'translateX(-180px)';
-            if (nextButton) nextButton.style.transform = 'translateX(180px)';
-            if (leftLogo) leftLogo.style.transform = 'translateX(-180px)';
-            if (rightLogo) rightLogo.style.transform = 'translateX(180px)';
         }
 
         function closeBook(onFirstPage) {
@@ -42,14 +36,10 @@ import { attachBookReturnCapture, consumeBookReturnContext } from '../../../../n
                 book.style.transform = 'translateX(0%)';
                 if (previousButton?.firstElementChild) previousButton.firstElementChild.style.display = 'none';
             } else {
-                if (window.innerWidth > 767) book.style.transform = 'translateX(100%)';
+                if (window.innerWidth > 810) book.style.transform = 'translateX(100%)';
                 if (nextButton?.firstElementChild) nextButton.firstElementChild.style.display = 'none';
             }
 
-            if (previousButton) previousButton.style.transform = 'translateX(0px)';
-            if (nextButton) nextButton.style.transform = 'translateX(0px)';
-            if (leftLogo) leftLogo.style.transform = 'translateX(0px)';
-            if (rightLogo) rightLogo.style.transform = 'translateX(0px)';
         }
 
         function updateZIndexesAfterNext(paperIndex) {
