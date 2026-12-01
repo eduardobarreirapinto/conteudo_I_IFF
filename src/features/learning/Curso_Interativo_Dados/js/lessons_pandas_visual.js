@@ -32,7 +32,7 @@ export default [
     id: 'pandas_series_dataframe',
     section: 'pandas',
     title: 'Series e DataFrame',
-    intro: "Uma `Series` associa um rótulo a cada valor. Ao juntar duas Series, o pandas associa rótulos iguais, mesmo que as linhas estejam em ordens diferentes. Descubra quem mora em Recife antes de olhar a saída.",
+    intro: "Uma `Series` é como uma coluna com nomes de linha. Um `DataFrame` é como uma planilha com várias colunas. Quando juntamos Series, o pandas combina os nomes iguais, mesmo se estiverem em ordens diferentes; um nome que não encontrar par vira dado ausente. Descubra quem mora em Recife antes de olhar a saída.",
     code: `import pandas as pd
 
 notas = pd.Series([8, 7], index=['Lia', 'Noah'], name='nota')
@@ -177,7 +177,7 @@ print(resumo.to_json(orient='records', force_ascii=False))`,
     id: 'pandas_merge_concat',
     section: 'pandas',
     title: 'Juntar tabelas',
-    intro: "A sigla da unidade federativa (UF) registrada em cada pedido permite buscar o nome do estado. `concat` empilha as remessas de janeiro e fevereiro. `merge(..., how='left')` preserva os pedidos. `validate='many_to_one'` exige que a UF seja única na tabela de estados. `indicator=True` identifica pedidos sem correspondência.",
+    intro: "A sigla da unidade federativa (UF) de cada pedido permite buscar o nome do estado. `concat` empilha as remessas de janeiro e fevereiro. `merge(..., how='left')` mantém todos os pedidos, mesmo quando uma UF não encontra estado. `validate='many_to_one'` exige uma única linha por UF no cadastro. `indicator=True` marca quais pedidos ficaram sem correspondência.",
     code: `import pandas as pd
 
 jan = pd.DataFrame({'pedido': [101, 102], 'uf': ['RS', 'PA'], 'valor': [80, 120]})
@@ -195,7 +195,7 @@ print(resultado['estado'].tolist())`,
     id: 'pandas_pivot_melt',
     section: 'pandas',
     title: 'Tabelas dinâmicas: pivot e melt',
-    intro: "`pivot_table` distribui os canais em colunas e soma vendas que compartilham mês e canal. `melt` devolve os totais ao formato longo. Se um total reúne vários pedidos, os valores individuais já se perderam. `pd.crosstab(df['mes'], df['canal'])` conta as linhas por combinação. `fill_value=0` só é correto se uma combinação sem linhas realmente representar zero; ausência de coleta pode exigir manter o valor ausente.",
+    intro: "Uma tabela em formato longo tem uma linha por venda. `pivot_table` espalha os canais em colunas e soma vendas do mesmo mês e canal; esse formato largo facilita comparar totais. `melt` volta os totais para linhas, mas não recupera vendas individuais que foram somadas. `pd.crosstab(df['mes'], df['canal'])` conta quantas linhas há em cada combinação. Use zero para combinação vazia só quando isso significar realmente nenhuma venda; se a coleta faltou, preserve essa ausência.",
     code: `import pandas as pd
 
 df = pd.DataFrame({
@@ -282,7 +282,7 @@ print(f"Figura: {len(axs)} painéis — linha, barras e dispersão.")`,
     id: 'mpl_hist_boxplot',
     section: 'Matplotlib',
     title: 'Histograma e boxplot',
-    intro: "Seis alunos fizeram uma prova de 0 a 10. No histograma, as alturas contam quantas notas caem em cada faixa. No boxplot, a linha central é a mediana e a caixa vai do primeiro ao terceiro quartil. Por padrão, os bigodes alcançam as observações extremas dentro de 1,5 amplitude interquartil das bordas da caixa. Pontos além deles merecem investigação.",
+    intro: "Seis alunos fizeram uma prova de 0 a 10. No histograma, as alturas contam quantas notas caem em cada faixa. No boxplot, a linha central é a mediana e a caixa vai do primeiro ao terceiro quartil (os pontos que deixam cerca de um quarto das notas de cada lado). A distância entre esses quartis é a amplitude interquartil. Os bigodes costumam alcançar valores até 1,5 vez essa distância; pontos além deles merecem investigação, mas não são automaticamente erros.",
     code: `import matplotlib.pyplot as plt
 
 notas = [5, 6, 7, 7, 8, 10]

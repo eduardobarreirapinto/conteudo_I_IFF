@@ -306,8 +306,11 @@ export function initializeLessonPlayer(lessons, { guidance = '' } = {}) {
         const output = String(lesson.output ?? '');
         const isVisual = Boolean(lesson.chart) || /\b(?:gráfico|figura|visualização)\b|\[plot/i.test(output);
         const rawCode = String(lesson.code ?? '');
-        const codeComment = LESSON_CODE_COMMENTS[lesson.id];
+        const codeLanguage = String(lesson.codeLanguage ?? 'python');
+        const codeLabel = String(lesson.codeLabel ?? (codeLanguage === 'python' ? 'Exemplo de código Python' : `Exemplo de código ${codeLanguage}`));
+        const codeComment = codeLanguage === 'python' ? LESSON_CODE_COMMENTS[lesson.id] : '';
         const code = codeComment ? `${codeComment}\n${rawCode}` : rawCode;
+        const highlightedCode = codeLanguage === 'python' ? highlightPython(code) : escapeHtml(code);
 
         container.innerHTML = `
             <article class="lesson-page" aria-labelledby="lesson-title">
@@ -318,12 +321,12 @@ export function initializeLessonPlayer(lessons, { guidance = '' } = {}) {
                     </div>
                 </div>
                 ${renderIntro(lesson.intro)}
-                <section class="lesson-example" aria-label="Exemplo de código Python">
+                <section class="lesson-example" aria-label="${escapeHtml(codeLabel)}">
                     <div class="example-topline">
-                        <span>Exemplo de código</span>
+                        <span>${escapeHtml(codeLabel)}</span>
                         <button class="copy-code" type="button" aria-label="Copiar código desta etapa">Copiar código</button>
                     </div>
-                    <pre class="code-source"><code>${highlightPython(code)}</code></pre>
+                    <pre class="code-source"><code>${highlightedCode}</code></pre>
                     <div class="expected-output" aria-label="Saída esperada do exemplo">
                         <h2 class="output-heading">${isVisual ? 'Visualização esperada' : 'Resultado esperado'}</h2>
                         ${lesson.chart ? renderChart(lesson.chart) : ''}

@@ -174,7 +174,7 @@ diferença B−A=0.120 mm`,
     id: "estat_distribuicoes",
     section: "Estatística de medições",
     title: "Distribuições e hipóteses",
-    intro: `Uma distribuição representa conhecimento sobre uma entrada. Em distribuição normal, sigma é o desvio padrão; em retangular simétrica de semilargura a, u=a/√3. A escolha depende da informação disponível; valores abaixo são hipóteses didáticas.`,
+    intro: `Pense numa distribuição como um mapa das possibilidades para uma entrada. A curva normal concentra mais possibilidades perto do centro; σ resume sua dispersão. A distribuição retangular dá o mesmo peso a todos os valores de um intervalo; se ele vai de −a a +a, sua incerteza padrão é a/√3. A escolha depende das informações disponíveis: não é uma preferência estética. Os valores abaixo são hipóteses didáticas.`,
     code: `import math
 
 sigma = 0.020
@@ -341,7 +341,7 @@ hipótese: condição estável no ponto simulado`,
     id: "inc_tipo_a_b",
     section: "Orçamento de incerteza",
     title: "Separe avaliações Tipo A e Tipo B",
-    intro: "Para a média de n leituras independentes de uma grandeza estável, podemos estimar a contribuição da repetibilidade por s/√n (Tipo A). Suponha também um visor digital de passo d. Se o erro de arredondamento for igualmente plausível entre −d/2 e +d/2, a contribuição padrão de resolução de uma leitura é d/√12 (Tipo B). O exemplo calcula as duas parcelas separadamente. Para combiná-las em um modelo da média, examine se a dispersão observada já inclui o arredondamento e quanto desse efeito se repete entre leituras.",
+    intro: "Imagine duas pistas sobre a incerteza: quanto as leituras variam quando repetimos a medição (avaliação Tipo A) e o que outras informações, como o passo do visor, nos contam (avaliação Tipo B). Nenhuma pista é automaticamente melhor: cada uma responde a uma pergunta. Para a média de n leituras independentes e estáveis, a repetibilidade é estimada por s/√n. Para um visor de passo d, se todos os arredondamentos entre −d/2 e +d/2 forem igualmente plausíveis, a incerteza padrão de uma indicação é d/√12. O exemplo mantém esses cálculos separados: antes de juntá-los, precisamos confirmar que representam componentes do mesmo modelo e que a repetibilidade já não inclui o efeito do visor.",
     code: `import math
 import statistics
 
@@ -361,7 +361,7 @@ hipótese B: arredondamento retangular de ±d/2`,
     id: "inc_combinada",
     section: "Orçamento de incerteza",
     title: "Combine componentes e sensibilidades",
-    intro: `Para entradas não correlacionadas, a variância combinada soma quadrados de cᵢu(xᵢ), com cᵢ como sensibilidade. Para y=x1+x2, ambas sensibilidades valem 1. Independência é hipótese, não consequência da lista de componentes.`,
+    intro: `Imagine incertezas independentes como pequenos empurrões em direções diferentes: não somamos seus tamanhos diretamente; somamos os quadrados das contribuições e tiramos a raiz. A sensibilidade cᵢ diz quanto o resultado y muda quando a entrada xᵢ muda. Em y=x1+x2, ambas valem 1; em y=2x1+x2, a primeira vale 2 e sua contribuição dobra. Independência é uma hipótese que precisa de justificativa, não algo garantido por listar os componentes.`,
     code: `import math
 
 u1, u2 = 0.03, 0.04
@@ -379,7 +379,7 @@ hipótese: entradas independentes`,
     id: "inc_covariancia",
     section: "Orçamento de incerteza",
     title: "Inclua covariância quando houver dependência",
-    intro: "Duas entradas em mm compartilham uma referência. Conhecemos as incertezas padrão u₁, u₂ e supomos correlação ρ = 0,5. Na soma, o termo compartilhado entra como +2 cov, com cov = ρu₁u₂ em mm². Na diferença, a sensibilidade da segunda entrada muda de sinal. Preveja em qual modelo a contribuição comum se cancela parcialmente.",
+    intro: "Imagine duas pessoas medindo com réguas que compartilham o mesmo pequeno erro de escala. Ao subtrair as medições, parte desse erro comum pode se cancelar; ao somá-las, pode se reforçar. Neste exemplo, as entradas em mm compartilham uma referência e supomos correlação ρ = 0,5. A covariância é cov = ρu₁u₂ (em mm²); na soma entra +2 cov e, na diferença, −2 cov. Essa relação precisa vir de dados ou de uma justificativa sobre o modelo: não escolha ρ só para obter um resultado conveniente.",
     code: String.raw`import math
 
 u1, u2, rho = 0.2, 0.3, 0.5
@@ -396,7 +396,7 @@ print(f"u se ρ = 0: {math.sqrt(variancia_base):.3f} mm")`,
     id: "inc_expandida_dof",
     section: "Orçamento de incerteza",
     title: "Graus de liberdade e incerteza expandida",
-    intro: "Queremos um intervalo bilateral com cerca de 95% de abrangência. Para este modelo linear, as duas estimativas independentes têm distribuições aproximadamente normais e seus desvios padrão foram estimados com 10 e 20 graus de liberdade. Welch–Satterthwaite aproxima os graus de liberdade efetivos de u_c. Na aproximação t de Student usamos o quantil 0,975, pois cada cauda recebe 2,5%.",
+    intro: "Pense em u_c como o tamanho da incerteza combinada e em k como um fator que alarga essa faixa para formar U = k·u_c. Quando temos poucas informações para estimar uma dispersão, há menos confiança nessa estimativa e o fator pode aumentar; u_c continua igual, mas o intervalo fica mais largo. Aqui queremos uma abrangência bilateral aproximada de 95%. As duas estimativas independentes são aproximadamente normais e foram obtidas com 10 e 20 graus de liberdade. Welch–Satterthwaite estima os graus efetivos; a tabela t usa 0,975 porque ficam 2,5% em cada cauda.",
     code: String.raw`from math import hypot, floor
 from scipy.stats import t
 
@@ -416,7 +416,7 @@ print(f"U={k*u_c:.3f} mm (abrangência aproximada de 95%)")`,
     id: "inc_monte_carlo",
     section: "Orçamento de incerteza",
     title: "Propague distribuições por Monte Carlo",
-    intro: "Em cada ensaio virtual, sorteie um comprimento x de uma normal com média 10 mm e desvio padrão 0,10 mm, e uma correção c de uma uniforme entre −0,05 e +0,05 mm. As entradas são independentes neste modelo. Somar pares sorteados produz uma amostra de y = x + c. Os quantis 2,5% e 97,5% delimitam um intervalo central de abrangência estimada de 95%.\n\nAqui a soma possui solução analítica para a média e a variância. Use-a como referência. A semente permite repetir o experimento no mesmo ambiente. O erro numérico dos quantis diminui ao aumentar o número de sorteios e pode ser investigado repetindo a simulação.",
+    intro: "Imagine um laboratório virtual que repete a medição muitas vezes: em cada ensaio, sorteia um comprimento x de uma normal com média 10 mm e desvio padrão 0,10 mm, e uma correção c uniforme entre −0,05 e +0,05 mm. As entradas são independentes neste modelo. Somar cada par cria um resultado possível de y = x + c. Os quantis 2,5% e 97,5% marcam os extremos de um intervalo central estimado de 95%.\n\nNão há instrumento conectado: a simulação só explora as hipóteses escolhidas. Neste caso também podemos calcular a média e a variância por fórmulas; use-as para conferir os sorteios. A semente ajuda a repetir o experimento. Mais sorteios costumam reduzir a oscilação numérica dos quantis, que também pode ser investigada com sementes diferentes.",
     code: String.raw`import math
 import numpy as np
 

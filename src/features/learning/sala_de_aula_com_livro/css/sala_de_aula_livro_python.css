@@ -174,6 +174,7 @@ body{
 
 .anterior a{
     position: absolute;
+    z-index: 100;
     top:10%;
     left:5%;
     display: flex;
@@ -392,7 +393,8 @@ button:hover i {
 /* Citações e mensagens usadas nos livros intermediário e profissional. */
 .book-section--intermediario .book-quote,
 .book-section--dados .book-quote,
-.book-section--metrologia .book-quote {
+.book-section--metrologia .book-quote,
+.book-section--aplicacoes .book-quote {
     gap: 14px;
     padding: 24px;
     text-align: center;
@@ -400,7 +402,8 @@ button:hover i {
 
 .book-section--intermediario .book-quote h2,
 .book-section--dados .book-quote h2,
-.book-section--metrologia .book-quote h2 {
+.book-section--metrologia .book-quote h2,
+.book-section--aplicacoes .book-quote h2 {
     margin: auto 0;
     font-size: 1.15em;
     font-weight: 650;
@@ -415,7 +418,8 @@ button:hover i {
 
 .book-section--intermediario .quote-source,
 .book-section--dados .quote-source,
-.book-section--metrologia .quote-source {
+.book-section--metrologia .quote-source,
+.book-section--aplicacoes .quote-source {
     margin: 0 auto;
     color: #626b78;
     font-size: 0.72em;
@@ -424,7 +428,8 @@ button:hover i {
 
 .book-section--intermediario .quote-source a,
 .book-section--dados .quote-source a,
-.book-section--metrologia .quote-source a {
+.book-section--metrologia .quote-source a,
+.book-section--aplicacoes .quote-source a {
     color: #3776ab;
     text-decoration: underline;
     text-underline-offset: 2px;
@@ -1026,6 +1031,83 @@ color: #FFF;
     outline-offset: 2px;
 }
 
+#livro-aplicacoes .apps-eyebrow {
+    margin: 0 0 4px;
+    color: #268d99;
+    font-size: .7em;
+    font-weight: 800;
+    letter-spacing: .14em;
+}
+
+#livro-aplicacoes .book-title {
+    margin: 8px 24px 20px;
+    color: #3937a5;
+    background-image: none;
+    -webkit-text-fill-color: currentColor;
+    font-size: 1.65em;
+    line-height: 1.2;
+}
+
+#livro-aplicacoes .cover-img {
+    width: 210px;
+    height: 190px;
+    border-radius: 20px;
+    box-shadow: 0 12px 28px rgba(31, 32, 75, .12);
+}
+
+#livro-aplicacoes .apps-cover-note {
+    max-width: 280px;
+    margin: 14px 24px 0;
+    color: #4b5669;
+    font-size: .82em;
+    line-height: 1.5;
+    text-align: center;
+}
+
+#livro-aplicacoes .front-content > .flex > .apps-outcome,
+#livro-aplicacoes .front-content > .flex > .apps-mission {
+    width: 100%;
+    margin: 7px 0;
+    padding: 9px 11px;
+    border-radius: 8px;
+    color: #344155;
+    font-size: .74em;
+    line-height: 1.45;
+}
+
+#livro-aplicacoes .front-content > .flex > .apps-outcome {
+    background: #eef5f7;
+}
+
+#livro-aplicacoes .front-content > .flex > .apps-mission {
+    border-left: 3px solid #e08a31;
+    background: #fff5e8;
+}
+
+#livro-aplicacoes .apps-outcome strong,
+#livro-aplicacoes .apps-mission strong {
+    color: #3937a5;
+}
+
+#livro-aplicacoes .apps-resources {
+    margin: 7px 0;
+    color: #344155;
+    font-size: .68em;
+    line-height: 1.45;
+}
+
+#livro-aplicacoes .apps-resources a {
+    color: #3776ab;
+    text-decoration: underline;
+    text-underline-offset: 2px;
+}
+
+#livro-aplicacoes .apps-resources a:focus-visible {
+    border-radius: 3px;
+    outline: 2px solid #514cc4;
+    outline-offset: 2px;
+}
+
 @media (prefers-reduced-motion: reduce) {
     #livro-basico .paper,
     #livro-basico .front,
@@ -1058,7 +1140,15 @@ color: #FFF;
     #livro-metrologia .prev-btn,
     #livro-metrologia .next-btn,
     #livro-metrologia .logos-I,
-    #livro-metrologia .logos-FF {
+    #livro-metrologia .logos-FF,
+    #livro-aplicacoes .paper,
+    #livro-aplicacoes .front,
+    #livro-aplicacoes .back,
+    #livro-aplicacoes .book,
+    #livro-aplicacoes .prev-btn,
+    #livro-aplicacoes .next-btn,
+    #livro-aplicacoes .logos-I,
+    #livro-aplicacoes .logos-FF {
         transition-duration: .01ms !important;
         animation-duration: .01ms !important;
         scroll-behavior: auto !important;

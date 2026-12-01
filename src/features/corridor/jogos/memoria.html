@@ -1,273 +1,284 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="pt-BR">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <script src="https://kit.fontawesome.com/b0f29e9bfe.js" crossorigin="anonymous"></script>
-  <title>Treine seu cérebro!</title>
-  <style>
-    /* Estilo CSS para o jogo da memória */
-
-    * {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
-}
-    body {
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      height: 100vh;
-      margin: 0;
-      background-color: beige;
-      font-family: Arial, sans-serif;
-    }
-    .anterior a{
-    position: absolute;
-    top:10%;
-    left:5%;
-    display: flex;
-    align-items: center;
-    color:  #095b9e;
-   
-   }
-
-    .anterior i {
-        
-        padding-right: 15px;
-        color:   #095b9e;
-    }
-    a{
-        text-decoration: none;
-    }
-    i {
-      font-size: 4em;
-    }
-
-    .memory-game {
-      display: grid;
-      grid-template-columns: repeat(4, 100px);
-      gap: 10px;
-    }
-
-    .card {
-      width: 100px;
-      height: 100px;
-      background-color: #e0e0e0;
-      border-radius: 10px;
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      cursor: pointer;
-      transform-style: preserve-3d;
-      transition: transform 0.5s;
-      position: relative;
-    }
-
-    img {
-      width: 100%;
-      height: 100%;
-    }
-
-    .card .front,
-    .card .back {
-      position: absolute;
-      width: 100%;
-      height: 100%;
-      backface-visibility: hidden;
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      border-radius: 10px;
-    }
-
-    .card .front {
-      background-color: #2196f3;
-      z-index: 2;
-    }
-
-    .card .back {
-      background-color: #2196f3;
-      transform: rotateY(180deg);
-      z-index: 1;
-    }
-
-    .flipped {
-      transform: rotateY(180deg);
-    }
-  </style>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#eef4ef">
+    <meta name="description" content="Memorize os símbolos de tecnologia e encontre os dez pares escondidos.">
+    <title>Jogo da memória · IFF</title>
+    <link rel="stylesheet" href="./memoria.css">
 </head>
 <body>
-  <div class="anterior">
-    <a href="./jogos.html">
-        <i class="fas fa-arrow-left"></i>
-        <h3>Voltar</h3>
-    </a>
-</div>
-  <div class="memory-game">
-    <!-- Os cards serão gerados dinamicamente pelo JavaScript -->
-  </div>
+    <div class="page-shell">
+        <div class="topbar">
+            <a class="back-link" href="./jogos.html"><span aria-hidden="true">←</span> Voltar aos jogos</a>
+        </div>
 
-  <script>
-    var counter = 0;
-    const numCols = 4;
-    const numRows = 5;
-    const totalCards = numCols * numRows;
+        <main class="memory-layout">
+            <section class="board-column" aria-label="Tabuleiro do jogo da memória">
+            <header class="game-heading">
+                <div>
+                    <p class="eyebrow">DESAFIO DA MEMÓRIA</p>
+                    <h1>Encontre os pares</h1>
+                    <p class="intro">Observe os símbolos de tecnologia e tente lembrar onde cada um está.</p>
+                </div>
+            </header>
+            <section class="board-panel">
+                <div class="memory-game" aria-label="20 peças de memória"></div>
+            </section>
+            </section>
 
-    function shuffleArray(array) {
-      for (let i = array.length - 1; i > 0; i--) {
-        const j = Math.floor(Math.random() * (i + 1));
-        [array[i], array[j]] = [array[j], array[i]];
-      }
-      return array;
-    }
+            <aside class="side-panel" aria-label="Instruções e controles">
+                <section class="game-info">
+                <p class="instruction"><strong>Como jogar:</strong> memorize os logotipos por 7 segundos. Depois, vire duas peças por vez para encontrar os pares. O “I” do INMETRO continua nas peças enquanto elas estão escondidas.</p>
+                <div class="stats" aria-label="Progresso da partida">
+                    <div class="stat"><span>PARES</span><strong id="pairs-count">0 <small>/ 10</small></strong></div>
+                    <div class="stat"><span>TENTATIVAS</span><strong id="attempts-count">0</strong></div>
+                </div>
+                </section>
+                <div class="controls-row">
+                    <button class="restart-button" id="restart-memory" type="button"><span aria-hidden="true">↺</span> Novo jogo</button>
+                    <p class="game-status" id="memory-status" role="status" aria-live="polite">Preparando as peças…</p>
+                </div>
+            </aside>
+        </main>
 
-    function splitImage(imageUrl, cols, rows) {
-      const imgParts = [];
-      const img = new Image();
-      img.src = imageUrl;
+        <footer class="page-footer">Encontre todos os pares e treine sua atenção.</footer>
+    </div>
+    <div class="celebration-overlay" id="memory-celebration" hidden aria-hidden="true">
+        <div class="celebration-card">
+            <span class="celebration-icon" aria-hidden="true">🏆</span>
+            <p class="celebration-kicker">DESAFIO CONCLUÍDO</p>
+            <h2>Você conseguiu!</h2>
+            <p>Todos os pares encontrados. Excelente memória! ✨</p>
+        </div>
+    </div>
+    <div class="confetti-layer" id="memory-confetti" aria-hidden="true"></div>
 
-      img.onload = () => {
-        const imgWidth = img.width;
-        const imgHeight = img.height;
+    <script>
+        let matchedPairs = 0;
+        let attempts = 0;
+        const columns = 4;
+        const rows = 5;
+        const totalCards = columns * rows;
+        const totalPairs = totalCards / 2;
+        const memoryGame = document.querySelector('.memory-game');
+        const statusElement = document.querySelector('#memory-status');
+        const pairsElement = document.querySelector('#pairs-count');
+        const attemptsElement = document.querySelector('#attempts-count');
+        const celebrationOverlay = document.querySelector('#memory-celebration');
+        const confettiLayer = document.querySelector('#memory-confetti');
+        let flippedCards = [];
+        let gameStarted = false;
+        let canFlip = false;
 
-        const tileWidth = imgWidth / cols;
-        const tileHeight = imgHeight / rows;
+        const logoNames = {
+            'logo_babylon.jpg': 'Babylon.js',
+            'logo_css.jpg': 'CSS',
+            'logo_git.png': 'Git',
+            'logo_html.png': 'HTML',
+            'logo_java.png': 'Java',
+            'logo_js.png': 'JavaScript',
+            'logo_python.jpg': 'Python',
+            'logo_unity.png': 'Unity',
+            'logo_unreal.png': 'Unreal Engine',
+            'logo_vscode.png': 'Visual Studio Code'
+        };
 
-        const canvasContainer = document.createElement('div');
-        canvasContainer.id = 'canvasContainer';
-        canvasContainer.style.display = 'none'; // Esconder o container de canvas
-
-        for (let row = 0; row < rows; row++) {
-          for (let col = 0; col < cols; col++) {
-            const canvas = document.createElement('canvas');
-            const ctx = canvas.getContext('2d');
-
-            canvas.width = tileWidth;
-            canvas.height = tileHeight;
-
-            ctx.drawImage(
-              img,
-              col * tileWidth,
-              row * tileHeight,
-              tileWidth,
-              tileHeight,
-              0,
-              0,
-              tileWidth,
-              tileHeight
-            );
-
-            const imgPart = new Image();
-            imgPart.src = canvas.toDataURL(); // Converte o conteúdo do canvas em uma URL base64
-            imgParts.push(imgPart);
-
-            canvasContainer.appendChild(canvas);
-          }
+        function setStatus(message, success = false) {
+            statusElement.textContent = message;
+            statusElement.classList.toggle('is-success', success);
         }
 
-        document.body.appendChild(canvasContainer);
-        createCards(imgParts);
-      };
-    }
+        function celebrate() {
+            celebrationOverlay.hidden = false;
+            if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+            const colors = ['#168343', '#f0b43d', '#6576ea', '#f47b57', '#59c784'];
+            const pieces = document.createDocumentFragment();
 
-    
+            for (let index = 0; index < 54; index += 1) {
+                const piece = document.createElement('span');
+                piece.className = 'confetti-piece';
+                piece.style.left = `${Math.random() * 100}%`;
+                piece.style.setProperty('--confetti-color', colors[index % colors.length]);
+                piece.style.setProperty('--fall-delay', `${Math.random() * .45}s`);
+                piece.style.setProperty('--fall-duration', `${1.7 + Math.random() * .9}s`);
+                piece.style.setProperty('--drift', `${Math.round(Math.random() * 120 - 60)}px`);
+                pieces.append(piece);
+            }
 
-    function createCards(imgParts) {
-      var imagens = ["logo_babylon.jpg","logo_css.jpg","logo_git.png","logo_html.png","logo_java.png","logo_js.png","logo_python.jpg","logo_unity.png","logo_unreal.png","logo_vscode.png"]
-      imagens = [...imagens, ...imagens];
-      imagens =  shuffleArray(imagens); 
-      const memoryGame = document.querySelector('.memory-game');
-
-      for (let i = 0; i < totalCards; i++) {
-        const card = document.createElement('div');
-        card.classList.add('card');
-        card.onclick = () => flipCard(card);
-
-        const front = document.createElement('div');
-        front.classList.add('front');
-
-        const imgPart = imgParts[i];
-        front.appendChild(imgPart);
-
-        const back = document.createElement('div');
-        back.classList.add('back');
-        const imgBack = new Image();
-        imgBack.src = "./img/" + imagens[i]; // Substitua pelo caminho da imagem de fundo dos cards
-        back.appendChild(imgBack);
-
-        card.appendChild(front);
-        card.appendChild(back);
-
-        memoryGame.appendChild(card);
-      }
-    }
-
-    let flippedCards = [];
-    let gameStarted = false;
-
-    function startGame() {
-      if (!gameStarted) {
-        gameStarted = true;
-        flipAllCardsFront();
-        setTimeout(flipAllCardsBack, 7000);
-      }
-    }
-
-    function flipCard(card) {
-      if (gameStarted && flippedCards.length < 2 && !card.classList.contains('flipped')) {
-        card.classList.add('flipped');
-        flippedCards.push(card);
-
-        if (flippedCards.length === 2) {
-          checkForMatch();
+            confettiLayer.replaceChildren(pieces);
+            window.setTimeout(() => confettiLayer.replaceChildren(), 3200);
         }
-      }
-    }
 
-    function checkForMatch() {
-      const card1 = flippedCards[0].querySelector('.back').querySelector('img').src;
-      const card2 = flippedCards[1].querySelector('.back').querySelector('img').src;
-      console.log(counter);
-      if (card1 === card2) {
-        console.log(counter);
-        if (counter === 9 ){
-          console.log(counter);
-          reiniciar();
+        function shuffleArray(array) {
+            for (let index = array.length - 1; index > 0; index -= 1) {
+                const randomIndex = Math.floor(Math.random() * (index + 1));
+                [array[index], array[randomIndex]] = [array[randomIndex], array[index]];
+            }
+            return array;
         }
-        counter = counter + 1;
-        setTimeout(() => {
-          flippedCards.forEach(card => card.style.visibility = 'hidden');
-          flippedCards = [];
-        }, 500);
-      } else {
-        setTimeout(() => {
-          flippedCards.forEach(card => card.classList.remove('flipped'));
-          flippedCards = [];
-        }, 500);
-      }
-    }
 
-    function flipAllCardsFront() {
-      const cards = document.querySelectorAll('.card');
-      cards.forEach(card => card.classList.add('flipped'));
-    }
+        function splitImage(imageUrl, cols, rowCount) {
+            const imageParts = [];
+            const image = new Image();
+            image.onload = () => {
+                const tileWidth = image.width / cols;
+                const tileHeight = image.height / rowCount;
+                const canvasContainer = document.createElement('div');
+                canvasContainer.hidden = true;
 
-    function flipAllCardsBack() {
-      const cards = document.querySelectorAll('.card');
-      cards.forEach(card => card.classList.remove('flipped'));
-    }
+                for (let row = 0; row < rowCount; row += 1) {
+                    for (let column = 0; column < cols; column += 1) {
+                        const canvas = document.createElement('canvas');
+                        const context = canvas.getContext('2d');
+                        canvas.width = tileWidth;
+                        canvas.height = tileHeight;
+                        context.drawImage(
+                            image,
+                            column * tileWidth,
+                            row * tileHeight,
+                            tileWidth,
+                            tileHeight,
+                            0,
+                            0,
+                            tileWidth,
+                            tileHeight
+                        );
 
-    window.onload = function () {
-      
-      flipAllCardsBack();
-      setTimeout(startGame, 2000);
-      splitImage('./img/I.png', numCols, numRows);
-    };
-    function reiniciar() {
-      window.location.reload();
-    }
+                        const imagePart = new Image();
+                        imagePart.alt = '';
+                        imagePart.draggable = false;
+                        imagePart.src = canvas.toDataURL();
+                        imageParts.push(imagePart);
+                        canvasContainer.append(canvas);
+                    }
+                }
 
-  </script>
+                document.body.append(canvasContainer);
+                createCards(imageParts);
+            };
+            image.onerror = () => setStatus('Não foi possível carregar a imagem do INMETRO. Recarregue a página para tentar novamente.');
+            image.src = imageUrl;
+        }
+
+        function createCards(imageParts) {
+            const logos = [
+                'logo_babylon.jpg', 'logo_css.jpg', 'logo_git.png', 'logo_html.png', 'logo_java.png',
+                'logo_js.png', 'logo_python.jpg', 'logo_unity.png', 'logo_unreal.png', 'logo_vscode.png'
+            ];
+            const pairs = shuffleArray([...logos, ...logos]);
+            memoryGame.replaceChildren();
+
+            for (let index = 0; index < totalCards; index += 1) {
+                const card = document.createElement('button');
+                const logo = pairs[index];
+                card.type = 'button';
+                card.className = 'card';
+                card.dataset.pair = logo;
+                card.disabled = true;
+                card.setAttribute('aria-label', 'Peça escondida. Aguarde a prévia.');
+                card.addEventListener('click', () => flipCard(card));
+
+                const front = document.createElement('span');
+                front.className = 'front';
+                front.setAttribute('aria-hidden', 'true');
+                front.append(imageParts[index]);
+
+                const back = document.createElement('span');
+                back.className = 'back';
+                back.setAttribute('aria-hidden', 'true');
+                const logoImage = new Image();
+                logoImage.src = `./img/${logo}`;
+                logoImage.alt = '';
+                logoImage.draggable = false;
+                back.append(logoImage);
+
+                card.append(front, back);
+                memoryGame.append(card);
+            }
+
+            setStatus('As peças estão prontas. A prévia começa em instantes.');
+            window.setTimeout(startPreview, 500);
+        }
+
+        function flipAllToLogos() {
+            for (const card of memoryGame.querySelectorAll('.card')) {
+                card.classList.add('flipped');
+                card.setAttribute('aria-label', `Prévia: ${logoNames[card.dataset.pair]}`);
+            }
+        }
+
+        function flipAllToInmetro() {
+            for (const card of memoryGame.querySelectorAll('.card')) {
+                card.classList.remove('flipped');
+                card.setAttribute('aria-label', 'Peça escondida do quebra-cabeça do INMETRO');
+            }
+        }
+
+        function startPreview() {
+            if (gameStarted) return;
+            gameStarted = true;
+            canFlip = false;
+            flipAllToLogos();
+            setStatus('Memorize os logotipos. As peças vão virar em 7 segundos.');
+
+            window.setTimeout(() => {
+                flipAllToInmetro();
+                canFlip = true;
+                for (const card of memoryGame.querySelectorAll('.card')) card.disabled = false;
+                setStatus('Sua vez! Vire duas peças para tentar encontrar um par.');
+            }, 7000);
+        }
+
+        function flipCard(card) {
+            if (!canFlip || flippedCards.length >= 2 || card.classList.contains('flipped') || card.disabled) return;
+            card.classList.add('flipped');
+            card.setAttribute('aria-label', `Peça virada: ${logoNames[card.dataset.pair]}`);
+            flippedCards.push(card);
+            if (flippedCards.length === 2) checkForMatch();
+        }
+
+        function checkForMatch() {
+            attempts += 1;
+            attemptsElement.textContent = String(attempts);
+            const [firstCard, secondCard] = flippedCards;
+            const isMatch = firstCard.dataset.pair === secondCard.dataset.pair;
+
+            if (isMatch) {
+                matchedPairs += 1;
+                pairsElement.innerHTML = `${matchedPairs} <small>/ ${totalPairs}</small>`;
+                setStatus(`Par encontrado: ${logoNames[firstCard.dataset.pair]}!`);
+
+                window.setTimeout(() => {
+                    for (const card of flippedCards) {
+                        card.style.visibility = 'hidden';
+                        card.disabled = true;
+                        card.setAttribute('aria-label', 'Par encontrado');
+                    }
+                    flippedCards = [];
+                    if (matchedPairs === totalPairs) {
+                        canFlip = false;
+                        setStatus(`🎉 Parabéns! Você encontrou os ${totalPairs} pares em ${attempts} tentativas!`, true);
+                        celebrate();
+                    }
+                }, 550);
+                return;
+            }
+
+            setStatus('Não formam um par. Memorize a posição e tente novamente.');
+            window.setTimeout(() => {
+                for (const card of flippedCards) {
+                    card.classList.remove('flipped');
+                    card.setAttribute('aria-label', 'Peça escondida do quebra-cabeça do INMETRO');
+                }
+                flippedCards = [];
+                if (canFlip) setStatus('Sua vez! Vire duas peças para tentar encontrar um par.');
+            }, 850);
+        }
+
+        document.querySelector('#restart-memory').addEventListener('click', () => window.location.reload());
+        window.addEventListener('load', () => splitImage('./img/I.png', columns, rows));
+    </script>
 </body>
 </html>

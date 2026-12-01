@@ -1,262 +1,105 @@
 <!DOCTYPE html>
-<html lang="pt-br">
+<html lang="pt-BR">
 <head>
     <meta charset="UTF-8">
-    <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto&display=swap">
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Poppins&display=swap">
-    <script src="https://kit.fontawesome.com/b0f29e9bfe.js" crossorigin="anonymous"></script>
-    <title>Jogo dos 8</title>
-    <style>
-        *{
-    margin: 0;
-    padding: 0;
-    border: 0;
-}
-
-body{
-    height: 100vh;
-    background-color: beige;
-    /* font-family: 'Roboto', sans-serif; */
-    font-family: 'Poppins', sans-serif;
-}
-
-.anterior a{
-    position: absolute;
-    top:10%;
-    left:5%;
-    display: flex;
-    align-items: center;
-    color: rgb(13, 150, 24);
-   
-   }
-
-    .anterior i {
-        
-        padding-right: 15px;
-        color: rgb(13, 150, 24);
-    }
-    a{
-        text-decoration: none;
-    }
-    i {
-      font-size: 4em;
-    }
-
-.panel{
-    width: 305px;
-    height: 305px;
-    border-radius: 10px;
-}
-
-.modal{
-    position: absolute;
-    transition: all .5s;
-}
-
-#startScrenn{
-    background-image: url('./img/start.png');
-    background-size:contain; /* Redimensiona a imagem para cobrir o contêiner */
-    background-position:initial; /* Centraliza a imagem horizontalmente e verticalmente */
-    cursor:pointer;
-    opacity: 1;
-    z-index: 1;
-}
-#overScreen{
-    background-image: url('./img/over.png');
-    background-size:contain; /* Redimensiona a imagem para cobrir o contêiner */
-    background-position:center; /* Centraliza a imagem horizontalmente e verticalmente */
-    cursor:pointer;
-    opacity: 0;
-    z-index: -1;
-}
-
-#container{
-    position: relative;
-    margin: 10% auto;
-    background-color: rgb(13, 150, 24);
-    border: outset;
-    box-shadow: 2px 2px 5px rgba(1, 1, 1, 0.5);
-}
-
-.tile{
-    width: 90px;
-    height: 90px;
-    position: absolute;
-    background-color: #fff;
-    transition: left .5s , top .5s;
-}
-
-.tile:hover{
-    border: inset;
-    border-radius: 10px;
-}
-
-    </style>
+    <meta name="theme-color" content="#eef4ef">
+    <meta name="description" content="Organize os números no quebra-cabeça deslizante e avance pelos níveis de raciocínio.">
+    <title>Desafio de raciocínio</title>
+    <link rel="stylesheet" href="./raciocinio.css">
+    <script type="module" src="./raciocinio.js"></script>
 </head>
 <body>
-    <div class="anterior">
-        <a href="./jogos.html">
-            <i class="fas fa-arrow-left"></i>
-            <h3>Voltar</h3>
-        </a>
+    <div class="page-shell">
+        <header class="page-header">
+            <a class="back-link" href="./jogos.html" aria-label="Voltar para a lista de jogos">
+                <span aria-hidden="true">←</span>
+                <span>Voltar aos jogos</span>
+            </a>
+            <div class="intro-copy">
+                <p class="eyebrow"><span aria-hidden="true">✦</span> DESAFIO DE LÓGICA</p>
+                <h1>Quebra-cabeça deslizante</h1>
+                <p class="page-description">Coloque os números em ordem. Um movimento de cada vez.</p>
+            </div>
+        </header>
+
+        <main class="game-layout">
+            <section class="board-panel" aria-labelledby="board-heading">
+                <div class="board-heading-row">
+                    <div>
+                        <p class="panel-kicker">TABULEIRO</p>
+                        <h2 id="board-heading">Organize os números</h2>
+                    </div>
+                    <span class="level-pill" id="current-level-pill">Básico · 3 × 3</span>
+                </div>
+
+                <div class="board-stage">
+                    <div class="game-board" id="game-board" role="group" aria-label="Quebra-cabeça deslizante. Use as setas do teclado para mover o espaço vazio." aria-describedby="keyboard-hint"></div>
+                </div>
+                <p class="keyboard-hint" id="keyboard-hint">Dica: clique em uma peça ao lado do espaço vazio ou use as setas do teclado.</p>
+            </section>
+
+            <aside class="control-panel" aria-label="Controles do jogo">
+                <section class="level-section" aria-labelledby="level-heading">
+                    <p class="panel-kicker">ESCOLHA SEU DESAFIO</p>
+                    <h2 id="level-heading">Três níveis</h2>
+                    <div class="level-list" role="group" aria-label="Níveis de dificuldade">
+                        <button class="level-button is-active" type="button" data-level="basic" aria-pressed="true">
+                            <span class="level-icon" aria-hidden="true">1</span>
+                            <span class="level-copy"><strong>Básico</strong><small>3 × 3 · 8 números</small></span>
+                            <span class="level-check" aria-hidden="true">✓</span>
+                        </button>
+                        <button class="level-button" type="button" data-level="intermediate" aria-pressed="false">
+                            <span class="level-icon" aria-hidden="true">2</span>
+                            <span class="level-copy"><strong>Intermediário</strong><small>4 × 4 · 15 números</small></span>
+                            <span class="level-check" aria-hidden="true">✓</span>
+                        </button>
+                        <button class="level-button" type="button" data-level="advanced" aria-pressed="false">
+                            <span class="level-icon" aria-hidden="true">3</span>
+                            <span class="level-copy"><strong>Avançado</strong><small>5 × 5 · 24 números</small></span>
+                            <span class="level-check" aria-hidden="true">✓</span>
+                        </button>
+                    </div>
+                </section>
+
+                <section class="stats-section" aria-label="Estatísticas da partida">
+                    <div class="stat-card">
+                        <span class="stat-label">MOVIMENTOS</span>
+                        <strong id="moves-count">0</strong>
+                    </div>
+                    <div class="stat-card">
+                        <span class="stat-label">TEMPO</span>
+                        <strong id="elapsed-time">00:00</strong>
+                    </div>
+                </section>
+
+                <div class="action-buttons">
+                    <button class="primary-button" id="new-game-button" type="button"><span aria-hidden="true">⤨</span> Novo jogo</button>
+                    <button class="secondary-button" id="restart-button" type="button"><span aria-hidden="true">↺</span> Recomeçar este tabuleiro</button>
+                </div>
+
+                <p class="game-message" id="game-message" role="status" aria-live="polite">Encontre o espaço vazio e comece a organizar.</p>
+                <div class="success-banner" id="puzzle-celebration" hidden aria-hidden="true">
+                    <span class="success-icon" aria-hidden="true">🏆</span>
+                    <span><strong>Desafio concluído!</strong><small>Você colocou tudo em ordem!</small></span>
+                </div>
+
+                <details class="how-to-play">
+                    <summary>Como jogar</summary>
+                    <p>Mova uma peça vizinha para o espaço vazio até deixar todos os números em ordem, da esquerda para a direita e de cima para baixo.</p>
+                </details>
+            </aside>
+        </main>
+        <footer class="page-footer">Cada nível aumenta o tabuleiro e pede um pouco mais de planejamento.</footer>
     </div>
-    <div id="container" class="panel">
-        <div id="n1" class="tile" data-value="1">1</div>
-        <div id="n2" class="tile" data-value="2">2</div>
-        <div id="n3" class="tile" data-value="3">3</div>
-        <div id="n4" class="tile" data-value="4">4</div>
-        <div id="n5" class="tile" data-value="5">5</div>
-        <div id="n6" class="tile" data-value="6">6</div>
-        <div id="n7" class="tile" data-value="7">7</div>
-        <div id="n8" class="tile" data-value="8">8</div>
-        
-        <div id="startScrenn" class="panel modal"></div>
-        <div id="overScreen" class="panel modal"></div>   
+    <div class="celebration-overlay" id="puzzle-celebration-overlay" hidden aria-hidden="true">
+        <div class="celebration-card">
+            <span class="celebration-icon" aria-hidden="true">🏆</span>
+            <p class="celebration-kicker">DESAFIO CONCLUÍDO</p>
+            <h2>Você conseguiu!</h2>
+            <p>Todos os números estão em ordem. Mandou bem! ✨</p>
+        </div>
     </div>
-    
-    
-    <script>
-        (function(){
-    var tiles = [];
-    var answer = [];
-    var startscreen = document.querySelector('#startScrenn');
-    startscreen.addEventListener("click",startGame,false);
-    var overscreen = document.querySelector('#overScreen');
-
-    function init(){
-        for(var i = 1 ; i < 9 ; i++){
-            var tile = document.querySelector("#n" + i);
-            tile.style.background = '#F5F5DC'; // Definir fundo beige
-            tile.style.color = '#1C1C1C'; // Definir cor branca para o número
-            tile.style.fontSize = '32px'; // Definir tamanho médio para o número
-            tile.style.fontWeight = 'bold'; // Tornar o número negrito
-            tile.style.display = 'flex'; // Para usar flexbox para centralizar o conteúdo
-            tile.style.justifyContent = 'center'; // Centralizar horizontalmente
-            tile.style.alignItems = 'center'; // Centralizar verticalmente
-            tile.innerText = i; // Adicionar o número no tile
-            tile.style.userSelect = 'none'; // Impedir que o número seja selecionado
-            
-            tile.addEventListener("click", moveTile, false);
-        tiles.push(tile);
-        }
-        tiles.push(null);
-        answer = tiles;
-        render();
-
-    }
-    function render(){
-
-        for(var i in tiles){
-            var tile = tiles[i];
-            if(tile){
-                tile.style.left = (i%3) * 100 + 5 + "px"
-                if( i < 3 ){
-                    tile.style.top = 5 + "px"
-                }else
-                if (i < 6 ){
-                    tile.style.top = 100 + 5 + "px"
-
-                }else{
-                    tile.style.top = 200 + 5 + "px"
-                }
-            }
-        }
-    }
-function moveTile(){
-    var index = tiles.indexOf(this);
-    if ( index % 3 !== 0 ){
-        if( ! tiles[index - 1]){
-            tiles[index - 1] = this;
-            tiles[index] = null;
-        }
-    }
-    if ( index % 3 !== 2 ){
-        if( ! tiles[index + 1]){
-            tiles[index + 1] = this;
-            tiles[index] = null;
-        }
-    }
-    if ( index > 2 ){
-        if( ! tiles[index - 3]){
-            tiles[index - 3] = this;
-            tiles[index] = null;
-        }
-    }
-    if ( index < 6 ){
-        if( ! tiles[index + 3]){
-            tiles[index + 3] = this;
-            tiles[index] = null;
-        }
-    }
-    render();
-    if ( checkWin() ){
-        console.log(checkWin());
-        gameOver();
-    }
-}
-    function gameOver(){
-        overscreen.style.opacity = '1';
-        overscreen.style.zIndex = '1';
-        setInterval(function(){
-            overscreen.addEventListener("click",startGame,false);
-        },500)
-
-    }
-    function checkWin(){
-        for( var i in tiles ){
-            if(tiles[i]!== answer[i]){
-                console.log(false);
-                return false;
-            }
-
-        }
-        console.log(true);
-        return true;
-    }
-    function randomSort(oldArray){
-        var newArray;
-        
-        do
-        {
-            newArray = [];
-            while(newArray.length < oldArray.length){
-                var i = Math.floor(Math.random() * oldArray.length);
-                if(newArray.indexOf(oldArray[i]) < 0){
-                newArray.push(oldArray[i]);
-                }
-            }
-        }while (!validGame(newArray));
-
-        return newArray;
-        
-    }
-
-    function validGame(array){
-        var inversions = 0;
-        var len = array.length
-        for (var i = 0; i < len - 1 ; i++ ){
-            for ( var j = i + 1 ; j < len ; j++){
-                if ( array[i] && array[j] && array[i].dataset.value < array[j].dataset.value){
-                    inversions++;
-                }
-            }
-        }
-        return inversions % 2 ===0;
-
-    }
-    
-    function startGame(){
-        tiles = randomSort(tiles);
-        this.style.opacity = '0';
-        this.style.zIndex = '-1';
-        this.removeEventListener("click",startGame,false);
-        render();
-    }
-    init();
-
-}())
-    </script>
+    <div class="confetti-layer" id="puzzle-confetti" aria-hidden="true"></div>
 </body>
 </html>

@@ -1,155 +1,91 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="pt-BR">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <script src="https://kit.fontawesome.com/b0f29e9bfe.js" crossorigin="anonymous"></script>
-  <title>Exercite seu Cérebro</title>
-  <style>
-    * {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
-    text-decoration: none;
-}
-    body {
-  margin: 0;
-  font-family: Arial, sans-serif;
-  background-color: beige;
-  color: rgb(13, 110, 86);
-}
-
-.anterior a{
-    position: absolute;
-    top:10%;
-    left:5%;
-    display: flex;
-    align-items: center;
-    color:  rgb(13, 110, 86);
-   
-}
-
-.anterior i {
-    
-    padding-right: 15px;
-    color:  rgb(13, 110, 86);
-}
-
-i {
-    color: rgb(13, 110, 86);
-    font-size: 4em;
-}
-
-.container {
-  margin-top: 3%;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  height: 100vh;
-  
-}
-
-h1 {
-  font-size: 2em;
-  margin-bottom: 20px;
-  background: linear-gradient(to right, #0074D9, #2ECC40);
-  -webkit-background-clip: text; 
-  background-clip: text;
-  color: transparent; 
-}
-
-.games {
-  margin-top: 30px;
-  display: flex;
-  flex-direction: row;
-  gap: 50px;
-}
-
-.game1,  .game2, .game3 {
-  cursor: pointer;
-  text-align: center;
-}
-
-.game1 img {
-  width: 200px;
-  height: 200px;
-  border-radius: 10%;
-  border: 5px solid #056a77;
-}
-
-.game2 img {
-  width: 200px;
-  height: 200px;
-  border-radius: 10%;
-  border: 5px solid #108f45;
-}
-.game3 img {
-  width: 200px;
-  height: 200px;
-  border-radius: 10%;
-  border: 5px solid #c007e6;;
-}
-
-.game1 p {
-  margin-top: 10px;
-  font-size: 1.4em;
-  font-weight: bolder;
-  color: #056a77;  
-}
-
-.game2 p {
-  margin-top: 10px;
-  font-size: 1.4em;
-  font-weight: bolder;
-  color:#108f45;
-}
-
-.game3 p {
-  margin-top: 10px;
-  font-size: 1.4em;
-  font-weight: bolder;
-  color:#c007e6;
-}
-.logos
-{
-  margin: 0;
-  padding: 0;
-  box-sizing: border-box;
-}
-#iff_logo
-{
-  width: 340px;
-  height: 290px;
-}
-
-  </style>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#eef4ef">
+    <meta name="description" content="Jogos educativos de memória e raciocínio do ambiente virtual do IFF.">
+    <title>Jogos para exercitar o cérebro · IFF</title>
+    <link rel="stylesheet" href="./jogos.css">
 </head>
 <body>
+    <div class="page-shell">
+        <header class="topbar">
+            <a class="back-link" href="../../../pages/corredor.html">
+                <span aria-hidden="true">←</span>
+                <span>Voltar ao corredor</span>
+            </a>
+        </header>
 
-  <div class="anterior">
-    <a href="../../../pages/corredor.html">
-        <i class="fas fa-arrow-left"></i>
-        <h3>Voltar</h3>
-    </a>
-  </div>
-  <div class="container">
-    <h1>Exercite seu cérebro!</h1>
-    <div class="games">
-      <div class="game1">
-        <a href="./memoria.html"><img src="./img/memoria.png" alt="Jogo memoria"></a>
-        <p>Memória</p>
-      </div>
-      <div class="game2" >
-        <a href="./raciocinio.html"><img src="./img/raciocinio.png" alt="Jogo raciocínio"></a>
-        <p>Raciocínio</p>
-      </div>
+        <main>
+            <section class="hero" aria-labelledby="page-title">
+                <p class="eyebrow"><span aria-hidden="true">✦</span> ESPAÇO DE JOGOS</p>
+                <h1 id="page-title">Exercite seu <span>cérebro</span></h1>
+                <p>Escolha um desafio rápido para treinar a memória, a atenção e o raciocínio.</p>
+            </section>
+
+            <section class="games-grid" aria-label="Escolha um jogo">
+                <a class="game-card memory-card" href="./memoria.html">
+                    <div class="card-art memory-art" aria-hidden="true">
+                        <div class="art-topline"><span>MEMÓRIA VISUAL</span><span>10 PARES</span></div>
+                        <div class="memory-preview">
+                            <span class="preview-tile"><img src="./img/logo_python.jpg" alt=""></span>
+                            <span class="preview-tile preview-cover"><b>I</b></span>
+                            <span class="preview-tile"><img src="./img/logo_vscode.png" alt=""></span>
+                            <span class="preview-tile"><img src="./img/logo_java.png" alt=""></span>
+                            <span class="preview-tile"><img src="./img/logo_html.png" alt=""></span>
+                            <span class="preview-tile"><img src="./img/logo_css.jpg" alt=""></span>
+                            <span class="preview-tile preview-cover"><b>I</b></span>
+                            <span class="preview-tile"><img src="./img/logo_git.png" alt=""></span>
+                            <span class="preview-tile"><img src="./img/logo_unity.png" alt=""></span>
+                            <span class="preview-tile"><img src="./img/logo_js.png" alt=""></span>
+                            <span class="preview-tile"><img src="./img/logo_unreal.png" alt=""></span>
+                            <span class="preview-tile"><img src="./img/logo_babylon.jpg" alt=""></span>
+                        </div>
+                        <p class="art-caption">Observe. Memorize. Encontre os pares.</p>
+                    </div>
+                    <div class="card-content">
+                        <div class="card-heading">
+                            <div>
+                                <p class="card-kicker">MEMORIZE E ENCONTRE</p>
+                                <h2>Jogo da memória</h2>
+                            </div>
+                            <span class="card-arrow" aria-hidden="true">↗</span>
+                        </div>
+                        <p>Veja as imagens por alguns segundos e depois encontre os pares escondidos sob as peças do IFF.</p>
+                        <span class="card-cta">Jogar memória <span aria-hidden="true">→</span></span>
+                    </div>
+                </a>
+
+                <a class="game-card reasoning-card" href="./raciocinio.html">
+                    <div class="card-art reasoning-art" aria-hidden="true">
+                        <div class="art-topline"><span>DESLIZE AS PEÇAS</span><span>3 NÍVEIS</span></div>
+                        <div class="number-preview">
+                            <span>3</span><span>1</span><span>2</span>
+                            <span>4</span><span>7</span><span>5</span>
+                            <span>8</span><span>6</span><span class="preview-empty"></span>
+                        </div>
+                        <p class="art-caption">Um movimento de cada vez.</p>
+                    </div>
+                    <div class="card-content">
+                        <div class="card-heading">
+                            <div>
+                                <p class="card-kicker">ORGANIZE E PLANEJE</p>
+                                <h2>Quebra-cabeça numérico</h2>
+                            </div>
+                            <span class="card-arrow" aria-hidden="true">↗</span>
+                        </div>
+                        <p>Deslize as peças para colocar os números em ordem. Escolha entre os níveis básico, intermediário e avançado.</p>
+                        <span class="card-cta">Jogar raciocínio <span aria-hidden="true">→</span></span>
+                    </div>
+                </a>
+            </section>
+        </main>
+
+        <footer class="page-footer">
+            <span>Aprender também pode ser uma pausa divertida.</span>
+            <span class="footer-mark">IFF · Educação Interativa</span>
+        </footer>
     </div>
-    <div class = "logos">
-      <img id="iff_logo" src="./img/iff.png" alt="Logo IFF"></a>
-    </div>
-  </div>
-  
-  
 </body>
 </html>

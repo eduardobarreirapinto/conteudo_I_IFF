@@ -3,9 +3,9 @@ export default [
     id: "colab_primeiro_notebook",
     section: "Google Colab",
     title: "Seu primeiro notebook",
-    intro: "Um notebook guarda a pergunta, as instruções e a evidência obtida. No Colab, crie uma célula de texto para a pergunta e uma de código para o cálculo. Dentro de uma célula Python, `#` inicia um comentário. Use Shift+Enter para executar a célula selecionada e avançar.",
-    code: "# Célula Markdown: descreva aqui o objetivo do experimento.\n# Célula de código:\nmensagem = \"Olá, Colab!\"\nprint(mensagem)",
-    output: "Olá, Colab!",
+    intro: "Um notebook reúne pergunta, instruções e resultados. Primeiro, crie uma célula de texto e escreva, por exemplo: *Pergunta: quantos livros li hoje?* Depois, crie uma célula de código para registrar uma resposta de exemplo. São dois tipos de célula diferentes: `#` dentro do código Python inicia um comentário, mas não cria uma célula de texto. Use Shift+Enter para executar a célula selecionada e avançar.",
+    code: "quantidade = 3\nunidade = \"livros\"\nprint(f\"Resposta de exemplo: {quantidade} {unidade}\")",
+    output: "Resposta de exemplo: 3 livros",
     mission: "Escreva uma pergunta sobre algo que você consegue contar em um dia. Em outra célula, use `print` para mostrar a unidade da resposta (livros, minutos, visitas…)."
   },
   {
@@ -48,7 +48,7 @@ export default [
     id: "numpy_array_shape_dtype",
     section: "NumPy",
     title: "ndarray, forma e tipo",
-    intro: "Leia esta tabela como duas pessoas avaliadas em três atividades. O primeiro número de `shape` conta pessoas e o segundo conta atividades. `ndim` dá a quantidade de eixos e `size` conta todas as notas. Um `ndarray` tem um `dtype` comum a todos os elementos.",
+    intro: "Pense em um `ndarray` como uma tabela de números. Aqui, as linhas são duas pessoas e as colunas são três atividades: `shape` mostra essas medidas como (linhas, colunas), `ndim` conta quantas direções existem e `size` conta todas as notas. `dtype` informa o tipo usado para guardar cada valor; o array inteiro compartilha esse tipo.",
     code: "import numpy as np\nnotas = np.array([[8, 7, 9], [6, 10, 8]], dtype=np.int32)\nprint(\"shape:\", notas.shape)\nprint(\"ndim:\", notas.ndim, \"size:\", notas.size)\nprint(\"dtype:\", notas.dtype)",
     output: "shape: (2, 3)\nndim: 2 size: 6\ndtype: int32",
     mission: "Acrescente uma terceira pessoa com três notas. Antes de executar, preveja `shape`, `ndim` e `size`. Confira quais propriedades mudam e qual continua igual."
@@ -66,7 +66,7 @@ export default [
     id: "numpy_indexacao_fatiamento",
     section: "NumPy",
     title: "Indexação, fatias e cópias",
-    intro: "Em um array 2D, use primeiro o índice da linha e depois o da coluna. O limite final de uma fatia é excluído. Fatias básicas normalmente são views que compartilham memória com o array; `copy()` cria uma cópia independente.",
+    intro: "Em um array 2D, use primeiro o índice da linha e depois o da coluna. O limite final de uma fatia é excluído. Uma view é como uma janela para parte do array original: mudar pela janela também muda o original. `copy()` faz uma cópia separada, que pode ser alterada sem mexer nele.",
     code: "import numpy as np\noriginal = np.array([[4, 5, 6], [7, 8, 9]])\nprint(\"elemento:\", original[0, 1])\nprint(\"última coluna:\", original[:, -1].tolist())\nview = original[1, :2]\ncopia = original[1, :2].copy()\nview[0] = 70\nprint(\"original após alterar a view:\", original.tolist())\nprint(\"cópia independente:\", copia.tolist())",
     output: "elemento: 5\núltima coluna: [6, 9]\noriginal após alterar a view: [[4, 5, 6], [70, 8, 9]]\ncópia independente: [7, 8]",
     mission: "Selecione a primeira coluna, crie uma cópia antes de alterá-la e compare com uma fatia que compartilha dados."
@@ -93,7 +93,7 @@ export default [
     id: "numpy_broadcasting_eixo",
     section: "NumPy",
     title: "Broadcasting, eixos e reduções",
-    intro: "O broadcasting permite combinar dimensões iguais ou de tamanho 1, comparadas da direita para a esquerda. Em uma matriz 2D, `axis=0` reduz as linhas e produz um resultado por coluna; `axis=1` reduz as colunas e produz um resultado por linha.",
+    intro: "Broadcasting é uma regra que deixa o NumPy repetir uma linha ou coluna compatível sem você copiar os valores à mão. Ele compara os tamanhos da direita para a esquerda: iguais ou `1` podem combinar. Nesta tabela, o array de três bônus cabe em cada linha. Para resumir, pense em `axis` como a direção que será comprimida: `axis=0` junta as linhas e deixa um resultado por coluna; `axis=1` junta as colunas e deixa um resultado por linha.",
     code: "import numpy as np\nmedidas = np.array([[10, 20, 30], [40, 50, 60]])\nbonus_por_coluna = np.array([1, 0, 2])\najustadas = medidas + bonus_por_coluna\nprint(ajustadas.tolist())\nprint(\"média por coluna:\", ajustadas.mean(axis=0).tolist())\nprint(\"média por linha:\", ajustadas.mean(axis=1).tolist())",
     output: "[[11, 20, 32], [41, 50, 62]]\nmédia por coluna: [26.0, 35.0, 47.0]\nmédia por linha: [21.0, 51.0]",
     mission: "Some um bônus por coluna e calcule médias por linha. Antes de operar, compare os `shape` dos arrays."
@@ -102,7 +102,7 @@ export default [
     id: "numpy_reshape_concat",
     section: "NumPy",
     title: "reshape, stack e concatenate",
-    intro: "`reshape` muda a forma sem alterar a quantidade de elementos. `stack` combina arrays adicionando um eixo; `concatenate` une arrays ao longo de um eixo existente, cujos outros tamanhos precisam ser compatíveis.",
+    intro: "`reshape` reorganiza os valores em outra forma, sem criar nem perder valores. `stack` coloca arrays em uma nova camada, como empilhar folhas; `concatenate` cola as linhas ou colunas lado a lado em um eixo que já existe. Para concatenar, os outros tamanhos precisam combinar.",
     code: "import numpy as np\nvalores = np.arange(1, 7)\nmatriz = valores.reshape(2, 3)\nextra = np.array([[7, 8, 9]])\nempilhados = np.stack((matriz, matriz), axis=0)\nunidos = np.concatenate((matriz, extra), axis=0)\nprint(\"matriz:\", matriz.tolist())\nprint(\"shape após stack:\", empilhados.shape)\nprint(\"após concatenate:\", unidos.tolist())",
     output: "matriz: [[1, 2, 3], [4, 5, 6]]\nshape após stack: (2, 2, 3)\napós concatenate: [[1, 2, 3], [4, 5, 6], [7, 8, 9]]",
     mission: "Remodele oito valores em uma matriz 4 por 2; empilhe outra matriz e concatene linhas ou colunas compatíveis."
