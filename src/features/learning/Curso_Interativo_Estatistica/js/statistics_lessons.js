@@ -32,8 +32,8 @@ export const statisticsLessons = {
       <div class="stat-note">Definir palavras e unidades evita comparar respostas diferentes como se fossem iguais.</div>`),
     slide("MINI MISSÃO", "Melhore a pergunta", `
       <p>Alguém pergunta: “Os alunos gostam de ler?”</p>
-      <ol class="stat-steps"><li>Qual grupo de alunos?</li><li>O que significa “gostar” nesta pesquisa?</li><li>Qual período está sendo considerado?</li></ol>
-      <details class="stat-answer"><summary>Ver um exemplo melhor</summary><p>“Quantos livros cada estudante do 6º ano leu durante maio?” é mais específico. Outra pesquisa poderia perguntar uma preferência, mas precisa oferecer respostas claras.</p></details>
+      <ol class="stat-steps"><li>Qual grupo de alunos?</li><li>Quais respostas mostram diferentes níveis de preferência?</li><li>Qual período está sendo considerado?</li></ol>
+      <details class="stat-answer"><summary>Ver um exemplo melhor</summary><p>“Quanto você gosta de ler?” pode oferecer “nada, pouco, mais ou menos, muito”. Isso mede preferência. “Quantos livros você leu em maio?” é outra pergunta e mede uma contagem. Uma pessoa pode gostar muito de ler e ter lido poucos livros por falta de tempo ou acesso.</p></details>
       <p>Não existe uma única pergunta perfeita. Ela precisa combinar com a decisão que queremos tomar.</p>`)
   ]},
 
@@ -53,7 +53,13 @@ export const statisticsLessons = {
     slide("ESTIMAR COM HONESTIDADE", "Toda amostra deixa alguma dúvida", `
       <p>Se perguntamos a 30 estudantes, talvez as respostas mudem um pouco se sortearmos outros 30. Essa diferença é normal na amostragem.</p>
       <p>Conte quantas pessoas responderam, como foram escolhidas e quem não conseguiu participar. Uma estimativa deve vir acompanhada desses detalhes.</p>
-      <details class="stat-answer"><summary>Exercício: os amigos bastam?</summary><p>Queremos estimar o tempo de tela da escola. Cinco amigos podem ter hábitos parecidos. Um plano melhor sorteia estudantes de diferentes turmas e informa quantas respostas obteve.</p></details>`)
+      <p><strong>Desafio:</strong> queremos estimar o tempo de tela da escola. Por que cinco amigos talvez não bastem? Pense em quem mais deveria ter chance de participar.</p>
+      <details class="stat-answer"><summary>Conferir uma resposta possível</summary><p>Amigos podem ter hábitos parecidos e não representar outras turmas. Uma opção melhor é sortear estudantes de diferentes turmas e informar quantas respostas foram obtidas. Mesmo assim, algumas pessoas podem não responder.</p></details>
+      <div class="stat-interactive" data-stat-widget="sampling"></div>`),
+    slide("PESQUISA OU EXPERIMENTO?", "Escolher pessoas não é o mesmo que sortear tratamentos", `
+      <p>Numa <strong>pesquisa</strong>, observamos e perguntamos sem decidir qual condição cada pessoa receberá. Num <strong>experimento</strong>, quem pesquisa distribui condições ou tratamentos para comparar seus efeitos.</p>
+      <div class="stat-example"><strong>Pesquisa:</strong> perguntar quanto tempo as pessoas dormiram.<br><strong>Experimento:</strong> distribuir um método de estudo entre grupos e comparar os resultados, com cuidado e consentimento.</div>
+      <p>Sortear participantes pode ajudar a escolher uma amostra. Sortear quem recebe cada tratamento é outra etapa, usada em certos experimentos. Uma não substitui a outra.</p>`)
   ]},
 
   "tipos-dados": { title: "Tipos de dados", pages: [
@@ -68,7 +74,12 @@ export const statisticsLessons = {
     slide("COMBINE TIPO E PERGUNTA", "A conta precisa fazer sentido", `
       <p>Faz sentido achar a porcentagem de pessoas que escolheram cada fruta. Não faz sentido calcular a “média” das cores codificadas como 1, 2 e 3: os códigos são etiquetas.</p>
       <p>Para comparar alturas, média ou mediana podem fazer sentido, desde que saibamos quem foi medido.</p>
-      <details class="stat-answer"><summary>Classifique e confira</summary><p>Meio de transporte: categoria. Número de irmãos: contagem. Temperatura: medida. Satisfação “baixa, média, alta”: categoria ordenada.</p></details>`)
+      <p><strong>Pratique:</strong> classifique meio de transporte, número de irmãos, temperatura e satisfação “baixa, média, alta”.</p>
+      <details class="stat-answer"><summary>Conferir</summary><p>Meio de transporte: categoria. Número de irmãos: contagem. Temperatura: medida. Satisfação “baixa, média, alta”: categoria ordenada.</p></details>`),
+    slide("UMA TABELA TEM UNIDADES", "Quem ou o que representa cada linha?", `
+      <p>A <strong>unidade observacional</strong> é a pessoa, o objeto ou o momento sobre o qual anotamos informações. Cada coluna guarda uma <strong>variável</strong>; cada célula contém um <strong>valor</strong>.</p>
+      <table class="stat-table"><caption>Exemplo fictício: uma linha por estudante</caption><thead><tr><th>Unidade</th><th>Fruta preferida</th><th>Livros lidos em maio</th></tr></thead><tbody><tr><th>Estudante A</th><td>Maçã</td><td>0</td></tr><tr><th>Estudante B</th><td>Banana</td><td>2</td></tr><tr><th>Estudante C</th><td>Sem resposta</td><td>—</td></tr></tbody></table>
+      <p>Zero é um valor: a pessoa informou que leu zero livros. O traço aqui indica que não temos resposta; não devemos trocar ausência por zero.</p>`)
   ]},
 
   "coleta-etica": { title: "Coleta responsável e perguntas justas", pages: [
@@ -96,9 +107,9 @@ export const statisticsLessons = {
       <table class="stat-table"><caption>Votos de seis pessoas</caption><thead><tr><th>Fruta</th><th>Votos</th></tr></thead><tbody><tr><th>Maçã</th><td>3</td></tr><tr><th>Banana</th><td>2</td></tr><tr><th>Manga</th><td>1</td></tr><tr><th>Total</th><td>6</td></tr></tbody></table>
       <p>Somar as linhas dá 6, o número de respostas. Essa verificação simples encontra muitos erros de contagem.</p>`),
     slide("TRANSFORMAR EM PARTE DO TOTAL", "Porcentagem significa por cem", `
-      <p>Para achar a porcentagem, dividimos a frequência pelo total e multiplicamos por 100.</p>
-      <div class="stat-formula">porcentagem = (quantidade ÷ total) × 100</div>
-      <p>Maçã: 3 ÷ 6 = 0,5; 0,5 × 100 = <strong>50%</strong>. Banana: 2 ÷ 6 ≈ <strong>33,3%</strong>. Manga: 1 ÷ 6 ≈ <strong>16,7%</strong>.</p>
+      <p>A <strong>frequência relativa</strong> é a parte do total escrita como fração: frequência ÷ total. Para transformá-la em porcentagem, multiplicamos por 100.</p>
+      <div class="stat-formula">frequência relativa = quantidade ÷ total<br>porcentagem = frequência relativa × 100</div>
+      <p>Maçã: <strong>3/6 = 0,5 = 50%</strong>. Banana: 2/6 ≈ 0,333 = <strong>33,3%</strong>. Manga: 1/6 ≈ 0,167 = <strong>16,7%</strong>.</p>
       <p>As porcentagens arredondadas somam aproximadamente 100%. Um restinho pode aparecer por causa do arredondamento.</p>`),
     slide("A BASE IMPORTA", "Porcentagem de quê?", `
       <p>Quatro “sim” entre cinco pessoas são 80%. Quatro “sim” entre vinte pessoas são 20%. A quantidade positiva é igual, mas o total mudou.</p>
@@ -106,26 +117,29 @@ export const statisticsLessons = {
       <div class="stat-note">“80% disseram sim” fica mais claro como “4 de 5 pessoas (80%) disseram sim”.</div>`),
     slide("EXERCÍCIO RESOLVIDO", "Confira a tabela", `
       <p>Uma caixa tem 12 peças: 6 vermelhas, 3 azuis e 3 amarelas. Que parte é azul?</p>
-      <details class="stat-answer" open><summary>Resolução</summary><p>São 3 de 12. Dividimos 3 ÷ 12 = 0,25 e multiplicamos por 100: <strong>25%</strong>. Confira: 6 + 3 + 3 = 12.</p></details>
+      <details class="stat-answer"><summary>Ver a resolução</summary><p>São 3 de 12: frequência relativa = 3/12 = 0,25. Em porcentagem, 0,25 × 100 = <strong>25%</strong>. Confira: 6 + 3 + 3 = 12.</p></details>
       <p>Na próxima vez que vir uma porcentagem, procure o total. Sem ele, a comparação pode parecer outra.</p>`)
   ]},
 
   "graficos": { title: "Gráficos: barras, histograma e linhas", pages: [
     slide("CATEGORIAS", "Gráfico de barras compara grupos", `
       <p>Uma barra representa uma categoria. A barra maior mostra uma contagem maior. As barras ficam separadas porque maçã e banana são nomes diferentes.</p>
-      <figure class="stat-figure"><svg viewBox="0 0 360 190" role="img" aria-labelledby="bar-title bar-desc"><title id="bar-title">Votos de frutas</title><desc id="bar-desc">Maçã tem três votos, banana dois e manga um. O eixo começa em zero.</desc><line x1="50" y1="150" x2="345" y2="150" stroke="#56647b" stroke-width="2"/><line x1="50" y1="25" x2="50" y2="150" stroke="#56647b" stroke-width="2"/><g stroke="#d8deea"><line x1="50" y1="108" x2="345" y2="108"/><line x1="50" y1="66" x2="345" y2="66"/><line x1="50" y1="25" x2="345" y2="25"/></g><g fill="#514cc4"><rect x="80" y="25" width="48" height="125" rx="5"/><rect x="170" y="66" width="48" height="84" rx="5"/><rect x="260" y="108" width="48" height="42" rx="5"/></g><g fill="#344155" font-family="Arial" font-size="13" text-anchor="middle"><text x="104" y="170">Maçã</text><text x="194" y="170">Banana</text><text x="284" y="170">Manga</text></g><g fill="#344155" font-family="Arial" font-size="12" text-anchor="end"><text x="43" y="154">0</text><text x="43" y="112">1</text><text x="43" y="70">2</text><text x="43" y="29">3</text></g></svg><figcaption>Três maçãs, duas bananas e uma manga. Compare as barras a partir do zero.</figcaption></figure>
+      <figure class="stat-figure"><svg viewBox="0 0 360 190" role="img" aria-labelledby="bar-title bar-desc"><title id="bar-title">Votos de frutas</title><desc id="bar-desc">Maçã tem três votos, banana dois e manga um. O eixo de contagem começa em zero.</desc><line x1="50" y1="150" x2="345" y2="150" stroke="#56647b" stroke-width="2"/><line x1="50" y1="25" x2="50" y2="150" stroke="#56647b" stroke-width="2"/><g stroke="#d8deea"><line x1="50" y1="108" x2="345" y2="108"/><line x1="50" y1="66" x2="345" y2="66"/><line x1="50" y1="25" x2="345" y2="25"/></g><g fill="#514cc4"><rect x="80" y="25" width="48" height="125" rx="5"/><rect x="170" y="66" width="48" height="84" rx="5"/><rect x="260" y="108" width="48" height="42" rx="5"/></g><g fill="#344155" font-family="Arial" font-size="13" text-anchor="middle"><text x="104" y="170">Maçã</text><text x="194" y="170">Banana</text><text x="284" y="170">Manga</text><text x="195" y="188" font-size="11">Fruta</text></g><g fill="#344155" font-family="Arial" font-size="12" text-anchor="end"><text x="43" y="154">0</text><text x="43" y="112">1</text><text x="43" y="70">2</text><text x="43" y="29">3</text></g><text x="54" y="18" fill="#344155" font-family="Arial" font-size="11">Votos</text></svg><figcaption>Três maçãs, duas bananas e uma manga. Compare as barras a partir do zero.</figcaption></figure>
       <p>Escreva um título, identifique os eixos e informe a unidade quando existir.</p>`),
     slide("VALORES NUMÉRICOS AGRUPADOS", "Histograma mostra o espalhamento", `
-      <p>Um histograma agrupa números em faixas, como 0 a 5 minutos, 5 a 10 e 10 a 15. A altura indica quantos valores caíram em cada faixa.</p>
-      <p>As barras encostam porque as faixas continuam uma à outra. O histograma ajuda a ver onde muitos valores se juntam e onde aparecem valores distantes.</p>
-      <div class="stat-example">Para mostrar tempos de viagem, agrupe os minutos em faixas sem deixar um tempo caber em duas ao mesmo tempo.</div>`),
+      <p>Um histograma agrupa medidas em faixas. Considere estes tempos de espera, em minutos: 1, 2, 3, 4, 5, 5, 7, 8, 11 e 13.</p>
+      <p>Usaremos faixas da mesma largura: <strong>[0, 5)</strong>, <strong>[5, 10)</strong> e <strong>[10, 15)</strong>. A notação [0, 5) inclui 0, mas não inclui 5; assim, o valor 5 entra apenas na faixa seguinte.</p>
+      <figure class="stat-figure"><svg viewBox="0 0 360 210" role="img" aria-labelledby="hist-title hist-desc"><title id="hist-title">Histograma de tempos de espera</title><desc id="hist-desc">Dez tempos em minutos: quatro entre zero e menos de cinco, quatro entre cinco e menos de dez e dois entre dez e menos de quinze. As três faixas têm a mesma largura.</desc><line x1="54" y1="160" x2="340" y2="160" stroke="#56647b" stroke-width="2"/><line x1="54" y1="25" x2="54" y2="160" stroke="#56647b" stroke-width="2"/><g stroke="#d8deea"><line x1="54" y1="92" x2="340" y2="92"/><line x1="54" y1="25" x2="340" y2="25"/></g><g fill="#514cc4" stroke="#fff" stroke-width="2"><rect x="55" y="25" width="94" height="135"/><rect x="149" y="25" width="94" height="135"/><rect x="243" y="92" width="95" height="68"/></g><g fill="#344155" font-family="Arial" font-size="12" text-anchor="middle"><text x="102" y="179">[0, 5)</text><text x="196" y="179">[5, 10)</text><text x="290" y="179">[10, 15)</text></g><g fill="#344155" font-family="Arial" font-size="12" text-anchor="end"><text x="47" y="164">0</text><text x="47" y="96">2</text><text x="47" y="29">4</text></g><text x="195" y="204" fill="#344155" font-family="Arial" font-size="12" text-anchor="middle">Tempo (minutos)</text><text x="15" y="95" fill="#344155" font-family="Arial" font-size="11" text-anchor="middle" transform="rotate(-90 15 95)">Contagem</text></svg><figcaption>Contagens: 4, 4 e 2. Como as faixas têm a mesma largura, comparamos suas alturas diretamente.</figcaption></figure>
+      <p>As barras encostam porque as faixas continuam uma à outra. A altura indica a contagem em cada faixa.</p>`),
     slide("DADOS AO LONGO DO TEMPO", "Gráfico de linhas mostra mudanças", `
       <p>Um gráfico de linhas liga medidas registradas em momentos ordenados. É útil para ver como a temperatura muda durante o dia ou como uma planta cresce semana a semana.</p>
+      <figure class="stat-figure"><svg viewBox="0 0 360 210" role="img" aria-labelledby="line-title line-desc"><title id="line-title">Temperatura observada em cinco dias</title><desc id="line-desc">As temperaturas foram 18, 20, 21, 19 e 23 graus nos dias de segunda a sexta. A temperatura caiu um pouco na quinta e subiu na sexta.</desc><line x1="50" y1="155" x2="340" y2="155" stroke="#56647b" stroke-width="2"/><line x1="50" y1="25" x2="50" y2="155" stroke="#56647b" stroke-width="2"/><g stroke="#d8deea"><line x1="50" y1="122" x2="340" y2="122"/><line x1="50" y1="89" x2="340" y2="89"/><line x1="50" y1="56" x2="340" y2="56"/><line x1="50" y1="25" x2="340" y2="25"/></g><polyline points="70,122 135,100 200,89 265,111 330,67" fill="none" stroke="#e59a32" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><g fill="#514cc4" stroke="#fff" stroke-width="2"><circle cx="70" cy="122" r="6"/><circle cx="135" cy="100" r="6"/><circle cx="200" cy="89" r="6"/><circle cx="265" cy="111" r="6"/><circle cx="330" cy="67" r="6"/></g><g fill="#344155" font-family="Arial" font-size="11" text-anchor="middle"><text x="70" y="174">Seg</text><text x="135" y="174">Ter</text><text x="200" y="174">Qua</text><text x="265" y="174">Qui</text><text x="330" y="174">Sex</text></g><g fill="#344155" font-family="Arial" font-size="11" text-anchor="end"><text x="43" y="159">15</text><text x="43" y="126">18</text><text x="43" y="93">21</text><text x="43" y="60">24</text></g><text x="195" y="200" fill="#344155" font-family="Arial" font-size="12" text-anchor="middle">Dia</text><text x="13" y="90" fill="#344155" font-family="Arial" font-size="10" text-anchor="middle" transform="rotate(-90 13 90)">Temperatura (°C)</text></svg><figcaption>18 °C, 20 °C, 21 °C, 19 °C e 23 °C de segunda a sexta.</figcaption></figure>
       <p>A linha liga os momentos observados. Sozinha, ela não diz o que causou a mudança nem garante o que acontecerá depois.</p>
       <div class="stat-note">Barras: compare categorias. Histograma: observe números agrupados. Linha: acompanhe uma medida no tempo.</div>`),
     slide("ESCOLHA O GRÁFICO", "Desenho e pergunta precisam combinar", `
       <p>Para comparar meios de transporte, use barras. Para ver como alturas se distribuem, use um histograma. Para acompanhar chuva em cada mês, use uma linha.</p>
-      <details class="stat-answer"><summary>Exercício: qual escolher?</summary><p>Esporte favorito: barras. Minutos de exercício por dia durante uma semana: linha. Pesos dos frutos de uma colheita: histograma.</p></details>
+      <p><strong>Pratique:</strong> qual gráfico combina com esporte favorito, minutos de exercício por dia durante uma semana e pesos de frutos de uma colheita?</p>
+      <details class="stat-answer"><summary>Conferir escolhas possíveis</summary><p>Esporte favorito: barras. Minutos por dia ao longo da semana: linha. Pesos dos frutos: histograma.</p></details>
       <p>Um gráfico bonito que não combina com os dados pode confundir. Escolha primeiro a pergunta e o tipo de resposta.</p>`)
   ]},
 
@@ -141,7 +155,8 @@ export const statisticsLessons = {
     slide("TENTE ENCONTRAR O QUE FALTA", "Um gráfico não conta tudo", `
       <p>Um gráfico de vendas pode não dizer quantas lojas participaram, se os preços mudaram ou se a estação do ano foi diferente.</p>
       <p>Isso não torna o gráfico inútil. Só significa que precisamos de mais informações antes de explicar o motivo.</p>
-      <details class="stat-answer"><summary>Exercício: campeonato</summary><p>Antes de dizer que um time é melhor por ter mais pontos, confira quantas partidas jogou, contra quem, as regras e se as barras cobrem o mesmo período.</p></details>`)
+      <p><strong>Pratique:</strong> um time tem mais pontos no gráfico do campeonato. O que você precisa conferir antes de dizer que ele é melhor?</p>
+      <details class="stat-answer"><summary>Conferir</summary><p>Confira quantas partidas cada time jogou, contra quem, se as regras foram as mesmas e se as barras cobrem o mesmo período.</p></details>`)
   ]},
 
   "media": { title: "Média: repartir igualmente", pages: [
@@ -179,7 +194,9 @@ export const statisticsLessons = {
     slide("A MEDIANA E VALORES EXTREMOS", "Um valor distante muda pouco a mediana", `
       <p>Para 1, 2, 2, 3 e 100, a média é 21,6, mas a mediana continua sendo 2. O 100 puxa a média; não tira o número central do lugar.</p>
       <p>Por isso, a mediana pode descrever melhor um grupo com valores muito distantes. Ela não é sempre a melhor: escolha conforme a pergunta.</p>
-      <details class="stat-answer"><summary>Exercício rápido</summary><p>Em 4, 4, 5, 7, 20, a mediana é 5 e a moda é 4. A média é 8. As três resumem o mesmo grupo de jeitos diferentes.</p></details>`)
+      <p><strong>Exercício rápido:</strong> em 4, 4, 5, 7, 20, encontre mediana, moda e média.</p>
+      <details class="stat-answer"><summary>Conferir</summary><p>A mediana é 5, a moda é 4 e a média é 8. As três resumem o mesmo grupo de jeitos diferentes.</p></details>
+      <div class="stat-interactive" data-stat-widget="outlier"></div>`)
   ]},
 
   "escolher-resumo": { title: "Qual medida usar?", pages: [
@@ -201,19 +218,22 @@ export const statisticsLessons = {
     slide("O CENTRO NÃO MOSTRA TUDO", "Os dados podem estar juntinhos ou espalhados", `
       <p>Dois grupos podem ter a mesma média e parecer diferentes.</p>
       <div class="stat-example">Grupo A: 4, 5, 6, 7. Grupo B: 1, 2, 8, 11. Ambos têm média 5,5, mas o grupo B é mais espalhado.</div>
-      <p>Uma medida de centro mostra onde os dados se equilibram. Uma medida de variação mostra se ficam juntos ou distantes.</p>`),
+      <p>Uma medida de centro mostra onde os dados se equilibram. Uma medida de variação mostra se ficam juntos ou distantes.</p>
+      <div class="stat-interactive" data-stat-widget="spread"></div>`),
     slide("A DISTÂNCIA ENTRE AS PONTAS", "Amplitude é máximo menos mínimo", `
       <p>Na lista 2, 3, 4, 5, 7, 8, 9 e 10, o maior é 10 e o menor é 2. A amplitude é 10 − 2 = <strong>8</strong>.</p>
       <p>É fácil de calcular, mas olha só para as duas pontas. Um único valor muito diferente pode deixá-la grande.</p>
       <div class="stat-note">Se os dados são minutos, a amplitude também é em minutos.</div>`),
     slide("QUARTIS: QUATRO PARTES", "Observe o meio dos dados", `
-      <p>Ordene os valores. Nesta aula, achamos Q1 e Q3 calculando a mediana de cada metade:</p>
+      <p>Ordene os valores. Nesta aula, achamos Q1 e Q3 calculando a mediana de cada metade. Se a lista tem quantidade ímpar, deixamos a mediana geral de fora ao separar as duas metades:</p>
       <ol class="stat-steps"><li>Metade de baixo: 2, 3, 4, 5. Q1 = (3 + 4) ÷ 2 = 3,5.</li><li>Metade de cima: 7, 8, 9, 10. Q3 = (8 + 9) ÷ 2 = 8,5.</li><li>Intervalo interquartil: Q3 − Q1 = 8,5 − 3,5 = 5.</li></ol>
-      <p>Esse intervalo mostra a largura da metade central dos dados.</p>`),
+      <p>O intervalo <strong>[Q1, Q3]</strong> vai do primeiro ao terceiro quartil e resume a metade central. Sua largura é a <strong>amplitude interquartil</strong>: Q3 − Q1.</p>
+      <div class="stat-example">Na lista ímpar 1, 2, 3, 4, 20, a mediana 3 fica de fora: Q1 = 1,5 e Q3 = 12.</div>`),
     slide("UMA OBSERVAÇÃO IMPORTANTE", "Programas podem usar regras diferentes", `
-      <p>Há mais de uma regra para calcular quartis, especialmente quando há poucos dados. Um programa pode mostrar Q1 ou Q3 um pouco diferente deste exemplo.</p>
+      <p>Há mais de uma regra para calcular quartis, especialmente quando há poucos dados. Usaremos a regra de separar as metades e, numa lista ímpar, deixar a mediana geral de fora. Um programa pode usar outro método.</p>
       <p>Não significa necessariamente que alguém errou. Ao comparar resultados, confira o método e a lista original.</p>
-      <details class="stat-answer"><summary>Exercício</summary><p>Para 1, 2, 3, 4 e 20, a amplitude é 19. O 20 fica longe dos outros; a mediana é 3.</p></details>`)
+      <p><strong>Exercício:</strong> para 1, 2, 3, 4 e 20, encontre amplitude e amplitude interquartil.</p>
+      <details class="stat-answer"><summary>Conferir</summary><p>A amplitude é 20 − 1 = 19. A mediana é 3; Q1 = 1,5 e Q3 = 12. A amplitude interquartil é 12 − 1,5 = 10,5.</p></details>`)
   ]},
 
   "desvio-padrao": { title: "Desvio padrão sem mistério", pages: [
@@ -222,17 +242,19 @@ export const statisticsLessons = {
       <p>É como olhar para um grupo em torno de um ponto de encontro: estão quase todos perto ou há gente longe?</p>
       <div class="stat-note">“Distância típica” é uma ajuda para entender. O desvio padrão não é simplesmente a média das distâncias comuns.</div>`),
     slide("UM CÁLCULO COM PASSOS", "Exemplo: a média é 5", `
-      <p>Considere 2, 4, 4, 4, 5, 5, 7 e 9. A média é 5. Para este grupo completo:</p>
-      <ol class="stat-steps"><li>Veja quanto cada valor se afasta de 5.</li><li>Eleve cada afastamento ao quadrado e some: dá 32.</li><li>Divida pelos 8 valores: variância = 4.</li><li>Tire a raiz quadrada de 4: desvio padrão = 2.</li></ol>
-      <p>O quadrado evita que afastamentos negativos e positivos se cancelem. A raiz devolve a unidade original.</p>`),
+      <p>Considere 2, 4, 4, 4, 5, 5, 7 e 9. A média é 5. Para este grupo completo, cada afastamento é o valor menos 5:</p>
+      <table class="stat-table"><caption>Afastamentos em relação à média 5</caption><thead><tr><th>Valor</th><th>Afastamento (valor − 5)</th><th>Afastamento ao quadrado</th></tr></thead><tbody><tr><td>2</td><td>−3</td><td>9</td></tr><tr><td>4</td><td>−1</td><td>1</td></tr><tr><td>4</td><td>−1</td><td>1</td></tr><tr><td>4</td><td>−1</td><td>1</td></tr><tr><td>5</td><td>0</td><td>0</td></tr><tr><td>5</td><td>0</td><td>0</td></tr><tr><td>7</td><td>2</td><td>4</td></tr><tr><td>9</td><td>4</td><td>16</td></tr></tbody></table>
+      <ol class="stat-steps"><li>Some os quadrados: 9 + 1 + 1 + 1 + 0 + 0 + 4 + 16 = 32.</li><li>Divida pelo total de 8 valores: variância = 32 ÷ 8 = 4 unidades².</li><li>Tire a raiz quadrada: desvio padrão = √4 = 2 unidades.</li></ol>
+      <p>Os afastamentos negativos e positivos se cancelariam se fossem somados sem elevar ao quadrado. A raiz devolve a unidade original.</p>`),
     slide("POPULAÇÃO OU AMOSTRA?", "A divisão depende do que temos", `
-      <p>No exemplo, usamos os oito valores como o grupo inteiro e dividimos por 8. Se os dados são uma amostra usada para estimar uma população maior, a fórmula comum divide por <em>n − 1</em>.</p>
+      <p>No exemplo, usamos os oito valores como o grupo inteiro e dividimos por 8. Se os dados são uma amostra usada para estimar a dispersão de uma população maior, calculamos a variância amostral dividindo a soma dos quadrados dos afastamentos por <em>n − 1</em>, com <em>n ≥ 2</em>; depois, tiramos a raiz para obter o desvio padrão amostral.</p>
       <p>Essa diferença muda o resultado. Diga se calculou a dispersão do grupo completo ou estimou a dispersão de uma população.</p>
-      <div class="stat-note">Desvio padrão descreve espalhamento. Não é a mesma coisa que margem de erro.</div>`),
+      <div class="stat-note">Se temos apenas uma observação, não há como estimar o espalhamento entre várias observações. Desvio padrão descreve dispersão; não é margem de erro.</div>`),
     slide("INTERPRETE COM A UNIDADE", "O número precisa de contexto", `
       <p>Se medimos pesos em quilogramas, o desvio padrão também é em quilogramas. Se medimos tempos, será na mesma unidade de tempo.</p>
       <p>Um desvio padrão de 2 minutos pode ser pequeno para uma viagem de uma hora e grande para uma tarefa de 3 minutos.</p>
-      <details class="stat-answer"><summary>Exercício de leitura</summary><p>Dois grupos têm média de 10 minutos. Grupo A tem desvio padrão 1; grupo B tem 5. O grupo B apresenta tempos mais espalhados. Isso não diz sozinho por que variam.</p></details>`)
+      <p><strong>Exercício de leitura:</strong> dois grupos têm média de 10 minutos. O grupo A tem desvio padrão 1 e o B tem 5. Qual parece mais espalhado?</p>
+      <details class="stat-answer"><summary>Conferir</summary><p>O grupo B tem tempos mais espalhados. Isso, sozinho, não explica por que eles variam.</p></details>`)
   ]},
 
   "probabilidade": { title: "Probabilidade: medir uma chance", pages: [
@@ -241,7 +263,7 @@ export const statisticsLessons = {
       <p>Um dado justo tem seis lados. Os pares são 2, 4 e 6: são 3 resultados entre 6. A chance de par é 3/6 = 1/2 = 50%.</p>
       <div class="stat-note">Essa conta simples funciona quando os resultados possíveis têm a mesma chance.</div>`),
     slide("DE NENHUMA CHANCE À CERTEZA", "A chance fica entre 0 e 1", `
-      <p>Probabilidade 0 significa que o resultado não pode acontecer nas regras do experimento. Probabilidade 1, ou 100%, significa que acontece com certeza.</p>
+      <p>Nos exemplos discretos deste livro, em que listamos possibilidades e cada uma tem chance positiva, probabilidade 0 indica um resultado impossível e probabilidade 1 (100%) indica um resultado certo.</p>
       <p>Entre esses extremos ficam as outras chances. 25% pode ser escrito como 0,25 ou 1/4: uma parte em quatro, se as partes tiverem a mesma chance.</p>
       <div class="stat-formula">probabilidade = resultados desejados ÷ resultados igualmente possíveis</div>`),
     slide("NEM TUDO TEM A MESMA CHANCE", "Confira as regras do jogo", `
@@ -265,14 +287,16 @@ export const statisticsLessons = {
       <div class="stat-note">A lei dos grandes números descreve um padrão em muitas repetições. Ela não prevê o próximo resultado.</div>`),
     slide("SIMULE COM PAPÉIS", "Observe a variação", `
       <p>Faça 10 lançamentos de uma moeda e anote quantas caras saíram. Repita três vezes. Os resultados podem ser diferentes mesmo com a mesma moeda.</p>
-      <details class="stat-answer"><summary>O que devo observar?</summary><p>Compare as quantidades e proporções. Com apenas 10 lançamentos, elas podem variar bastante. Juntando mais lançamentos, observe se a proporção geral fica mais perto de metade, sem exigir igualdade perfeita.</p></details>`)
+      <p><strong>Observe:</strong> compare quantidades e proporções. Mais lançamentos ajudam a mostrar o padrão geral, mas cada tentativa ainda varia; não esperamos que a proporção se aproxime em linha reta ou em cada novo lote.</p>
+      <div class="stat-interactive" data-stat-widget="coin"></div>`)
   ]},
 
   "associacao-causalidade": { title: "Associação não prova causa", pages: [
     slide("DUAS COISAS PODEM ANDAR JUNTAS", "Isso se chama associação", `
       <p>Quando duas medidas mudam juntas de um jeito organizado, dizemos que há associação. Num gráfico de pontos, cada ponto pode representar uma pessoa, um dia ou um objeto.</p>
       <p>Se a altura e a idade de crianças pequenas tendem a aumentar juntas, vemos uma associação positiva neste grupo. Se uma cresce enquanto a outra diminui, pode haver associação negativa.</p>
-      <p>Um desenho de pontos ajuda a ver a direção e se os valores ficam juntos ou espalhados.</p>`),
+      <figure class="stat-figure"><svg viewBox="0 0 360 220" role="img" aria-labelledby="scatter-title scatter-desc"><title id="scatter-title">Temperatura e vendas de sorvete</title><desc id="scatter-desc">Cinco dias mostram uma tendência crescente: com temperaturas de 20, 22, 25, 28 e 30 graus, foram vendidas 8, 10, 11, 15 e 17 unidades. Os pontos não formam uma linha perfeita.</desc><line x1="55" y1="165" x2="340" y2="165" stroke="#56647b" stroke-width="2"/><line x1="55" y1="25" x2="55" y2="165" stroke="#56647b" stroke-width="2"/><g stroke="#d8deea"><line x1="55" y1="130" x2="340" y2="130"/><line x1="55" y1="95" x2="340" y2="95"/><line x1="55" y1="60" x2="340" y2="60"/><line x1="55" y1="25" x2="340" y2="25"/></g><g fill="#514cc4" stroke="#fff" stroke-width="2"><circle cx="75" cy="109" r="7"/><circle cx="125" cy="95" r="7"/><circle cx="200" cy="88" r="7"/><circle cx="275" cy="60" r="7"/><circle cx="325" cy="46" r="7"/></g><g fill="#344155" font-family="Arial" font-size="11" text-anchor="middle"><text x="75" y="183">20</text><text x="125" y="183">22</text><text x="200" y="183">25</text><text x="275" y="183">28</text><text x="325" y="183">30</text></g><g fill="#344155" font-family="Arial" font-size="11" text-anchor="end"><text x="48" y="169">0</text><text x="48" y="134">5</text><text x="48" y="99">10</text><text x="48" y="64">15</text><text x="48" y="29">20</text></g><text x="200" y="208" fill="#344155" font-family="Arial" font-size="11" text-anchor="middle">Temperatura (°C)</text><text x="14" y="92" fill="#344155" font-family="Arial" font-size="10" text-anchor="middle" transform="rotate(-90 14 92)">Sorvetes vendidos</text></svg><figcaption>Exemplo fictício: cinco dias mais quentes também tiveram mais vendas. Isso mostra associação, não causa.</figcaption></figure>
+      <p>Uma tendência ascendente é uma associação positiva. Um desenho de pontos ajuda a ver se os valores ficam próximos ou espalhados.</p>`),
     slide("PROCURE UMA TERCEIRA PISTA", "Outra coisa pode explicar as duas", `
       <p>Em dias quentes, podem aumentar as vendas de sorvete e o uso de protetor solar. Isso não quer dizer que sorvete cause o uso de protetor.</p>
       <div class="stat-diagram" role="img" aria-label="O calor pode estar relacionado ao aumento das vendas de sorvete e do uso de protetor solar"><span>Dia quente</span><i aria-hidden="true">↙</i><i aria-hidden="true">↘</i><span>Mais sorvete</span><span>Mais protetor</span></div>
@@ -333,6 +357,11 @@ print(stats.stdev(grupo))   # regra para amostra</code></pre>
       <p>Escreva quantas pessoas responderam, qual opção recebeu mais votos, quantos votos ela recebeu e quem participou.</p>
       <div class="stat-example">“Entre as 10 pessoas que responderam, maçã foi a escolha mais comum, com 4 votos. A pesquisa descreve quem respondeu; não representa quem não participou.”</div>
       <p>Se a turma inteira foi convidada, mas só 10 responderam, diga que são as respostas recebidas. Não adivinhe as que faltam.</p>`),
+    slide("PROJETO EXTRA · MEDIDAS NUMÉRICAS", "Compare dois grupos de espera", `
+      <p>Use estes tempos fictícios, em minutos, de duas filas observadas:</p>
+      <table class="stat-table"><caption>Tempos de cinco pessoas por grupo</caption><thead><tr><th>Grupo A</th><th>Grupo B</th></tr></thead><tbody><tr><td>4, 5, 6, 7, 8</td><td>1, 2, 8, 11, 13</td></tr></tbody></table>
+      <p><strong>Desafio:</strong> encontre a mediana e a amplitude de cada grupo. Qual tem espera central maior? Qual apresenta tempos mais espalhados?</p>
+      <details class="stat-answer"><summary>Ver uma análise possível</summary><p>Grupo A: mediana 6 e amplitude 8 − 4 = 4 minutos. Grupo B: mediana 8 e amplitude 13 − 1 = 12 minutos. Neste pequeno exemplo, B tem espera central maior e tempos mais espalhados. Isso descreve só os dados mostrados; não explica por que as filas diferem nem representa automaticamente todas as pessoas.</p></details>`),
     slide("REVISE O TRABALHO", "Checklist de uma pesquisa cuidadosa", `
       <ul class="stat-list"><li>A pergunta foi clara e neutra?</li><li>As respostas foram contadas uma só vez?</li><li>A tabela bate com o total?</li><li>O gráfico tem título, eixos e unidade quando necessário?</li><li>A conclusão descreve quem realmente respondeu?</li><li>Os dados pessoais foram protegidos?</li></ul>
       <p>Outra pessoa deve conseguir entender de onde veio cada número.</p>`)
@@ -346,10 +375,19 @@ print(stats.stdev(grupo))   # regra para amostra</code></pre>
     slide("DESAFIO 2 · CENTRO", "Média, mediana e moda", `
       <p>Use a lista 1, 2, 2, 3 e 12. Encontre média, mediana e moda.</p>
       <details class="stat-answer"><summary>Ver a resolução</summary><p>A soma é 20. Há cinco valores: média = 20 ÷ 5 = 4. O valor central é 2: mediana = 2. O número que mais aparece é 2: moda = 2.</p></details>`),
-    slide("DESAFIO 3 · CHANCE", "A moeda tem memória?", `
+    slide("DESAFIO 3 · GRÁFICOS", "Que desenho combina com os dados?", `
+      <p>Escolha entre barras, histograma, linhas ou pontos: (a) meios de transporte; (b) distribuição de alturas; (c) temperatura ao longo da semana; (d) altura e idade de cada criança.</p>
+      <details class="stat-answer"><summary>Conferir</summary><p>(a) Barras; (b) histograma; (c) linhas; (d) pontos. A escolha depende do tipo de dado e da pergunta.</p></details>`),
+    slide("DESAFIO 4 · DISPERSÃO", "Mesma média, grupos diferentes", `
+      <p>Os grupos A (4, 5, 6, 7) e B (1, 2, 8, 11) têm a mesma média. Qual tem maior amplitude?</p>
+      <details class="stat-answer"><summary>Conferir</summary><p>A amplitude de A é 7 − 4 = 3; a de B é 11 − 1 = 10. O grupo B é mais espalhado segundo essa medida.</p></details>`),
+    slide("DESAFIO 5 · AMOSTRAGEM", "Quem ficou de fora?", `
+      <p>Queremos conhecer o lanche favorito de toda a escola, mas perguntamos apenas às pessoas na fila da cantina. Qual limite essa pesquisa pode ter?</p>
+      <details class="stat-answer"><summary>Conferir</summary><p>Quem trouxe lanche de casa, não compra na cantina ou estava em outro lugar pode não ter tido chance de responder. O resultado pode descrever melhor quem estava na fila do que toda a escola.</p></details>`),
+    slide("DESAFIO 6 · CHANCE", "A moeda tem memória?", `
       <p>Uma moeda justa deu coroa cinco vezes. Na sexta jogada, cara ficou mais provável?</p>
       <details class="stat-answer"><summary>Ver a resposta</summary><p>Não. Se os lançamentos são independentes, a chance de cara continua 1/2. As jogadas anteriores não mudam essa chance.</p></details>`),
-    slide("DESAFIO 4 · CONCLUSÃO", "O que ainda não sabemos?", `
+    slide("DESAFIO 7 · CONCLUSÃO", "O que ainda não sabemos?", `
       <p>Um gráfico mostra que quem toma mais sorvete também usa mais protetor solar. O sorvete causou isso?</p>
       <details class="stat-answer"><summary>Ver a análise</summary><p>Não podemos concluir isso só pelo gráfico. O tempo quente pode aumentar o consumo de sorvete e o uso de protetor. Associação não explica sozinha a causa.</p></details>
       <p class="stat-takeaway">Investigue com curiosidade, cuidado e explicações honestas.</p>`),

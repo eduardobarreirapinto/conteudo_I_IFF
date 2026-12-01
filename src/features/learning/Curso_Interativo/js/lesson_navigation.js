@@ -82,8 +82,14 @@ export function initializeLessonNavigation() {
             });
         }
         if (lessonCount) lessonCount.textContent = `${currentPage + 1} / ${pages.length}`;
-        if (backButton) backButton.setAttribute('aria-disabled', String(currentPage === 0));
-        if (nextButton) nextButton.setAttribute('aria-disabled', String(currentPage === pages.length - 1));
+        if (backButton) {
+            backButton.disabled = currentPage === 0;
+            backButton.setAttribute('aria-disabled', String(currentPage === 0));
+        }
+        if (nextButton) {
+            nextButton.disabled = currentPage === pages.length - 1;
+            nextButton.setAttribute('aria-disabled', String(currentPage === pages.length - 1));
+        }
     }
 
     backButton?.addEventListener('click', () => {

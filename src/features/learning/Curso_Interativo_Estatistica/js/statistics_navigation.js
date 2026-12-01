@@ -1,4 +1,5 @@
 import { statisticsLessons } from "./statistics_lessons.js";
+import { mountStatisticsInteractives } from "./statistics_interactives.js";
 
 const courseName = "Estatística Básica";
 const selectedTopic = new URLSearchParams(window.location.search).get("tema");
@@ -31,3 +32,4 @@ if (!container || !lesson) {
 
 /* Reuse the same blue progress keys and Voltar/Continuar controller as Python. */
 await import("../../Curso_Interativo/js/lesson_navigation.js");
+if (container) mountStatisticsInteractives(container);
