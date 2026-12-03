@@ -94,7 +94,7 @@ if (container && Array.isArray(lessons) && lessons.length > 0) {
                 <div class="cell-output">
                     <span class="output-prompt" aria-hidden="true">Out&nbsp;[${cellNumber}]:</span>
                     <div class="output-content">
-                        <h3>Saída esperada</h3>
+                        <h3>${escapeHtml(cell.outputLabel || 'Saída esperada')}</h3>
                         <pre>${escapeHtml(output)}</pre>
                     </div>
                 </div>
@@ -104,17 +104,27 @@ if (container && Array.isArray(lessons) && lessons.length > 0) {
     function renderLesson(lesson, index) {
         const cells = Array.isArray(lesson.cells) ? lesson.cells : [];
         const cellMarkup = cells.map((cell, cellIndex) => renderCell(cell, cellIndex, lesson)).join('');
-
-        container.innerHTML = `
-            <article class="lesson-page" aria-labelledby="lesson-title">
-                <header class="lesson-heading">
-                    <p class="lesson-section">${escapeHtml(lesson.section)}</p>
-                    <h1 id="lesson-title">${escapeHtml(lesson.title)}</h1>
-                </header>
-                <section class="lesson-explanation" aria-label="Explicação">
-                    ${lesson.explanation || ''}
-                </section>
-                <section class="lesson-cells" aria-label="Exemplos em células do Colab">
+        const exercises = lesson.exercises ?? [];
+        const isExerciseLesson = exercises.length > 0;
+        const focusWasOnNavigation = document.activeElement?.closest('.course-progress, .lesson-footer');
+        document.body.classList.toggle('intermediate-exercises', isExerciseLesson);
+        const activityMarkup = isExerciseLesson
+            ? `<section class="intermediate-exercise-list" aria-label="Exercícios resolvidos">
+                ${exercises.map((exercise, exerciseIndex) => `
+                    <details class="intermediate-exercise">
+                        <summary>
+                            <span class="intermediate-exercise-number">${exerciseIndex + 1}.</span>
+                            <span><strong>${escapeHtml(exercise.title)}</strong><span class="intermediate-exercise-prompt">${inlineCode(exercise.prompt)}</span></span>
+                            <span class="intermediate-exercise-sign" aria-hidden="true"></span>
+                        </summary>
+                        <div class="intermediate-exercise-answer">
+                            <h2>Resolução comentada</h2>
+                            ${renderCell({ ...exercise, comment: '' }, exerciseIndex, lesson)}
+                            <p class="intermediate-exercise-comment">${inlineCode(exercise.comment)}</p>
+                        </div>
+                    </details>`).join('')}
+            </section>`
+            : `<section class="lesson-cells" aria-label="Exemplos em células do Colab">
                     <h2>Vamos experimentar</h2>
                     ${cellMarkup}
                 </section>
@@ -122,14 +132,26 @@ if (container && Array.isArray(lessons) && lessons.length > 0) {
                 <aside class="mission-card">
                     <strong>Missão prática</strong>
                     <span>${inlineCode(lesson.mission)}</span>
-                </aside>
-                <p class="simulation-note">A tela simula células de um notebook. Copie o código para o Colab e compare cada saída esperada depois de executar.</p>
+                </aside>`;
+
+        container.innerHTML = `
+            <article class="lesson-page" aria-labelledby="lesson-title">
+                <header class="lesson-heading">
+                    <p class="lesson-section">${escapeHtml(lesson.section)}</p>
+                    <h1 id="lesson-title" tabindex="-1">${escapeHtml(lesson.title)}</h1>
+                </header>
+                <section class="lesson-explanation" aria-label="Explicação">
+                    ${lesson.explanation || ''}
+                </section>
+                ${activityMarkup}
+                <p class="simulation-note">A tela simula células de um notebook. Para rodar Python, copie o código para o Colab e compare o resultado com a saída exibida.</p>
             </article>`;
 
-        mountIntermediateLab(container.querySelector('[data-intermediate-lab]'), lesson.id);
+        if (!isExerciseLesson) mountIntermediateLab(container.querySelector('[data-intermediate-lab]'), lesson.id);
+        if (isExerciseLesson && focusWasOnNavigation) container.querySelector('#lesson-title')?.focus({ preventScroll: true });
         for (const button of container.querySelectorAll('[data-copy-cell]')) {
             button.addEventListener('click', async () => {
-                const cell = cells[Number(button.dataset.copyCell)];
+                const cell = (isExerciseLesson ? exercises : cells)[Number(button.dataset.copyCell)];
                 const status = button.nextElementSibling;
                 try {
                     await navigator.clipboard.writeText(String(cell.code ?? ''));
@@ -185,6 +207,7 @@ if (container && Array.isArray(lessons) && lessons.length > 0) {
         if (currentIndex < topicLessons.length - 1) renderLesson(topicLessons[++currentIndex], currentIndex);
     });
     window.addEventListener('keydown', (event) => {
+        if (document.body.classList.contains('intermediate-exercises')) return;
         if (event.altKey || event.ctrlKey || event.metaKey || event.defaultPrevented) return;
         if (event.target instanceof Element &&
             event.target.closest('.intermediate-lab, .colab-cell, input, textarea, select, [contenteditable]')) return;

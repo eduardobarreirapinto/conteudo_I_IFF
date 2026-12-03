@@ -166,6 +166,14 @@ function renderChartPanel(panel, panelIndex) {
         if (type === 'bar' && yMax > 0) yMax *= 1.12;
     }
 
+    const requestedYLimits = Array.isArray(panel.yLimits) ? panel.yLimits.map(Number) : null;
+    if (requestedYLimits?.length === 2
+        && requestedYLimits.every(Number.isFinite)
+        && requestedYLimits[0] < requestedYLimits[1]
+        && (!logScale || requestedYLimits[0] > 0)) {
+        [yMin, yMax] = requestedYLimits;
+    }
+
     const yTransform = (value) => logScale ? Math.log10(value) : value;
     const transformedMin = yTransform(yMin);
     const transformedMax = yTransform(yMax);
@@ -286,6 +294,49 @@ function renderChart(chart) {
     return `<div class="chart-preview${panels.length > 1 ? ' chart-preview--grid' : ''}">${panels.map(renderChartPanel).join('')}</div>`;
 }
 
+function renderSolvedExercises(exercises = []) {
+    const cards = exercises.map((exercise, index) => {
+        const code = String(exercise.code ?? '');
+        const output = String(exercise.output ?? '');
+        const codeLanguage = String(exercise.codeLanguage ?? 'python');
+        const isPython = codeLanguage.toLowerCase() === 'python';
+        const number = String(index + 1).padStart(2, '0');
+        const codeCell = code ? `
+            <article class="lesson-exercise-cell" aria-label="Solução em ${escapeHtml(codeLanguage)} do exercício ${index + 1}">
+                <div class="lesson-exercise-cell-head">
+                    <span class="lesson-exercise-prompt" aria-hidden="true">${isPython ? `In&nbsp;[${index + 1}]:` : escapeHtml(codeLanguage)}</span>
+                    <button class="lesson-exercise-copy" type="button" data-copy-exercise="${index}" aria-label="Copiar solução do exercício ${index + 1}">Copiar solução</button>
+                    <span class="lesson-exercise-copy-status" role="status"></span>
+                </div>
+                <pre class="lesson-exercise-code" tabindex="0"><code>${isPython ? highlightPython(code) : escapeHtml(code)}</code></pre>
+                <div class="lesson-exercise-output">
+                    <span class="lesson-exercise-output-prompt" aria-hidden="true">Out&nbsp;[${index + 1}]:</span>
+                    <div><h3>Saída esperada</h3><pre>${escapeHtml(output)}</pre></div>
+                </div>
+            </article>` : `<div class="lesson-exercise-solution">${escapeHtml(exercise.solution ?? output)}</div>`;
+        return `
+            <details class="lesson-exercise-key">
+                <summary>
+                    <span class="lesson-exercise-number">${number}</span>
+                    <span class="lesson-exercise-label"><strong>${escapeHtml(exercise.title ?? `Exercício ${index + 1}`)}</strong><span>${escapeHtml(exercise.prompt ?? '')}</span></span>
+                    <span class="lesson-exercise-toggle" aria-hidden="true"></span>
+                </summary>
+                <div class="lesson-exercise-answer">
+                    <h3>Resolução comentada</h3>
+                    ${codeCell}
+                    <aside class="lesson-exercise-comment"><strong>Por que funciona</strong><p>${escapeHtml(exercise.comment ?? '')}</p></aside>
+                </div>
+            </details>`;
+    }).join('');
+
+    return `
+        <section class="lesson-exercise-panel" aria-labelledby="exercise-panel-title">
+            <h2 id="exercise-panel-title">Exercícios resolvidos e comentados</h2>
+            <p class="lesson-exercise-note">Tente cada enunciado antes de abrir a tecla azul. As soluções aparecem aos poucos, do desafio mais simples ao mais elaborado.</p>
+            <div class="lesson-exercise-list">${cards}</div>
+        </section>`;
+}
+
 export function initializeLessonPlayer(lessons, { guidance = '' } = {}) {
     const container = document.querySelector('#conteudo-container');
     const indicators = document.querySelector('.botoes');
@@ -298,19 +349,64 @@ export function initializeLessonPlayer(lessons, { guidance = '' } = {}) {
 
     const requestedLesson = new URLSearchParams(window.location.search).get('aula');
     const requestedIndex = lessons.findIndex((lesson) => lesson.id === requestedLesson);
-    const selectedSection = lessons[requestedIndex >= 0 ? requestedIndex : 0].section;
-    const itemLessons = lessons.filter((lesson) => lesson.section === selectedSection);
+    const selectedLesson = lessons[requestedIndex >= 0 ? requestedIndex : 0];
+    const selectedSection = selectedLesson.section;
+    const itemLessons = Array.isArray(selectedLesson.exercises)
+        ? [selectedLesson]
+        : lessons.filter((lesson) => lesson.section === selectedSection && !Array.isArray(lesson.exercises));
     let currentIndex = Math.max(0, itemLessons.findIndex((lesson) => lesson.id === requestedLesson));
 
+    function renderExampleCell(lesson, example, index) {
+        if (typeof example.content === 'string') {
+            const title = String(example.label ?? `Exemplo resolvido ${index + 1}`);
+            const steps = example.content
+                .split(/\n\s*\n/)
+                .map((step) => step.trim())
+                .filter(Boolean)
+                .map((step) => `<p>${renderInlineCode(step)}</p>`)
+                .join('');
+            return `
+                <article class="lesson-worked-example" aria-label="${escapeHtml(title)}">
+                    <h3>${escapeHtml(title)}</h3>
+                    <div class="lesson-worked-example-steps">${steps}</div>
+                </article>`;
+        }
+        const rawCode = String(example.code ?? '');
+        const codeLanguage = String(example.codeLanguage ?? lesson.codeLanguage ?? 'python');
+        const lessonComments = LESSON_CODE_COMMENTS[lesson.id];
+        const comment = example.comment ?? (Array.isArray(lessonComments) ? lessonComments[index] : index === 0 ? lessonComments : '');
+        const isPython = codeLanguage.toLowerCase() === 'python';
+        const commentLine = comment && isPython ? `${String(comment).startsWith('#') ? comment : `# ${comment}`}\n` : '';
+        const code = `${commentLine}${rawCode}`;
+        const output = String(example.output ?? '');
+        const chart = example.chart ?? (index === 0 ? lesson.chart : null);
+        const isVisual = Boolean(chart) || /\b(?:gráfico|figura|visualização)\b|\[plot/i.test(output);
+        const codeLabel = String(example.label ?? (index === 0 ? lesson.codeLabel ?? (codeLanguage === 'python' ? 'Exemplo de código Python' : `Exemplo de código ${codeLanguage}`) : `Exemplo ${index + 1}`));
+        const highlightedCode = codeLanguage.toLowerCase() === 'python' ? highlightPython(code) : escapeHtml(code);
+
+        return `
+            <article class="lesson-example" aria-label="${escapeHtml(codeLabel)}">
+                <div class="example-topline">
+                    <span>${escapeHtml(codeLabel)}</span>
+                    <button class="copy-code" type="button" data-copy-example="${index}" aria-label="Copiar código do exemplo ${index + 1}">Copiar código</button>
+                </div>
+                <pre class="code-source"><code>${highlightedCode}</code></pre>
+                ${comment && !isPython ? `<p class="lesson-example-note">${escapeHtml(comment)}</p>` : ''}
+                <div class="expected-output" aria-label="Saída esperada do exemplo">
+                    <h2 class="output-heading">${isVisual ? 'Visualização esperada' : 'Resultado esperado'}</h2>
+                    ${chart ? renderChart(chart) : ''}
+                    <pre class="output-text${isVisual ? ' is-visual' : ''}">${escapeHtml(output)}</pre>
+                </div>
+            </article>`;
+    }
+
     function renderLesson(lesson, index) {
-        const output = String(lesson.output ?? '');
-        const isVisual = Boolean(lesson.chart) || /\b(?:gráfico|figura|visualização)\b|\[plot/i.test(output);
-        const rawCode = String(lesson.code ?? '');
-        const codeLanguage = String(lesson.codeLanguage ?? 'python');
-        const codeLabel = String(lesson.codeLabel ?? (codeLanguage === 'python' ? 'Exemplo de código Python' : `Exemplo de código ${codeLanguage}`));
-        const codeComment = codeLanguage === 'python' ? LESSON_CODE_COMMENTS[lesson.id] : '';
-        const code = codeComment ? `${codeComment}\n${rawCode}` : rawCode;
-        const highlightedCode = codeLanguage === 'python' ? highlightPython(code) : escapeHtml(code);
+        const isExerciseLesson = Array.isArray(lesson.exercises);
+        document.body.classList.toggle('exercise-only-view', isExerciseLesson);
+        const firstExample = lesson.code !== undefined || lesson.output !== undefined || lesson.chart
+            ? { code: lesson.code, output: lesson.output, chart: lesson.chart, codeLabel: lesson.codeLabel, codeLanguage: lesson.codeLanguage }
+            : null;
+        const examples = isExerciseLesson ? [] : [firstExample, ...(Array.isArray(lesson.examples) ? lesson.examples : [])].filter(Boolean);
 
         container.innerHTML = `
             <article class="lesson-page" aria-labelledby="lesson-title">
@@ -321,31 +417,30 @@ export function initializeLessonPlayer(lessons, { guidance = '' } = {}) {
                     </div>
                 </div>
                 ${renderIntro(lesson.intro)}
-                <section class="lesson-example" aria-label="${escapeHtml(codeLabel)}">
-                    <div class="example-topline">
-                        <span>${escapeHtml(codeLabel)}</span>
-                        <button class="copy-code" type="button" aria-label="Copiar código desta etapa">Copiar código</button>
-                    </div>
-                    <pre class="code-source"><code>${highlightedCode}</code></pre>
-                    <div class="expected-output" aria-label="Saída esperada do exemplo">
-                        <h2 class="output-heading">${isVisual ? 'Visualização esperada' : 'Resultado esperado'}</h2>
-                        ${lesson.chart ? renderChart(lesson.chart) : ''}
-                        <pre class="output-text${isVisual ? ' is-visual' : ''}">${escapeHtml(output)}</pre>
-                    </div>
-                </section>
-                <aside class="mission-card"><strong>Missão prática</strong><span>${renderInlineCode(lesson.mission)}</span></aside>
+                ${isExerciseLesson ? renderSolvedExercises(lesson.exercises) : `<section class="lesson-examples" aria-labelledby="examples-heading"><h2 id="examples-heading">Vamos experimentar</h2>${examples.map((example, exampleIndex) => renderExampleCell(lesson, example, exampleIndex)).join('')}</section>`}
+                ${lesson.mission ? `<aside class="mission-card"><strong>Missão prática</strong><span>${renderInlineCode(lesson.mission)}</span></aside>` : ''}
                 <p class="lesson-guidance">${escapeHtml(guidance)}</p>
             </article>`;
 
-        const copyButton = container.querySelector('.copy-code');
-        copyButton?.addEventListener('click', async () => {
+        const copyCode = async (button, codeText, copiedLabel = 'Código copiado') => {
             try {
-                await copyText(code);
-                copyButton.textContent = 'Código copiado';
+                await copyText(codeText);
+                button.textContent = copiedLabel;
             } catch {
-                copyButton.textContent = 'Selecione para copiar';
+                button.textContent = 'Selecione para copiar';
             }
-            window.setTimeout(() => { copyButton.textContent = 'Copiar código'; }, 1600);
+            window.setTimeout(() => { button.textContent = button.dataset.copyExercise === undefined ? 'Copiar código' : 'Copiar solução'; }, 1600);
+        };
+        container.querySelectorAll('[data-copy-example]').forEach((button) => {
+            const example = examples[Number(button.dataset.copyExample)];
+            const comment = example?.comment ?? (Array.isArray(LESSON_CODE_COMMENTS[lesson.id]) ? LESSON_CODE_COMMENTS[lesson.id][Number(button.dataset.copyExample)] : Number(button.dataset.copyExample) === 0 ? LESSON_CODE_COMMENTS[lesson.id] : '');
+            const codeLanguage = String(example?.codeLanguage ?? lesson.codeLanguage ?? 'python');
+            const commentLine = comment && codeLanguage.toLowerCase() === 'python' ? `${String(comment).startsWith('#') ? comment : `# ${comment}`}\n` : '';
+            button.addEventListener('click', () => copyCode(button, `${commentLine}${String(example?.code ?? '')}`));
+        });
+        container.querySelectorAll('[data-copy-exercise]').forEach((button) => {
+            const exercise = lesson.exercises[Number(button.dataset.copyExercise)];
+            button.addEventListener('click', () => copyCode(button, String(exercise?.code ?? ''), 'Solução copiada'));
         });
 
         const params = new URLSearchParams(window.location.search);
@@ -386,6 +481,7 @@ export function initializeLessonPlayer(lessons, { guidance = '' } = {}) {
         if (currentIndex < itemLessons.length - 1) renderLesson(itemLessons[++currentIndex], currentIndex);
     });
     window.addEventListener('keydown', (event) => {
+        if (document.body.classList.contains('exercise-only-view')) return;
         if (event.altKey || event.ctrlKey || event.metaKey || event.target instanceof HTMLInputElement || event.target instanceof HTMLTextAreaElement || event.target?.isContentEditable) return;
         if (event.key === 'ArrowLeft' && currentIndex > 0) renderLesson(itemLessons[--currentIndex], currentIndex);
         if (event.key === 'ArrowRight' && currentIndex < itemLessons.length - 1) renderLesson(itemLessons[++currentIndex], currentIndex);

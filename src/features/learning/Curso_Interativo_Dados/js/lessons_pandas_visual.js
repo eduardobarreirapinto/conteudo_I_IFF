@@ -32,7 +32,7 @@ export default [
     id: 'pandas_series_dataframe',
     section: 'pandas',
     title: 'Series e DataFrame',
-    intro: "Uma `Series` é como uma coluna com nomes de linha. Um `DataFrame` é como uma planilha com várias colunas. Quando juntamos Series, o pandas combina os nomes iguais, mesmo se estiverem em ordens diferentes; um nome que não encontrar par vira dado ausente. Descubra quem mora em Recife antes de olhar a saída.",
+    intro: "Uma `Series` é uma sequência de valores com rótulos. Um `DataFrame` é uma tabela com linhas e colunas.\n\nAo juntar duas Series em uma tabela, o pandas combina rótulos iguais, mesmo que eles estejam em outra ordem. Um rótulo sem par deixa um valor ausente. Descubra quem mora em Recife antes de olhar a saída.",
     code: `import pandas as pd
 
 notas = pd.Series([8, 7], index=['Lia', 'Noah'], name='nota')
@@ -41,13 +41,20 @@ turma = pd.DataFrame({'nota': notas, 'cidade': cidades})
 print(turma.loc['Lia'].to_dict())
 print(turma.loc['Noah'].to_dict())`,
     output: "{'nota': 8, 'cidade': 'Natal'}\n{'nota': 7, 'cidade': 'Recife'}",
+    examples: [
+      {
+        label: "Veja o que acontece quando falta um par",
+        code: "import pandas as pd\n\npesos = pd.Series([12, 15], index=['A', 'B'])\nlocais = pd.Series(['Estante 1'], index=['B'])\ncaixas = pd.DataFrame({'peso': pesos, 'local': locais})\nprint(caixas['local'].isna().to_dict())",
+        output: "{'A': True, 'B': False}",
+      },
+    ],
     mission: "Inverta as linhas de `cidades` com `cidades.iloc[::-1]`. Preveja os pares. Depois troque o rótulo Noah por outro nome e verifique onde aparecem dados ausentes.",
   },
   {
     id: 'pandas_leitura_inspecao',
     section: 'pandas',
     title: 'Leitura e inspeção',
-    intro: 'read_csv lê CSV; head, shape, columns e dtypes ajudam a conferir a estrutura antes de analisar. Para uma amostra em memória, use StringIO.',
+    intro: "`read_csv` abre dados de texto separados por um delimitador. `StringIO` simula um arquivo usando texto na memória.\n\nAntes de calcular, use `head()` para ver as primeiras linhas, `shape` para contar linhas e colunas, `columns` para verificar os nomes e `dtypes` para identificar os tipos. Se um arquivo usar ponto e vírgula e vírgula decimal, informe essas opções na leitura.",
     code: `from io import StringIO
 import pandas as pd
 
@@ -55,13 +62,20 @@ csv = StringIO('nome,nota\\nAna,8\\nBia,9\\n')
 df = pd.read_csv(csv)
 print(f"shape={df.shape}; colunas={list(df.columns)}; nota_media={df['nota'].mean():.1f}")`,
     output: "shape=(2, 2); colunas=['nome', 'nota']; nota_media=8.5",
+    examples: [
+      {
+        label: "Leia vírgulas decimais de um CSV",
+        code: "from io import StringIO\nimport pandas as pd\n\ntexto = StringIO('item;preco\\ncaderno;3,50\\nlápis;2,50\\n')\ntabela = pd.read_csv(texto, sep=';', decimal=',')\nprint(tabela.head(1)['item'].tolist())\nprint(f\"Preço total: R$ {tabela['preco'].sum():.2f}\")",
+        output: "['caderno']\nPreço total: R$ 6.00",
+      },
+    ],
     mission: 'Leia um CSV com as colunas produto e preço. Inspecione as primeiras linhas e confirme se preço foi inferido como número.',
   },
   {
     id: 'pandas_loc_iloc',
     section: 'pandas',
     title: 'Seleção com loc e iloc',
-    intro: "`loc` seleciona pelo rótulo e `iloc` pela posição, a partir de zero. `at` acessa uma célula pelo par de rótulos. A linha de Bia pode mudar de posição quando ordenamos a tabela. Seu nome continua permitindo localizar a mesma nota com `loc` ou `at`.",
+    intro: "`loc` busca pelo nome ou rótulo. `iloc` busca pela posição, que começa em zero. Para uma única célula, `at` recebe o rótulo da linha e o da coluna.\n\nQuando a tabela é ordenada, uma linha pode trocar de posição. O rótulo continua permitindo que você encontre aquela linha.",
     code: `import pandas as pd
 
 df = pd.DataFrame(
@@ -73,13 +87,20 @@ print({
     'por_posicao': int(df.iloc[0, 1]),
 })`,
     output: "{'por_rotulo': 9, 'por_posicao': 8}",
+    examples: [
+      {
+        label: "Compare posição e rótulo após ordenar",
+        code: "import pandas as pd\n\ntempos = pd.DataFrame({'minutos': [12, 8, 15]}, index=['Ana', 'Bia', 'Caio'])\nordenados = tempos.sort_values('minutos')\nprint('Primeira posição:', ordenados.iloc[0].name)\nprint('Tempo de Ana:', ordenados.at['Ana', 'minutos'])",
+        output: "Primeira posição: Bia\nTempo de Ana: 12",
+      },
+    ],
     mission: "Selecione com `loc` as notas da turma Dados. Ordene a tabela por nota decrescente. Preveja o resultado de `df.at['Bia', 'nota']` e da primeira linha com `iloc` após ordenar.",
   },
   {
     id: 'pandas_filtros',
     section: 'pandas',
     title: 'Filtros e ordenação',
-    intro: 'Combine condições booleanas com & ou | e envolva cada comparação entre parênteses. Depois, use sort_values para ordenar sem alterar o DataFrame original.',
+    intro: "Cada comparação produz uma coluna de valores verdadeiros e falsos. Coloque cada comparação entre parênteses. Use `&` para exigir as duas condições ou `|` para aceitar pelo menos uma.\n\n`sort_values` devolve uma tabela ordenada. Guarde o resultado em uma nova variável para poder comparar com a tabela original.",
     code: `import pandas as pd
 
 df = pd.DataFrame({
@@ -91,13 +112,20 @@ selecionados = df.loc[(df['nota'] >= 8) & df['status'].eq('ativa')]
 selecionados = selecionados.sort_values('nota', ascending=False)
 print(selecionados.to_json(orient='records', force_ascii=False))`,
     output: '[{"nome":"Bia","nota":9,"status":"ativa"},{"nome":"Ana","nota":8,"status":"ativa"}]',
+    examples: [
+      {
+        label: "Use ou para sinalizar produtos",
+        code: "import pandas as pd\n\nestoque = pd.DataFrame({'produto': ['A', 'B', 'C'], 'qtd': [2, 8, 5], 'atraso': [False, True, False]})\nalerta = (estoque['qtd'] < 3) | estoque['atraso']\nprint(estoque.loc[alerta, 'produto'].tolist())",
+        output: "['A', 'B']",
+      },
+    ],
     mission: 'Filtre os pedidos acima de R$ 50 feitos no estado SP e ordene do maior para o menor valor.',
   },
   {
     id: 'pandas_limpeza_nulos',
     section: 'pandas',
     title: 'Nulos e duplicatas',
-    intro: "Nesta planilha, cada aluno tem uma única avaliação. Beto foi importado duas vezes e sua nota aguarda lançamento. Confira a chave e as linhas originais antes de remover uma repetição. Preserve a pendência para mostrar quantos alunos a média representa.",
+    intro: "Cada aluno deveria ter uma linha nesta planilha. Beto aparece duas vezes com a nota pendente. Confira o identificador e o conteúdo das linhas antes de remover uma cópia.\n\nGuarde a tabela original. Depois de remover a repetição confirmada, use `isna()` para localizar notas que faltam. Ao divulgar a média, informe também quantas notas já foram lançadas.",
     code: `import pandas as pd
 
 bruto = pd.DataFrame({
@@ -111,13 +139,20 @@ print(f"Notas registradas: {validas}/{len(turma)}")
 print(f"Média das notas registradas: {turma['nota'].mean():.2f}")
 print(turma.loc[turma['nota'].isna(), 'aluno'].tolist())`,
     output: "Cópias idênticas a linhas anteriores: 1\nNotas registradas: 2/3\nMédia das notas registradas: 7.75\n['Beto']",
+    examples: [
+      {
+        label: "Diferencie cópias de dados conflitantes",
+        code: "import pandas as pd\n\nbruto = pd.DataFrame({'id': [1, 1, 2, 2], 'nota': [7, 7, 8, 9]})\nsem_copias = bruto.drop_duplicates()\nconflito = sem_copias['id'].duplicated(keep=False)\nprint('Identificadores para revisar:', sem_copias.loc[conflito, 'id'].unique().tolist())",
+        output: "Identificadores para revisar: [2]",
+      },
+    ],
     mission: "Calcule a média que resultaria de `turma['nota'].fillna(0)`. Por que 5,17 responde a outra pergunta? O que você comunicaria a quem aguarda a média da turma?",
   },
   {
     id: 'pandas_tipos_datas_texto',
     section: 'pandas',
     title: 'Tipos, datas e texto',
-    intro: 'Converta datas com to_datetime e números com to_numeric, escolhendo errors conforme a política de limpeza. O acessor .str facilita normalizar texto; strip remove espaços nas pontas.',
+    intro: "`to_datetime` converte datas e `to_numeric` converte números. Escolha como tratar entradas inválidas. Por exemplo, `errors='coerce'` marca falhas como ausentes para você localizar as linhas que precisam de revisão.\n\nO acessor `.str` aplica uma operação de texto a cada valor. `strip()` tira espaços das pontas. Use `lower()` ou `title()` quando a padronização fizer sentido para o campo.",
     code: `import pandas as pd
 
 df = pd.DataFrame({
@@ -131,13 +166,20 @@ df['data'] = pd.to_datetime(df['data'])
 saida = df.assign(data=df['data'].dt.strftime('%Y-%m-%d'))
 print(saida.to_json(orient='records', force_ascii=False))`,
     output: '[{"nome":"Ana","data":"2026-01-02","email":"ana@exemplo.com"},{"nome":"Bia","data":"2026-01-03","email":"bia@exemplo.com"}]',
+    examples: [
+      {
+        label: "Descubra qual texto não vira número",
+        code: "import pandas as pd\n\nbruto = pd.Series(['12.5', 'erro', '0'])\nnumeros = pd.to_numeric(bruto, errors='coerce')\nprint('Entradas para revisar:', bruto[numeros.isna()].tolist())\nprint('Soma conhecida:', numeros.sum())",
+        output: "Entradas para revisar: ['erro']\nSoma conhecida: 12.5",
+      },
+    ],
     mission: 'Converta uma coluna de datas, remova espaços de uma coluna de nomes e padronize os e-mails em minúsculas.',
   },
   {
     id: 'pandas_colunas_agregadas',
     section: 'pandas',
     title: 'Colunas derivadas e arrays',
-    intro: "Cada linha contém quantidade e preço em reais por unidade. Multiplicá-los dá o valor daquele item no pedido, em reais. pandas alinha as Series por índice. `to_numpy()` fornece os valores sem os rótulos. Prefira a multiplicação vetorizada para calcular a coluna; use `apply` por linha apenas quando uma função personalizada precisar consultar várias colunas.",
+    intro: "Multiplique a quantidade pelo preço unitário para obter o valor do item. As duas colunas são Series, e o pandas alinha os rótulos antes de calcular.\n\nPrefira operações diretas sobre colunas. Quando uma regra personalizada precisar ler vários campos, `apply(..., axis=1)` aplica a função a cada linha. `to_numpy()` devolve os valores sem seus rótulos.",
     code: `import pandas as pd
 
 df = pd.DataFrame({
@@ -153,13 +195,20 @@ totais = df['total'].to_numpy()
 print(f"totais={totais.tolist()}; media={df['total'].mean():.2f}")
 print("rótulos:", df['rotulo'].tolist())`,
     output: "totais=[30.0, 18.0]; media=24.00\nrótulos: ['Caderno: R$ 30.00', 'Lápis: R$ 18.00']",
+    examples: [
+      {
+        label: "Acompanhe os rótulos antes de multiplicar",
+        code: "import pandas as pd\n\nquantidade = pd.Series([2, 4], index=['A', 'B'])\npreco = pd.Series([3, 5], index=['B', 'A'])\nprint((quantidade * preco).to_dict())",
+        output: "{'A': 10, 'B': 12}",
+      },
+    ],
     mission: 'Crie uma coluna desconto a partir do preço e transforme a coluna final em um array NumPy.',
   },
   {
     id: 'pandas_groupby_agg',
     section: 'pandas',
     title: 'Agrupamentos com groupby e agg',
-    intro: "`groupby` reúne as linhas de cada turma. Em `agg`, `size` conta as linhas, `count` conta notas preenchidas e `mean` usa as notas preenchidas como denominador. Confira quantos alunos cada média representa.",
+    intro: "`groupby` separa as linhas por turma. `agg` calcula um ou mais resumos em cada grupo.\n\nUse `size` para contar linhas, `count` para contar valores preenchidos e `mean` para calcular a média dos valores conhecidos. Mostre a quantidade de notas junto de cada média.",
     code: `import pandas as pd
 
 df = pd.DataFrame({'turma': ['A', 'A', 'B', 'B'], 'nota': [8, 10, 7, None]})
@@ -171,13 +220,20 @@ resumo = df.groupby('turma', as_index=False).agg(
 )
 print(resumo.to_json(orient='records', force_ascii=False))`,
     output: "[{\"turma\":\"A\",\"inscritos\":2,\"avaliados\":2,\"media\":9.0,\"maior_nota\":10.0},{\"turma\":\"B\",\"inscritos\":2,\"avaliados\":1,\"media\":7.0,\"maior_nota\":7.0}]",
+    examples: [
+      {
+        label: "Calcule a cobertura de cada turno",
+        code: "import pandas as pd\n\nregistros = pd.DataFrame({'turno': ['A', 'A', 'B'], 'valor': [3, None, 8]})\nresumo = registros.groupby('turno')['valor'].agg(['count', 'size'])\nprint((resumo['count'] / resumo['size']).to_dict())",
+        output: "{'A': 0.5, 'B': 1.0}",
+      },
+    ],
     mission: "Calcule a média das três notas conhecidas. Compare 8,33 com a média simples das duas médias de turma (8,0). Explique o efeito de dar o mesmo peso a turmas com diferentes quantidades de notas.",
   },
   {
     id: 'pandas_merge_concat',
     section: 'pandas',
     title: 'Juntar tabelas',
-    intro: "A sigla da unidade federativa (UF) de cada pedido permite buscar o nome do estado. `concat` empilha as remessas de janeiro e fevereiro. `merge(..., how='left')` mantém todos os pedidos, mesmo quando uma UF não encontra estado. `validate='many_to_one'` exige uma única linha por UF no cadastro. `indicator=True` marca quais pedidos ficaram sem correspondência.",
+    intro: "`concat` empilha as remessas de janeiro e fevereiro. Use uma chave comum, como a sigla do estado, para buscar informações do cadastro com `merge`.\n\nCom `how='left'`, todos os pedidos permanecem. `validate='many_to_one'` exige que o cadastro tenha no máximo uma linha por chave. `indicator=True` marca pedidos com e sem correspondência.",
     code: `import pandas as pd
 
 jan = pd.DataFrame({'pedido': [101, 102], 'uf': ['RS', 'PA'], 'valor': [80, 120]})
@@ -189,13 +245,20 @@ print('Pedidos antes e depois:', len(vendas), len(resultado))
 print('Sem correspondência:', resultado['_merge'].eq('left_only').sum())
 print(resultado['estado'].tolist())`,
     output: "Pedidos antes e depois: 3 3\nSem correspondência: 0\n['Rio Grande do Sul', 'Pará', 'Rio Grande do Sul']",
+    examples: [
+      {
+        label: "Encontre pedidos sem cadastro",
+        code: "import pandas as pd\n\npedidos = pd.DataFrame({'id': [1, 2], 'uf': ['BA', 'AL']})\ncadastro = pd.DataFrame({'uf': ['BA'], 'estado': ['Bahia']})\nunidos = pedidos.merge(cadastro, how='left', on='uf', validate='many_to_one', indicator=True)\nprint(unidos.loc[unidos['_merge'].eq('left_only'), 'id'].tolist())",
+        output: "[2]",
+      },
+    ],
     mission: "Retire PA do cadastro e localize o pedido sem correspondência. Depois restaure PA e duplique RS no cadastro. Por que apenas a segunda alteração viola `many_to_one`?",
   },
   {
     id: 'pandas_pivot_melt',
     section: 'pandas',
     title: 'Tabelas dinâmicas: pivot e melt',
-    intro: "Uma tabela em formato longo tem uma linha por venda. `pivot_table` espalha os canais em colunas e soma vendas do mesmo mês e canal; esse formato largo facilita comparar totais. `melt` volta os totais para linhas, mas não recupera vendas individuais que foram somadas. `pd.crosstab(df['mes'], df['canal'])` conta quantas linhas há em cada combinação. Use zero para combinação vazia só quando isso significar realmente nenhuma venda; se a coleta faltou, preserve essa ausência.",
+    intro: "No formato longo, cada venda ocupa uma linha. `pivot_table` distribui os canais em colunas e pode somar várias vendas do mesmo mês e canal.\n\n`melt` coloca as colunas de volta em linhas. Se as vendas já foram somadas, esse passo recupera apenas os totais. `pd.crosstab` conta registros por combinação de categorias.\n\nPreencha uma combinação com zero quando você sabe que nenhuma venda ocorreu. Quando faltou coleta, preserve a ausência.",
     code: `import pandas as pd
 
 df = pd.DataFrame({
@@ -211,13 +274,20 @@ longo = tabela.reset_index().melt(
 ).sort_values(['mes', 'canal'])
 print(longo.to_json(orient='records', force_ascii=False))`,
     output: '[{"mes":"2026-01","canal":"App","total":15},{"mes":"2026-01","canal":"Loja","total":10},{"mes":"2026-02","canal":"App","total":18},{"mes":"2026-02","canal":"Loja","total":12}]',
+    examples: [
+      {
+        label: "Compare quantidade de vendas e valor total",
+        code: "import pandas as pd\n\nvendas = pd.DataFrame({'mes': ['Jan', 'Jan', 'Jan'], 'canal': ['App', 'App', 'Loja'], 'valor': [10, 5, 7]})\ncontagem = pd.crosstab(vendas['mes'], vendas['canal'])\ntotais = vendas.pivot_table(index='mes', columns='canal', values='valor', aggfunc='sum')\nprint(int(contagem.loc['Jan', 'App']), int(totais.loc['Jan', 'App']))",
+        output: "2 15",
+      },
+    ],
     mission: "Adicione uma segunda venda de 5 no App em janeiro. Preveja o valor da célula janeiro/App após `sum` (20) e a contagem no `crosstab` (2). Quais valores o `melt` permite recuperar?",
   },
   {
     id: 'pandas_timeseries_export',
     section: 'pandas',
     title: 'Séries temporais e exportação',
-    intro: "`resample('MS')` reúne eventos em meses do calendário e usa o primeiro dia como rótulo. Janeiro aparece como dia 1 mesmo que a primeira venda tenha ocorrido no dia 2. Quando há lacunas, `sum(min_count=1)` deixa ausente um mês sem valores observados. Investigue se faltam vendas ou registros.",
+    intro: "`resample('MS')` agrupa eventos por mês. O primeiro dia do mês vira o rótulo, mesmo que o primeiro evento tenha ocorrido mais tarde.\n\n`sum(min_count=1)` mantém o total ausente quando o grupo não tem valores conhecidos. Investigue se o mês ficou sem vendas ou se faltou registro. Na exportação, use um formato de data claro, como `AAAA-MM-DD`.",
     code: `from io import StringIO
 import pandas as pd
 
@@ -231,13 +301,20 @@ buffer = StringIO()
 mensal.to_csv(buffer, index=False, date_format='%Y-%m-%d')
 print(buffer.getvalue().strip())`,
     output: 'data,total\n2026-01-01,25\n2026-02-01,7',
+    examples: [
+      {
+        label: "Identifique um mês sem observação",
+        code: "import pandas as pd\n\ndatas = pd.to_datetime(['2026-01-03', '2026-03-05'])\nserie = pd.Series([10, 12], index=datas)\nsoma = serie.resample('MS').sum(min_count=1)\nprint(soma.index[soma.isna()].strftime('%Y-%m').tolist())",
+        output: "['2026-02']",
+      },
+    ],
     mission: 'Agrupe uma série de eventos por semana ou mês e exporte o resultado com datas em formato ISO.',
   },
   {
     id: 'mpl_fig_axes',
     section: 'Matplotlib',
     title: 'Figure e Axes',
-    intro: "A `Figure` é a figura inteira, incluindo suas margens. Cada `Axes` é uma área de desenho que contém seus próprios eixos x e y, título e dados. `fig, ax = plt.subplots()` cria uma figura com uma área. Conte os pontos e procure o dia com mais acessos.",
+    intro: "A `Figure` é a figura inteira. Cada `Axes` é uma área de desenho com seus próprios eixos, título e dados.\n\n`fig, ax = plt.subplots()` cria uma figura com uma área. Antes de executar, conte os pontos e preveja o dia com mais acessos.",
     code: `import matplotlib.pyplot as plt
 
 fig, ax = plt.subplots(figsize=(5, 3))
@@ -248,13 +325,21 @@ ax.set_ylabel('Acessos')
 print(f"axes={len(fig.axes)}; linhas={len(ax.lines)}; pontos={len(ax.lines[0].get_xdata())}")`,
     output: 'axes=1; linhas=1; pontos=3',
     chart: { type: 'line', title: 'Acessos por dia', x: [1, 2, 3], y: [2, 4, 3], xLabel: 'Dia', yLabel: 'Acessos' },
+    examples: [
+      {
+        label: "Desenhe temperaturas em uma área",
+        code: "import matplotlib.pyplot as plt\n\nfig, ax = plt.subplots()\nax.plot([1, 2, 3], [21, 23, 22], marker='o')\nax.set(title='Temperatura em três manhãs', xlabel='Dia', ylabel='Temperatura (°C)')\nprint('Áreas na figura:', len(fig.axes))\nplt.show()",
+        output: "Áreas na figura: 1",
+        chart: {"type":"line","title":"Temperatura em três manhãs","x":[1,2,3],"y":[21,23,22],"xLabel":"Dia","yLabel":"Temperatura (°C)"},
+      },
+    ],
     mission: 'Crie uma Figure e um Axes para representar três temperaturas e nomeie os dois eixos.',
   },
   {
     id: 'mpl_line_bar_scatter',
     section: 'Matplotlib',
     title: 'Linhas, barras e dispersão',
-    intro: "Dias têm uma ordem que pode justificar unir os pontos por linhas. Categorias independentes permitem comparar alturas de barras a partir de zero. Cada ponto de dispersão reúne duas medidas da mesma observação. Para atribuir uma causa a um padrão, é preciso conhecer a coleta e outras variáveis envolvidas.",
+    intro: "Use linhas para mostrar uma sequência ordenada, como dias. Para comparar categorias independentes, use barras começando em zero.\n\nUse dispersão para mostrar duas medidas de cada observação. Um padrão visual sugere uma pergunta para investigar. Para discutir causa, examine a coleta e outras variáveis envolvidas.",
     code: `import matplotlib.pyplot as plt
 
 dias = [1, 2, 3]
@@ -276,13 +361,21 @@ print(f"Figura: {len(axs)} painéis — linha, barras e dispersão.")`,
       { type: 'bar', title: 'Barras', x: ['A', 'B', 'C'], y: [3, 5, 4], xLabel: 'Categoria', yLabel: 'Valor' },
       { type: 'scatter', title: 'Dispersão', x: [1, 2, 3], y: [2, 4, 3], xLabel: 'X', yLabel: 'Y' },
     ] },
+    examples: [
+      {
+        label: "Compare modalidades sem sugerir uma sequência",
+        code: "import matplotlib.pyplot as plt\n\nfig, ax = plt.subplots()\nax.bar(['Futsal', 'Vôlei', 'Xadrez'], [8, 5, 3])\nax.set(title='Inscrições por modalidade', xlabel='Modalidade', ylabel='Inscrições', ylim=(0, 10))\nprint('Inscrições:', 8 + 5 + 3)\nplt.show()",
+        output: "Inscrições: 16",
+        chart: {"type":"bar","title":"Inscrições por modalidade","x":["Futsal","Vôlei","Xadrez"],"y":[8,5,3],"xLabel":"Modalidade","yLabel":"Inscrições"},
+      },
+    ],
     mission: 'Represente a evolução mensal com linhas, compare três categorias em barras e relacione duas medidas com dispersão.',
   },
   {
     id: 'mpl_hist_boxplot',
     section: 'Matplotlib',
     title: 'Histograma e boxplot',
-    intro: "Seis alunos fizeram uma prova de 0 a 10. No histograma, as alturas contam quantas notas caem em cada faixa. No boxplot, a linha central é a mediana e a caixa vai do primeiro ao terceiro quartil (os pontos que deixam cerca de um quarto das notas de cada lado). A distância entre esses quartis é a amplitude interquartil. Os bigodes costumam alcançar valores até 1,5 vez essa distância; pontos além deles merecem investigação, mas não são automaticamente erros.",
+    intro: "No histograma, a altura indica quantas notas caem em cada faixa. Você pode escolher a quantidade de faixas ou informar seus limites.\n\nNo boxplot, a linha central mostra a mediana. A caixa vai do primeiro ao terceiro quartil. A distância entre eles se chama amplitude interquartil.\n\nNo boxplot padrão de Matplotlib, os bigodes chegam aos valores observados mais distantes que ainda estão dentro de 1,5 vez essa amplitude a partir de cada limite da caixa. Investigue os pontos além dos bigodes antes de decidir se houve erro.",
     code: `import matplotlib.pyplot as plt
 
 notas = [5, 6, 7, 7, 8, 10]
@@ -300,13 +393,21 @@ print(f"Figura: histograma com {len(notas)} notas; boxplot resume a mesma distri
       { type: 'histogram', title: 'Distribuição das notas', values: [5, 6, 7, 7, 8, 10], bins: 3, xLabel: 'Nota', yLabel: 'Frequência' },
       { type: 'boxplot', title: 'Resumo das notas', values: [5, 6, 7, 7, 8, 10], xLabel: 'Turma', yLabel: 'Nota' },
     ] },
+    examples: [
+      {
+        label: "Conte notas em duas faixas escolhidas",
+        code: "import matplotlib.pyplot as plt\n\nnotas = [1, 3, 4, 6, 8, 9]\nfig, ax = plt.subplots()\ncontagens, _, _ = ax.hist(notas, bins=[1, 5, 9], edgecolor='black')\nax.set(title='Notas em duas faixas', xlabel='Nota', ylabel='Frequência')\nprint(contagens.astype(int).tolist())\nplt.show()",
+        output: "[3, 3]",
+        chart: {"type":"histogram","title":"Notas em duas faixas","values":[1,3,4,6,8,9],"bins":2,"xLabel":"Nota","yLabel":"Frequência"},
+      },
+    ],
     mission: "Conte quantas notas ficam abaixo de 7. A mediana é 7. Troque `bins=3` por `bins=6` e explique por que o histograma muda e a mediana permanece igual.",
   },
   {
     id: 'mpl_subplots',
     section: 'Matplotlib',
     title: 'Vários gráficos com subplots',
-    intro: 'Quatro turnos registram o mesmo indicador na mesma unidade. `subplots` organiza vários Axes em uma Figure. A forma do array retornado depende da quantidade de linhas e colunas; `axs.flat` facilita percorrer a grade. Como a comparação é entre turnos, mantenha uma escala vertical comum.',
+    intro: "`subplots` organiza várias áreas na mesma figura. Em uma grade de duas linhas e duas colunas, `axs.flat` permite percorrer as quatro áreas.\n\nSe os gráficos comparam o mesmo indicador e usam a mesma unidade, `sharey=True` ajuda a manter a escala vertical em comum.",
     code: `import matplotlib.pyplot as plt
 
 fig, axs = plt.subplots(2, 2, figsize=(7, 5), sharey=True)
@@ -325,13 +426,21 @@ print(f"subplots={axs.shape[0]}x{axs.shape[1]}; paineis={axs.size}; títulos={ti
       { type: 'line', title: 'Noite', x: [1, 2, 3], y: [5, 1, 6], xLabel: 'Amostra', yLabel: 'Valor' },
       { type: 'line', title: 'Madrugada', x: [1, 2, 3], y: [6, 2, 4], xLabel: 'Amostra', yLabel: 'Valor' },
     ] },
+    examples: [
+      {
+        label: "Desenhe dois turnos lado a lado",
+        code: "import matplotlib.pyplot as plt\n\nfig, (manha, tarde) = plt.subplots(1, 2, sharey=True)\nmanha.plot([1, 2], [5, 8], marker='o')\ntarde.plot([1, 2], [4, 6], marker='o')\nmanha.set(title='Manhã', xlabel='Dia', ylabel='Visitas')\ntarde.set(title='Tarde', xlabel='Dia')\nmanha.set_ylim(0, 10)\nprint('Limites iguais:', manha.get_ylim() == tarde.get_ylim())\nplt.show()",
+        output: "Limites iguais: True",
+        chart: {"panels":[{"type":"line","title":"Manhã","x":[1,2],"y":[5,8],"xLabel":"Dia","yLabel":"Visitas","yLimits":[0,10]},{"type":"line","title":"Tarde","x":[1,2],"y":[4,6],"xLabel":"Dia","yLabel":"Visitas","yLimits":[0,10]}]},
+      },
+    ],
     mission: 'Retire `sharey=True` e compare as escalas. Depois acrescente um quinto turno; como você mantém os rótulos legíveis e a comparação justa?',
   },
   {
     id: 'mpl_formatting',
     section: 'Matplotlib',
     title: 'Rótulos, escalas e anotações',
-    intro: "Uma escala logarítmica representa razões iguais com distâncias iguais. O trecho de 20 para 80 unidades contém duas duplicações e ocupa o dobro da altura do trecho de 10 para 20. Use valores positivos no eixo logarítmico e indique a escala ao leitor.",
+    intro: "O título indica a pergunta do gráfico. Os eixos identificam a medida e a unidade. Use legenda para distinguir séries e anotação para apontar algo que merece atenção.\n\nEm escala logarítmica, razões iguais ocupam distâncias iguais. De 10 para 20 há uma duplicação. De 20 para 80 há duas. Use valores positivos nesse eixo e informe a escala.",
     code: `import matplotlib.pyplot as plt
 
 fig, ax = plt.subplots()
@@ -347,13 +456,21 @@ ax.annotate('pico', xy=(3, 80), xytext=(2.4, 45), arrowprops={'arrowstyle': '->'
 print(f"escala={ax.get_yscale()}; linhas={len(ax.lines)}; legenda={ax.get_legend().get_texts()[0].get_text()}")`,
     output: 'escala=log; linhas=1; legenda=vendas',
     chart: { type: 'line', title: 'Vendas por mês', x: [1, 2, 3], y: [10, 20, 80], xLabel: 'Mês', yLabel: 'Vendas (unidades)', xTicks: ['Jan', 'Fev', 'Mar'], yScale: 'log', annotation: { x: 3, y: 80, text: 'pico' }, legend: 'vendas' },
+    examples: [
+      {
+        label: "Marque o maior valor da série",
+        code: "import matplotlib.pyplot as plt\n\nfig, ax = plt.subplots()\nax.plot([1, 2, 3], [6, 9, 7], marker='o', label='Oficina')\nax.set(title='Visitas à oficina', xlabel='Dia', ylabel='Visitas')\nax.annotate('Pico', xy=(2, 9), xytext=(1.2, 8), arrowprops={'arrowstyle': '->'})\nax.legend()\nprint('Pico: dia 2, com 9 visitas.')\nplt.show()",
+        output: "Pico: dia 2, com 9 visitas.",
+        chart: {"type":"line","title":"Visitas à oficina","x":[1,2,3],"y":[6,9,7],"xLabel":"Dia","yLabel":"Visitas","annotation":{"x":2,"y":9,"text":"Pico"},"legend":"Oficina"},
+      },
+    ],
     mission: 'Adicione unidade aos eixos, legenda, grade e anotação a um gráfico; compare a escala linear com a logarítmica.',
   },
   {
     id: 'mpl_dates_savefig',
     section: 'Matplotlib',
     title: 'Datas, layout e exportação',
-    intro: 'DateFormatter controla os rótulos de datas; autofmt_xdate ajuda a evitar sobreposição. tight_layout ajusta margens e savefig exporta a figura, aqui para um buffer PNG em memória.',
+    intro: "`DateFormatter` escolhe como as datas aparecem nos rótulos. Quando eles ficam apertados, `autofmt_xdate` ajuda a separar a leitura.\n\n`tight_layout` ajusta o espaço dos elementos. `savefig` exporta a figura. Os exemplos usam um arquivo em memória para você praticar sem gravar no disco.",
     code: `from io import BytesIO
 import matplotlib.dates as mdates
 import matplotlib.pyplot as plt
@@ -373,13 +490,21 @@ fig.savefig(buffer, format='png', dpi=120)
 print(f"PNG gerado: {len(buffer.getvalue()) > 0}; escala={ax.get_xscale()}")`,
     output: 'PNG gerado: True; escala=linear',
     chart: { type: 'line', title: 'Visitas por mês', x: [1, 2, 3], y: [10, 14, 12], xLabel: 'Mês', yLabel: 'Visitas', xTicks: ['Jan', 'Fev', 'Mar'] },
+    examples: [
+      {
+        label: "Exporte uma figura e confira o formato do arquivo",
+        code: "from datetime import date\nfrom io import BytesIO\nimport matplotlib.dates as mdates\nimport matplotlib.pyplot as plt\n\nfig, ax = plt.subplots()\nax.plot([date(2026, 1, 5), date(2026, 1, 12)], [6, 10], marker='o')\nax.xaxis.set_major_locator(mdates.DayLocator(interval=7))\nax.xaxis.set_major_formatter(mdates.DateFormatter('%d/%m'))\nax.set(title='Empréstimos em janeiro', xlabel='Data', ylabel='Empréstimos')\nfig.autofmt_xdate()\narquivo = BytesIO()\nfig.savefig(arquivo, format='png', dpi=150, bbox_inches='tight')\nprint('Tem assinatura PNG:', arquivo.getvalue().startswith(b'\\x89PNG'))\nplt.show()",
+        output: "Tem assinatura PNG: True",
+        chart: {"type":"line","title":"Empréstimos em janeiro","x":[5,12],"y":[6,10],"xTicks":["05/01","12/01"],"xLabel":"Data","yLabel":"Empréstimos"},
+      },
+    ],
     mission: 'Formate as marcas de um eixo temporal e salve a figura em PNG com resolução adequada para apresentação.',
   },
   {
     id: 'projeto_pipeline',
     section: 'Projeto Integrador',
     title: "A livraria cumpriu a meta? Prepare os pedidos",
-    intro: "A livraria do bairro quer saber em quais meses atingiu a meta de receita. Um pedido ocupa uma linha. A equipe confirmou o reenvio idêntico do pedido 103 e a gratuidade do 105. O valor do pedido 104 ainda está pendente. Antes de calcular, identifique o que cada uma dessas situações muda na contagem.\n\nUse dados fictícios de janeiro a março. Guarde a tabela bruta, remova apenas a cópia confirmada e confira a chave. Datas e valores inválidos devem interromper a conversão para revisão. Os exemplos das quatro etapas trazem a mesma base para você poder retomá-los separadamente.",
+    intro: "A livraria quer saber em quais meses atingiu a meta de receita. Cada pedido ocupa uma linha. O pedido 103 foi reenviado, o 104 está pendente e o 105 foi gratuito. Antes de somar, diga o que cada caso muda na contagem.\n\nPreserve os dados brutos e remova apenas a cópia confirmada. Confira se cada pedido tem um identificador único. Se houver datas ou valores inválidos, pare e revise a linha.\n\nAs quatro etapas usam a mesma base fictícia. Cada célula pode ser retomada separadamente.",
     code: resumoLivraria + `
 
 print(f"Importados: {len(bruto)} registros; pedidos únicos: {len(dados)}.")
@@ -387,13 +512,20 @@ for mes, linha in resumo.iterrows():
     receita = linha['receita_conhecida']
     print(f"{mes}: R$ {receita:.2f} conhecidos em {linha['conhecidos']}/{linha['pedidos']} pedidos.")`,
     output: "Importados: 7 registros; pedidos únicos: 6.\n2026-01: R$ 100.00 conhecidos em 2/2 pedidos.\n2026-02: R$ 90.00 conhecidos em 1/2 pedidos.\n2026-03: R$ 80.00 conhecidos em 2/2 pedidos.",
+    examples: [
+      {
+        label: "Encontre o pedido pendente depois da limpeza",
+        code: pedidosLivraria + "\n\nprint('Linhas arquivadas sem alteração:', len(bruto))\nprint('Pedidos pendentes:', dados.loc[dados['receita_rs'].isna(), 'pedido'].tolist())\nprint('Pedidos gratuitos:', dados.loc[dados['receita_rs'].eq(0), 'pedido'].tolist())",
+        output: "Linhas arquivadas sem alteração: 7\nPedidos pendentes: [104]\nPedidos gratuitos: [105]",
+      },
+    ],
     mission: "Quanto a receita de fevereiro aumentaria se o reenvio fosse contado duas vezes? E quanto mudaria a quantidade de pedidos com valor conhecido se você tratasse a pendência como zero? Explique as duas decisões de limpeza em uma célula de texto.",
   },
   {
     id: 'projeto_metricas',
     section: 'Projeto Integrador',
     title: "Compare receita e meta com o denominador certo",
-    intro: "As metas são R$ 125 em janeiro, R$ 100 em fevereiro e R$ 80 em março. Fevereiro tem receita conhecida de R$ 90, mas o valor pendente ainda pode mudar o resultado. Calcule o atingimento para os meses em que todos os pedidos registrados têm valor.\n\nA razão entre totais responde que parcela da meta combinada foi cumprida. Uma média simples das taxas mensais responde pelo mês típico com peso igual. Antes de executar, preveja se janeiro ou março terá maior taxa.",
+    intro: "A meta é R$ 125 em janeiro, R$ 100 em fevereiro e R$ 80 em março. Fevereiro tem R$ 90 conhecidos e um pedido pendente. Calcule o atingimento apenas para os meses em que todos os pedidos registrados têm valor.\n\nDividir a receita total pela meta total responde quanto da meta conjunta foi cumprida. A média das taxas mensais dá o mesmo peso a cada mês. São duas perguntas diferentes.",
     code: resumoLivraria + `
 
 resumo['meta'] = pd.Series({'2026-01': 125, '2026-02': 100, '2026-03': 80})
@@ -407,13 +539,20 @@ taxa_conjunta = 100 * validos['receita_conhecida'].sum() / validos['meta'].sum()
 print(f"Meta combinada: {taxa_conjunta:.1f}%")
 print(f"Média das taxas mensais: {taxas.mean():.1f}%")`,
     output: "2026-01: 80.0%\n2026-03: 100.0%\nMeta combinada: 87.8%\nMédia das taxas mensais: 90.0%",
+    examples: [
+      {
+        label: "Mude o cenário e recalcule as três taxas",
+        code: pedidosLivraria + "\n\nsimulacao = dados.copy()\nsimulacao.loc[simulacao['pedido'].eq(104), 'receita_rs'] = 20\nreceitas = simulacao.groupby('mes')['receita_rs'].sum(min_count=1)\nmetas = pd.Series({'2026-01': 125, '2026-02': 100, '2026-03': 80})\nfor mes, taxa in (100 * receitas / metas).items():\n    print(f'{mes}: {taxa:.1f}%')",
+        output: "2026-01: 80.0%\n2026-02: 110.0%\n2026-03: 100.0%",
+      },
+    ],
     mission: "Mostre como 180 ÷ 205 produz o resultado conjunto. Suponha que a receita do pedido 104 seja confirmada em R$ 20. Recalcule os três meses e explique por que a lista de meses incluídos mudou.",
   },
   {
     id: 'projeto_visualizacao',
     section: 'Projeto Integrador',
     title: "Mostre o que se conhece sobre cada mês",
-    intro: "Quem vê apenas a altura das barras pode concluir que fevereiro vendeu menos que janeiro. A tabela permite afirmar que há R$ 90 conhecidos em fevereiro e que um pedido aguarda conferência. Coloque essa informação no próprio eixo para que ela acompanhe a figura quando for compartilhada.",
+    intro: "Quem vê barras de R$ 100 e R$ 90 pode pensar que a receita caiu. Em fevereiro, R$ 90 é só o valor conhecido. Um pedido aguarda conferência.\n\nInclua a cobertura no gráfico. Assim quem receber a imagem pode ver quantos pedidos de cada mês entraram na soma.",
     code: resumoLivraria + `
 
 import matplotlib.pyplot as plt
@@ -431,13 +570,21 @@ print('Meses com receita pendente:', list(incompletos.index))
 plt.show()`,
     output: "Meses com receita pendente: ['2026-02']",
     chart: { type: 'bar', title: 'Receita conhecida dos pedidos registrados', x: ['01/2026 (2/2)', '02/2026 (1/2)', '03/2026 (2/2)'], y: [100, 90, 80], xLabel: 'Mês (pedidos com valor / registrados)', yLabel: 'Receita conhecida (R$)' },
+    examples: [
+      {
+        label: "Mostre a cobertura em um gráfico separado",
+        code: resumoLivraria + "\n\nimport matplotlib.pyplot as plt\n\ncobertura = 100 * resumo['conhecidos'] / resumo['pedidos']\nfig, ax = plt.subplots()\nax.bar(cobertura.index, cobertura)\nax.set(title='Pedidos com valor registrado', xlabel='Mês', ylabel='Cobertura (%)', ylim=(0, 110))\nprint('Cobertura abaixo de 100%:', cobertura.index[cobertura < 100].tolist())\nplt.show()",
+        output: "Cobertura abaixo de 100%: ['2026-02']",
+        chart: {"type":"bar","title":"Pedidos com valor registrado","x":["2026-01","2026-02","2026-03"],"y":[100,50,100],"xLabel":"Mês","yLabel":"Cobertura (%)"},
+      },
+    ],
     mission: "Um colega diz que a receita caiu durante três meses seguidos. Responda com os números do gráfico, a pendência de fevereiro e uma informação que você pediria antes de aceitar essa conclusão.",
   },
   {
     id: 'projeto_validacao',
     section: 'Projeto Integrador',
     title: "Entregue uma análise que outra pessoa consiga refazer",
-    intro: "A equipe precisa decidir se já pode divulgar o trimestre. Confira a unicidade dos pedidos, valores não negativos, datas e a reconciliação das somas por mês. Use NumPy para comparar a soma dos registros conhecidos com a soma do relatório, admitindo uma pequena tolerância numérica. A cobertura informa em separado se o relatório está completo.\n\nNa entrega, inclua a pergunta, os dados brutos fictícios, as decisões de limpeza, o gráfico e uma conclusão com o período e a limitação. Ao aplicar o método a outra base, verifique também se todos os pedidos esperados entraram na exportação.",
+    intro: "Antes de divulgar o trimestre, confira os identificadores únicos, as datas e os valores. Aceite apenas valores finitos e não negativos neste cenário sem devoluções.\n\nCompare a soma conhecida dos pedidos com a soma do relatório mensal. A cobertura é outra conferência. Um relatório pode fechar a soma e ainda ter pedidos pendentes.\n\nEntregue a pergunta, os dados brutos, as decisões de limpeza, o gráfico e uma conclusão com período e limites. Em uma base nova, confira também se todos os pedidos esperados foram exportados.",
     code: resumoLivraria + `
 
 import numpy as np
@@ -461,13 +608,20 @@ print(f"Conferido: R$ {valores.sum():.2f} em {len(valores)} de {len(dados)} pedi
 print("Pedidos com valor pendente:", pendentes)
 print("Meses com todos os valores registrados:", int(resumo['completo'].sum()))`,
     output: "Conferido: R$ 270.00 em 5 de 6 pedidos; 6/6 esperados.\nPedidos com valor pendente: [104]\nMeses com todos os valores registrados: 2",
+    examples: [
+      {
+        label: "Compare os identificadores presentes e esperados",
+        code: pedidosLivraria + "\n\nesperados = {101, 102, 103, 104, 105, 106}\nencontrados = set(dados['pedido'])\nprint('Arquivo completo:', sorted(esperados - encontrados))\nsimulados = encontrados - {106}\nprint('Após simular perda:', sorted(esperados - simulados))",
+        output: "Arquivo completo: []\nApós simular perda: [106]",
+      },
+    ],
     mission: "Remova o pedido 106 da tabela e execute novamente: a validação deve apontar o pedido ausente. Restaure-o. Em três frases, diga em quais meses já podemos avaliar a meta, qual atingiu a meta e quem precisa conferir o pedido 104 antes do fechamento.",
   },
   {
     id: 'pandas_outros_formatos',
     section: 'pandas',
     title: 'JSON, Excel e Parquet',
-    intro: "`read_json` e `to_json` leem e escrevem JSON; `StringIO` permite experimentar sem arquivo. Para planilhas .xlsx, use `read_excel` e `to_excel` com um engine como `openpyxl`. `read_parquet` e `to_parquet` trabalham com Parquet e precisam de um engine opcional como `pyarrow` ou `fastparquet`. Os exemplos desses dois formatos ficam comentados porque dependem da instalação de um engine no ambiente.",
+    intro: "`read_json` e `to_json` leem e escrevem JSON. `StringIO` permite experimentar em memória.\n\nPara arquivos `.xlsx`, use `read_excel` e `to_excel` com um componente de leitura e escrita como `openpyxl`. Para Parquet, use `read_parquet` e `to_parquet` com um componente opcional como `pyarrow`. As linhas de Excel e Parquet no primeiro exemplo são sugestões condicionadas à instalação.",
     code: `from io import StringIO
 import pandas as pd
 
@@ -483,13 +637,20 @@ print(json_saida.getvalue())
 # produtos.to_parquet('produtos.parquet', index=False)
 # lidos_parquet = pd.read_parquet('produtos.parquet')`,
     output: '[{"produto":"Caderno","preco":12.5},{"produto":"Lápis","preco":3.0}]',
+    examples: [
+      {
+        label: "Confira a quantidade e o valor depois de reler o JSON",
+        code: "from io import StringIO\nimport pandas as pd\n\noriginal = pd.DataFrame({'item': ['Borracha', 'Régua'], 'qtd': [4, 2]})\ntexto = original.to_json(orient='records', force_ascii=False)\nrecuperado = pd.read_json(StringIO(texto), orient='records')\nprint('Linhas:', len(recuperado))\nprint('Unidades:', recuperado['qtd'].sum())",
+        output: "Linhas: 2\nUnidades: 6",
+      },
+    ],
     mission: 'Leia JSON com StringIO, acrescente uma coluna e escreva o resultado. Depois instale um engine opcional, grave uma cópia em Excel e outra em Parquet e compare dimensões e tipos após ler os arquivos.',
   },
   {
     id: 'mpl_incerteza',
     section: 'Matplotlib',
     title: 'Incerteza com errorbar',
-    intro: "Imagine comprimentos em centímetros. As meias-larguras são fornecidas no enunciado. Um valor de 4,0 com `yerr=0.2` ocupa de 3,8 a 4,2 cm. `xerr` faz a mesma operação na horizontal. A legenda de uma medição real deve informar como a meia-largura foi obtida (por exemplo, desvio-padrão de repetições). Um nível de confiança exige um procedimento estatístico definido.",
+    intro: "Barras verticais mostram uma extensão no eixo y. Uma leitura de 4,0 cm com `yerr=0.2` vai de 3,8 a 4,2 cm. `xerr` faz a mesma operação na horizontal.\n\nAo apresentar medições, diga como as extensões foram obtidas, por exemplo, pelo desvio-padrão de repetições. Só chame as barras de intervalo de confiança quando o procedimento estatístico justificar esse nome.",
     code: `import matplotlib.pyplot as plt
 
 posicoes = [1, 2]
@@ -512,6 +673,14 @@ print(
       { type: 'errorbar', title: 'Incerteza vertical', x: [1, 2], y: [4, 5], yError: [0.2, 0.3], xLabel: 'Amostra', yLabel: 'Comprimento (cm)' },
       { type: 'errorbar', title: 'Incerteza horizontal', x: [4, 5], y: [1, 2], xError: [0.1, 0.15], xLabel: 'Comprimento (cm)', yLabel: 'Amostra' },
     ] },
+    examples: [
+      {
+        label: "Mostre as extensões fornecidas com as medidas",
+        code: "import matplotlib.pyplot as plt\n\nleituras = [10, 12, 11]\nmeias_larguras = [0.5, 1.0, 0.5]\nfig, ax = plt.subplots()\nax.errorbar([1, 2, 3], leituras, yerr=meias_larguras, fmt='o', capsize=4)\nax.set(title='Comprimentos e extensões fornecidas', xlabel='Amostra', ylabel='Comprimento (cm)')\nprint(f'Segunda leitura: {leituras[1] - meias_larguras[1]:.1f} a {leituras[1] + meias_larguras[1]:.1f} cm')\nplt.show()",
+        output: "Segunda leitura: 11.0 a 13.0 cm",
+        chart: {"type":"errorbar","title":"Comprimentos e extensões fornecidas","x":[1,2,3],"y":[10,12,11],"yError":[0.5,1,0.5],"xLabel":"Amostra","yLabel":"Comprimento (cm)"},
+      },
+    ],
     mission: 'Adicione incertezas explícitas às duas direções e explique como os valores de yerr ou xerr foram definidos para seus dados.',
   },
 ];

@@ -1,4 +1,8 @@
-export default [
+function exercise(title, prompt, code, output, comment, codeLanguage = 'python') {
+  return { title, prompt, code, output, comment, codeLanguage };
+}
+
+const lessons = [
   {
     id: "apps_requisitos",
     section: "Produto e ambiente",
@@ -447,3 +451,131 @@ export default [
     mission: "Complete o README com um pedido HTTP de exemplo, uma resposta esperada, quem revisou e três próximos passos. Confira se a branch está limpa de segredos antes de compartilhar."
   }
 ];
+
+const extraExamples = {
+  apps_requisitos: { label: 'Outro exemplo · critérios observáveis', code: "requisitos = {'buscar': 'retorna apenas a unidade escolhida', 'erro': 'explica como corrigir a unidade'}; print(len(requisitos))", output: '2', comment: 'Critérios verificáveis descrevem comportamentos que a equipe consegue conferir.' },
+  apps_ambiente: { label: 'Outro exemplo · verificar o interpretador', codeLanguage: 'terminal', code: 'python --version\npython -m pip --version', output: 'Exibe as versões do Python e do instalador usados neste terminal.', comment: 'Confira qual ambiente está ativo antes de instalar dependências.' },
+  apps_estrutura: { label: 'Outro exemplo · planejar os caminhos', code: "from pathlib import PurePosixPath; arquivo = PurePosixPath('app') / 'main.py'; print(arquivo)", output: 'app/main.py', comment: 'Um caminho claro ajuda a organizar responsabilidades do projeto.' },
+  apps_git_basico: { label: 'Outro exemplo · ler o histórico', codeLanguage: 'terminal', code: 'git log --oneline -3', output: 'Mostra até os três commits mais recentes, com resumo de cada mudança.', comment: 'O histórico registra o que mudou e a mensagem que explica cada etapa.' },
+  apps_git_revisao: { label: 'Outro exemplo · revisar diferenças', codeLanguage: 'terminal', code: 'git diff -- app/main.py', output: 'Mostra as alterações ainda não registradas nesse arquivo.', comment: 'Leia o diff para conferir se a alteração corresponde ao objetivo do commit.' },
+  apps_git_remoto: { label: 'Outro exemplo · conferir o remoto', codeLanguage: 'terminal', code: 'git remote -v', output: 'Lista os endereços associados ao repositório remoto.', comment: 'Revise o endereço antes de enviar mudanças; não publique dados privados.' },
+  apps_sql_modelo: { label: 'Outro exemplo · chave primária', codeLanguage: 'SQL', code: 'CREATE TABLE unidade (\n    codigo TEXT PRIMARY KEY,\n    simbolo TEXT NOT NULL\n);', output: 'Tabela unidade com código único e símbolo obrigatório.', comment: 'Chave primária identifica uma linha; NOT NULL impede a ausência do campo.' },
+  apps_sql_parametros: { label: 'Outro exemplo · consulta parametrizada', code: "import sqlite3; con = sqlite3.connect(':memory:'); con.execute('CREATE TABLE medida (valor REAL)'); con.execute('INSERT INTO medida VALUES (?)', (12.5,)); print(con.execute('SELECT valor FROM medida WHERE valor > ?', (10,)).fetchone()[0]); con.close()", output: '12.5', comment: 'Parâmetros separam valores do texto SQL e reduzem risco de injeção.' },
+  apps_sql_consultas: { label: 'Outro exemplo · agrupar por unidade', codeLanguage: 'SQL', code: 'SELECT unidade, COUNT(*) AS total\nFROM medicao\nGROUP BY unidade\nORDER BY unidade;', output: 'Uma linha por unidade, com a quantidade de medições em cada grupo.', comment: 'GROUP BY agrega registros; valide se a tabela tem as unidades esperadas.' },
+  apps_http: { label: 'Outro exemplo · partes de uma requisição', code: "requisicao = {'metodo': 'GET', 'caminho': '/medicoes/12', 'aceita': 'application/json'}; print(requisicao['metodo'], requisicao['caminho'])", output: 'GET /medicoes/12', comment: 'Método, caminho e cabeçalhos ajudam a descrever o pedido HTTP.' },
+  apps_fastapi_rota: { label: 'Outro exemplo · rota de listagem', code: 'from fastapi import FastAPI\napi = FastAPI()\n@api.get("/status")\ndef status():\n    return {"servico": "ativo"}', output: 'GET /status responde um objeto JSON com estado informativo.', comment: 'A rota deve comunicar estado sem expor segredos ou dados desnecessários.' },
+  apps_http_validacao: { label: 'Outro exemplo · validar faixa e unidade', code: "from pydantic import BaseModel, Field\nfrom typing import Literal\n\nclass Leitura(BaseModel):\n    valor: float = Field(ge=0, le=100)\n    unidade: Literal['°C']\n\nprint(Leitura(valor=20.0, unidade='°C').model_dump())", output: "{'valor': 20.0, 'unidade': '°C'}", comment: 'O modelo limita a faixa e restringe a unidade; esses limites são didáticos e devem vir de requisitos.' },
+  apps_testes: { label: 'Outro exemplo · teste de uma regra', code: 'def converter_mm_para_m(valor_mm):\n    return valor_mm / 1000\n\ndef test_conversao():\n    assert converter_mm_para_m(250) == 0.25', output: 'O teste passa quando 250 mm são convertidos para 0,25 m.', comment: 'Um teste pequeno protege uma regra simples contra mudanças acidentais.' },
+  apps_testes_api: { label: 'Outro exemplo · teste de resposta', code: 'def test_status(client):\n    resposta = client.get("/status")\n    assert resposta.status_code == 200\n    assert resposta.json()["servico"] == "ativo"', output: 'O teste verifica código HTTP e conteúdo JSON da resposta.', comment: 'Teste de API deve conferir comportamento público, não detalhes internos do servidor.' },
+  apps_configuracao: { label: 'Outro exemplo · ler configuração sem exibir segredo', code: "import os; ambiente = os.getenv('APP_ENV', 'desenvolvimento'); token_definido = bool(os.getenv('API_TOKEN')); print(ambiente, token_definido)", output: 'desenvolvimento False', comment: 'É seguro informar se a variável existe; não imprima o valor do segredo.' },
+  apps_publicacao: { label: 'Outro exemplo · comando de inicialização', codeLanguage: 'terminal', code: 'python -m uvicorn app.main:api --host 0.0.0.0 --port 8000', output: 'Inicia o servidor ASGI no endereço e porta informados.', comment: 'A publicação real também exige rede, configuração segura, processo monitorado e armazenamento adequado.' },
+  apps_projeto_dados: { label: 'Outro exemplo · fixture de teste', code: "leituras = [{'valor': 20.1, 'unidade': '°C'}, {'valor': 20.3, 'unidade': '°C'}]; assert all(item['unidade'] == '°C' for item in leituras); print('Registros válidos:', len(leituras))", output: 'Registros válidos: 2', comment: 'Fixtures são registros fictícios pequenos que deixam os testes previsíveis.' },
+  apps_projeto_integracao: { label: 'Outro exemplo · listar registros com parâmetros', code: "import sqlite3; con = sqlite3.connect(':memory:'); con.execute('CREATE TABLE medicao (unidade TEXT, valor REAL)'); con.executemany('INSERT INTO medicao VALUES (?, ?)', [('mm', 2.0), ('V', 3.0)]); print(con.execute('SELECT COUNT(*) FROM medicao WHERE unidade = ?', ('mm',)).fetchone()[0]); con.close()", output: '1', comment: 'Parâmetros são usados também em filtros; evite montar SQL com texto recebido.' },
+  apps_projeto_portfolio: { label: 'Outro exemplo · checklist de entrega', code: "itens = ['README', 'testes', 'dados fictícios', 'limitações']; print('Incluídos:', len(itens))", output: 'Incluídos: 4', comment: 'Um checklist simples ajuda outra pessoa a repetir e revisar o projeto.' },
+};
+
+for (const lesson of lessons) {
+  const example = extraExamples[lesson.id];
+  if (example) lesson.examples = [example];
+}
+
+lessons.push(
+  {
+    id: 'apps_produto_exercicios', section: 'Produto e ambiente', title: 'Exercícios de produto e ambiente',
+    intro: 'Comece pela necessidade, defina como reconhecer uma solução e prepare um projeto que outra pessoa consiga reproduzir.',
+    exercises: [
+      exercise('Identifique a pessoa usuária', 'Registre quem usará o catálogo e qual tarefa quer concluir.', "historia = {'pessoa': 'técnica', 'tarefa': 'buscar medições por unidade'}; print(historia['pessoa'], historia['tarefa'])", 'técnica buscar medições por unidade', 'Uma história descreve uma pessoa, uma necessidade e um motivo.'),
+      exercise('Escreva um critério', 'Formule um critério observável para a busca por unidade.', "criterio = 'A busca por mm retorna apenas registros em mm'; print(criterio)", 'A busca por mm retorna apenas registros em mm', 'Um critério testável evita termos vagos como rápido ou fácil.'),
+      exercise('Liste campos necessários', 'Registre valor, unidade, instante e origem de uma medição.', "campos = ['valor', 'unidade', 'instante', 'origem']; print(len(campos))", '4', 'Campos definem a informação mínima necessária para interpretar o registro.'),
+      exercise('Crie o ambiente virtual', 'Escreva o comando Windows PowerShell para criar um ambiente isolado.', 'py -m venv .venv', 'Uma pasta .venv é criada para separar dependências do projeto.', 'Use um ambiente por projeto para evitar conflitos.', 'terminal'),
+      exercise('Registre dependências', 'Escreva o comando que instala dependências declaradas em requirements.txt.', 'python -m pip install -r requirements.txt', 'O instalador lê e instala as dependências listadas no arquivo.', 'Registre versões compatíveis e revise a origem dos pacotes.', 'terminal'),
+      exercise('Escolha uma estrutura', 'Desenhe uma árvore simples com app, tests e README.', 'catalogo/\n├── app/\n├── tests/\n└── README.md', 'Código, verificações e instruções ficam em lugares previsíveis.', 'A estrutura deve crescer quando surgir uma necessidade, não por decoração.', 'árvore de projeto'),
+      exercise('Ignore arquivos locais', 'Escreva entradas para ignorar ambiente virtual, cache e arquivo de segredos.', '.venv/\n__pycache__/\n.env', 'Esses caminhos ficam fora das próximas seleções do Git.', 'O .gitignore não remove um segredo que já foi enviado; revise o histórico.', 'arquivo .gitignore'),
+      exercise('Separe configuração', 'Leia um nome de ambiente com valor padrão, sem imprimir token secreto.', "import os; nome = os.getenv('APP_ENV', 'desenvolvimento'); token = bool(os.getenv('API_TOKEN')); print(nome, token)", 'desenvolvimento False', 'Compartilhe o estado da configuração, nunca o valor de uma credencial.'),
+      exercise('Confira qual Python está ativo', 'Escreva dois comandos que mostram interpretador e pip ativos.', 'python --version\npython -m pip --version', 'O terminal mostra as versões disponíveis no ambiente atual.', 'Se o caminho apontar para outro ambiente, ative a .venv antes de instalar.', 'terminal'),
+      exercise('Prepare pastas reproduzíveis', 'Crie uma pasta temporária app e confirme que ela existe.', "from pathlib import Path; from tempfile import TemporaryDirectory; t = TemporaryDirectory(); p = Path(t.name) / 'app'; p.mkdir(); print(p.is_dir()); t.cleanup()", 'True', 'A pasta temporária deixa o exemplo reversível e não altera o projeto real.'),
+    ],
+  },
+  {
+    id: 'apps_git_exercicios', section: 'Git e colaboração', title: 'Exercícios de Git e colaboração',
+    intro: 'Pratique um histórico legível e uma revisão segura. Os comandos operam apenas quando executados no seu próprio repositório.',
+    exercises: [
+      exercise('Confira o estado', 'Peça ao Git a lista de mudanças na pasta atual.', 'git status --short', 'Lista arquivos novos, modificados ou removidos em formato compacto.', 'Confira o estado antes de selecionar alterações.' , 'terminal'),
+      exercise('Selecione um arquivo', 'Adicione apenas README.md à próxima mudança.', 'git add README.md', 'README.md fica selecionado para o próximo commit.', 'Selecionar um arquivo por vez reduz commits com conteúdo não relacionado.', 'terminal'),
+      exercise('Registre uma mudança', 'Crie um commit com mensagem que explique uma nova coluna de unidade.', 'git commit -m "Adiciona unidade às medições"', 'O histórico recebe um ponto de salvamento com a mensagem informativa.', 'Mensagens descrevem a mudança com verbo e objeto.', 'terminal'),
+      exercise('Revise uma diferença', 'Mostre alterações ainda não preparadas em app/main.py.', 'git diff -- app/main.py', 'O terminal mostra as linhas retiradas e adicionadas.', 'Compare o diff com o objetivo antes de registrar o commit.', 'terminal'),
+      exercise('Crie uma branch', 'Abra uma branch para implementar a busca.', 'git switch -c adicionar-busca', 'A branch atual passa a ser adicionar-busca.', 'Branches isolam uma mudança durante o desenvolvimento.', 'terminal'),
+      exercise('Leia o histórico resumido', 'Mostre os três commits mais recentes.', 'git log --oneline -3', 'Cada commit aparece em uma linha com identificador e mensagem.', 'O histórico ajuda a descobrir quando uma mudança entrou.', 'terminal'),
+      exercise('Proteja arquivos locais', 'Ignore a pasta de ambiente e arquivos .env.', '.venv/\n.env', 'Git deixa de selecionar esses caminhos não rastreados.', 'Não coloque senhas em arquivos que serão versionados.', 'arquivo .gitignore'),
+      exercise('Confira o destino remoto', 'Liste os remotos antes de enviar qualquer código.', 'git remote -v', 'Mostra nomes e endereços de leitura e envio configurados.', 'Confirme que o repositório pertence ao projeto correto.', 'terminal'),
+      exercise('Atualize referências remotas', 'Baixe informações do remoto sem mesclar alterações no seu ramo.', 'git fetch origin', 'As referências locais do remoto são atualizadas; arquivos de trabalho não são mesclados.', 'fetch permite revisar diferenças antes de integrar.', 'terminal'),
+      exercise('Envie uma branch revisada', 'Envie a branch adicionar-busca para origin e configure o rastreamento.', 'git push -u origin adicionar-busca', 'A branch local é publicada no remoto indicado.', 'Revise dados sensíveis e confirme o destino antes de compartilhar.', 'terminal'),
+    ],
+  },
+  {
+    id: 'apps_sql_exercicios', section: 'SQL e persistência', title: 'Exercícios de SQL e persistência',
+    intro: 'Passe de uma tabela simples a consultas com filtros e parâmetros. Os registros abaixo são fictícios.',
+    exercises: [
+      exercise('Crie uma tabela', 'Defina tabela medicao com id inteiro, valor real e unidade obrigatória.', 'CREATE TABLE medicao (id INTEGER PRIMARY KEY, valor REAL NOT NULL, unidade TEXT NOT NULL);', 'A tabela guarda identificador, medida numérica e unidade.', 'A chave identifica cada linha; NOT NULL exige os campos indicados.', 'SQL'),
+      exercise('Insira com parâmetros', 'Use placeholders para inserir uma medição fictícia de 12,5 mm.', "INSERT INTO medicao (valor, unidade) VALUES (?, ?); -- valores vinculados pelo driver: 12.5, 'mm'", 'Uma linha com valor 12.5 e unidade mm é inserida.', 'Separar SQL e valores ajuda a evitar injeção de SQL.', 'SQL'),
+      exercise('Consulte registros', 'Selecione id, valor e unidade sem alterar a tabela.', 'SELECT id, valor, unidade FROM medicao;', 'A consulta retorna as colunas pedidas para cada registro.', 'SELECT lê dados; não muda a tabela.' , 'SQL'),
+      exercise('Filtre uma unidade', 'Retorne apenas medições em milímetros.', "SELECT valor FROM medicao WHERE unidade = ?;\nParâmetro: ('mm',)", 'A consulta retorna valores cuja unidade é mm.', 'O valor do filtro deve ser parâmetro, não texto concatenado.', 'SQL'),
+      exercise('Ordene resultados', 'Ordene medições primeiro por unidade e depois pelo valor.', 'SELECT unidade, valor FROM medicao ORDER BY unidade, valor;', 'Registros aparecem em ordem crescente pela unidade e pelo valor.', 'Ordenação facilita conferir resultados; ela não altera o armazenamento.', 'SQL'),
+      exercise('Conte por unidade', 'Conte quantos registros existem em cada unidade.', 'SELECT unidade, COUNT(*) AS quantidade FROM medicao GROUP BY unidade;', 'Uma linha por unidade com sua contagem.', 'GROUP BY organiza as linhas antes da agregação.', 'SQL'),
+      exercise('Atualize um registro', 'Altere o valor da linha id 3 para 12,6 usando parâmetros.', 'UPDATE medicao SET valor = ? WHERE id = ?; -- valores vinculados pelo driver: 12.6, 3', 'O registro de id 3 passa a ter valor 12.6.', 'Um WHERE específico evita atualizar todas as linhas.', 'SQL'),
+      exercise('Apague com critério', 'Remova somente o registro id 3 em um banco descartável de prática.', 'DELETE FROM medicao WHERE id = ?; -- id vinculado pelo driver: 3', 'O registro selecionado é removido da tabela de prática.', 'Confira o WHERE e use transação antes de mudanças em dados importantes.', 'SQL'),
+      exercise('Faça uma operação transacional', 'Descreva os comandos para iniciar, confirmar ou desfazer uma transação.', 'BEGIN;\n-- executar alterações\nCOMMIT; -- confirmar\n-- ou ROLLBACK; para desfazer', 'COMMIT confirma; ROLLBACK cancela alterações ainda não confirmadas.', 'Transações agrupam operações relacionadas de forma controlada.', 'SQL'),
+      exercise('Ligue SQL a Python', 'Consulte contagem de linhas por unidade em SQLite e leia o resultado.', "import sqlite3; c = sqlite3.connect(':memory:'); c.execute('CREATE TABLE m (unidade TEXT)'); c.executemany('INSERT INTO m VALUES (?)', [('mm',), ('mm',), ('V',)]); print(c.execute('SELECT unidade, COUNT(*) FROM m GROUP BY unidade ORDER BY unidade').fetchall()); c.close()", "[('V', 1), ('mm', 2)]", 'fetchall retorna as linhas. Ordem e agrupamento precisam estar explícitos na consulta.'),
+    ],
+  },
+  {
+    id: 'apps_api_exercicios', section: 'HTTP e API', title: 'Exercícios de HTTP e API',
+    intro: 'Leia pedidos e respostas como contratos entre programas. Exemplos usam medições fictícias e mensagens simples.',
+    exercises: [
+      exercise('Escolha o método de leitura', 'Escreva o pedido HTTP para consultar a medição 12.', 'GET /medicoes/12', 'GET /medicoes/12', 'GET consulta um recurso; não deve ser usado para criar uma medição.', 'HTTP'),
+      exercise('Represente uma resposta JSON', 'Descreva valor, unidade e origem de uma medição em JSON.', '{"valor": 12.5, "unidade": "mm", "origem": "simulada"}', '{"valor": 12.5, "unidade": "mm", "origem": "simulada"}', 'JSON usa pares chave e valor; unidade e origem dão contexto ao número.', 'JSON'),
+      exercise('Crie um pedido de cadastro', 'Escreva método e caminho para cadastrar uma nova medição.', 'POST /medicoes', 'POST /medicoes', 'POST envia dados para criar um recurso.', 'HTTP'),
+      exercise('Escolha o código para criação', 'Indique uma resposta comum quando o servidor cria um recurso.', '201 Created', '201 Created', '201 comunica que a criação foi concluída.', 'HTTP'),
+      exercise('Interprete recurso ausente', 'Qual status informa que o id consultado não foi encontrado?', '404 Not Found', '404 Not Found', 'A resposta deve explicar o erro sem expor detalhes internos.', 'HTTP'),
+      exercise('Valide unidade permitida', 'Defina um modelo Pydantic que aceite somente mm ou V.', "from pydantic import BaseModel\nfrom typing import Literal\n\nclass Medida(BaseModel):\n    unidade: Literal['mm', 'V']\n\nprint(Medida(unidade='mm').unidade)", 'mm', 'Literal restringe os valores aceitos para a unidade.' , 'Python'),
+      exercise('Faça uma rota de status', 'Escreva uma rota FastAPI que responde com estado do serviço.', 'from fastapi import FastAPI\napi = FastAPI()\n@api.get("/status")\ndef status():\n    return {"ativo": True}', 'GET /status devolve {"ativo": true}.', 'Uma rota de status não deve revelar configurações privadas.', 'Python'),
+      exercise('Valide uma faixa', 'Limite temperatura didática de 0 a 100 °C com Pydantic.', 'from pydantic import BaseModel, Field\nclass Leitura(BaseModel):\n    valor: float = Field(ge=0, le=100)', 'Valores fora da faixa são recusados pelo modelo.', 'A faixa é fictícia; em uso real deve corresponder à regra do processo.', 'Python'),
+      exercise('Escreva uma mensagem de erro útil', 'Mostre o status e o detalhe de uma exceção HTTP 404 para um registro ausente.', 'from fastapi import HTTPException\ntry:\n    raise HTTPException(status_code=404, detail="Medição não encontrada")\nexcept HTTPException as erro:\n    print(erro.status_code, erro.detail)', '404 Medição não encontrada', 'A rota real deve deixar o FastAPI converter a exceção em resposta e nunca enviar o stack trace ao usuário.', 'Python'),
+      exercise('Separe erro de entrada e servidor', 'Associe entrada inválida e falha inesperada aos códigos adequados.', '422 Unprocessable Entity: entrada rejeitada\n500 Internal Server Error: falha inesperada', '422 indica problema na solicitação; 500 indica falha do servidor.', 'Não devolva segredo, caminho local ou stack trace na resposta pública.', 'HTTP'),
+    ],
+  },
+  {
+    id: 'apps_qualidade_exercicios', section: 'Qualidade e publicação', title: 'Exercícios de qualidade e publicação',
+    intro: 'Proteja regras com testes, configure o serviço sem expor credenciais e documente como reproduzir a publicação.',
+    exercises: [
+      exercise('Teste uma conversão', 'Escreva uma asserção para converter 250 mm em 0,25 m.', 'assert 250 / 1000 == 0.25', 'A expressão de teste termina sem erro quando a igualdade é verdadeira.', 'Testes automatizados conferem uma regra reproduzível.', 'Python'),
+      exercise('Teste entrada inválida', 'Verifique que valor negativo não é aceito por uma função de validação.', 'def valido(valor):\n    return valor >= 0\nassert not valido(-1)', 'A asserção confirma a rejeição do valor negativo.', 'Inclua casos válidos e inválidos nos testes.', 'Python'),
+      exercise('Execute os testes', 'Escreva o comando que executa pytest na pasta atual.', 'python -m pytest', 'pytest localiza e executa os testes do projeto.', 'Repita o comando antes de compartilhar uma mudança.', 'terminal'),
+      exercise('Leia uma variável de ambiente', 'Use um valor padrão quando APP_ENV não estiver definido.', "import os; ambiente = os.getenv('APP_ENV', 'desenvolvimento'); print(ambiente)", 'desenvolvimento', 'Variáveis de ambiente separam configuração do código-fonte.'),
+      exercise('Não imprima segredo', 'Mostre apenas se a variável API_TOKEN está configurada.', "import os; print(bool(os.getenv('API_TOKEN')))", 'False ou True conforme a configuração local.', 'Não registre nem envie o conteúdo do token em logs ou respostas.', 'Python'),
+      exercise('Registre dependências', 'Escreva um comando para gerar uma lista das bibliotecas instaladas.', 'python -m pip freeze > requirements.txt', 'requirements.txt recebe os pacotes e versões do ambiente atual.', 'Revise se o arquivo contém somente dependências necessárias.', 'terminal'),
+      exercise('Defina container mínimo', 'Mostre uma imagem base oficial e o comando de iniciar a aplicação.', 'FROM python:3.12-slim\nCMD ["python", "-m", "uvicorn", "app.main:api"]', 'A imagem executa Uvicorn com a aplicação indicada.', 'Um container não substitui segredos, rede, armazenamento persistente e monitoramento.', 'Dockerfile'),
+      exercise('Escreva um log seguro', 'Registre id e resultado sem registrar token.', "import logging; logging.basicConfig(level=logging.INFO); logging.info('medicao=%s status=%s', 12, 'ok')", 'INFO:root:medicao=12 status=ok', 'Logs devem ser úteis e conter apenas dados necessários.'),
+      exercise('Documente o início', 'Liste instalação, testes e comando para iniciar o serviço.', 'python -m pip install -r requirements.txt\npython -m pytest\npython -m uvicorn app.main:api', 'As três etapas preparam, conferem e iniciam o serviço.', 'Documentação clara permite que outra pessoa reproduza o ambiente.', 'terminal'),
+      exercise('Revise antes de publicar', 'Escreva quatro verificações antes de compartilhar a aplicação.', "checklist = ['testes passaram', 'segredos ausentes', 'README atualizado', 'limites documentados']; print(len(checklist))", '4', 'Uma publicação pede checagem funcional e de privacidade.'),
+    ],
+  },
+  {
+    id: 'apps_portfolio_exercicios', section: 'Projeto de portfólio', title: 'Exercícios de portfólio',
+    intro: 'Feche um projeto pequeno que outra pessoa consiga compreender, instalar, testar e avaliar com dados fictícios.',
+    exercises: [
+      exercise('Declare o objetivo', 'Escreva em uma frase o que o catálogo faz e para quem.', "objetivo = 'A equipe consulta medições fictícias por unidade'; print(objetivo)", 'A equipe consulta medições fictícias por unidade', 'Um objetivo curto prepara a pessoa leitora para o restante do projeto.'),
+      exercise('Defina o contrato de dados', 'Liste quatro campos que não podem faltar no registro.', "campos = ['valor', 'unidade', 'instante', 'origem']; print(len(campos))", '4', 'O contrato explícito protege o significado dos dados.'),
+      exercise('Prepare uma amostra', 'Crie duas medições fictícias e confira suas unidades.', "dados = [{'valor': 1.2, 'unidade': 'mm'}, {'valor': 3.4, 'unidade': 'V'}]; print([d['unidade'] for d in dados])", "['mm', 'V']", 'Valores com unidades diferentes não devem ser comparados diretamente.'),
+      exercise('Escolha uma rota', 'Desenhe rota de leitura e rota de criação para /medicoes.', 'GET /medicoes\nPOST /medicoes', 'GET consulta; POST envia uma medição nova.', 'Use métodos diferentes para intenções diferentes.' , 'HTTP'),
+      exercise('Descreva o esquema SQL', 'Defina id, valor, unidade e instante em uma tabela.', 'CREATE TABLE medicao (id INTEGER PRIMARY KEY, valor REAL NOT NULL, unidade TEXT NOT NULL, instante TEXT NOT NULL);', 'Tabela criada com identificador e três campos obrigatórios.', 'Tipos e restrições ajudam o banco a rejeitar dados incompletos.', 'SQL'),
+      exercise('Escolha testes de aceitação', 'Escreva três casos que verificam cadastro, consulta e unidade inválida.', "casos = ['cadastra registro válido', 'consulta id existente', 'rejeita unidade desconhecida']; print(len(casos))", '3', 'Critérios de aceitação conectam requisitos a comportamento verificável.'),
+      exercise('Prepare o README', 'Inclua seções objetivo, execução, testes e limites.', "secoes = ['Objetivo', 'Como executar', 'Testes', 'Limites']; print(' | '.join(secoes))", 'Objetivo | Como executar | Testes | Limites', 'O README orienta a reprodução e descreve o que o projeto ainda não faz.'),
+      exercise('Registre uma versão', 'Crie uma tag de versão inicial sem afirmar que é um produto certificado.', 'git tag v0.1.0', 'O repositório recebe a referência v0.1.0.', 'Uma tag identifica um estado do código; não certifica a qualidade do sistema.', 'terminal'),
+      exercise('Reproduza a entrega', 'Liste os passos para instalar, testar e executar o serviço.', 'python -m pip install -r requirements.txt\npython -m pytest\npython -m uvicorn app.main:api', 'Outra pessoa consegue preparar e iniciar o projeto seguindo os passos.', 'Teste a documentação num ambiente limpo antes de publicar.' , 'terminal'),
+      exercise('Escreva uma conclusão honesta', 'Resuma uma habilidade demonstrada e uma limitação que ainda existe.', "habilidade = 'API, banco e testes integrados'; limite = 'não conecta instrumentos reais'; print(habilidade, '|', limite)", 'API, banco e testes integrados | não conecta instrumentos reais', 'Um portfólio mostra evidências e limites; não promete contratação nem substitui experiência.'),
+    ],
+  },
+);
+
+export default lessons;

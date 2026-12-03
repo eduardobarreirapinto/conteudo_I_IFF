@@ -247,6 +247,66 @@ body.stat-lesson {
     margin-top: 10px !important;
 }
 
+.stat-lesson.stat-practice > footer,
+.stat-lesson.stat-practice header .lesson-count,
+.stat-lesson.stat-practice header.lesson-header .botoes {
+    display: none !important;
+}
+
+.stat-practice header.lesson-header .section-header {
+    min-height: 52px;
+    grid-template-rows: auto;
+}
+
+.stat-practice header.lesson-header .anterior { grid-row: 1; }
+.stat-practice .conteudo-container { box-sizing: border-box; align-items: flex-start; }
+.stat-practice .stat-practice-panel {
+    box-sizing: border-box;
+    min-height: 0;
+    max-height: none;
+    overflow: visible;
+    gap: 12px;
+}
+
+.stat-practice-panel > p { margin: 0 0 5px; line-height: 1.55; }
+.stat-practice-item {
+    border: 1px solid #d7d5f5;
+    border-radius: 10px;
+    background: #fff;
+}
+
+.stat-practice-item > summary,
+.stat-lesson-body .stat-practice-link {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-height: 48px;
+    padding: 8px 12px;
+    border-left: 5px solid #7771ed;
+    border-radius: 9px;
+    background: #f2f1ff;
+    color: #302e86;
+    font: 600 .94rem/1.45 "Segoe UI", Arial, sans-serif;
+    list-style: none;
+    cursor: pointer;
+}
+.stat-practice-item > summary::-webkit-details-marker { display: none; }
+.stat-practice-item > summary:hover { background: #eae9ff; }
+.stat-practice-item > summary:focus-visible { outline: 3px solid #3937a5; outline-offset: 2px; }
+.stat-practice-number {
+    flex: none;
+    padding: 4px 7px;
+    border-radius: 6px;
+    background: #4844aa;
+    color: white;
+}
+.stat-practice-toggle { margin-inline-start: auto; }
+.stat-practice-toggle::before { content: "+"; }
+.stat-practice-item[open] .stat-practice-toggle::before { content: "−"; }
+.stat-practice-item > p { margin: 0; padding: 14px; white-space: pre-line; line-height: 1.55; }
+.stat-practice-item > p > strong { display: block; color: #353b7b; }
+.stat-example p { margin-top: .35em; }
+
 .stat-lesson-body a {
     color: #315e95;
     text-decoration: underline;
