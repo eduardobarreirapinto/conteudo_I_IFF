@@ -8,19 +8,36 @@
   <meta http-equiv="pragma" content="no-cache">
   <meta http-equiv="expires" content="0">
   <style>
+    html, body {
+      width: 100%;
+      height: 100%;
+      margin: 0;
+      overflow: hidden;
+      background: #10191d;
+    }
     canvas {
       display: block;
       width: 100%;
       height: 100%;
       touch-action: none;
     }
-    html, body {
-      width: 100%;
-      height: 100%;
-      margin: 0;
-      overflow: hidden;
+    .scene-transition {
+      position: fixed;
+      z-index: 1000;
+      inset: 0;
+      background: #10191d;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 700ms ease;
     }
+    .scene-transition.cover, html.from-entry .scene-transition { opacity: 1; }
+    @media (prefers-reduced-motion: reduce) { .scene-transition { transition-duration: 1ms; } }
   </style>
+  <script>
+    if (new URLSearchParams(location.search).get('from') === 'home') {
+      document.documentElement.classList.add('from-entry');
+    }
+  </script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/dat-gui/0.6.2/dat.gui.min.js"></script>
   <script src="https://assets.babylonjs.com/generated/Assets.js"></script>
   <script src="https://cdn.babylonjs.com/recast.js"></script>
@@ -40,6 +57,7 @@
 </head>
 <body>
   <canvas id="renderCanvas"></canvas>
+  <div id="scene-transition" class="scene-transition" aria-hidden="true"></div>
   <script type="module" src="../features/corridor/corridor.js"></script>
 </body>
 </html>

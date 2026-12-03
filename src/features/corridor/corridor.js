@@ -8,6 +8,9 @@ const isDedicatedRoom = isLibraryRoom || isLaboratoryRoom;
     document.addEventListener("DOMContentLoaded", function () {
       var canvas = document.getElementById("renderCanvas");
       var engine = new BABYLON.Engine(canvas, true);
+      var arrivalOverlay = document.getElementById("scene-transition");
+      var arrivingFromHome = new URLSearchParams(window.location.search).get("from") === "home";
+      if (arrivingFromHome && arrivalOverlay) arrivalOverlay.classList.add("cover");
 
       var createScene = function () {
             var scene = new BABYLON.Scene(engine);
@@ -1018,90 +1021,52 @@ const isDedicatedRoom = isLibraryRoom || isLaboratoryRoom;
             camera.applyGravity = false;
             //camera.fov = 1.5; // Reduza o campo de visão para manter a câmera pequena
                         
-            // Configuração inicial
-            var cameraSpeed = 0.03; // Defina a velocidade do movimento da câmera
-            var cameraMoveDirection = new BABYLON.Vector3(0, 0, 0);
-            var cameraMoveEnabled = true; // Habilitar/desabilitar movimentação da câmera
-            var cameraRotationSensitivity = 0.001; // Sensibilidade da rotação horizontal da câmera
+            // Movimento contínuo: as setas caminham e viram; WASD complementa o controle.
+            var cameraSpeed = 2.8;
+            var pressedKeys = new Set();
+            var cameraRotationSensitivity = 0.0025;
             var isDragging = false; // Variável para indicar se o mouse está arrastando
-            var collidableObjects = []; // Array para armazenar objetos colidíveis (paredes, portas, etc.)
+            camera.ellipsoid = new BABYLON.Vector3(0.35, 0.72, 0.35);
+            camera.ellipsoidOffset = new BABYLON.Vector3(0, 0.72, 0);
 
-            // Adicione os objetos colidíveis ao array collidableObjects
-            //collidableObjects.push(ceiling,leftWall,backWall,rightDoor,leftDoor,windowMesh,windowMesh1,windowMesh2); // Adicione todos os objetos colidíveis à lista
-            
-             // Create an invisible sphere to represent the camera's collision shape
-            var cameraBox = BABYLON.MeshBuilder.CreateSphere("cameraBox", { diameter: 1 }, scene);
-            cameraBox.position = camera.position; // Set the cameraBox position to match the camera
-            cameraBox.isVisible = false; // Hide the cameraBox from rendering
-            cameraBox.physicsImpostor = new BABYLON.PhysicsImpostor(cameraBox, BABYLON.PhysicsImpostor.SphereImpostor, { mass: 0, friction: 0.5, restitution: 0.7 }, scene);
+            var movementKeys = new Set(["ArrowUp", "ArrowDown", "ArrowLeft", "ArrowRight", "w", "a", "s", "d"]);
+            var onKeyDown = function (event) {
+                if (!movementKeys.has(event.key)) return;
+                event.preventDefault();
+                pressedKeys.add(event.key);
+            };
+            var onKeyUp = function (event) { pressedKeys.delete(event.key); };
+            var clearPressedKeys = function () { pressedKeys.clear(); };
+            window.addEventListener("keydown", onKeyDown, { passive: false });
+            window.addEventListener("keyup", onKeyUp);
+            window.addEventListener("blur", clearPressedKeys);
 
-            // Function to check collisions and apply smooth movement
+            // Movimento por tempo de quadro, para a velocidade não depender do computador.
             function checkCollisions() {
-                if (!cameraMoveEnabled) return;
+                var delta = Math.min(engine.getDeltaTime() / 1000, 0.05);
+                var turn = 0;
+                if (pressedKeys.has("ArrowLeft")) turn -= 1;
+                if (pressedKeys.has("ArrowRight")) turn += 1;
+                camera.rotation.y += turn * 1.65 * delta;
 
-                var newPos = camera.position.add(cameraMoveDirection.multiplyByFloats(cameraSpeed, cameraSpeed, cameraSpeed));
-                var ray = new BABYLON.Ray(camera.position, cameraMoveDirection, cameraSpeed);
-                var hit = scene.pickWithRay(ray, function (mesh) {
-                    return collidableObjects.indexOf(mesh) !== -1;
-                });
-
-                if (hit.hit) {
-                    // Collision detected, don't allow movement
-                    cameraMoveDirection.set(0, 0, 0);
+                var forward = camera.getDirection(BABYLON.Axis.Z);
+                forward.y = 0;
+                forward.normalize();
+                var side = camera.getDirection(BABYLON.Axis.X);
+                side.y = 0;
+                side.normalize();
+                var movement = BABYLON.Vector3.Zero();
+                if (pressedKeys.has("ArrowUp") || pressedKeys.has("w")) movement.addInPlace(forward);
+                if (pressedKeys.has("ArrowDown") || pressedKeys.has("s")) movement.subtractInPlace(forward);
+                if (pressedKeys.has("a")) movement.subtractInPlace(side);
+                if (pressedKeys.has("d")) movement.addInPlace(side);
+                if (movement.lengthSquared() > 0) {
+                    movement.normalize().scaleInPlace(cameraSpeed * delta);
+                    camera.moveWithCollisions(movement);
+                    camera.position.x = BABYLON.Scalar.Clamp(camera.position.x, -4.2, 4.2);
+                    camera.position.z = BABYLON.Scalar.Clamp(camera.position.z, -4.2, 4.2);
                 }
-
-                // Restrict camera movement within the boundaries of the ground
-                var groundHalfWidth = ground.scaling.x * 3.5;
-                var groundHalfHeight = ground.scaling.z * 3.5;
-
-                // Clamp the camera position within the ground boundaries
-                newPos.x = Math.min(Math.max(newPos.x, -groundHalfWidth), groundHalfWidth);
-                newPos.z = Math.min(Math.max(newPos.z, -groundHalfHeight), groundHalfHeight);
-
-                camera.position.copyFrom(newPos);
-                }
-
-              // Evento de teclado para controlar a movimentação da câmera
-              scene.onKeyboardObservable.add(function (kbInfo) {
-                  var keyCode = kbInfo.event.key;
-
-                  // Calcula a direção do movimento da câmera com base na rotação
-                  var cameraDirection = camera.getDirection(BABYLON.Axis.Z);
-                  var cameraMoveDirection = new BABYLON.Vector3(cameraDirection.x, 0, cameraDirection.z);
-
-                  if (keyCode === "ArrowUp" || keyCode === "w") {
-                    camera.position.addInPlace(cameraMoveDirection.multiplyByFloats(cameraSpeed, cameraSpeed, cameraSpeed));
-                  } else if (keyCode === "ArrowDown" || keyCode === "s") {
-                    camera.position.addInPlace(cameraMoveDirection.multiplyByFloats(-cameraSpeed, -cameraSpeed, -cameraSpeed));
-                  } else if (keyCode === "ArrowLeft" || keyCode === "a") {
-                    var cameraSideDirection = camera.getDirection(BABYLON.Axis.X);
-                    camera.position.addInPlace(cameraSideDirection.multiplyByFloats(-cameraSpeed, -cameraSpeed, -cameraSpeed));
-                  } else if (keyCode === "ArrowRight" || keyCode === "d") {
-                    var cameraSideDirection = camera.getDirection(BABYLON.Axis.X);
-                    camera.position.addInPlace(cameraSideDirection.multiplyByFloats(cameraSpeed, cameraSpeed, cameraSpeed));
-                  }
-                  cameraMoveEnabled = cameraMoveDirection.lengthSquared() > 0;
-            });
-
-            
-
-              // Evento para parar o movimento da câmera quando a tecla é liberada
-              window.addEventListener("keyup", function (event) {
-                      var keyCode = event.key;
-
-                    if ((keyCode === "ArrowUp" || keyCode === "w") && cameraMoveDirection.z === 1) {
-                        cameraMoveDirection.z = 0;
-                    } else if ((keyCode === "ArrowDown" || keyCode === "s") && cameraMoveDirection.z === -1) {
-                        cameraMoveDirection.z = 0;
-                    } else if ((keyCode === "ArrowLeft" || keyCode === "a") && cameraMoveDirection.x === -1) {
-                        cameraMoveDirection.x = 0;
-                    } else if ((keyCode === "ArrowRight" || keyCode === "d") && cameraMoveDirection.x === 1) {
-                        cameraMoveDirection.x = 0;
-                    }
-
-                    // Habilitar o movimento da câmera somente se a velocidade for maior que zero
-                    cameraMoveEnabled = cameraMoveDirection.lengthSquared() > 0;
-            });          
+            }
           
               // Controle de rotação horizontal da câmera com o mouse
               // Evento de clique do mouse (quando o usuário pressiona ou solta o botão do mouse)
@@ -1216,6 +1181,20 @@ const isDedicatedRoom = isLibraryRoom || isLaboratoryRoom;
       engine.runRenderLoop(function () {
         scene.render();
       });
+
+      if (arrivingFromHome && arrivalOverlay) {
+        var reveal = function () {
+          window.setTimeout(function () {
+            arrivalOverlay.classList.remove("cover");
+            document.documentElement.classList.remove("from-entry");
+          }, 180);
+        };
+        var revealFallback = window.setTimeout(reveal, 4500);
+        scene.executeWhenReady(function () {
+          window.clearTimeout(revealFallback);
+          reveal();
+        });
+      }
 
       window.addEventListener("resize", function () {
         engine.resize();
