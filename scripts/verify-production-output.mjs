@@ -33,23 +33,20 @@ assert.deepEqual(missingPages, [], `Páginas ausentes em dist/: ${missingPages.j
 
 const requiredRuntimeAssets = [
   'src/assets/site/iff-modern.svg',
-  'src/assets/site/python-icon2.jpg',
-  'src/assets/site/web.png',
-  'src/features/corridor/assets/porta.glb',
-  'src/features/corridor/assets/pet.glb',
-  'src/features/corridor/assets/paisagem.jpg',
-  'src/features/corridor/assets/letreiro.jpg',
-  'src/features/corridor/assets/portraits/bill-gates.png',
-  'src/features/corridor/assets/portraits/stephen-hawking.png',
-  'src/features/corridor/assets/portraits/nikola-tesla.png',
-  'src/features/corridor/assets/portraits/elon-musk.png',
-  'src/features/corridor/assets/portraits/alan-turing.png',
-  'src/features/corridor/assets/portraits/professor-girafales.png',
+  'src/features/salao_jogos/assets/porta.glb',
+  'src/features/salao_jogos/assets/pet.glb',
+  'src/features/salao_jogos/assets/paisagem.jpg',
+  'src/features/salao_jogos/assets/letreiro.jpg',
+  'src/features/salao_jogos/assets/portraits/bill-gates.png',
+  'src/features/salao_jogos/assets/portraits/stephen-hawking.png',
+  'src/features/salao_jogos/assets/portraits/nikola-tesla.png',
+  'src/features/salao_jogos/assets/portraits/elon-musk.png',
+  'src/features/salao_jogos/assets/portraits/alan-turing.png',
+  'src/features/salao_jogos/assets/portraits/professor-girafales.png',
   'src/features/learning/sala_de_aula_com_livro/img/book-mark-i.svg',
   'src/features/learning/sala_de_aula_com_livro/img/book-mark-ff.svg',
-  'src/features/corridor/jogos/img/I.png',
-  'src/features/corridor/jogos/img/memoria.png',
-  'src/features/corridor/jogos/img/logo_python.jpg',
+  'src/features/salao_jogos/jogos/img/I.png',
+  'src/features/salao_jogos/jogos/img/logo_python.jpg',
   'src/assets/shared/chao.jpg',
   'src/assets/shared/textura_parede.jpg',
   'src/assets/shared/teto.jpg',
@@ -68,9 +65,9 @@ assert.deepEqual(missingAssets, [], `Recursos de runtime ausentes em dist/: ${mi
 for (const path of [
   'index.html',
   'src/pages/index.html',
-  'src/pages/corredor.html',
+  'src/pages/salao_jogos.html',
   'src/pages/biblioteca.html',
-  'corredor_escolar/corredor.html',
+  'salao_jogos/salao_jogos.html',
   'src/features/learning/sala_de_aula_com_livro/sala_de_aula_livro_python.html',
   'sala_de_aula_com_livro/sala_de_aula_livro_python.html',
   'src/features/learning/Curso_Interativo/strings.html',
@@ -82,7 +79,7 @@ for (const path of [
 
 const routeSource = readFileSync(resolve(projectRoot, 'src/navigation/routes.js'), 'utf8');
 assert.match(routeSource, /home:\s*'index\.html'/, 'A rota inicial deve apontar para o index.html da raiz.');
-assert.match(routeSource, /corridor:\s*'src\/pages\/corredor\.html'/, 'A porta deve abrir a página canônica do corredor.');
+assert.match(routeSource, /salaoJogos:\s*'src\/pages\/salao_jogos\.html'/, 'A porta deve abrir a página canônica do salão de jogos.');
 assert.match(routeSource, /library:\s*'src\/pages\/biblioteca\.html'/, 'A porta Biblioteca deve abrir a sala de programação.');
 
 console.log(`Build de produção verificado: ${sourcePages.length} páginas e ${requiredRuntimeAssets.length} recursos de runtime.`);

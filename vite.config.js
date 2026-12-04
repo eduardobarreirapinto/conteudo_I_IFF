@@ -35,10 +35,18 @@ function collectHtmlEntries(directory = projectRoot) {
 
 // Recursos carregados por caminho em HTML ou em runtime não são detectáveis pelo Vite.
 // Preserve somente os arquivos visuais usados atualmente nas telas e nas cenas.
+const ambientCgFolders = ['Concrete030', 'Ground037', 'Plaster001', 'Rock001', 'RoofingTiles009', 'Wood076'];
+const ambientCgRuntimeAssets = ambientCgFolders.flatMap((folder) => {
+  const folderPath = resolve(projectRoot, 'src/assets/site/ambientcg', folder);
+  return readdirSync(folderPath, { withFileTypes: true })
+    .filter((entry) => entry.isFile() && extname(entry.name).toLowerCase() === '.jpg')
+    .map((entry) => `src/assets/site/ambientcg/${folder}/${entry.name}`);
+});
+
 const runtimeAssets = [
   'src/assets/site/iff-modern.svg',
-  'src/assets/site/python-icon2.jpg',
-  'src/assets/site/web.png',
+  'src/assets/site/entrada-fachada.glb',
+  ...ambientCgRuntimeAssets,
   'src/assets/shared/chao.jpg',
   'src/assets/shared/textura_parede.jpg',
   'src/assets/shared/teto.jpg',
@@ -50,16 +58,16 @@ const runtimeAssets = [
   'src/assets/shared/gaming_pc.glb',
   'src/assets/shared/planta1.glb',
   'src/assets/shared/planta2.glb',
-  'src/features/corridor/assets/pet.glb',
-  'src/features/corridor/assets/porta.glb',
-  'src/features/corridor/assets/paisagem.jpg',
-  'src/features/corridor/assets/letreiro.jpg',
-  'src/features/corridor/assets/portraits/bill-gates.png',
-  'src/features/corridor/assets/portraits/stephen-hawking.png',
-  'src/features/corridor/assets/portraits/nikola-tesla.png',
-  'src/features/corridor/assets/portraits/elon-musk.png',
-  'src/features/corridor/assets/portraits/alan-turing.png',
-  'src/features/corridor/assets/portraits/professor-girafales.png',
+  'src/features/salao_jogos/assets/pet.glb',
+  'src/features/salao_jogos/assets/porta.glb',
+  'src/features/salao_jogos/assets/paisagem.jpg',
+  'src/features/salao_jogos/assets/letreiro.jpg',
+  'src/features/salao_jogos/assets/portraits/bill-gates.png',
+  'src/features/salao_jogos/assets/portraits/stephen-hawking.png',
+  'src/features/salao_jogos/assets/portraits/nikola-tesla.png',
+  'src/features/salao_jogos/assets/portraits/elon-musk.png',
+  'src/features/salao_jogos/assets/portraits/alan-turing.png',
+  'src/features/salao_jogos/assets/portraits/professor-girafales.png',
   'src/features/learning/sala_de_aula_com_livro/img/book-mark-i.svg',
   'src/features/learning/sala_de_aula_com_livro/img/book-mark-ff.svg',
   'src/features/learning/Curso_Interativo/img/trilha-python.svg',
@@ -67,24 +75,17 @@ const runtimeAssets = [
   'src/features/learning/Curso_Interativo/img/ide-colab.svg',
   'src/features/learning/Curso_Interativo/img/ide-pycharm.svg',
   'src/features/learning/Curso_Interativo/img/ide-vscode.svg',
-  'src/features/corridor/jogos/img/I.png',
-  'src/features/corridor/jogos/img/iff.png',
-  'src/features/corridor/jogos/img/memoria.png',
-  'src/features/corridor/jogos/img/raciocinio.png',
-  'src/features/corridor/jogos/img/start.png',
-  'src/features/corridor/jogos/img/over.png',
-  'src/features/corridor/jogos/img/logo_babylon.jpg',
-  'src/features/corridor/jogos/img/logo_css.jpg',
-  'src/features/corridor/jogos/img/logo_git.png',
-  'src/features/corridor/jogos/img/logo_html.png',
-  'src/features/corridor/jogos/img/logo_java.png',
-  'src/features/corridor/jogos/img/logo_js.png',
-  'src/features/corridor/jogos/img/logo_python.jpg',
-  'src/features/corridor/jogos/img/logo_unity.png',
-  'src/features/corridor/jogos/img/logo_unreal.png',
-  'src/features/corridor/jogos/img/logo_vscode.png',
-  'src/features/corridor/jogos/img/cerebro.jpg',
-  'src/features/corridor/jogos/img/forca.jpg',
+  'src/features/salao_jogos/jogos/img/I.png',
+  'src/features/salao_jogos/jogos/img/logo_babylon.jpg',
+  'src/features/salao_jogos/jogos/img/logo_css.jpg',
+  'src/features/salao_jogos/jogos/img/logo_git.png',
+  'src/features/salao_jogos/jogos/img/logo_html.png',
+  'src/features/salao_jogos/jogos/img/logo_java.png',
+  'src/features/salao_jogos/jogos/img/logo_js.png',
+  'src/features/salao_jogos/jogos/img/logo_python.jpg',
+  'src/features/salao_jogos/jogos/img/logo_unity.png',
+  'src/features/salao_jogos/jogos/img/logo_unreal.png',
+  'src/features/salao_jogos/jogos/img/logo_vscode.png',
 ];
 
 function runtimeAssetsPlugin() {

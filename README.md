@@ -1,6 +1,6 @@
 # Educação Interativa — IFF
 
-Ambiente educacional estático com navegação pelo corredor 3D, livros digitais e aulas interativas. O projeto usa uma arquitetura multipágina (MPA): cada área tem uma URL própria, com rotas centrais e recursos agrupados por feature.
+Ambiente educacional estático com entradas 3D para o Salão de Jogos, a Biblioteca e os Laboratórios, além de livros digitais e aulas interativas. O projeto usa uma arquitetura multipágina (MPA): cada área tem uma URL própria, com rotas centrais e recursos agrupados por feature.
 
 ## Executar localmente
 
@@ -39,18 +39,18 @@ Use `/` para hospedagem na raiz do domínio.
 ## Fluxo principal
 
 1. `index.html` é a entrada padrão do site e abre a página inicial.
-2. A porta leva a `src/pages/corredor.html`.
-3. O corredor abre livros e jogos nas features correspondentes.
+2. As entradas levam às páginas do Salão de Jogos, da Biblioteca e dos Laboratórios.
+3. O Salão de Jogos abre jogos; a Biblioteca e os Laboratórios levam aos conteúdos correspondentes.
 4. Os tópicos do livro abrem aulas em `src/features/learning/`.
 5. “Voltar ao Livro” restaura o nível, a folha e a posição de leitura da aba atual.
 
-Os endereços antigos (`corredor_escolar/`, `sala_de_aula_com_livro/`, `Curso_Interativo/` e `Curso_Interativo_Web/`) são aliases de compatibilidade para que links já compartilhados continuem abrindo.
+Os endereços antigos (`salao_jogos/`, `sala_de_aula_com_livro/`, `Curso_Interativo/` e `Curso_Interativo_Web/`) são aliases de compatibilidade para que links já compartilhados continuem abrindo.
 
 ## Estrutura do código
 
 - `index.html`: entrada principal do Vite.
-- `src/pages/`: páginas institucionais e a página canônica do corredor.
-- `src/features/corridor/`: cena 3D, jogos e seus recursos.
+- `src/pages/`: páginas institucionais e as páginas canônicas do Salão de Jogos, da Biblioteca e dos Laboratórios.
+- `src/features/salao_jogos/`: cena 3D, jogos e seus recursos.
 - `src/features/learning/`: livros e aulas agrupados como uma área de aprendizagem.
 - `src/assets/site/`: identidade visual e ícones do site.
 - `src/assets/shared/`: modelos e texturas usados por mais de uma área.

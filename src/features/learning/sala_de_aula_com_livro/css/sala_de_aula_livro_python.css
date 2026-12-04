@@ -152,10 +152,6 @@ body{
     min-height: 100vh;
     font-family: sans-serif;
     background-color: beige;
-    /*background-image: url('../img/fundo.jpg');
-    background-repeat: no-repeat;
-    background-size: cover;*/
-    /*background-position: center center;  ou center center, center bottom, etc. */  
 }
 
 .book-section {

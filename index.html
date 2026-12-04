@@ -17,9 +17,9 @@
   <script src="https://cdn.babylonjs.com/materialsLibrary/babylonjs.materials.min.js" defer></script>
   <script src="https://cdn.babylonjs.com/proceduralTexturesLibrary/babylonjs.proceduralTextures.min.js" defer></script>
   <script src="https://cdn.babylonjs.com/loaders/babylonjs.loaders.js" defer></script>
+  <script src="https://cdn.babylonjs.com/gui/babylon.gui.min.js" defer></script>
 
   <link rel="stylesheet" href="./src/styles/global.css">
-  <!-- A fachada nova é reversível: a versão anterior permanece em src/styles/home.css. -->
   <link rel="stylesheet" href="./src/styles/home-redesign.css">
 </head>
 <body>
@@ -27,7 +27,7 @@
   <!-- Navbar injetada via JS -->
 
   <main class="home-experience">
-    <section class="house" id="entry-scene" aria-label="Entrada 3D do ambiente virtual">
+    <section class="house" id="entry-scene" aria-label="Área externa da escola: Salão de Jogos à esquerda, Biblioteca no centro e Laboratórios à direita">
       <canvas id="renderCanvas" tabindex="0" aria-label="Cena 3D. Use as setas para caminhar e virar, ou arraste o mouse para olhar ao redor."></canvas>
       <div class="scene-hud">
         <div class="touch-controls" aria-label="Controles de movimento">
@@ -39,51 +39,124 @@
       </div>
       <div id="entry-transition" aria-hidden="true"></div>
     </section>
+    <section class="course-shelf" aria-labelledby="course-shelf-title" aria-roledescription="carrossel">
+      <h1 id="course-shelf-title">Prateleira de livros</h1>
+      <ul class="shelf-track" id="shelf-track" role="list">
+        <li class="shelf-slide shelf-slide--python">
+          <a class="shelf-card" href="./src/features/learning/sala_de_aula_com_livro/sala_de_aula_livro_python.html" data-route="pythonBook" aria-labelledby="shelf-python-title">
+            <img src="./src/features/learning/sala_de_aula_com_livro/img/capa-python-basico.svg" alt="">
+            <div class="shelf-card-copy">
+              <h2 id="shelf-python-title">Python</h2>
+              <p>Da primeira linha de código ao desenvolvimento de aplicações.</p>
+              <span aria-hidden="true">Abrir estante →</span>
+            </div>
+          </a>
+        </li>
+        <li class="shelf-slide shelf-slide--statistics">
+          <a class="shelf-card" href="./src/features/learning/sala_de_aula_com_livro/sala_de_aula_livro_estatistica.html" data-route="statisticsBook" aria-labelledby="shelf-statistics-title">
+            <img src="./src/features/learning/sala_de_aula_com_livro/img/capa-estatistica.svg" alt="">
+            <div class="shelf-card-copy">
+              <h2 id="shelf-statistics-title">Estatística</h2>
+              <p>Aprenda a ler gráficos, entender dados e tirar conclusões.</p>
+              <span aria-hidden="true">Abrir estante →</span>
+            </div>
+          </a>
+        </li>
+        <li class="shelf-slide shelf-slide--mathematics">
+          <a class="shelf-card" href="./src/features/learning/sala_de_aula_com_livro/sala_de_aula_livro_matematica.html" data-route="mathematicsBook" aria-labelledby="shelf-mathematics-title">
+            <img src="./src/features/learning/sala_de_aula_com_livro/img/capa-matematica.svg" alt="">
+            <div class="shelf-card-copy">
+              <h2 id="shelf-mathematics-title">Matemática</h2>
+              <p>Explore números, funções e problemas de medição.</p>
+              <span aria-hidden="true">Abrir estante →</span>
+            </div>
+          </a>
+        </li>
+      </ul>
+      <div class="shelf-controls" role="group" aria-label="Navegação da prateleira" hidden>
+        <button class="shelf-arrow" type="button" data-shelf-step="-1" aria-label="Estante anterior" aria-controls="shelf-track">←</button>
+        <div class="shelf-choices" role="group" aria-label="Escolher estante">
+          <button type="button" aria-label="Mostrar Python" aria-controls="shelf-track" aria-current="true"></button>
+          <button type="button" aria-label="Mostrar Estatística" aria-controls="shelf-track"></button>
+          <button type="button" aria-label="Mostrar Matemática" aria-controls="shelf-track"></button>
+        </div>
+        <button class="shelf-arrow" type="button" data-shelf-step="1" aria-label="Próxima estante" aria-controls="shelf-track">→</button>
+      </div>
+      <p class="shelf-status" role="status"></p>
+    </section>
   </main>
-
-  <section id="skills-section" aria-label="Cursos disponíveis">
-    <div class="container">
-      <div class="skills-container">
-        <img src="./src/assets/site/python-icon2.jpg" data-app-asset="src/assets/site/python-icon2.jpg" alt="Ícone Python">
-        <h2 id="python">
-          <a href="./src/features/learning/sala_de_aula_com_livro/sala_de_aula_livro_python.html" data-route="pythonBook">
-            Introdução à Programação com Python
-          </a>
-        </h2>
-        <p class="subtitle">Aprenda uma das linguagens de programação mais usadas da atualidade.</p>
-      </div>
-
-      <div class="skills-container">
-        <img src="./src/assets/site/web.png" data-app-asset="src/assets/site/web.png" alt="Ícone Web">
-        <h2 id="python">
-          <a href="./src/features/learning/sala_de_aula_com_livro/sala_de_aula_livro_web.html" data-route="webBook">
-            Programação de Aplicações Web
-          </a>
-        </h2>
-        <p class="subtitle">Aprenda a desenvolver aplicações web com HTML, CSS e Javascript.</p>
-      </div>
-    </div>
-  </section>
 
   <script type="module">
     import { renderNavbar } from './src/components/navbar.js';
     import { initHomeScene } from './src/scenes/HomeScene.js';
-    import { appPath, routeHref } from './src/navigation/routes.js';
+    import { routeHref } from './src/navigation/routes.js';
 
     renderNavbar('home');
     document.querySelectorAll('[data-route]').forEach((link) => {
       link.href = routeHref(link.dataset.route);
     });
-    document.querySelectorAll('[data-app-asset]').forEach((image) => {
-      image.src = appPath(image.dataset.appAsset);
-    });
 
-    // A porta 3D abre ao clique e conduz ao corredor da escola.
-    window.addEventListener('load', () => {
+    const shelf = document.querySelector('.course-shelf');
+    const track = document.getElementById('shelf-track');
+    const slides = [...track.children];
+    const choices = [...shelf.querySelectorAll('.shelf-choices button')];
+    const status = shelf.querySelector('.shelf-status');
+    let announcedIndex = 0;
+
+    function currentShelfIndex() {
+      return slides.reduce((nearest, slide, i) => {
+        const distance = Math.abs(slide.offsetLeft - track.scrollLeft);
+        const nearestDistance = Math.abs(slides[nearest].offsetLeft - track.scrollLeft);
+        return distance < nearestDistance ? i : nearest;
+      }, 0);
+    }
+
+    function showShelf(index) {
+      track.scrollTo({ left: slides[index].offsetLeft });
+    }
+
+    function stepShelf(step, moveFocus = false) {
+      const index = (currentShelfIndex() + step + slides.length) % slides.length;
+      if (moveFocus) slides[index].querySelector('a').focus({ preventScroll: true });
+      showShelf(index);
+    }
+
+    shelf.querySelectorAll('[data-shelf-step]').forEach((button) => {
+      button.addEventListener('click', () => stepShelf(Number(button.dataset.shelfStep)));
+    });
+    choices.forEach((button, i) => button.addEventListener('click', () => showShelf(i)));
+    track.addEventListener('scroll', () => {
+      const currentIndex = currentShelfIndex();
+      if (currentIndex === announcedIndex) return;
+      choices[announcedIndex].removeAttribute('aria-current');
+      choices[currentIndex].setAttribute('aria-current', 'true');
+      status.textContent = slides[currentIndex].querySelector('h2').textContent;
+      announcedIndex = currentIndex;
+    }, { passive: true });
+    shelf.addEventListener('keydown', (event) => {
+      // As setas da prateleira não devem acionar a câmera da entrada.
+      event.stopPropagation();
+      if (event.key === 'ArrowLeft' || event.key === 'ArrowRight') {
+        event.preventDefault();
+        stepShelf(event.key === 'ArrowLeft' ? -1 : 1, track.contains(event.target));
+      }
+    });
+    shelf.querySelector('.shelf-controls').hidden = false;
+
+    function startHomeScene() {
       if (typeof BABYLON !== 'undefined') {
         initHomeScene('renderCanvas');
       } else {
         console.error('A cena 3D não carregou. Verifique a conexão e recarregue a página.');
+      }
+    }
+
+    window.addEventListener('load', () => {
+      const mobileShelf = window.matchMedia('(max-width: 767px)');
+      if (mobileShelf.matches) {
+        mobileShelf.addEventListener('change', startHomeScene, { once: true });
+      } else {
+        startHomeScene();
       }
     });
   </script>

@@ -6,7 +6,7 @@ export const ROUTES = Object.freeze({
   home: 'index.html',
   articles: 'src/pages/artigos.html',
   about: 'src/pages/sobre.html',
-  corridor: 'src/pages/corredor.html',
+  salaoJogos: 'src/pages/salao_jogos.html',
   library: 'src/pages/biblioteca.html',
   laboratory: 'src/pages/laboratorios.html',
   pythonBook: 'src/features/learning/sala_de_aula_com_livro/sala_de_aula_livro_python.html',
@@ -15,7 +15,7 @@ export const ROUTES = Object.freeze({
   pythonDataLessons: 'src/features/learning/Curso_Interativo_Dados/colab_dados.html',
   pythonMetrologyLessons: 'src/features/learning/Curso_Interativo_Metrologia/metrologia.html',
   webBook: 'src/features/learning/sala_de_aula_com_livro/sala_de_aula_livro_web.html',
-  games: 'src/features/corridor/jogos/jogos.html',
+  games: 'src/features/salao_jogos/jogos/jogos.html',
 });
 
 const BASE_URL = import.meta.env.BASE_URL || '/';

@@ -1,0 +1,82 @@
+:root {
+  --course-purple: #3937a5;
+  --web-blue-pale: #eaf2ff;
+  --web-blue-deep: #243f87;
+}
+
+[hidden] { display: none !important; }
+.web-course-body .web-course-main { padding-bottom: 32px; }
+.web-course-body .conteudo-container { width: min(100%, 1000px); }
+.web-course-body .course-progress { min-height: 34px; }
+.web-course-body .botoes { flex-wrap: wrap; max-width: 100%; gap: 10px; }
+.web-course-body .botoes button { width: clamp(26px, 4vw, 48px); }
+.web-course-body .lesson-page { gap: 17px; }
+.web-course-body .lesson-explanation { font-size: .96rem; line-height: 1.72; }
+.web-course-body .lesson-explanation p { margin: .62em 0; }
+.web-course-body .lesson-explanation p + p { margin-top: .8em; }
+.web-course-body .lesson-explanation code { padding: .08em .32em; border-radius: 4px; background: rgba(60, 64, 67, .09); font: 500 .88em Consolas, monospace; }
+.web-course-body .web-examples { gap: 13px; }
+.web-course-body .web-example-title { margin: 0; padding: 14px 15px 1px; color: #343783; font-size: .93rem; font-weight: 650; }
+.web-course-body .web-example .cell-tools { padding-top: 7px; }
+.web-course-body .web-example .cell-input { padding-top: 12px; }
+.web-course-body .web-example .cell-input pre,
+.web-course-body .exercise-code { overflow: auto; font: 400 .86rem/1.62 Consolas, "Courier New", monospace; tab-size: 2; white-space: pre; }
+.web-course-body .web-example .cell-input code,
+.web-course-body .exercise-code code { font: inherit; }
+.web-course-body .web-example .cell-output pre,
+.web-course-body .exercise-output pre { overflow: auto; white-space: pre-wrap; overflow-wrap: anywhere; }
+.web-course-body .web-example-comment { margin: 0; padding: 0 15px 14px 91px; color: #5a6272; font-size: .8rem; line-height: 1.55; }
+.web-course-body .web-exercises-cta { min-height: 58px; padding: 12px 17px; display: grid; grid-template-columns: minmax(0, 1fr) auto 26px; align-items: center; gap: 14px; border: 1px solid #c3c4ef; border-left: 5px solid #7771ed; border-radius: 10px; background: #f2f1ff; color: #302e86; font-weight: 700; text-decoration: none; }
+.web-course-body .web-exercises-cta:hover { background: #eae9ff; }
+.web-course-body .web-exercises-cta span:nth-child(2) { font-size: .8rem; font-weight: 550; }
+.web-course-body .web-exercises-cta span:last-child { font-size: 1.25rem; text-align: right; }
+.web-course-body .web-references { padding: 15px 18px; border: 1px solid #d7d8e3; border-radius: 10px; background: #fff; }
+.web-course-body .web-references h2 { margin: 0 0 8px; color: #3c3b8b; font-size: .88rem; }
+.web-course-body .web-references ul { margin: 0; padding-left: 20px; display: grid; gap: 7px; }
+.web-course-body .web-references a { color: #3937a5; font-size: .84rem; line-height: 1.5; text-underline-offset: 3px; }
+.web-course-body .web-exercise-page .lesson-explanation { font-size: .9rem; }
+.web-course-body .exercise-key-list { gap: 10px; }
+.web-course-body .exercise-key > summary { grid-template-columns: 2.2rem minmax(0, 1fr) 1.4rem; }
+.web-course-body .exercise-key-prompt { line-height: 1.5; }
+.web-course-body .exercise-answer { gap: 11px; }
+.web-course-body .exercise-code { margin: 0; padding: 13px 17px; background: #fff; color: #202124; }
+.web-course-body .exercise-cell-tools { min-height: 46px; }
+.web-course-body .exercise-cell-tools button { min-height: 40px; padding: 7px 11px; border: 1px solid #3937a5; border-radius: 7px; background: #fff; color: #3937a5; cursor: pointer; font-size: .82rem; font-weight: 600; }
+.web-course-body .exercise-cell-tools button:hover { background: #f0efff; }
+.web-course-body .exercise-cell-tools button:focus-visible { outline: 2px solid #17144f; outline-offset: 2px; }
+.web-course-body .exercise-output { padding: 10px 15px 13px; display: grid; grid-template-columns: 68px minmax(0, 1fr); gap: 8px; border-top: 1px solid #e2e4ea; background: #fafaff; }
+.web-course-body .exercise-output h4 { margin: 0 0 5px; color: #514cc4; font-size: .74rem; font-weight: 700; }
+.web-course-body .exercise-output pre { min-width: 0; margin: 0; color: #30323a; font: 400 .84rem/1.55 Consolas, "Courier New", monospace; }
+.web-course-body .exercise-comment { padding: 11px 14px; border-left: 3px solid #5ba18c; border-radius: 5px; background: #eff7f3; color: #344b45; font-size: .84rem; line-height: 1.55; }
+.web-course-body .exercise-comment p { margin: 4px 0 0; }
+.web-course-body .footer-container button:focus-visible { outline: 3px solid #17144f; outline-offset: 3px; }
+.web-course-body.web-exercise-only .course-progress,
+.web-course-body.web-exercise-only .lesson-count,
+.web-course-body.web-exercise-only .lesson-footer { display: none !important; }
+
+@media (max-width: 600px) {
+  .web-course-body .course-header-inner { padding: 7px 12px; grid-template-columns: minmax(0,1fr) auto; gap: 8px; }
+  .web-course-body .course-title { max-width: 35vw; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: .77rem; }
+  .web-course-body .book-return { font-size: .76rem; }
+  .web-course-body .lesson-count { font-size: .7rem; }
+  .web-course-body main { padding: 18px 12px 28px; }
+  .web-course-body .lesson-explanation { padding: 14px 15px; font-size: .9rem; }
+  .web-course-body .web-example-title { padding: 12px 12px 1px; font-size: .85rem; }
+  .web-course-body .cell-input, .web-course-body .cell-output, .web-course-body .exercise-output { grid-template-columns: 48px minmax(0,1fr); gap: 6px; padding-right: 10px; padding-left: 9px; }
+  .web-course-body .cell-prompt, .web-course-body .output-prompt { font-size: .66rem; }
+  .web-course-body .web-example-comment { padding: 0 12px 12px 63px; font-size: .75rem; }
+  .web-course-body .web-exercises-cta { grid-template-columns: minmax(0,1fr) 25px; gap: 4px 8px; font-size: .88rem; }
+  .web-course-body .web-exercises-cta span:nth-child(2) { grid-column: 1; grid-row: 2; }
+  .web-course-body .web-exercises-cta span:last-child { grid-column: 2; grid-row: 1 / span 2; }
+  .web-course-body .exercise-key > summary { padding: 10px; grid-template-columns: 2rem minmax(0,1fr) 1rem; gap: 8px; }
+  .web-course-body .exercise-key-title { font-size: .84rem; }
+  .web-course-body .exercise-key-prompt { font-size: .77rem; }
+  .web-course-body .exercise-answer { padding: 11px; }
+  .web-course-body .exercise-code { padding: 11px; font-size: .76rem; }
+  .web-course-body .footer-container { gap: 8px; }
+  .web-course-body .footer-container button { min-height: 42px; padding: 8px 10px; font-size: .78rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .web-course-body *, .web-course-body *::before, .web-course-body *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; }
+}

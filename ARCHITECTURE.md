@@ -2,11 +2,11 @@
 
 ## Estrutura canônica
 
-O site é uma aplicação estática multipágina (MPA), compilada com Vite. A entrada convencional fica na raiz em `index.html`; módulos e páginas de conteúdo vivem em `src/`. Essa organização deixa explícito o fluxo principal: entrada → página do corredor → feature de aprendizagem ou jogo.
+O site é uma aplicação estática multipágina (MPA), compilada com Vite. A entrada convencional fica na raiz em `index.html`; módulos e páginas de conteúdo vivem em `src/`. A cena inicial apresenta três entradas: Salão de Jogos à esquerda, Biblioteca no centro e Laboratórios à direita.
 
 - `index.html`: entrada pública inicial.
-- `src/pages/`: páginas institucionais, o corredor inicial e a sala `biblioteca.html`.
-- `src/features/corridor/`: módulo da cena Babylon.js, jogos e recursos 3D.
+- `src/pages/`: páginas institucionais e os ambientes Salão de Jogos, Biblioteca e Laboratórios.
+- `src/features/salao_jogos/`: módulo da cena Babylon.js, jogos e recursos 3D.
 - `src/features/learning/`: livros e aulas, agrupados em uma única feature de aprendizagem.
 - `src/assets/site/`: identidade visual e ícones do site.
 - `src/assets/shared/`: modelos e texturas 3D compartilhados entre áreas.
@@ -16,7 +16,7 @@ O site é uma aplicação estática multipágina (MPA), compilada com Vite. A en
 
 Os diretórios antigos na raiz contêm apenas páginas leves de redirecionamento. Eles preservam URLs previamente compartilhadas, mas não são mais a fonte dos conteúdos. Novas páginas devem entrar na árvore canônica de `src/` e ser ligadas pelo mapa de rotas quando atravessarem áreas.
 
-O corredor inicial reutiliza a cena Babylon.js para compor a sala Biblioteca. A porta Biblioteca abre `src/pages/biblioteca.html`; nessa sala, a porta lateral “Programação em Python” abre o livro de Python e a porta “Saída”, na parede oposta aos quadros, retorna ao corredor. As duas páginas compartilham geometria, controles e script; somente a configuração de portas, letreiro, retratos e objetos da sala muda.
+`src/pages/salao_jogos.html` apresenta o Salão de Jogos e seus acessos aos desafios. A Biblioteca e os Laboratórios usam páginas próprias para seus interiores. As três casas da cena inicial compartilham a mesma fachada e as mesmas interações de porta, mas cada uma abre seu ambiente correspondente.
 
 ## Navegação e retorno ao livro
 

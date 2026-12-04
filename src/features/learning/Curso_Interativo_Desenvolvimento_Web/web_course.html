@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#f5f4dc">
+    <title>Curso de Desenvolvimento Web · Educação Interativa</title>
+    <link rel="stylesheet" href="../Curso_Interativo/css/python_basico.css">
+    <link rel="stylesheet" href="../Curso_Interativo/shared/lessonChrome.css">
+    <link rel="stylesheet" href="./web_course.css">
+    <script type="module" src="./web_course.js"></script>
+</head>
+<body class="web-course-body">
+    <header class="course-header">
+        <div class="course-header-inner">
+            <a id="book-return" class="book-return" href="../sala_de_aula_com_livro/sala_de_aula_livro_web.html">
+                <span aria-hidden="true">←</span> Voltar ao livro
+            </a>
+            <p id="course-title" class="course-title">Desenvolvimento Web</p>
+            <span id="lesson-count" class="lesson-count" aria-live="polite"></span>
+            <span id="lesson-announcement" class="lesson-announcement" role="status" aria-live="polite" aria-atomic="true"></span>
+        </div>
+        <nav id="course-progress" class="course-progress" aria-label="Aulas do livro">
+            <div id="course-steps" class="botoes" aria-label="Ir para uma aula"></div>
+        </nav>
+    </header>
+    <main class="web-course-main">
+        <noscript>
+            <p class="noscript-notice">As aulas Web precisam de JavaScript para aparecer. Ative JavaScript no navegador ou <a href="../sala_de_aula_com_livro/sala_de_aula_livro_web.html">volte ao catálogo Web</a>.</p>
+        </noscript>
+        <section id="web-course-content" class="conteudo-container" aria-live="polite"></section>
+    </main>
+    <footer id="lesson-footer" class="lesson-footer">
+        <div class="footer-container">
+            <button id="lesson-previous" class="item-footer-voltar" type="button">← Aula anterior</button>
+            <span class="footer-hint">Avance no seu ritmo</span>
+            <button id="lesson-next" class="item-footer-continuar" type="button">Próxima aula →</button>
+        </div>
+    </footer>
+</body>
+</html>
