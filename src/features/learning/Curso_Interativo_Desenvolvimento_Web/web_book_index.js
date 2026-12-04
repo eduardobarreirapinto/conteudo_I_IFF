@@ -1,111 +1,182 @@
+import { appPath } from '../../../navigation/routes.js';
 import { getWebBook } from './web_books.js';
+
+const volumeIds = ['html', 'css', 'javascript', 'react', 'angular'];
+const coverMarks = {
+  html: '</>',
+  css: '{ }',
+  javascript: 'ƒ(x)',
+  react: '<App />',
+  angular: '@Component',
+};
 
 const root = document.querySelector('[data-web-book-id]');
 const book = root ? getWebBook(root.dataset.webBookId) : null;
 
-function linkToCourse(bookId, lessonId, view = 'conteudo') {
-  const url = new URL('./web_course.html', import.meta.url);
-  url.searchParams.set('livro', bookId);
-  url.searchParams.set('aula', lessonId);
-  if (view === 'exercicios') url.searchParams.set('tipo', 'exercicios');
-  return url.href;
+function element(tag, className, content) {
+  const node = document.createElement(tag);
+  if (className) node.className = className;
+  if (content) node.textContent = content;
+  return node;
 }
 
-function createAction(label, href, className) {
-  const link = document.createElement('a');
-  link.className = className;
-  link.href = href;
-  link.textContent = label;
-  return link;
+function link(label, href, className) {
+  const anchor = element('a', className, label);
+  anchor.href = href;
+  return anchor;
 }
 
-function renderBookIndex() {
-  if (!root) return;
-  if (!book) {
-    root.innerHTML = '<p>Este livro não foi encontrado. <a href="./sala_de_aula_livro_web.html">Volte ao catálogo Web</a>.</p>';
-    return;
+function courseUrl(bookId, lessonId, exercise = false) {
+  const path = appPath('src/features/learning/Curso_Interativo_Desenvolvimento_Web/web_course.html');
+  const parameters = new URLSearchParams({ livro: bookId, aula: lessonId });
+  if (exercise) parameters.set('tipo', 'exercicios');
+  return path + '?' + parameters;
+}
+
+function createPaper(frontContent, backContent) {
+  const paper = element('div', 'paper');
+  const front = element('div', 'front');
+  const back = element('div', 'back');
+  front.append(frontContent);
+  back.append(backContent);
+  paper.append(front, back);
+  return paper;
+}
+
+function createPageButton(direction, label, symbol) {
+  const button = element('button', direction + '-btn');
+  button.type = 'button';
+  button.setAttribute('aria-label', label);
+  const icon = element('span', 'web-page-arrow', symbol);
+  icon.setAttribute('aria-hidden', 'true');
+  button.append(icon);
+  return button;
+}
+
+function createCover(book, volume) {
+  const cover = element('div', 'front-content web-book-cover web-book-cover--' + book.id);
+  const mark = element('span', 'web-cover-mark', coverMarks[book.id]);
+  mark.setAttribute('aria-hidden', 'true');
+  cover.append(
+    element('p', 'web-cover-kicker', 'DESENVOLVIMENTO WEB · LIVRO ' + volume),
+    mark,
+    element('h1', 'web-cover-title', book.title),
+    element('p', 'web-cover-subtitle', book.subtitle),
+  );
+  return cover;
+}
+
+function createStudyGuide() {
+  const guide = element('div', 'back-content web-book-note');
+  const steps = element('ol', 'web-study-steps');
+  [
+    ['Observe', ' o exemplo e identifique o que ele faz.'],
+    ['Preveja', ' o resultado antes de executar.'],
+    ['Execute', ' no ambiente indicado e compare.'],
+    ['Altere', ' um detalhe e explique o que mudou.'],
+  ].forEach(([action, description]) => {
+    const step = element('li');
+    step.append(element('strong', '', action), description);
+    steps.append(step);
+  });
+  guide.append(element('h2', '', 'Como estudar'), steps);
+  return guide;
+}
+
+function createLessonPaper(book, lesson, index) {
+  const front = element('div', 'front-content');
+  const topic = element('div', 'flex');
+  const title = lesson.section === lesson.title ? lesson.title : lesson.section;
+  topic.append(element('h2', '', title));
+
+  if (title !== lesson.title) {
+    topic.append(element('p', 'web-topic-title', lesson.title));
   }
 
-  document.title = `${book.title} · Educação Interativa`;
-  const coverMark = {
-    html: '</>', css: '{ }', javascript: 'ƒ(x)', react: '<App />', angular: '@Component',
-  }[book.id] ?? '</>';
-  const coverColor = `web-book-cover--${book.id}`;
+  const lessonItem = element('div', 'itens');
+  const lessonLink = link('Abrir aula', courseUrl(book.id, lesson.id));
+  lessonLink.setAttribute('aria-label', 'Abrir aula: ' + lesson.title);
+  lessonItem.append(lessonLink);
+  topic.append(lessonItem);
 
-  const header = document.createElement('header');
-  header.className = 'web-book-topbar';
-  header.innerHTML = `
-    <a class="web-back" href="./sala_de_aula_livro_web.html"><span aria-hidden="true">←</span> Coleção Web</a>
-    <span class="web-book-series">Livro ${['html', 'css', 'javascript', 'react', 'angular'].indexOf(book.id) + 1} de 5</span>
-    <a class="web-back web-back-library" href="../../../pages/biblioteca.html">Biblioteca</a>`;
+  if (lesson.exercises?.length) {
+    const exercisesItem = element('div', 'itens');
+    const exercisesLabel = 'Exercícios · ' + lesson.exercises.length + ' resolvidos';
+    const exercisesLink = link(exercisesLabel, courseUrl(book.id, lesson.id, true));
+    exercisesLink.setAttribute('aria-label', exercisesLabel + ' · ' + lesson.title);
+    exercisesItem.append(exercisesLink);
+    topic.append(exercisesItem);
+  }
 
-  const hero = document.createElement('section');
-  hero.className = 'web-book-hero';
-  hero.innerHTML = `
-    <div class="web-book-cover ${coverColor}" aria-hidden="true">
-      <span class="web-cover-topline">EDUCAÇÃO INTERATIVA · WEB</span>
-      <span class="web-cover-mark">${coverMark}</span>
-      <span class="web-cover-title"></span>
-      <span class="web-cover-subtitle">Aprenda passo a passo</span>
-      <span class="web-cover-spine"></span>
-    </div>
-    <div class="web-book-intro">
-      <p class="web-eyebrow">Livro ${['html', 'css', 'javascript', 'react', 'angular'].indexOf(book.id) + 1} · Desenvolvimento Web</p>
-      <h1></h1>
-      <p class="web-book-subtitle"></p>
-      <p class="web-book-guidance">Avance em etapas curtas: leia, observe os exemplos, tente prever o resultado e só então abra a resolução.</p>
-      <a class="web-start-button" href="#conteudo">Ver conteúdo do livro <span aria-hidden="true">↓</span></a>
-    </div>`;
-  hero.querySelector('.web-cover-title').textContent = book.title;
-  hero.querySelector('.web-book-intro h1').textContent = book.title;
-  hero.querySelector('.web-book-subtitle').textContent = book.subtitle;
+  if (index === 0) {
+    const mobileGuide = element('details', 'web-mobile-guide');
+    mobileGuide.append(element('summary', '', 'Como estudar'));
+    mobileGuide.append(createStudyGuide().querySelector('ol'));
+    topic.append(mobileGuide);
+  }
 
-  const contents = document.createElement('section');
-  contents.className = 'web-book-contents';
-  contents.id = 'conteudo';
-  const contentsHeader = document.createElement('div');
-  contentsHeader.className = 'web-contents-heading';
-  contentsHeader.innerHTML = '<div><p class="web-eyebrow">Mapa do livro</p><h2>Conteúdo e exercícios</h2></div>';
-  const count = document.createElement('p');
-  count.className = 'web-contents-count';
-  count.textContent = `${book.lessons.length} aulas · ${book.lessons.length * 10} exercícios resolvidos`;
-  contentsHeader.append(count);
-
-  const list = document.createElement('ol');
-  list.className = 'web-lesson-list';
-  book.lessons.forEach((lesson, index) => {
-    const item = document.createElement('li');
-    item.className = 'web-lesson-item';
-    const lessonCard = document.createElement('div');
-    lessonCard.className = 'web-lesson-card';
-    const heading = document.createElement('div');
-    heading.className = 'web-lesson-copy';
-    const section = document.createElement('p');
-    section.className = 'web-lesson-section';
-    section.textContent = lesson.section;
-    const title = document.createElement('h3');
-    title.textContent = lesson.title;
-    const lessonIndex = document.createElement('span');
-    lessonIndex.className = 'web-lesson-number';
-    lessonIndex.textContent = String(index + 1).padStart(2, '0');
-    heading.append(section, title);
-    const actions = document.createElement('div');
-    actions.className = 'web-lesson-actions';
-    actions.append(createAction('Abrir aula', linkToCourse(book.id, lesson.id), 'web-action web-action-primary'));
-    if (Array.isArray(lesson.exercises) && lesson.exercises.length) {
-      actions.append(createAction('Exercícios', linkToCourse(book.id, lesson.id, 'exercicios'), 'web-action web-action-exercises'));
-    }
-    lessonCard.append(lessonIndex, heading, actions);
-    item.append(lessonCard);
-    list.append(item);
-  });
-
-  const footer = document.createElement('footer');
-  footer.className = 'web-book-footnote';
-  footer.textContent = 'Os exemplos desta coleção são apresentados como células de estudo com saída esperada. Copie-os para seu projeto e execute no ambiente indicado em cada aula.';
-
-  contents.append(contentsHeader, list, footer);
-  root.replaceChildren(header, hero, contents);
+  const back = element('div', 'back-content web-book-note');
+  if (lesson.mission) {
+    const mission = element('p', '', lesson.mission);
+    back.append(element('h2', '', 'Missão prática'), mission);
+    const mobileMission = element('p', 'web-mobile-mission');
+    mobileMission.append(element('strong', '', 'Missão prática'), ' · ' + lesson.mission);
+    topic.append(mobileMission);
+  } else {
+    back.append(element('h2', '', 'Revise o tópico'), element('p', '', 'Explique o que aprendeu e confira as resoluções dos exercícios.'));
+  }
+  front.append(topic);
+  return createPaper(front, back);
 }
 
-renderBookIndex();
+function renderBook(book) {
+  const volume = volumeIds.indexOf(book.id) + 1;
+  document.title = book.title + ' · Educação Interativa';
+
+  const navigation = element('nav', 'web-book-topbar');
+  navigation.setAttribute('aria-label', 'Navegação da coleção Web');
+  navigation.append(
+    link('← Coleção Web', './sala_de_aula_livro_web.html', 'web-back'),
+    element('span', 'web-book-series', 'Livro ' + volume + ' de ' + volumeIds.length),
+    link('Biblioteca', '../../../pages/biblioteca.html', 'web-back'),
+  );
+
+  const section = element('section', 'book-section web-book-section');
+  section.id = 'conteudo';
+  section.dataset.book = book.id;
+  section.dataset.manageBookFaces = '';
+  section.setAttribute('aria-label', 'Livro digital de ' + book.title);
+
+  const requestedTopic = new URLSearchParams(window.location.search).get('topico');
+  const topicIndex = book.lessons.findIndex((lesson) => lesson.id === requestedTopic);
+  if (topicIndex >= 0) {
+    section.dataset.initialPage = String(topicIndex + 2);
+  } else if (window.location.hash === '#conteudo') {
+    section.dataset.initialPage = '2';
+  }
+
+  const pages = element('div', 'book');
+  const counter = element('div', 'cont-pag', '1');
+  counter.setAttribute('role', 'status');
+  counter.setAttribute('aria-live', 'polite');
+  counter.setAttribute('aria-atomic', 'true');
+  counter.setAttribute('aria-label', 'Página atual do livro');
+  pages.append(counter, createPaper(createCover(book, volume), createStudyGuide()));
+  book.lessons.forEach((lesson, index) => pages.append(createLessonPaper(book, lesson, index)));
+
+  section.append(
+    createPageButton('prev', 'Página anterior', '←'),
+    pages,
+    createPageButton('next', 'Próxima página', '→'),
+  );
+  root.replaceChildren(navigation, section);
+}
+
+if (root && book) {
+  renderBook(book);
+  import('../sala_de_aula_com_livro/js/book_navigation.js');
+} else if (root) {
+  const notice = element('p', 'web-book-notice', 'Este livro não foi encontrado. ');
+  notice.append(link('Voltar à coleção Web', './sala_de_aula_livro_web.html'));
+  root.replaceChildren(notice);
+}

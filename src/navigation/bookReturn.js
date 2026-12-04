@@ -10,12 +10,17 @@ const BOOKS = Object.freeze({
   dados: { sectionId: 'livro-dados', label: 'Livro de Ciência de Dados' },
   metrologia: { sectionId: 'livro-metrologia', label: 'Livro de Metrologia' },
   estatistica: { sectionId: 'livro-estatistica', label: 'Livro de Estatística' },
+  html: { sectionId: 'conteudo', label: 'Livro de HTML', web: true },
+  css: { sectionId: 'conteudo', label: 'Livro de CSS', web: true },
+  javascript: { sectionId: 'conteudo', label: 'Livro de JavaScript', web: true },
+  react: { sectionId: 'conteudo', label: 'Livro de React', web: true },
+  angular: { sectionId: 'conteudo', label: 'Livro de Angular', web: true },
 });
 
 function isLessonUrl(href) {
   try {
     const pathname = new URL(href, window.location.href).pathname.toLowerCase();
-    return pathname.includes('/curso_interativo/') || pathname.includes('/curso_interativo_web/') || pathname.includes('/curso_interativo_dados/') || pathname.includes('/curso_interativo_metrologia/') || pathname.includes('/curso_interativo_estatistica/');
+    return pathname.includes('/curso_interativo/') || pathname.includes('/curso_interativo_web/') || pathname.includes('/curso_interativo_dados/') || pathname.includes('/curso_interativo_metrologia/') || pathname.includes('/curso_interativo_estatistica/') || pathname.includes('/curso_interativo_desenvolvimento_web/');
   } catch {
     return false;
   }
@@ -69,6 +74,7 @@ export function attachLessonReturnLink() {
   if (!link || !context) return;
 
   const book = BOOKS[context.bookId];
+  if (book.web) return;
   const routeName = context.bookId === 'estatistica' ? 'statisticsBook' : 'pythonBook';
   link.href = `${routeHref(routeName)}#${book.sectionId}`;
 

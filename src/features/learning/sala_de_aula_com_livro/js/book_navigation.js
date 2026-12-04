@@ -11,6 +11,7 @@ import { attachBookReturnCapture, consumeBookReturnContext } from '../../../../n
         const papers = Array.from(section.querySelectorAll('.paper'));
         const paperCount = papers.length;
         const finalState = paperCount + 1;
+        const manageBookFaces = section.hasAttribute('data-manage-book-faces');
         let currentState = 1;
 
         if (!book || paperCount === 0) return null;
@@ -26,8 +27,24 @@ import { attachBookReturnCapture, consumeBookReturnContext } from '../../../../n
             if (pageNumber) pageNumber.textContent = currentState === finalState ? '' : currentState;
         }
 
+        function updateBookFaces() {
+            if (!manageBookFaces) return;
+
+            const atStart = currentState === 1;
+            const atEnd = currentState === finalState;
+            book.dataset.pagePosition = atStart ? 'start' : atEnd ? 'end' : 'open';
+            previousButton?.setAttribute('aria-disabled', String(atStart));
+            nextButton?.setAttribute('aria-disabled', String(atEnd));
+            papers.forEach((paper, index) => {
+                paper.querySelector('.front').inert = index !== currentState - 1;
+                paper.querySelector('.back').inert = index !== currentState - 2;
+            });
+        }
+
+        updateBookFaces();
+
         function openBook() {
-            if (window.innerWidth <= 810) return;
+            if (window.innerWidth <= 810 && !manageBookFaces) return;
             book.style.transform = 'translateX(50%)';
         }
 
@@ -36,7 +53,7 @@ import { attachBookReturnCapture, consumeBookReturnContext } from '../../../../n
                 book.style.transform = 'translateX(0%)';
                 if (previousButton?.firstElementChild) previousButton.firstElementChild.style.display = 'none';
             } else {
-                if (window.innerWidth > 810) book.style.transform = 'translateX(100%)';
+                if (window.innerWidth > 810 || manageBookFaces) book.style.transform = 'translateX(100%)';
                 if (nextButton?.firstElementChild) nextButton.firstElementChild.style.display = 'none';
             }
 
@@ -91,6 +108,7 @@ import { attachBookReturnCapture, consumeBookReturnContext } from '../../../../n
             updateZIndexesAfterNext(paperIndex);
             currentState += 1;
             updatePageNumber();
+            updateBookFaces();
         }
 
         function goPrevious() {
@@ -105,17 +123,20 @@ import { attachBookReturnCapture, consumeBookReturnContext } from '../../../../n
             updateZIndexesAfterPrevious(targetPaperIndex);
             currentState -= 1;
             updatePageNumber();
+            updateBookFaces();
         }
 
         function restore(state) {
-            const targetState = Math.max(1, Math.min(finalState, Number(state) || 1));
+            const targetState = Math.max(1, Math.min(finalState, Math.trunc(Number(state)) || 1));
             while (currentState < targetState) goNext();
+            while (currentState > targetState) goPrevious();
         }
 
         previousButton?.addEventListener('click', goPrevious);
         nextButton?.addEventListener('click', goNext);
 
         attachBookReturnCapture(section, () => currentState);
+        if (section.dataset.initialPage) restore(section.dataset.initialPage);
 
         return { section, goNext, goPrevious, restore };
     }

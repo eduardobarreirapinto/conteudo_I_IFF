@@ -6,12 +6,14 @@ Ambiente educacional estático com entradas 3D para o Salão de Jogos, a Bibliot
 
 Requisitos: Node.js LTS e npm.
 
+No Windows, execute scripts/start-local.ps1 para iniciar o servidor em segundo plano e abra http://localhost:5174/. O atalho mantém a porta fixa, detecta se o projeto já está ativo e grava os registros em %TEMP%\educacao-interativa. Para encerrar o servidor iniciado pelo atalho, execute scripts/stop-local.ps1.
+
 ```bash
 npm ci
 npm run dev
 ```
 
-Abra a URL mostrada pelo Vite, normalmente `http://localhost:5173/`.
+O comando npm run dev usa a porta fixa 5174 e informa claramente quando ela já está ocupada, em vez de trocar silenciosamente para outra porta.
 
 ## Build e publicação
 
@@ -57,6 +59,7 @@ Os endereços antigos (`salao_jogos/`, `sala_de_aula_com_livro/`, `Curso_Interat
 - `src/navigation/`: caminhos canônicos e estado de retorno entre livro e aula.
 - `src/scenes/` e `src/styles/`: cena e estilos compartilhados da página inicial.
 - `scripts/verify-production-output.mjs`: valida a saída de produção.
+- `scripts/start-local.ps1` e `scripts/stop-local.ps1`: iniciam e encerram o servidor local do Windows.
 - `ARCHITECTURE.md`: decisões de arquitetura e orientação para os futuros laboratórios.
 
 ## Dependências externas
