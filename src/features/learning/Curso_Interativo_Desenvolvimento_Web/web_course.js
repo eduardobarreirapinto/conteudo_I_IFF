@@ -19,6 +19,22 @@ const bookFiles = {
   angular: 'sala_de_aula_livro_angular.html',
 };
 
+const vscodeGuides = {
+  html: 'Abra a pasta do projeto no VS Code, edite o index.html e confira a página no navegador. Nos trechos de HTML, coloque a marcação no body ou no head, conforme a aula.',
+  css: 'Abra a pasta do projeto no VS Code. Edite o styles.css ligado ao index.html, salve e atualize a página no navegador.',
+  javascript: 'Abra a pasta do projeto no VS Code. Nos exemplos iniciais, edite script.js e execute node script.js no terminal integrado. Nos trechos ligados à página, confira a interação no navegador. Nos módulos e no projeto final, use os nomes de arquivo indicados, como modulo.js e app.js.',
+  react: 'Abra a pasta do projeto React no VS Code. Edite os componentes em src e use o terminal integrado para iniciar o projeto. Abra no navegador o endereço indicado pelo terminal.',
+  angular: 'Abra a pasta do projeto Angular no VS Code. Coloque o TypeScript e o template no componente, serviço ou rota indicados na aula. Inicie o projeto pelo terminal integrado e confira no navegador.',
+};
+
+const vscodeFiles = {
+  html: 'index.html',
+  css: 'styles.css',
+  javascript: 'script.js',
+  react: 'src/App.jsx',
+  angular: 'arquivo .ts em src/app',
+};
+
 const escapeHtml = (value) => String(value ?? '').replace(/[&<>"']/g, (character) => ({
   '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;',
 }[character]));
@@ -84,15 +100,76 @@ function renderReferences(references = []) {
   </aside>`;
 }
 
-function renderExample(example, index) {
-  return `<article class="colab-cell web-example" aria-label="Exemplo ${index + 1}: ${escapeHtml(example.title)}">
-    <h3 class="web-example-title">Exemplo ${index + 1} · ${escapeHtml(example.title)}</h3>
-    <div class="cell-tools">
-      <button type="button" data-copy-example="${index}" aria-label="Copiar código do exemplo ${index + 1}">Copiar código</button>
-      <span class="cell-copy-status" role="status" aria-live="polite"></span>
+function codeLocation(code, file, kind) {
+  const book = route.book.id;
+  const snippet = code.trim();
+  if (/^(?:npm|npx|ng|node|cd|code|mkdir)\s/.test(snippet)) {
+    return { label: 'Terminal integrado', mode: 'terminal', expected: 'No terminal do VS Code' };
+  }
+  if (/^src\/\s*\n/.test(snippet) || /^(?:[\w-]+\/)+[\w.-]+\.[\w]+$/.test(snippet)) {
+    return { label: 'Explorador de arquivos', mode: 'explorer', expected: 'Na pasta do projeto' };
+  }
+  if (kind === 'exercise' && !file && /^(?!.*\n)\p{Lu}[\p{L}\p{N}].*\s.*\.$/u.test(snippet)) {
+    return { label: 'Anotações', mode: 'notes', expected: '' };
+  }
+
+  let defaultFile = vscodeFiles[book];
+  const markup = /^(?:<!|<[a-z]|@(?:if|for|switch)\s*\()/i.test(snippet);
+  if (book === 'angular' && markup) defaultFile = 'template do componente (.html)';
+  if (book === 'css' && markup) defaultFile = code.includes('/* styles.css */') ? 'index.html + styles.css' : 'index.html';
+  if (book === 'javascript') {
+    if (markup) defaultFile = 'index.html';
+    else if (/^(?:body\b|[.#][\w-]+)[^\n{]*\{\s*[\w-]+\s*:/m.test(code)) defaultFile = 'style.css';
+    else if (/^export function\s+formatarNome\b/.test(code)) defaultFile = 'modulo.js';
+    else if (route.book.lessons[route.lessonIndex]?.id === 'projeto' || /\bfrom\s+["']\.\/modulo\.js["']/.test(code)) defaultFile = 'app.js';
+  }
+
+  let expected = '';
+  if (/\bconsole\.(log|error|warn|info|table)\s*\(/.test(code)) {
+    const browserApi = /\b(?:window|document|localStorage|sessionStorage)\b/.test(code);
+    expected = book === 'javascript' && !browserApi ? 'No terminal integrado' : 'No console do navegador';
+  } else if (markup || book === 'html' || book === 'css' || book === 'react' || book === 'angular') {
+    expected = 'No navegador';
+  }
+
+  return { label: file || defaultFile, mode: 'editor', expected };
+}
+
+function renderCodePanel({ code, output, index, kind, file }) {
+  const { label, mode, expected } = codeLocation(code, file, kind);
+  const isExample = kind === 'example';
+  const copyLabel = isExample ? 'Copiar código' : 'Copiar solução';
+  const copyName = isExample ? `${copyLabel} do exemplo ${index + 1}` : `${copyLabel} do exercício ${index + 1}`;
+  const lineNumbers = mode === 'editor'
+    ? `<span class="web-code-line-numbers" aria-hidden="true">${code.split('\n').map((_, line) => line + 1).join('\n')}</span>`
+    : '';
+
+  return `<div class="web-code-panel web-code-panel--${mode}">
+    <div class="web-code-toolbar">
+      <div class="web-code-tab"><span class="web-code-tab-label">${escapeHtml(label)}</span><span class="web-code-app">VS Code</span></div>
+      <div class="web-code-copy">
+        <button type="button" data-copy-${kind}="${index}" aria-label="${copyName}">${copyLabel}</button>
+        <span class="web-code-copy-status" role="status" aria-live="polite"></span>
+      </div>
     </div>
-    <div class="cell-input"><span class="cell-prompt" aria-hidden="true">In&nbsp;[${index + 1}]:</span><pre tabindex="0"><code>${escapeHtml(example.code)}</code></pre></div>
-    <div class="cell-output"><span class="output-prompt" aria-hidden="true">Out&nbsp;[${index + 1}]:</span><div class="output-content"><h4>O que se espera ver</h4><pre>${escapeHtml(example.output)}</pre></div></div>
+    <div class="web-code-body" tabindex="0" role="region" aria-label="${escapeHtml(label)}">
+      ${lineNumbers}<pre>${mode === 'notes' ? escapeHtml(code) : `<code>${escapeHtml(code)}</code>`}</pre>
+    </div>
+    <div class="web-code-result">
+      <h4>Resultado esperado${expected ? ` · ${expected}` : ''}</h4>
+      <pre>${escapeHtml(output)}</pre>
+    </div>
+  </div>`;
+}
+
+function renderVsCodeGuide() {
+  return `<aside class="web-vscode-guide" aria-label="Como praticar no VS Code"><strong>Pratique no VS Code</strong><p>${vscodeGuides[route.book.id]}</p></aside>`;
+}
+
+function renderExample(example, index) {
+  return `<article class="web-example" aria-label="Exemplo ${index + 1}: ${escapeHtml(example.title)}">
+    <h3 class="web-example-title">Exemplo ${index + 1} · ${escapeHtml(example.title)}</h3>
+    ${renderCodePanel({ code: example.code, output: example.output, index, kind: 'example', file: example.file })}
     <p class="web-example-comment">${escapeHtml(example.comment)}</p>
   </article>`;
 }
@@ -107,11 +184,7 @@ function renderExercises(lesson) {
     </summary>
     <div class="exercise-answer">
       <h3 class="exercise-answer-title">Resolução comentada</h3>
-      <article class="exercise-colab-cell">
-        <div class="exercise-cell-tools"><span class="cell-prompt" aria-hidden="true">In&nbsp;[1]:</span><button type="button" data-copy-exercise="${index}">Copiar solução</button><span class="cell-copy-status" role="status" aria-live="polite"></span></div>
-        <pre class="exercise-code" tabindex="0"><code>${escapeHtml(exercise.solution)}</code></pre>
-        <div class="exercise-output"><span class="output-prompt" aria-hidden="true">Out&nbsp;[1]:</span><div><h4>Resultado esperado</h4><pre>${escapeHtml(exercise.output)}</pre></div></div>
-      </article>
+      ${renderCodePanel({ code: exercise.solution, output: exercise.output, index, kind: 'exercise', file: exercise.file })}
       <aside class="exercise-comment"><strong>Comentário</strong><p>${escapeHtml(exercise.commentary)}</p></aside>
     </div>
   </details>`).join('');
@@ -127,7 +200,7 @@ function attachCopyHandlers(selector, sourceItems, getText) {
   content.querySelectorAll(selector).forEach((button) => {
     button.addEventListener('click', async () => {
       const index = Number(button.dataset[selector === '[data-copy-example]' ? 'copyExample' : 'copyExercise']);
-      const status = button.parentElement.querySelector('.cell-copy-status');
+      const status = button.parentElement.querySelector('.web-code-copy-status');
       try {
         await navigator.clipboard.writeText(getText(sourceItems[index]));
         status.textContent = 'Copiado.';
@@ -144,11 +217,10 @@ function renderLesson(lesson) {
   content.innerHTML = `<article class="lesson-page web-lesson-page" aria-labelledby="web-lesson-title">
     <header class="lesson-heading"><p class="lesson-section">${escapeHtml(lesson.section)}</p><h1 id="web-lesson-title">${escapeHtml(lesson.title)}</h1></header>
     <section class="lesson-explanation" aria-label="Explicação">${renderExplanation(lesson.explanation)}</section>
-    ${examples.length ? `<section class="lesson-cells web-examples" aria-label="Exemplos de código"><h2>Vamos observar</h2>${examples.map(renderExample).join('')}</section>` : ''}
+    ${examples.length ? `<section class="web-examples" aria-label="Exemplos de código"><h2>Vamos observar</h2>${renderVsCodeGuide()}${examples.map(renderExample).join('')}</section>` : ''}
     ${lesson.mission ? `<aside class="mission-card"><strong>Missão prática</strong><span>${escapeHtml(lesson.mission)}</span></aside>` : ''}
     ${lesson.exercises?.length ? `<a class="web-exercises-cta" href="${escapeHtml(exerciseUrl.href)}">Exercícios <span>10 resolvidos e comentados</span><span aria-hidden="true">→</span></a>` : ''}
     ${renderReferences(lesson.references)}
-    <p class="simulation-note">As células mostram código e resultado esperado; não executam código nesta página. Copie o exemplo para seu editor e rode no navegador ou no ambiente descrito na aula.</p>
   </article>`;
 
   attachCopyHandlers('[data-copy-example]', examples, (item) => item.code);
@@ -159,6 +231,7 @@ function renderExercisePage(lesson) {
   content.innerHTML = `<article class="lesson-page web-exercise-page" aria-labelledby="web-lesson-title">
     <header class="lesson-heading"><p class="lesson-section">${escapeHtml(lesson.section)}</p><h1 id="web-lesson-title">Exercícios · ${escapeHtml(lesson.title)}</h1></header>
     <section class="lesson-explanation" aria-label="Orientação"><p>Resolva cada desafio antes de abrir a resposta. As soluções comentadas mostram um caminho possível; depois, compare com a sua.</p></section>
+    ${renderVsCodeGuide()}
     ${renderExercises(lesson)}
     ${renderReferences(lesson.references)}
   </article>`;

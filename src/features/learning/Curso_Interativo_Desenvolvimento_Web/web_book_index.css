@@ -115,14 +115,13 @@
 }
 
 .web-study-steps strong { color: #353b7b; }
-.web-book-section .front-content > .flex > .web-topic-title {
-  padding: 0;
-  border: 0;
-  background: none;
-  color: #4d5b70;
+.web-book-section .front-content > .flex > .itens a {
+  font-size: .91rem;
   font-weight: 600;
+  line-height: 1.35;
+  text-align: center;
+  overflow-wrap: anywhere;
 }
-.web-book-section .front-content > .flex > .itens a { font-size: .91rem; font-weight: 600; }
 .web-book-section .front-content > .flex > .web-mobile-mission,
 .web-mobile-guide { display: none; }
 

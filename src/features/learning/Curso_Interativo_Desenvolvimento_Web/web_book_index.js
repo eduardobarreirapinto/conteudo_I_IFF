@@ -86,16 +86,9 @@ function createStudyGuide() {
 function createLessonPaper(book, lesson, index) {
   const front = element('div', 'front-content');
   const topic = element('div', 'flex');
-  const title = lesson.section === lesson.title ? lesson.title : lesson.section;
-  topic.append(element('h2', '', title));
-
-  if (title !== lesson.title) {
-    topic.append(element('p', 'web-topic-title', lesson.title));
-  }
-
   const lessonItem = element('div', 'itens');
-  const lessonLink = link('Abrir aula', courseUrl(book.id, lesson.id));
-  lessonLink.setAttribute('aria-label', 'Abrir aula: ' + lesson.title);
+  const lessonLink = link(lesson.title, courseUrl(book.id, lesson.id));
+  lessonLink.setAttribute('aria-label', 'Abrir tópico: ' + lesson.title);
   lessonItem.append(lessonLink);
   topic.append(lessonItem);
 

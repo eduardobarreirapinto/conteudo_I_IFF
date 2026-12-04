@@ -15,11 +15,11 @@ export const javascriptBook = {
     lesson('fundamentos', 'Dados, variáveis e expressões', 'Primeiros passos', [
       'JavaScript é uma linguagem de programação muito usada para dar comportamento às páginas. Ela também é usada fora do navegador.',
       'Use <code>const</code> quando a variável não será apontada para outro valor. Use <code>let</code> quando o valor precisará ser reatribuído. Prefira esses dois nomes em códigos novos.',
-      'Uma expressão combina valores e operadores para produzir um resultado. O navegador pode mostrar esse resultado no console; esta aula apresenta saídas esperadas, sem executar os exemplos nesta página.',
+      'Uma expressão combina valores e operadores para produzir um resultado. No VS Code, edite um arquivo JavaScript e execute-o pelo terminal integrado com Node.js; o resultado de console.log aparece nesse terminal. Nos exemplos ligados à página, veja a interação no navegador.',
     ], [
       example('Texto e número', 'const nome = "Lia";\nconst pontos = 12;\nconsole.log(`${nome} fez ${pontos} pontos.`);', 'Lia fez 12 pontos.', 'A crase permite inserir valores em um texto com ${...}.'),
       example('Uma comparação', 'const idade = 16;\nconsole.log(idade >= 18);', 'false', 'A comparação produz um valor lógico: true ou false.'),
-    ], 'Altere nome e pontos. Antes de executar no console do navegador, diga qual frase espera ver.', [
+    ], 'Altere nome e pontos em script.js no VS Code. Antes de executar `node script.js` no terminal integrado, diga qual frase espera ver.', [
       ex('Mostre uma saudação', 'Crie uma constante chamada nome com “Ravi” e mostre uma saudação no console.', 'const nome = "Ravi";\nconsole.log(`Olá, ${nome}!`);', 'Olá, Ravi!', 'A constante guarda o texto. O template string combina a saudação e o valor.'),
       ex('Some dois números', 'Guarde 8 e 5 em duas constantes e mostre a soma.', 'const primeiro = 8;\nconst segundo = 5;\nconsole.log(primeiro + segundo);', '13', 'O operador + soma números. O código mantém os dados em nomes que explicam sua função.'),
       ex('Atualize um placar', 'Comece com 10 pontos e acrescente 3 usando uma variável que pode mudar.', 'let pontos = 10;\npontos = pontos + 3;\nconsole.log(pontos);', '13', 'Como o valor será reatribuído, let é adequado. A expressão lê o valor anterior e soma 3.'),
@@ -95,7 +95,7 @@ export const javascriptBook = {
     lesson('persistencia', 'Armazenamento, módulos e depuração', 'Aplicações no navegador', [
       'Uma aplicação precisa distinguir memória temporária, armazenamento no navegador e dados mantidos por um servidor. <code>localStorage</code> guarda pares de texto por origem e pode persistir entre sessões.',
       'Para guardar arrays ou objetos em localStorage, converta-os com <code>JSON.stringify</code> e leia-os com <code>JSON.parse</code>. Trate dados ausentes e possíveis erros de leitura.',
-      'Módulos organizam código em arquivos com <code>export</code> e <code>import</code>. O console do navegador mostra erros e avisos: leia a mensagem e procure a linha indicada antes de alterar o código.',
+      'Módulos organizam código em arquivos com <code>export</code> e <code>import</code>. O terminal integrado do VS Code e o console do navegador mostram erros e avisos: leia a mensagem e procure a linha indicada antes de alterar o código.',
     ], [
       example('Guarde uma preferência', 'localStorage.setItem("tema", "escuro");\nconst temaSalvo = localStorage.getItem("tema");\nconsole.log(temaSalvo);', 'escuro', 'O valor guardado é texto e é separado por origem do site.'),
       example('Guarde uma lista', 'const tarefas = ["Ler", "Praticar"];\nlocalStorage.setItem("tarefas", JSON.stringify(tarefas));\nconst lidas = JSON.parse(localStorage.getItem("tarefas") ?? "[]");\nconsole.log(lidas.length);', '2', 'O operador ?? fornece uma lista vazia quando não há valor. Dados salvos ainda devem ser tratados como entrada não confiável.'),
@@ -117,7 +117,7 @@ export const javascriptBook = {
 
     lesson('projeto', 'Projeto final: planejador de estudos', 'Projeto passo a passo', [
       'Vamos criar um planejador de estudos simples. A pessoa adiciona tarefas, marca uma tarefa como concluída, filtra a lista e mantém os dados no navegador.',
-      'Crie três arquivos: <code>index.html</code> para a estrutura, <code>style.css</code> para a aparência e <code>app.js</code> para o comportamento. Abra a pasta em um editor e sirva os arquivos por um servidor local.',
+      'Crie três arquivos: <code>index.html</code> para a estrutura, <code>style.css</code> para a aparência e <code>app.js</code> para o comportamento. Abra a pasta no VS Code e sirva os arquivos por um servidor local.',
       'Siga os passos na ordem. Depois de cada etapa, salve e confira no navegador. O projeto não usa uma conta nem envia os dados para um servidor: neste modelo, ficam somente no armazenamento local do navegador.',
       'Etapa 1 — monte cabeçalho, formulário com label, campo de tarefa, botão adicionar e uma lista vazia. Etapa 2 — importe o CSS e dê largura confortável, espaçamento e contraste. Etapa 3 — importe o módulo JavaScript e selecione o formulário e a lista. Etapa 4 — impeça envio que recarrega a página, leia o campo e rejeite texto vazio. Etapa 5 — represente cada tarefa como objeto com id, título e estado. Etapa 6 — crie cartões de tarefa usando elementos DOM e <code>textContent</code>. Etapa 7 — adicione botão para alternar concluída e pendente. Etapa 8 — filtre todas, pendentes e concluídas. Etapa 9 — salve e recupere a lista com localStorage e JSON. Etapa 10 — teste teclado, estado vazio, campos inválidos e recarga.',
     ], [

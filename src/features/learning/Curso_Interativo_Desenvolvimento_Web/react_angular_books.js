@@ -25,7 +25,7 @@ const reactLessons = [
     'A documentação do React recomenda começar aplicações completas com um framework. Para aprender os fundamentos ou criar uma SPA enxuta, Vite é uma opção válida de ferramenta de desenvolvimento e empacotamento; Vite não é o React.',
     'Com Node.js instalado, crie o projeto com `npm create vite@latest minha-app -- --template react`, entre na pasta, execute `npm install` e `npm run dev`. Os comandos e versões mudam: confira a documentação oficial antes de iniciar um projeto real.',
   ], [
-    { title: 'Criar projeto React com Vite', code: 'npm create vite@latest minha-app -- --template react\ncd minha-app\nnpm install\nnpm run dev', output: 'Vite inicia um servidor local e informa o endereço no terminal.', comment: 'O comando cria e serve um projeto local. Esta página didática não executa React nem os comandos.' },
+    { title: 'Criar projeto React com Vite', code: 'npm create vite@latest minha-app -- --template react\ncd minha-app\nnpm install\nnpm run dev', output: 'Vite inicia um servidor local e informa o endereço no terminal.', comment: 'Abra a pasta criada no VS Code e execute os comandos no terminal integrado; o endereço informado abre a aplicação no navegador.' },
     { title: 'Separar responsabilidade', code: 'src/\n  App.jsx\n  main.jsx', output: 'main.jsx monta a aplicação; App.jsx descreve a interface inicial.', comment: 'A organização exata pode variar conforme o template.' },
   ], 'Descreva o que é React e prepare um projeto Vite React local seguindo o guia oficial.', [
     ['Reconhecer a biblioteca', 'Explique em uma frase para que serve React.', 'React ajuda a construir interfaces usando componentes reutilizáveis.', 'Uma biblioteca para interfaces.', 'A resposta não atribui ao React decisões de servidor, rotas ou backend.'],
@@ -83,7 +83,7 @@ const reactLessons = [
     'Um campo controlado recebe `value` do estado e atualiza esse estado em `onChange`. Atualizações baseadas no valor anterior podem usar a forma funcional, como `setCount(c => c + 1)`.',
   ], [
     { title: 'Contador', code: 'const [count, setCount] = useState(0);\n<button onClick={() => setCount(c => c + 1)}>Somar</button>', output: 'A cada clique, o estado solicitado aumenta em um.', comment: 'useState deve ser chamado no topo do componente; o navegador atualiza a interface na aplicação React.' },
-    { title: 'Campo controlado', code: 'const [nome, setNome] = useState("");\n<input value={nome} onChange={e => setNome(e.target.value)} />', output: 'O texto do campo acompanha o estado nome.', comment: 'O código é exemplo didático e não é executado por esta página.' },
+    { title: 'Campo controlado', code: 'const [nome, setNome] = useState("");\n<input value={nome} onChange={e => setNome(e.target.value)} />', output: 'O texto do campo acompanha o estado nome.', comment: 'Coloque o trecho dentro de um componente em App.jsx, execute o projeto React pelo terminal integrado do VS Code e confira o campo no navegador.' },
   ], 'Modele uma interface interativa pequena com estado e eventos declarativos.', [
     ['Criar estado', 'Inicie estado texto com string vazia.', 'const [texto, setTexto] = useState("");', 'texto começa como "".', 'useState retorna valor atual e função atualizadora.'],
     ['Exibir estado', 'Mostre texto dentro de um parágrafo.', '<p>{texto}</p>', 'O parágrafo reflete o valor atual.', 'Quando o estado muda, React pode renderizar novamente.'],
@@ -132,7 +132,7 @@ const reactLessons = [
     ['Etapa 7: filtrar dados', 'Filtre cursos pelo título sem diferenciar maiúsculas.', 'const visiveis = cursos.filter(c => c.titulo.toLowerCase().includes(filtro.toLowerCase()));', 'Só os títulos correspondentes permanecem.', 'Essa lista é derivada; não precisa de efeito.'],
     ['Etapa 8: formulário', 'Qual evento usar para tratar envio de cadastro?', '<form onSubmit={adicionar}>...</form>', 'adicionar recebe evento de submissão.', 'A função deve impedir recarga padrão e validar os campos.'],
     ['Etapa 9: confirmar vazio', 'O que exibir quando visiveis não tem itens?', '{visiveis.length === 0 ? <p>Nenhum curso encontrado.</p> : visiveis.map(c => <Curso key={c.id} curso={c} />)}', 'Mensagem vazia ou cartões.', 'A condição expressa dois estados visuais.'],
-    ['Etapa 10: executar e revisar', 'Como iniciar a revisão local e que duas verificações fazer?', 'Rode `npm run dev`; confira filtro, envio do formulário e uso de key em cada item.', 'Servidor local e interações disponíveis no projeto instalado.', 'O leitor deste conteúdo não executa React; teste no projeto local e consulte docs atuais.'],
+    ['Etapa 10: executar e revisar', 'Como iniciar a revisão local e que duas verificações fazer?', 'Rode `npm run dev`; confira filtro, envio do formulário e uso de key em cada item.', 'Servidor local e interações disponíveis no projeto instalado.', 'Abra o projeto no VS Code, execute `npm run dev` no terminal integrado e confira os fluxos no navegador; consulte a documentação atual.'],
   ], reactRefs),
 ];
 
@@ -236,7 +236,7 @@ const angularLessons = [
   lesson('projeto-final', 'Projeto final: catálogo de cursos', 'Projeto guiado', [
     'O projeto combina uma página de catálogo, detalhe, serviço de dados e formulário reativo. Configure CLI, componentes standalone e rotas antes de detalhar a apresentação.',
     'Etapas: (1) conferir Node e Angular CLI oficiais; (2) criar com `ng new catalogo`; (3) planejar cursos com id e título; (4) criar CursoService; (5) criar componentes standalone de lista e detalhe; (6) definir rotas e outlet; (7) adicionar formulário de cadastro com validação; (8) executar ng serve --open e revisar navegação.',
-    'A página apresenta exemplos textuais, não executa Angular. Use a documentação oficial para adaptar APIs e sintaxe à versão instalada.',
+    'Abra o projeto Angular no VS Code. Os exemplos desta aula orientam a edição dos arquivos; execute o servidor de desenvolvimento pelo terminal integrado e confira a aplicação no navegador. Use a documentação oficial para adaptar APIs e sintaxe à versão instalada.',
   ], [
     { title: 'Modelo e serviço', code: 'export interface Curso { id: number; titulo: string; }\n@Injectable({ providedIn: "root" })\nexport class CursoService { cursos: Curso[] = []; }', output: 'Um contrato de curso e serviço compartilhado.', comment: 'Um serviço real deve encapsular regras de leitura e atualização.' },
     { title: 'Rotas do catálogo', code: 'const routes: Routes = [\n  { path: "cursos", component: ListaComponent },\n  { path: "curso/:id", component: DetalheComponent }\n];', output: 'Lista e detalhe ficam em URLs separadas.', comment: 'Registre routes com provideRouter e exiba conteúdo em RouterOutlet.' },
@@ -250,7 +250,7 @@ const angularLessons = [
     ['Etapa 7: rotas', 'Configure lista em /cursos e detalhe em /curso/:id.', '[{ path: "cursos", component: ListaComponent }, { path: "curso/:id", component: DetalheComponent }]', 'Duas telas acessíveis por URL.', 'Registre-as com provideRouter(routes).'],
     ['Etapa 8: outlet', 'Onde renderizar tela ativa?', 'Inclua `<router-outlet />` no componente raiz.', 'Rota ativa aparece no espaço reservado.', 'Importe RouterOutlet.'],
     ['Etapa 9: formulário', 'Como exigir título num formulário reativo?', 'new FormControl("", Validators.required)', 'Título vazio torna controle inválido.', 'Mostre erro de forma acessível e bloqueie envio inválido.'],
-    ['Etapa 10: revisão', 'Liste três revisões antes de considerar projeto funcionando.', 'Verifique rota da lista, navegação para detalhe e validação do formulário após `ng serve --open`.', 'Fluxos principais revisados no navegador local.', 'Este material não executa Angular; confira documentação e teste no projeto criado.'],
+    ['Etapa 10: revisão', 'Liste três revisões antes de considerar projeto funcionando.', 'Verifique rota da lista, navegação para detalhe e validação do formulário após `ng serve --open`.', 'Fluxos principais revisados no navegador local.', 'No VS Code, rode `ng serve --open` no terminal integrado e confira esses fluxos no navegador; valide os comandos na documentação da versão instalada.'],
   ], angularRefs),
 ];
 
