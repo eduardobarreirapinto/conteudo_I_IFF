@@ -1,35 +1,17 @@
 import { appPath } from '../navigation/routes.js';
-
-const PREVIEWS = Object.freeze({
-  library: {
-    id: 'library-preview',
-    portraits: [
-      { image: 'bill-gates.png', x: -2.45 },
-      { image: 'stephen-hawking.png', x: 0 },
-      { image: 'nikola-tesla.png', x: 2.45 },
-    ],
-  },
-  laboratory: {
-    id: 'lab-preview',
-    portraits: [
-      { image: 'elon-musk.png', x: -2.45 },
-      { image: 'alan-turing.png', x: 0 },
-      { image: 'professor-girafales.png', x: 2.45 },
-    ],
-  },
-});
+import { ROOM_PORTRAITS, ROOM_PORTRAIT_SPACING } from './portraitCatalog.js';
 
 export function createLibraryPreview(scene, houseRoot) {
-  createInteriorPreview(scene, houseRoot, PREVIEWS.library);
+  createInteriorPreview(scene, houseRoot, 'library');
 }
 
 export function createLaboratoryPreview(scene, houseRoot) {
-  createInteriorPreview(scene, houseRoot, PREVIEWS.laboratory);
+  createInteriorPreview(scene, houseRoot, 'laboratory');
 }
 
-function createInteriorPreview(scene, houseRoot, { id, portraits }) {
+function createInteriorPreview(scene, houseRoot, roomId) {
+  const id = `${roomId}-preview`;
   const sharedAssets = appPath('src/assets/shared/');
-  const portraitAssets = appPath('src/features/salao_jogos/assets/portraits/');
 
   const place = (mesh, material, x, y, z) => {
     mesh.parent = houseRoot;
@@ -72,11 +54,12 @@ function createInteriorPreview(scene, houseRoot, { id, portraits }) {
   frameMaterial.diffuseColor = new BABYLON.Color3(0.12, 0.22, 0.22);
   frameMaterial.specularColor = new BABYLON.Color3(0.35, 0.35, 0.35);
 
-  portraits.forEach(({ image, x }, index) => {
+  ROOM_PORTRAITS[roomId].forEach((path, index) => {
+    const x = (index - 1) * ROOM_PORTRAIT_SPACING;
     const prefix = `${id}-portrait-${index}`;
     addBox(`${prefix}-frame`, { width: 1.56, height: 2.18, depth: 0.08 }, frameMaterial, x, 1.53, 4.92);
 
-    const portraitMaterial = texturedMaterial(`${prefix}-image`, `${portraitAssets}${image}`);
+    const portraitMaterial = texturedMaterial(`${prefix}-image`, appPath(path));
     portraitMaterial.specularColor = BABYLON.Color3.Black();
     const portrait = place(
       BABYLON.MeshBuilder.CreatePlane(prefix, { width: 1.42, height: 2.02 }, scene),

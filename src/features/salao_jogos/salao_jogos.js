@@ -1,8 +1,8 @@
 import { appPath, routeHref } from '../../navigation/routes.js';
-import { createLibraryPreview } from '../../scenes/InteriorPreview.js';
 import { addLibraryStudyArea } from '../biblioteca/libraryStudyArea.js';
 import { CAMPUS_HOUSES } from '../../scenes/campusLayout.js';
 import { MOUSE_PITCH_SENSITIVITY, MOUSE_YAW_SENSITIVITY } from '../../scenes/cameraControls.js';
+import { ROOM_PORTRAITS, ROOM_PORTRAIT_SPACING } from '../../scenes/portraitCatalog.js';
 
 const BABYLON = window.BABYLON;
 const isLibraryRoom = /\/biblioteca\.html$/i.test(window.location.pathname);
@@ -105,8 +105,7 @@ function findLibraryBookRouteAtPointer(scene) {
     return matchedRoute;
 }
 
-function createExteriorHousePeek(scene, houseRoot, id, assetFolder, portraits) {
-    const portraitAssets = appPath(assetFolder);
+function createExteriorHousePeek(scene, houseRoot, id) {
     const prefix = `${id}-exteriorPeek`;
     const addBox = (name, dimensions, position, material) => {
         const mesh = BABYLON.MeshBuilder.CreateBox(`${prefix}-${name}`, dimensions, scene);
@@ -117,27 +116,30 @@ function createExteriorHousePeek(scene, houseRoot, id, assetFolder, portraits) {
         return mesh;
     };
 
-    // Prévia compacta: os três quadros ficam dentro do campo da porta, mesmo à distância.
+    // Aproxima a galeria do vidro para reduzir o recorte nas vistas diagonais.
+    const galleryZ = 2.40;
     const interiorWall = new BABYLON.StandardMaterial(`${prefix}-wall`, scene);
     interiorWall.diffuseColor = BABYLON.Color3.FromHexString('#d7d0b8');
     interiorWall.specularColor = BABYLON.Color3.Black();
     addBox('backdrop', { width: 2.34, height: 1.72, depth: 0.045 },
-        { x: 0, y: 1.34, z: 1.48 }, interiorWall);
+        { x: 0, y: 1.34, z: galleryZ - 0.06 }, interiorWall);
 
     const floorMaterial = new BABYLON.StandardMaterial(`${prefix}-floor`, scene);
     floorMaterial.diffuseColor = BABYLON.Color3.FromHexString('#b8b5a8');
     floorMaterial.specularColor = BABYLON.Color3.Black();
-    addBox('floor', { width: 2.34, height: 0.045, depth: 0.58 },
-        { x: 0, y: 0.38, z: 1.98 }, floorMaterial);
+    addBox('floor', { width: 2.34, height: 0.045, depth: 0.34 },
+        { x: 0, y: 0.38, z: galleryZ + 0.10 }, floorMaterial);
 
     const frameMaterial = new BABYLON.StandardMaterial(`${prefix}-frames`, scene);
     frameMaterial.diffuseColor = BABYLON.Color3.FromHexString('#183b3f');
     frameMaterial.specularColor = BABYLON.Color3.Black();
-    portraits.forEach(({ file, x }, index) => {
+    ROOM_PORTRAITS[id].forEach((path, index) => {
+        // Nesta réplica, o observador olha a galeria a partir do +Z da fachada.
+        const x = (1 - index) * 0.63;
         addBox(`portraitFrame${index}`, { width: 0.58, height: 1.12, depth: 0.045 },
-            { x, y: 1.36, z: 1.61 }, frameMaterial);
+            { x, y: 1.36, z: galleryZ }, frameMaterial);
         const material = new BABYLON.StandardMaterial(`${prefix}-portrait${index}`, scene);
-        material.diffuseTexture = new BABYLON.Texture(`${portraitAssets}${file}`, scene);
+        material.diffuseTexture = new BABYLON.Texture(appPath(path), scene);
         material.diffuseColor = BABYLON.Color3.White();
         material.emissiveColor = new BABYLON.Color3(0.28, 0.28, 0.28);
         material.specularColor = BABYLON.Color3.Black();
@@ -145,10 +147,10 @@ function createExteriorHousePeek(scene, houseRoot, id, assetFolder, portraits) {
         const image = BABYLON.MeshBuilder.CreatePlane(`${prefix}-image${index}`, {
             width: 0.52,
             height: 1.06,
-            sideOrientation: BABYLON.Mesh.DOUBLESIDE,
         }, scene);
         image.parent = houseRoot;
-        image.position.set(x, 1.36, 1.638);
+        image.position.set(x, 1.36, galleryZ + 0.028);
+        image.rotation.y = Math.PI;
         image.material = material;
         image.isPickable = false;
     });
@@ -221,21 +223,7 @@ function addCampusHousesBeyondExit(scene, currentHouse, wallZ, campusToRoomYaw) 
                 if (legacyLabel.test(mesh.name)) mesh.setEnabled(false);
             }
             addExitHouseEntrance(scene, root, id, label, frameMaterial, glassMaterial);
-            // Mostra o ambiente real correspondente atrás das portas de vidro da fachada.
-            if (id === 'salaoJogos') {
-                createExteriorHousePeek(scene, root, id, 'src/assets/shared/', [
-                    { file: 'portrait-steve-jobs.png', x: -0.69 },
-                    { file: 'portrait-albert-einstein.png', x: 0 },
-                    { file: 'portrait-dr-brown.png', x: 0.69 },
-                ]);
-            } else if (id === 'library') createLibraryPreview(scene, root);
-            else if (id === 'laboratory') {
-                createExteriorHousePeek(scene, root, id, 'src/features/salao_jogos/assets/portraits/', [
-                    { file: 'elon-musk.png', x: -0.69 },
-                    { file: 'alan-turing.png', x: 0 },
-                    { file: 'professor-girafales.png', x: 0.69 },
-                ]);
-            }
+            createExteriorHousePeek(scene, root, id);
         });
     }).catch((error) => {
         console.warn(`Não foi possível carregar a vista externa de ${currentHouse.label}:`, error);
@@ -725,80 +713,33 @@ function createRoomExit(scene, wallMaterial, currentHouse, exitRoute) {
                 addLibraryStudyArea(scene);
             }
 
-            if (isLibraryRoom || isLaboratoryRoom) {
-                // Cada sala tem sua galeria própria, com os mesmos quadros e posições.
-                const portraits = isLibraryRoom
-                    ? [
-                        { image: "bill-gates.png", x: -2.45 },
-                        { image: "stephen-hawking.png", x: 0 },
-                        { image: "nikola-tesla.png", x: 2.45 }
-                    ]
-                    : [
-                        { image: "elon-musk.png", x: -2.45 },
-                        { image: "alan-turing.png", x: 0 },
-                        { image: "professor-girafales.png", x: 2.45 }
-                    ];
+            const frameMaterial = new BABYLON.StandardMaterial('roomPortraitFrameMaterial', scene);
+            frameMaterial.diffuseColor = new BABYLON.Color3(0.12, 0.22, 0.22);
+            frameMaterial.specularColor = new BABYLON.Color3(0.35, 0.35, 0.35);
 
-                portraits.forEach((portrait, index) => {
-                    const frameMaterial = new BABYLON.StandardMaterial(`portraitFrameMaterial${index}`, scene);
-                    frameMaterial.diffuseColor = new BABYLON.Color3(0.12, 0.22, 0.22);
-                    frameMaterial.specularColor = new BABYLON.Color3(0.35, 0.35, 0.35);
+            ROOM_PORTRAITS[currentHouseId].forEach((path, index) => {
+                const x = (index - 1) * ROOM_PORTRAIT_SPACING;
+                const frame = BABYLON.MeshBuilder.CreateBox(`portraitFrame${index}`, {
+                    width: 1.56,
+                    height: 2.18,
+                    depth: 0.08,
+                }, scene);
+                frame.position.set(x, 1.53, 4.92);
+                frame.material = frameMaterial;
+                frame.isPickable = false;
 
-                    const frame = BABYLON.MeshBuilder.CreateBox(`portraitFrame${index}`, {
-                        width: 1.56,
-                        height: 2.18,
-                        depth: 0.08
-                    }, scene);
-                    frame.position = new BABYLON.Vector3(portrait.x, 1.53, 4.92);
-                    frame.material = frameMaterial;
-                    frame.isPickable = false;
+                const material = new BABYLON.StandardMaterial(`portraitMaterial${index}`, scene);
+                material.diffuseTexture = new BABYLON.Texture(appPath(path), scene);
+                material.specularColor = BABYLON.Color3.Black();
 
-                    const pictureMaterial = new BABYLON.StandardMaterial(`portraitMaterial${index}`, scene);
-                    pictureMaterial.diffuseTexture = new BABYLON.Texture(
-                        `../features/salao_jogos/assets/portraits/${portrait.image}`,
-                        scene
-                    );
-                    pictureMaterial.specularColor = BABYLON.Color3.Black();
-
-                    const picture = BABYLON.MeshBuilder.CreatePlane(`portrait${index}`, {
-                        width: 1.42,
-                        height: 2.02
-                    }, scene);
-                    picture.position = new BABYLON.Vector3(portrait.x, 1.53, 4.865);
-                    picture.material = pictureMaterial;
-                    picture.isPickable = false;
-
-                });
-            } else {
-                const posterImages = [
-                    { name: "windowMesh", image: "portrait-albert-einstein.png", x: 0 },
-                    { name: "windowMesh1", image: "portrait-steve-jobs.png", x: -2.5 },
-                    { name: "windowMesh2", image: "portrait-dr-brown.png", x: 2.5 }
-                ];
-
-                posterImages.forEach((poster) => {
-                    // Use a mesma moldura escura das galerias da Biblioteca e dos Laboratórios.
-                    const frameMaterial = new BABYLON.StandardMaterial(`${poster.name}FrameMaterial`, scene);
-                    frameMaterial.diffuseColor = new BABYLON.Color3(0.12, 0.22, 0.22);
-                    frameMaterial.specularColor = new BABYLON.Color3(0.35, 0.35, 0.35);
-
-                    const frame = BABYLON.MeshBuilder.CreateBox(`${poster.name}Frame`, {
-                        width: 1.56,
-                        height: 2.18,
-                        depth: 0.08
-                    }, scene);
-                    frame.position = new BABYLON.Vector3(poster.x, 1.53, 4.92);
-                    frame.material = frameMaterial;
-                    frame.isPickable = false;
-
-                    const posterMaterial = new BABYLON.StandardMaterial(`${poster.name}Material`, scene);
-                    posterMaterial.diffuseTexture = new BABYLON.Texture(`../assets/shared/${poster.image}`, scene);
-                    const posterMesh = BABYLON.MeshBuilder.CreatePlane(poster.name, { width: 1.42, height: 2.02 }, scene);
-                    posterMesh.position = new BABYLON.Vector3(poster.x, 1.53, 4.865);
-                    posterMesh.material = posterMaterial;
-                    posterMesh.isPickable = false;
-                });
-            }
+                const picture = BABYLON.MeshBuilder.CreatePlane(`portrait${index}`, {
+                    width: 1.42,
+                    height: 2.02,
+                }, scene);
+                picture.position.set(x, 1.53, 4.865);
+                picture.material = material;
+                picture.isPickable = false;
+            });
 
             var ceilingMaterial = new BABYLON.StandardMaterial("ceilingMaterial", scene);
             ceilingMaterial.diffuseTexture = new BABYLON.Texture("../assets/shared/teto.jpg", scene);

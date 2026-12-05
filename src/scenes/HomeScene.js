@@ -2,6 +2,7 @@ import { appPath, routeHref } from '../navigation/routes.js';
 import { createLaboratoryPreview, createLibraryPreview } from './InteriorPreview.js';
 import { CAMPUS_HOUSES } from './campusLayout.js';
 import { MOUSE_PITCH_SENSITIVITY, MOUSE_YAW_SENSITIVITY } from './cameraControls.js';
+import { ROOM_PORTRAITS, ROOM_PORTRAIT_SPACING } from './portraitCatalog.js';
 
 const SITE_ASSETS = appPath('src/assets/site/');
 const WALK_KEYS = new Set(['ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight', 'w', 'a', 's', 'd']);
@@ -767,12 +768,8 @@ function createSalaoJogosPreview(scene, houseRoot) {
 
   // A prévia segue a disposição da página do Salão de Jogos e a gira para
   // que a vista de fora olhe para dentro, preservando a ordem dos objetos.
-  const portraitSet = [
-    { image: 'portrait-steve-jobs.png', x: -2.5 },
-    { image: 'portrait-albert-einstein.png', x: 0 },
-    { image: 'portrait-dr-brown.png', x: 2.5 },
-  ];
-  portraitSet.forEach(({ image, x }, index) => {
+  ROOM_PORTRAITS.salaoJogos.forEach((path, index) => {
+    const x = (index - 1) * ROOM_PORTRAIT_SPACING;
     const frameMaterial = new BABYLON.StandardMaterial(`entry-portrait-frame-${index}`, scene);
     frameMaterial.diffuseColor = BABYLON.Color3.FromHexString('#203c3e');
     const frame = BABYLON.MeshBuilder.CreateBox(`entry-portrait-frame-${index}`, {
@@ -782,7 +779,7 @@ function createSalaoJogosPreview(scene, houseRoot) {
     frame.material = frameMaterial;
     frame.isPickable = false;
     const portraitMaterial = new BABYLON.StandardMaterial(`entry-portrait-image-${index}`, scene);
-    portraitMaterial.diffuseTexture = new BABYLON.Texture(`${sharedAssets}${image}`, scene);
+    portraitMaterial.diffuseTexture = new BABYLON.Texture(appPath(path), scene);
     portraitMaterial.specularColor = BABYLON.Color3.Black();
     const portrait = BABYLON.MeshBuilder.CreatePlane(`entry-portrait-${index}`, {
       width: 1.42, height: 2.02, sideOrientation: BABYLON.Mesh.DOUBLESIDE,

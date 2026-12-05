@@ -73,7 +73,7 @@ export function collectRuntimeAssets() {
     'src/features/salao_jogos/assets/portraits/nikola-tesla.png',
     'src/features/salao_jogos/assets/portraits/elon-musk.png',
     'src/features/salao_jogos/assets/portraits/alan-turing.png',
-    'src/features/salao_jogos/assets/portraits/professor-girafales.png',
+    'src/features/salao_jogos/assets/portraits/tony-stark.png',
     'src/features/learning/sala_de_aula_com_livro/img/book-mark-i.svg',
     'src/features/learning/sala_de_aula_com_livro/img/book-mark-ff.svg',
     'src/features/learning/Curso_Interativo/img/trilha-python.svg',

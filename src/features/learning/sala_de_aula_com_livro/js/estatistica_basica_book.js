@@ -628,10 +628,12 @@ if (section && book) {
     function fillTable(lab, lesson, data, parameter) {
         const mode = lab.dataset.tableMode || 'raw';
         const result = tableRows(lesson, data, mode, parameter);
-        const head = lab.querySelector('[data-table-head]');
-        const body = lab.querySelector('[data-table-body]');
-        const caption = lab.querySelector('[data-table-caption]');
-        const sortButton = lab.querySelector('[data-sort]');
+        const table = lab.closest('.estatistica-lab-page')?.querySelector('.estatistica-table-card') ?? lab;
+        const head = table.querySelector('[data-table-head]');
+        const body = table.querySelector('[data-table-body]');
+        const caption = table.querySelector('[data-table-caption]');
+        const sortButton = table.querySelector('[data-sort]');
+        if (!head || !body || !caption || !sortButton) throw new Error('A tabela deste módulo está incompleta.');
         const rows = [...result.rows];
         if (lab.dataset.sorted === 'true' && mode === 'raw' && data.kind === 'numeric' && lesson.visual !== 'compare') rows.sort((a, b) => Number(a[1].replace(',', '.')) - Number(b[1].replace(',', '.')));
         head.replaceChildren();
@@ -644,7 +646,7 @@ if (section && book) {
         sortButton.hidden = mode !== 'raw' || data.kind !== 'numeric' || lesson.visual === 'compare' || ['sample-error', 'interval', 'binomial', 'normal', 'hypothesis'].includes(lesson.visual);
         sortButton.setAttribute('aria-pressed', String(lab.dataset.sorted === 'true'));
         sortButton.textContent = lab.dataset.sorted === 'true' ? 'Ordem original' : 'Ordenar valores';
-        lab.querySelectorAll('[data-table-mode]').forEach((button) => button.setAttribute('aria-selected', String(button.dataset.tableMode === mode)));
+        table.querySelectorAll('[data-table-mode]').forEach((button) => button.setAttribute('aria-selected', String(button.dataset.tableMode === mode)));
     }
 
     function setupLab(lab) {
@@ -652,8 +654,9 @@ if (section && book) {
         const lesson = lessons[index];
         const slider = lab.querySelector('[data-slider]');
         const sliderOutput = lab.querySelector('[data-slider-value]');
+        const table = lab.closest('.estatistica-lab-page')?.querySelector('.estatistica-table-card') ?? lab;
         const chart = section.querySelector(`[data-lesson-index="${index}"]`)?.closest('.estatistica-lab-page')?.querySelector('.estatistica-plot');
-        if (!chart) return;
+        if (!slider || !sliderOutput || !chart) return;
         let animationFrame = 0;
         const update = () => {
             const parameter = Number(slider.value);
@@ -697,10 +700,10 @@ if (section && book) {
             }
         };
         slider.addEventListener('input', update);
-        lab.querySelectorAll('[data-table-mode]').forEach((button) => button.addEventListener('click', () => { lab.dataset.tableMode = button.dataset.tableMode; update(); }));
-        lab.querySelector('[data-sort]').addEventListener('click', () => { lab.dataset.sorted = String(lab.dataset.sorted !== 'true'); update(); });
-        lab.querySelector('[data-reset]').addEventListener('click', () => { slider.value = lesson.slider.value; lab.dataset.sorted = 'false'; update(); });
-        lab.querySelector('[data-animate]').addEventListener('click', (event) => {
+        table.querySelectorAll('[data-table-mode]').forEach((button) => button.addEventListener('click', () => { lab.dataset.tableMode = button.dataset.tableMode; update(); }));
+        table.querySelector('[data-sort]')?.addEventListener('click', () => { lab.dataset.sorted = String(lab.dataset.sorted !== 'true'); update(); });
+        lab.querySelector('[data-reset]')?.addEventListener('click', () => { slider.value = lesson.slider.value; lab.dataset.sorted = 'false'; update(); });
+        lab.querySelector('[data-animate]')?.addEventListener('click', (event) => {
             if (animationFrame) { cancelAnimationFrame(animationFrame); animationFrame = 0; event.target.textContent = 'Animar variação'; return; }
             const start = Number(slider.value);
             const min = Number(slider.min);
@@ -726,7 +729,7 @@ if (section && book) {
         } catch (error) {
             console.error(`Falha ao preparar o laboratório ${Number(lab.dataset.lessonIndex) + 1}:`, error);
             const readout = lab.querySelector('[data-readout]');
-            if (readout) readout.textContent = 'Este painel encontrou um problema ao carregar. A navegação do livro continua disponível.';
+            if (readout) readout.textContent = 'Este painel encontrou um problema ao carregar. Os demais módulos continuam disponíveis.';
         }
     });
     let currentBookPage = initialPage;

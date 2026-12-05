@@ -12,3 +12,9 @@
 - **Autor e licença:** Microsoft; [MIT](https://github.com/microsoft/Microsoft-Rocketbox/blob/master/LICENSE.md). A cópia integral da licença acompanha os modelos em `tools/blender/source-assets/rocketbox/LICENSE.md`.
 - **Adaptação:** os dois avatares foram colocados em postura sentada de leitura, com as mãos apoiadas na mesa, inclinação do olhar para os livros, respiração lenta e pequenos movimentos dos dedos. As texturas originais distinguem os estudantes: blusa rosa e jeans; moletom, camiseta estampada e calça cargo. Não há animação de digitação. O GLB do salão de jogos permanece inalterado.
 - **Arquivos de origem:** mantidos em `tools/blender/source-assets/rocketbox/` para permitir a regeneração do modelo integrado.
+
+## Retrato estilizado de Tony Stark
+
+- **Referência visual:** fotografia fornecida pelo usuário.
+- **Criação:** ilustração geométrica gerada por IA para combinar com os demais retratos da galeria; sem logotipos ou moldura adicionados.
+- **Uso:** centro da galeria do Salão de Jogos.
