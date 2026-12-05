@@ -122,7 +122,6 @@
   text-align: center;
   overflow-wrap: anywhere;
 }
-.web-book-section .front-content > .flex > .web-mobile-mission,
 .web-mobile-guide { display: none; }
 
 .web-page-arrow {
@@ -132,7 +131,6 @@
 }
 
 .web-book-section > button[aria-disabled="true"] { visibility: hidden; }
-.web-book-section .book[data-page-position="end"] .cont-pag { visibility: hidden; }
 
 @media (max-width: 810px) {
   .web-book-topbar { font-size: .78rem; }
@@ -146,7 +144,6 @@
   .web-book-section .book {
     width: min(350px, calc(100% - 32px));
     height: clamp(350px, 63svh, 500px);
-    transform: none !important; /* Desktop exposes both sides of the open book. */
   }
 
   .web-book-section .front-content > .flex { padding: 24px 20px 38px; }
@@ -160,19 +157,4 @@
     font-weight: 650;
   }
   .web-mobile-guide summary:focus-visible { outline: 2px solid #514cc4; }
-  .web-book-section .front-content > .flex > .web-mobile-mission {
-    display: block;
-    border-left-color: #c4933a;
-    background: #fff7e4;
-    font-size: .82rem;
-  }
-
-  .web-book-section .book[data-page-position="end"] .paper:last-child .back {
-    display: flex;
-    transform: none;
-  }
-
-  .web-book-section .book[data-page-position="end"] .paper:last-child .back-content {
-    transform: none;
-  }
 }

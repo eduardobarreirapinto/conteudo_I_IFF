@@ -1,64 +1,16 @@
 import assert from 'node:assert/strict';
-import { existsSync, readFileSync, readdirSync } from 'node:fs';
-import { dirname, relative, resolve, sep } from 'node:path';
-import { fileURLToPath } from 'node:url';
+import { existsSync, readFileSync } from 'node:fs';
+import { resolve } from 'node:path';
+import { collectHtmlPages, collectRuntimeAssets, projectRoot } from './build-inventory.mjs';
 
-const projectRoot = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const outputRoot = resolve(projectRoot, 'dist');
-const ignoredDirectories = new Set([
-  '.git', '.agents', '.codex', 'coverage', 'dist', 'node_modules', 'public',
-]);
-
-function collectHtmlFiles(directory = projectRoot) {
-  const htmlFiles = [];
-  for (const entry of readdirSync(directory, { withFileTypes: true })) {
-    if (entry.isDirectory()) {
-      if (!ignoredDirectories.has(entry.name)) {
-        htmlFiles.push(...collectHtmlFiles(resolve(directory, entry.name)));
-      }
-    } else if (entry.isFile() && entry.name.toLowerCase().endsWith('.html')) {
-      htmlFiles.push(resolve(directory, entry.name));
-    }
-  }
-  return htmlFiles;
-}
-
 assert.ok(existsSync(outputRoot), 'A pasta dist/ não foi gerada.');
 
-const sourcePages = collectHtmlFiles();
-const missingPages = sourcePages
-  .map((source) => relative(projectRoot, source).split(sep).join('/'))
-  .filter((path) => !existsSync(resolve(outputRoot, path)));
+const sourcePages = collectHtmlPages();
+const missingPages = sourcePages.filter((path) => !existsSync(resolve(outputRoot, path)));
 assert.deepEqual(missingPages, [], `Páginas ausentes em dist/: ${missingPages.join(', ')}`);
 
-const requiredRuntimeAssets = [
-  'src/assets/site/iff-modern.svg',
-  'src/features/salao_jogos/assets/porta.glb',
-  'src/features/salao_jogos/assets/pet.glb',
-  'src/features/salao_jogos/assets/paisagem.jpg',
-  'src/features/salao_jogos/assets/letreiro.jpg',
-  'src/features/salao_jogos/assets/portraits/bill-gates.png',
-  'src/features/salao_jogos/assets/portraits/stephen-hawking.png',
-  'src/features/salao_jogos/assets/portraits/nikola-tesla.png',
-  'src/features/salao_jogos/assets/portraits/elon-musk.png',
-  'src/features/salao_jogos/assets/portraits/alan-turing.png',
-  'src/features/salao_jogos/assets/portraits/professor-girafales.png',
-  'src/features/learning/sala_de_aula_com_livro/img/book-mark-i.svg',
-  'src/features/learning/sala_de_aula_com_livro/img/book-mark-ff.svg',
-  'src/features/salao_jogos/jogos/img/I.png',
-  'src/features/salao_jogos/jogos/img/logo_python.jpg',
-  'src/assets/shared/chao.jpg',
-  'src/assets/shared/textura_parede.jpg',
-  'src/assets/shared/teto.jpg',
-  'src/assets/shared/portrait-albert-einstein.png',
-  'src/assets/shared/portrait-dr-brown.png',
-  'src/assets/shared/portrait-steve-jobs.png',
-  'src/assets/shared/aluno_digitando.glb',
-  'src/assets/shared/computador1.glb',
-  'src/assets/shared/gaming_pc.glb',
-  'src/assets/shared/planta1.glb',
-  'src/assets/shared/planta2.glb',
-];
+const requiredRuntimeAssets = collectRuntimeAssets();
 const missingAssets = requiredRuntimeAssets.filter((path) => !existsSync(resolve(outputRoot, path)));
 assert.deepEqual(missingAssets, [], `Recursos de runtime ausentes em dist/: ${missingAssets.join(', ')}`);
 

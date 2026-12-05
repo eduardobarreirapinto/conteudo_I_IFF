@@ -57,7 +57,9 @@ Os endereços antigos (`salao_jogos/`, `sala_de_aula_com_livro/`, `Curso_Interat
 - `src/assets/site/`: identidade visual e ícones do site.
 - `src/assets/shared/`: modelos e texturas usados por mais de uma área.
 - `src/navigation/`: caminhos canônicos e estado de retorno entre livro e aula.
-- `src/scenes/` e `src/styles/`: cena e estilos compartilhados da página inicial.
+- `src/scenes/`: cena inicial, layout do campus e prévias internas reutilizadas.
+- `src/styles/`: estilos compartilhados da página inicial.
+- `scripts/build-inventory.mjs`: inventário compartilhado de páginas e recursos do build.
 - `scripts/verify-production-output.mjs`: valida a saída de produção.
 - `scripts/start-local.ps1` e `scripts/stop-local.ps1`: iniciam e encerram o servidor local do Windows.
 - `ARCHITECTURE.md`: decisões de arquitetura e orientação para os futuros laboratórios.

@@ -1,17 +1,12 @@
 import { appPath, routeHref } from '../../navigation/routes.js';
-import { createLibraryPreview } from '../../scenes/LibraryPreview.js';
+import { createLibraryPreview } from '../../scenes/InteriorPreview.js';
+import { CAMPUS_HOUSES } from '../../scenes/campusLayout.js';
+import { MOUSE_PITCH_SENSITIVITY, MOUSE_YAW_SENSITIVITY } from '../../scenes/cameraControls.js';
 
 const BABYLON = window.BABYLON;
 const isLibraryRoom = /\/biblioteca\.html$/i.test(window.location.pathname);
 const isLaboratoryRoom = /\/laboratorios\.html$/i.test(window.location.pathname);
 const isDedicatedRoom = isLibraryRoom || isLaboratoryRoom;
-
-// Mesmas origens e rotações das fachadas na cena HomeScene.
-const campusHouses = [
-    { id: 'salaoJogos', label: 'Salão de Jogos', worldX: 14, worldZ: 11.8, worldYaw: -Math.PI / 2 },
-    { id: 'library', label: 'Biblioteca', worldX: 0, worldZ: 0, worldYaw: 0 },
-    { id: 'laboratory', label: 'Laboratórios', worldX: -14, worldZ: 11.8, worldYaw: Math.PI / 2 },
-];
 
 function createExteriorHousePeek(scene, houseRoot, id, assetFolder, portraits) {
     const portraitAssets = appPath(assetFolder);
@@ -64,7 +59,7 @@ function createExteriorHousePeek(scene, houseRoot, id, assetFolder, portraits) {
 
 function addCampusHousesBeyondExit(scene, currentHouse, wallZ, campusToRoomYaw) {
     const siteAssets = appPath('src/assets/site/');
-    const houses = campusHouses.filter(({ id }) => id !== currentHouse.id);
+    const houses = CAMPUS_HOUSES.filter(({ id }) => id !== currentHouse.id);
     const sinYaw = Math.sin(campusToRoomYaw);
     const cosYaw = Math.cos(campusToRoomYaw);
     const campusDoorZ = 2.68;
@@ -625,7 +620,7 @@ function createRoomExit(scene, wallMaterial, currentHouse, exitRoute) {
             backWall.physicsImpostor = new BABYLON.PhysicsImpostor(backWall, BABYLON.PhysicsImpostor.BoxImpostor, { mass: 0, friction: 0.5, restitution: 0.7 }, scene);
 
             const currentHouseId = isLibraryRoom ? 'library' : isLaboratoryRoom ? 'laboratory' : 'salaoJogos';
-            const currentHouse = campusHouses.find(({ id }) => id === currentHouseId);
+            const currentHouse = CAMPUS_HOUSES.find(({ id }) => id === currentHouseId);
             createRoomExit(scene, paredeMaterial, currentHouse, 'home');
 
             if (isLibraryRoom) {
@@ -741,9 +736,9 @@ function createRoomExit(scene, wallMaterial, currentHouse, exitRoute) {
                 // Cada seção ativa ocupa um nicho. Os demais ficam disponíveis.
                 const columnCenters = [-0.88, 0, 0.88];
                 const catalogs = [
-                    { route: "mathematicsBook", title: "Matemática", color: [0.32, 0.19, 0.42], row: 3, column: 0, bookCount: 1 },
-                    { route: "pythonBook", title: "Livros de Python", color: [0.12, 0.20, 0.38], row: 3, column: 1, bookCount: 5 },
-                    { route: "statisticsBook", title: "Estatística", color: [0.10, 0.33, 0.28], row: 3, column: 2, bookCount: 1 },
+                    { route: "mathematicsCollection", title: "Matemática", color: [0.32, 0.19, 0.42], row: 3, column: 0, bookCount: 1 },
+                    { route: "pythonCollection", title: "Livros de Python", color: [0.12, 0.20, 0.38], row: 3, column: 1, bookCount: 5 },
+                    { route: "statisticsCollection", title: "Estatística", color: [0.10, 0.33, 0.28], row: 3, column: 2, bookCount: 1 },
                     { route: "webBook", title: "WEB", color: [0.16, 0.32, 0.48], row: 2, column: 1, bookCount: 5 }
                 ];
                 for (const { row, column, bookCount } of catalogs) {
@@ -972,8 +967,6 @@ function createRoomExit(scene, wallMaterial, currentHouse, exitRoute) {
             // As setas caminham e viram; WASD complementa o controle.
             var cameraSpeed = 2.8;
             var pressedKeys = new Set();
-            var cameraRotationSensitivity = 0.0025;
-            var cameraPitchSensitivity = 0.002;
             var isDragging = false;
             var dragPointerId = null;
             var previousPointerX = null;
@@ -1064,9 +1057,9 @@ function createRoomExit(scene, wallMaterial, currentHouse, exitRoute) {
                 if (deltaY === 0 && previousPointerY !== null) deltaY = event.clientY - previousPointerY;
                 previousPointerX = event.clientX;
                 previousPointerY = event.clientY;
-                camera.rotation.y -= deltaX * cameraRotationSensitivity;
+                camera.rotation.y -= deltaX * MOUSE_YAW_SENSITIVITY;
                 camera.rotation.x = BABYLON.Scalar.Clamp(
-                    camera.rotation.x + deltaY * cameraPitchSensitivity,
+                    camera.rotation.x + deltaY * MOUSE_PITCH_SENSITIVITY,
                     -0.65,
                     0.65
                 );

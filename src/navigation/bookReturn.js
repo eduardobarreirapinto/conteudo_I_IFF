@@ -9,7 +9,9 @@ const BOOKS = Object.freeze({
   intermediario: { sectionId: 'livro-intermediario', label: 'Livro Intermediário' },
   dados: { sectionId: 'livro-dados', label: 'Livro de Ciência de Dados' },
   metrologia: { sectionId: 'livro-metrologia', label: 'Livro de Metrologia' },
+  aplicacoes: { sectionId: 'livro-aplicacoes', label: 'Livro de Desenvolvimento de Aplicações' },
   estatistica: { sectionId: 'livro-estatistica', label: 'Livro de Estatística' },
+  matematica: { sectionId: 'livro-matematica', label: 'Livro de Matemática' },
   html: { sectionId: 'conteudo', label: 'Livro de HTML', web: true },
   css: { sectionId: 'conteudo', label: 'Livro de CSS', web: true },
   javascript: { sectionId: 'conteudo', label: 'Livro de JavaScript', web: true },
@@ -20,7 +22,7 @@ const BOOKS = Object.freeze({
 function isLessonUrl(href) {
   try {
     const pathname = new URL(href, window.location.href).pathname.toLowerCase();
-    return pathname.includes('/curso_interativo/') || pathname.includes('/curso_interativo_web/') || pathname.includes('/curso_interativo_dados/') || pathname.includes('/curso_interativo_metrologia/') || pathname.includes('/curso_interativo_estatistica/') || pathname.includes('/curso_interativo_desenvolvimento_web/');
+    return /\/curso_interativo(?:_(?:web|dados|metrologia|aplicacoes|estatistica|matematica|desenvolvimento_web))?\//.test(pathname);
   } catch {
     return false;
   }
@@ -55,7 +57,7 @@ export function attachBookReturnCapture(section, getPageState) {
     const context = {
       version: CONTEXT_VERSION,
       bookId,
-      pageState: Number(getPageState()) || 1,
+      pageState: Number(getPageState(link)) || 1,
       sectionViewportTop: section.getBoundingClientRect().top,
       savedAt: Date.now(),
     };
@@ -75,7 +77,10 @@ export function attachLessonReturnLink() {
 
   const book = BOOKS[context.bookId];
   if (book.web) return;
-  const routeName = context.bookId === 'estatistica' ? 'statisticsBook' : 'pythonBook';
+  const routeName = {
+    estatistica: 'statisticsBook',
+    matematica: 'mathematicsBook',
+  }[context.bookId] ?? 'pythonBook';
   link.href = `${routeHref(routeName)}#${book.sectionId}`;
 
   const label = link.querySelector('h3');

@@ -1,182 +1,195 @@
 import { attachBookReturnCapture, consumeBookReturnContext } from '../../../../navigation/bookReturn.js';
 
-(() => {
-    const bookSections = Array.from(document.querySelectorAll('.book-section[data-book]'));
+const singlePageLayout = window.matchMedia('(max-width: 810px)');
+const bookSections = [...document.querySelectorAll('.book-section[data-book]')];
 
-    function createBookController(section) {
-        const previousButton = section.querySelector('.prev-btn');
-        const nextButton = section.querySelector('.next-btn');
-        const book = section.querySelector('.book');
-        const pageNumber = section.querySelector('.cont-pag');
-        const papers = Array.from(section.querySelectorAll('.paper'));
-        const paperCount = papers.length;
-        const finalState = paperCount + 1;
-        const manageBookFaces = section.hasAttribute('data-manage-book-faces');
-        let currentState = 1;
+function createPaper(frontContent, backContent, frontPage, backPage) {
+    const paper = document.createElement('div');
+    const front = document.createElement('div');
+    const back = document.createElement('div');
+    paper.className = 'paper';
+    // A folha ocupa a largura inteira mesmo quando suas faces giram para a esquerda.
+    // Evite que essa caixa invisível capture cliques sobre a página direita.
+    paper.style.pointerEvents = 'none';
+    front.className = 'front';
+    back.className = 'back';
+    front.dataset.contentPage = String(frontPage);
+    front.append(frontContent);
+    if (backContent) {
+        if (backPage) {
+            const wrapper = document.createElement('div');
+            wrapper.className = 'back-content';
+            wrapper.append(backContent);
+            back.dataset.contentPage = String(backPage);
+            back.append(wrapper);
+        } else {
+            back.append(backContent);
+        }
+    }
+    paper.append(front, back);
+    return { paper, front, back };
+}
 
-        if (!book || paperCount === 0) return null;
+function createBookController(section) {
+    const previousButton = section.querySelector('.prev-btn');
+    const nextButton = section.querySelector('.next-btn');
+    const book = section.querySelector('.book');
+    const pageNumber = section.querySelector('.cont-pag');
+    if (!book) return null;
+    const originalPapers = [...book.querySelectorAll(':scope > .paper')];
+    if (originalPapers.length === 0) return null;
 
-        papers.forEach((paper, index) => {
-            paper.style.zIndex = String(paperCount - index);
+    const introduction = originalPapers[0].querySelector('.back-content');
+    const pages = originalPapers.map((paper) => paper.querySelector('.front-content'));
+    let papers = [];
+    let singlePage = singlePageLayout.matches;
+    let position = 0;
+    let lastPosition = 0;
+    let readingPage = 1;
+
+    function pageAtCurrentPosition() {
+        const left = papers[position - 1]?.back.dataset.contentPage;
+        const right = papers[position]?.front.dataset.contentPage;
+        return Number(left ?? right) || 1;
+    }
+
+    function render(turningPaper) {
+        const front = papers[position];
+        const back = singlePage ? null : papers[position - 1];
+        const leftOnly = Boolean(back && !front);
+        book.classList.toggle('book-last-page-on-left', leftOnly);
+        book.style.transform = singlePage || position === 0
+            ? 'translateX(0%)'
+            : leftOnly ? 'translateX(100%)' : 'translateX(50%)';
+
+        papers.forEach(({ paper, front: frontFace, back: backFace }, index) => {
+            paper.classList.toggle('flipped', index < position);
+            paper.style.zIndex = String(
+                index === turningPaper ? 3 : paper === front?.paper || paper === back?.paper ? 2 : 0
+            );
+            frontFace.inert = frontFace !== front?.front;
+            backFace.inert = backFace !== back?.back;
+            frontFace.style.pointerEvents = frontFace.inert ? 'none' : 'auto';
+            backFace.style.pointerEvents = backFace.inert ? 'none' : 'auto';
         });
 
-        if (pageNumber) pageNumber.textContent = currentState;
-        if (previousButton?.firstElementChild) previousButton.firstElementChild.style.display = 'none';
-
-        function updatePageNumber() {
-            if (pageNumber) pageNumber.textContent = currentState === finalState ? '' : currentState;
+        previousButton?.setAttribute('aria-disabled', String(position === 0));
+        nextButton?.setAttribute('aria-disabled', String(position === lastPosition));
+        if (previousButton?.firstElementChild) {
+            previousButton.firstElementChild.style.display = position === 0 ? 'none' : '';
         }
-
-        function updateBookFaces() {
-            if (!manageBookFaces) return;
-
-            const atStart = currentState === 1;
-            const atEnd = currentState === finalState;
-            book.dataset.pagePosition = atStart ? 'start' : atEnd ? 'end' : 'open';
-            previousButton?.setAttribute('aria-disabled', String(atStart));
-            nextButton?.setAttribute('aria-disabled', String(atEnd));
-            papers.forEach((paper, index) => {
-                paper.querySelector('.front').inert = index !== currentState - 1;
-                paper.querySelector('.back').inert = index !== currentState - 2;
-            });
+        if (nextButton?.firstElementChild) {
+            nextButton.firstElementChild.style.display = position === lastPosition ? 'none' : '';
         }
-
-        updateBookFaces();
-
-        function openBook() {
-            if (window.innerWidth <= 810 && !manageBookFaces) return;
-            book.style.transform = 'translateX(50%)';
-        }
-
-        function closeBook(onFirstPage) {
-            if (onFirstPage) {
-                book.style.transform = 'translateX(0%)';
-                if (previousButton?.firstElementChild) previousButton.firstElementChild.style.display = 'none';
-            } else {
-                if (window.innerWidth > 810 || manageBookFaces) book.style.transform = 'translateX(100%)';
-                if (nextButton?.firstElementChild) nextButton.firstElementChild.style.display = 'none';
-            }
-
-        }
-
-        function updateZIndexesAfterNext(paperIndex) {
-            papers.forEach((paper, index) => {
-                if (currentState === paperCount) {
-                    paper.style.zIndex = index === paperCount - 1 ? '1' : '0';
-                } else if (index === paperIndex - 1) {
-                    paper.style.zIndex = '0';
-                } else if (index === paperIndex || index === paperIndex + 1) {
-                    paper.style.zIndex = '1';
-                } else {
-                    paper.style.zIndex = '0';
-                }
-            });
-        }
-
-        function updateZIndexesAfterPrevious(targetPaperIndex) {
-            papers.forEach((paper, index) => {
-                if (currentState === 2) {
-                    if (index === 0) paper.style.zIndex = '1';
-                    else if (index === 1) paper.style.zIndex = '0';
-                    else paper.style.zIndex = String(-index);
-                } else if (currentState === finalState) {
-                    paper.style.zIndex = index === paperCount - 1 || index === paperCount - 2 ? '1' : '0';
-                } else if (index === targetPaperIndex - 1 || index === targetPaperIndex) {
-                    paper.style.zIndex = '1';
-                } else if (index === targetPaperIndex + 1) {
-                    paper.style.zIndex = '0';
-                } else {
-                    paper.style.zIndex = String(-index);
-                }
-            });
-        }
-
-        function goNext() {
-            if (currentState >= finalState) return;
-            if (previousButton?.firstElementChild) previousButton.firstElementChild.style.display = 'block';
-
-            const paperIndex = currentState - 1;
-            if (currentState === 1) openBook();
-            if (currentState === paperCount) {
-                closeBook(false);
-                if (window.innerWidth <= 767 && nextButton?.firstElementChild) {
-                    nextButton.firstElementChild.style.display = 'none';
-                }
-            }
-
-            papers[paperIndex].classList.add('flipped');
-            updateZIndexesAfterNext(paperIndex);
-            currentState += 1;
-            updatePageNumber();
-            updateBookFaces();
-        }
-
-        function goPrevious() {
-            if (currentState <= 1) return;
-            if (nextButton?.firstElementChild) nextButton.firstElementChild.style.display = 'block';
-
-            const targetPaperIndex = currentState - 2;
-            if (currentState === 2) closeBook(true);
-            else if (currentState === finalState) openBook();
-
-            papers[targetPaperIndex]?.classList.remove('flipped');
-            updateZIndexesAfterPrevious(targetPaperIndex);
-            currentState -= 1;
-            updatePageNumber();
-            updateBookFaces();
-        }
-
-        function restore(state) {
-            const targetState = Math.max(1, Math.min(finalState, Math.trunc(Number(state)) || 1));
-            while (currentState < targetState) goNext();
-            while (currentState > targetState) goPrevious();
-        }
-
-        previousButton?.addEventListener('click', goPrevious);
-        nextButton?.addEventListener('click', goNext);
-
-        attachBookReturnCapture(section, () => currentState);
-        if (section.dataset.initialPage) restore(section.dataset.initialPage);
-
-        return { section, goNext, goPrevious, restore };
-    }
-
-    const controllers = bookSections.map(createBookController).filter(Boolean);
-    let activeBook = controllers[0] || null;
-
-    controllers.forEach((controller) => {
-        const activate = () => { activeBook = controller; };
-        controller.section.addEventListener('pointerdown', activate);
-        controller.section.addEventListener('pointerenter', activate);
-        controller.section.addEventListener('focusin', activate);
-    });
-
-    const pendingReturnState = consumeBookReturnContext();
-    if (pendingReturnState) {
-        const returningBook = controllers.find((controller) =>
-            controller.section.dataset.book === pendingReturnState.bookId
-        );
-
-        if (returningBook) {
-            returningBook.restore(pendingReturnState.pageState);
-            activeBook = returningBook;
-
-            const savedSectionTop = Number(pendingReturnState.sectionViewportTop) || 0;
-            requestAnimationFrame(() => requestAnimationFrame(() => {
-                const currentSectionTop = returningBook.section.getBoundingClientRect().top;
-                window.scrollTo(0, Math.max(0, window.scrollY + currentSectionTop - savedSectionTop));
-            }));
+        if (pageNumber) {
+            const left = back?.back.dataset.contentPage;
+            const right = front?.front.dataset.contentPage;
+            pageNumber.textContent = left && right ? `${left}–${right}` : left ?? right ?? '';
         }
     }
 
-    window.addEventListener('keydown', (event) => {
-        if (!activeBook || event.altKey || event.ctrlKey || event.metaKey) return;
-        if (event.key === 'ArrowLeft') {
-            event.preventDefault();
-            activeBook.goPrevious();
-        } else if (event.key === 'ArrowRight') {
-            event.preventDefault();
-            activeBook.goNext();
+    function restore(page) {
+        readingPage = Math.max(1, Math.min(pages.length, Math.trunc(Number(page)) || 1));
+        // The cover is displayed alone. The introduction and topic 1 open together.
+        position = singlePage || readingPage === 1 ? readingPage - 1 : Math.floor((readingPage + 1) / 2);
+        render();
+    }
+
+    function arrangePapers() {
+        const oldPapers = papers.length ? papers.map(({ paper }) => paper) : originalPapers;
+        oldPapers.forEach((paper) => paper.remove());
+        singlePage = singlePageLayout.matches;
+        papers = [createPaper(pages[0], singlePage ? null : introduction, 1)];
+        const step = singlePage ? 1 : 2;
+        for (let index = 1; index < pages.length; index += step) {
+            const backContent = singlePage ? null : pages[index + 1];
+            papers.push(createPaper(pages[index], backContent, index + 1, index + 2));
         }
+        const finalBack = papers.at(-1).back.dataset.contentPage;
+        lastPosition = finalBack ? papers.length : papers.length - 1;
+        restore(readingPage);
+        book.append(...papers.map(({ paper }) => paper));
+    }
+
+    function goNext() {
+        if (position >= lastPosition) return;
+        const turningPaper = position;
+        position += 1;
+        readingPage = pageAtCurrentPosition();
+        render(turningPaper);
+    }
+
+    function goPrevious() {
+        if (position <= 0) return;
+        position -= 1;
+        readingPage = pageAtCurrentPosition();
+        render(position);
+    }
+
+    if (section.dataset.initialPage) readingPage = section.dataset.initialPage;
+    arrangePapers();
+    singlePageLayout.addEventListener('change', arrangePapers);
+    previousButton?.addEventListener('click', goPrevious);
+    nextButton?.addEventListener('click', goNext);
+    attachBookReturnCapture(section, (link) => {
+        return link?.closest('[data-content-page]')?.dataset.contentPage ?? readingPage;
     });
-})();
+
+    return { section, goNext, goPrevious, restore };
+}
+
+const controllers = bookSections.map(createBookController).filter(Boolean);
+let activeBook = controllers[0] || null;
+
+function selectVolumeFromHash() {
+    const selectedBook = controllers.find(({ section }) => window.location.hash === `#${section.id}`);
+    controllers.forEach(({ section }) => {
+        section.hidden = Boolean(selectedBook && selectedBook.section !== section);
+    });
+    activeBook = selectedBook ?? controllers[0] ?? null;
+    return selectedBook;
+}
+
+if (document.body.hasAttribute('data-select-volume-by-hash')) {
+    selectVolumeFromHash();
+    window.addEventListener('hashchange', () => {
+        selectVolumeFromHash()?.section.scrollIntoView();
+    });
+}
+
+controllers.forEach((controller) => {
+    const activate = () => { activeBook = controller; };
+    controller.section.addEventListener('pointerdown', activate);
+    controller.section.addEventListener('pointerenter', activate);
+    controller.section.addEventListener('focusin', activate);
+});
+
+const pendingReturnState = consumeBookReturnContext();
+if (pendingReturnState) {
+    const returningBook = controllers.find((controller) =>
+        !controller.section.hidden && controller.section.dataset.book === pendingReturnState.bookId
+    );
+
+    if (returningBook) {
+        returningBook.restore(pendingReturnState.pageState);
+        activeBook = returningBook;
+
+        const savedSectionTop = Number(pendingReturnState.sectionViewportTop) || 0;
+        requestAnimationFrame(() => requestAnimationFrame(() => {
+            const currentSectionTop = returningBook.section.getBoundingClientRect().top;
+            window.scrollTo(0, Math.max(0, window.scrollY + currentSectionTop - savedSectionTop));
+        }));
+    }
+}
+
+window.addEventListener('keydown', (event) => {
+    if (!activeBook || event.altKey || event.ctrlKey || event.metaKey) return;
+    if (event.target instanceof HTMLElement && event.target.matches('input, textarea, select, [contenteditable="true"]')) return;
+    if (event.key === 'ArrowLeft') {
+        event.preventDefault();
+        activeBook.goPrevious();
+    } else if (event.key === 'ArrowRight') {
+        event.preventDefault();
+        activeBook.goNext();
+    }
+});

@@ -27,6 +27,8 @@ resumo = dados.groupby('mes').agg(
 )
 resumo['completo'] = resumo['conhecidos'].eq(resumo['pedidos'])`;
 
+const visualTable = (caption, headers, rows) => ({ caption, headers, rows });
+
 export default [
   {
     id: 'pandas_series_dataframe',
@@ -40,12 +42,20 @@ cidades = pd.Series(['Recife', 'Natal'], index=['Noah', 'Lia'])
 turma = pd.DataFrame({'nota': notas, 'cidade': cidades})
 print(turma.loc['Lia'].to_dict())
 print(turma.loc['Noah'].to_dict())`,
+    table: visualTable('DataFrame alinhado pelos nomes', ['Pessoa', 'nota', 'cidade'], [
+      ['Lia', 8, 'Natal'],
+      ['Noah', 7, 'Recife'],
+    ]),
     output: "{'nota': 8, 'cidade': 'Natal'}\n{'nota': 7, 'cidade': 'Recife'}",
     examples: [
       {
         label: "Veja o que acontece quando falta um par",
         code: "import pandas as pd\n\npesos = pd.Series([12, 15], index=['A', 'B'])\nlocais = pd.Series(['Estante 1'], index=['B'])\ncaixas = pd.DataFrame({'peso': pesos, 'local': locais})\nprint(caixas['local'].isna().to_dict())",
         output: "{'A': True, 'B': False}",
+        table: visualTable('Series alinhadas no DataFrame caixas', ['Rótulo', 'peso', 'local'], [
+          ['A', 12, null],
+          ['B', 15, 'Estante 1'],
+        ]),
       },
     ],
     mission: "Inverta as linhas de `cidades` com `cidades.iloc[::-1]`. Preveja os pares. Depois troque o rótulo Noah por outro nome e verifique onde aparecem dados ausentes.",
@@ -61,12 +71,20 @@ import pandas as pd
 csv = StringIO('nome,nota\\nAna,8\\nBia,9\\n')
 df = pd.read_csv(csv)
 print(f"shape={df.shape}; colunas={list(df.columns)}; nota_media={df['nota'].mean():.1f}")`,
+    table: visualTable('Registros lidos do CSV', ['nome', 'nota'], [
+      ['Ana', 8],
+      ['Bia', 9],
+    ]),
     output: "shape=(2, 2); colunas=['nome', 'nota']; nota_media=8.5",
     examples: [
       {
         label: "Leia vírgulas decimais de um CSV",
         code: "from io import StringIO\nimport pandas as pd\n\ntexto = StringIO('item;preco\\ncaderno;3,50\\nlápis;2,50\\n')\ntabela = pd.read_csv(texto, sep=';', decimal=',')\nprint(tabela.head(1)['item'].tolist())\nprint(f\"Preço total: R$ {tabela['preco'].sum():.2f}\")",
         output: "['caderno']\nPreço total: R$ 6.00",
+        table: visualTable('Itens lidos e convertidos para preço numérico', ['item', 'preco'], [
+          ['caderno', 3.5],
+          ['lápis', 2.5],
+        ]),
       },
     ],
     mission: 'Leia um CSV com as colunas produto e preço. Inspecione as primeiras linhas e confirme se preço foi inferido como número.',
@@ -86,12 +104,22 @@ print({
     'por_rotulo': int(df.loc['Bia', 'nota']),
     'por_posicao': int(df.iloc[0, 1]),
 })`,
+    table: visualTable('Notas e cursos antes da seleção', ['Pessoa', 'curso', 'nota'], [
+      ['Ana', 'Dados', 8],
+      ['Bia', 'Web', 9],
+      ['Caio', 'Dados', 7],
+    ]),
     output: "{'por_rotulo': 9, 'por_posicao': 8}",
     examples: [
       {
         label: "Compare posição e rótulo após ordenar",
         code: "import pandas as pd\n\ntempos = pd.DataFrame({'minutos': [12, 8, 15]}, index=['Ana', 'Bia', 'Caio'])\nordenados = tempos.sort_values('minutos')\nprint('Primeira posição:', ordenados.iloc[0].name)\nprint('Tempo de Ana:', ordenados.at['Ana', 'minutos'])",
         output: "Primeira posição: Bia\nTempo de Ana: 12",
+        table: visualTable('DataFrame ordenado por minutos', ['Pessoa', 'minutos'], [
+          ['Bia', 8],
+          ['Ana', 12],
+          ['Caio', 15],
+        ]),
       },
     ],
     mission: "Selecione com `loc` as notas da turma Dados. Ordene a tabela por nota decrescente. Preveja o resultado de `df.at['Bia', 'nota']` e da primeira linha com `iloc` após ordenar.",
@@ -111,12 +139,20 @@ df = pd.DataFrame({
 selecionados = df.loc[(df['nota'] >= 8) & df['status'].eq('ativa')]
 selecionados = selecionados.sort_values('nota', ascending=False)
 print(selecionados.to_json(orient='records', force_ascii=False))`,
+    table: visualTable('Linhas que passaram pelo filtro e foram ordenadas', ['nome', 'nota', 'status'], [
+      ['Bia', 9, 'ativa'],
+      ['Ana', 8, 'ativa'],
+    ]),
     output: '[{"nome":"Bia","nota":9,"status":"ativa"},{"nome":"Ana","nota":8,"status":"ativa"}]',
     examples: [
       {
         label: "Use ou para sinalizar produtos",
         code: "import pandas as pd\n\nestoque = pd.DataFrame({'produto': ['A', 'B', 'C'], 'qtd': [2, 8, 5], 'atraso': [False, True, False]})\nalerta = (estoque['qtd'] < 3) | estoque['atraso']\nprint(estoque.loc[alerta, 'produto'].tolist())",
         output: "['A', 'B']",
+        table: visualTable('Produtos sinalizados por baixo estoque ou atraso', ['produto', 'qtd', 'atraso'], [
+          ['A', 2, false],
+          ['B', 8, true],
+        ]),
       },
     ],
     mission: 'Filtre os pedidos acima de R$ 50 feitos no estado SP e ordene do maior para o menor valor.',
@@ -139,11 +175,21 @@ print(f"Notas registradas: {validas}/{len(turma)}")
 print(f"Média das notas registradas: {turma['nota'].mean():.2f}")
 print(turma.loc[turma['nota'].isna(), 'aluno'].tolist())`,
     output: "Cópias idênticas a linhas anteriores: 1\nNotas registradas: 2/3\nMédia das notas registradas: 7.75\n['Beto']",
+    table: visualTable('Tabela após remover a cópia idêntica', ['aluno', 'nota'], [
+      ['Ana', 8.5],
+      ['Beto', null],
+      ['Caio', 7.0],
+    ]),
     examples: [
       {
         label: "Diferencie cópias de dados conflitantes",
         code: "import pandas as pd\n\nbruto = pd.DataFrame({'id': [1, 1, 2, 2], 'nota': [7, 7, 8, 9]})\nsem_copias = bruto.drop_duplicates()\nconflito = sem_copias['id'].duplicated(keep=False)\nprint('Identificadores para revisar:', sem_copias.loc[conflito, 'id'].unique().tolist())",
         output: "Identificadores para revisar: [2]",
+        table: visualTable('Linhas sem duplicatas exatas; id 2 ainda exige revisão', ['id', 'nota'], [
+          [1, 7],
+          [2, 8],
+          [2, 9],
+        ]),
       },
     ],
     mission: "Calcule a média que resultaria de `turma['nota'].fillna(0)`. Por que 5,17 responde a outra pergunta? O que você comunicaria a quem aguarda a média da turma?",
@@ -165,12 +211,21 @@ df['email'] = df['email'].str.lower()
 df['data'] = pd.to_datetime(df['data'])
 saida = df.assign(data=df['data'].dt.strftime('%Y-%m-%d'))
 print(saida.to_json(orient='records', force_ascii=False))`,
+    table: visualTable('Dados depois da padronização', ['nome', 'data', 'email'], [
+      ['Ana', '2026-01-02', 'ana@exemplo.com'],
+      ['Bia', '2026-01-03', 'bia@exemplo.com'],
+    ]),
     output: '[{"nome":"Ana","data":"2026-01-02","email":"ana@exemplo.com"},{"nome":"Bia","data":"2026-01-03","email":"bia@exemplo.com"}]',
     examples: [
       {
         label: "Descubra qual texto não vira número",
         code: "import pandas as pd\n\nbruto = pd.Series(['12.5', 'erro', '0'])\nnumeros = pd.to_numeric(bruto, errors='coerce')\nprint('Entradas para revisar:', bruto[numeros.isna()].tolist())\nprint('Soma conhecida:', numeros.sum())",
         output: "Entradas para revisar: ['erro']\nSoma conhecida: 12.5",
+        table: visualTable('Conversão numérica preservando o valor inválido para revisão', ['posição', 'texto', 'número', 'precisa revisar'], [
+          [0, '12.5', 12.5, false],
+          [1, 'erro', null, true],
+          [2, '0', 0, false],
+        ]),
       },
     ],
     mission: 'Converta uma coluna de datas, remova espaços de uma coluna de nomes e padronize os e-mails em minúsculas.',
@@ -195,11 +250,19 @@ totais = df['total'].to_numpy()
 print(f"totais={totais.tolist()}; media={df['total'].mean():.2f}")
 print("rótulos:", df['rotulo'].tolist())`,
     output: "totais=[30.0, 18.0]; media=24.00\nrótulos: ['Caderno: R$ 30.00', 'Lápis: R$ 18.00']",
+    table: visualTable('Produtos com quantidade, preço e total calculado', ['produto', 'quantidade', 'preco', 'total', 'rotulo'], [
+      ['Caderno', 3, 10.0, 30.0, 'Caderno: R$ 30.00'],
+      ['Lápis', 6, 3.0, 18.0, 'Lápis: R$ 18.00'],
+    ]),
     examples: [
       {
         label: "Acompanhe os rótulos antes de multiplicar",
         code: "import pandas as pd\n\nquantidade = pd.Series([2, 4], index=['A', 'B'])\npreco = pd.Series([3, 5], index=['B', 'A'])\nprint((quantidade * preco).to_dict())",
         output: "{'A': 10, 'B': 12}",
+        table: visualTable('Multiplicação alinhada pelo rótulo da linha', ['Rótulo', 'quantidade', 'preço alinhado', 'total'], [
+          ['A', 2, 5, 10],
+          ['B', 4, 3, 12],
+        ]),
       },
     ],
     mission: 'Crie uma coluna desconto a partir do preço e transforme a coluna final em um array NumPy.',
@@ -220,11 +283,19 @@ resumo = df.groupby('turma', as_index=False).agg(
 )
 print(resumo.to_json(orient='records', force_ascii=False))`,
     output: "[{\"turma\":\"A\",\"inscritos\":2,\"avaliados\":2,\"media\":9.0,\"maior_nota\":10.0},{\"turma\":\"B\",\"inscritos\":2,\"avaliados\":1,\"media\":7.0,\"maior_nota\":7.0}]",
+    table: visualTable('Resumo de notas por turma', ['turma', 'inscritos', 'avaliados', 'media', 'maior_nota'], [
+      ['A', 2, 2, 9.0, 10.0],
+      ['B', 2, 1, 7.0, 7.0],
+    ]),
     examples: [
       {
         label: "Calcule a cobertura de cada turno",
         code: "import pandas as pd\n\nregistros = pd.DataFrame({'turno': ['A', 'A', 'B'], 'valor': [3, None, 8]})\nresumo = registros.groupby('turno')['valor'].agg(['count', 'size'])\nprint((resumo['count'] / resumo['size']).to_dict())",
         output: "{'A': 0.5, 'B': 1.0}",
+        table: visualTable('Cobertura por turno', ['turno', 'valores preenchidos', 'linhas', 'cobertura'], [
+          ['A', 1, 2, 0.5],
+          ['B', 1, 1, 1.0],
+        ]),
       },
     ],
     mission: "Calcule a média das três notas conhecidas. Compare 8,33 com a média simples das duas médias de turma (8,0). Explique o efeito de dar o mesmo peso a turmas com diferentes quantidades de notas.",
@@ -245,11 +316,20 @@ print('Pedidos antes e depois:', len(vendas), len(resultado))
 print('Sem correspondência:', resultado['_merge'].eq('left_only').sum())
 print(resultado['estado'].tolist())`,
     output: "Pedidos antes e depois: 3 3\nSem correspondência: 0\n['Rio Grande do Sul', 'Pará', 'Rio Grande do Sul']",
+    table: visualTable('Pedidos depois do merge com o cadastro de estados', ['pedido', 'uf', 'valor', 'estado', 'correspondência'], [
+      [101, 'RS', 80, 'Rio Grande do Sul', 'both'],
+      [102, 'PA', 120, 'Pará', 'both'],
+      [103, 'RS', 50, 'Rio Grande do Sul', 'both'],
+    ]),
     examples: [
       {
         label: "Encontre pedidos sem cadastro",
         code: "import pandas as pd\n\npedidos = pd.DataFrame({'id': [1, 2], 'uf': ['BA', 'AL']})\ncadastro = pd.DataFrame({'uf': ['BA'], 'estado': ['Bahia']})\nunidos = pedidos.merge(cadastro, how='left', on='uf', validate='many_to_one', indicator=True)\nprint(unidos.loc[unidos['_merge'].eq('left_only'), 'id'].tolist())",
         output: "[2]",
+        table: visualTable('Pedidos com estado ausente mantidos para revisão', ['id', 'uf', 'estado', 'correspondência'], [
+          [1, 'BA', 'Bahia', 'both'],
+          [2, 'AL', null, 'left_only'],
+        ]),
       },
     ],
     mission: "Retire PA do cadastro e localize o pedido sem correspondência. Depois restaure PA e duplique RS no cadastro. Por que apenas a segunda alteração viola `many_to_one`?",
@@ -274,11 +354,25 @@ longo = tabela.reset_index().melt(
 ).sort_values(['mes', 'canal'])
 print(longo.to_json(orient='records', force_ascii=False))`,
     output: '[{"mes":"2026-01","canal":"App","total":15},{"mes":"2026-01","canal":"Loja","total":10},{"mes":"2026-02","canal":"App","total":18},{"mes":"2026-02","canal":"Loja","total":12}]',
+    table: visualTable('Totais reorganizados para o formato longo', ['mes', 'canal', 'total'], [
+      ['2026-01', 'App', 15],
+      ['2026-01', 'Loja', 10],
+      ['2026-02', 'App', 18],
+      ['2026-02', 'Loja', 12],
+    ]),
     examples: [
       {
         label: "Compare quantidade de vendas e valor total",
         code: "import pandas as pd\n\nvendas = pd.DataFrame({'mes': ['Jan', 'Jan', 'Jan'], 'canal': ['App', 'App', 'Loja'], 'valor': [10, 5, 7]})\ncontagem = pd.crosstab(vendas['mes'], vendas['canal'])\ntotais = vendas.pivot_table(index='mes', columns='canal', values='valor', aggfunc='sum')\nprint(int(contagem.loc['Jan', 'App']), int(totais.loc['Jan', 'App']))",
         output: "2 15",
+        table: [
+          visualTable('Contagem de vendas por canal', ['mes', 'App', 'Loja'], [
+            ['Jan', 2, 1],
+          ]),
+          visualTable('Valor total por canal', ['mes', 'App', 'Loja'], [
+            ['Jan', 15, 7],
+          ]),
+        ],
       },
     ],
     mission: "Adicione uma segunda venda de 5 no App em janeiro. Preveja o valor da célula janeiro/App após `sum` (20) e a contagem no `crosstab` (2). Quais valores o `melt` permite recuperar?",
@@ -301,11 +395,20 @@ buffer = StringIO()
 mensal.to_csv(buffer, index=False, date_format='%Y-%m-%d')
 print(buffer.getvalue().strip())`,
     output: 'data,total\n2026-01-01,25\n2026-02-01,7',
+    table: visualTable('Soma mensal exportada em CSV', ['data', 'total'], [
+      ['2026-01-01', 25],
+      ['2026-02-01', 7],
+    ]),
     examples: [
       {
         label: "Identifique um mês sem observação",
         code: "import pandas as pd\n\ndatas = pd.to_datetime(['2026-01-03', '2026-03-05'])\nserie = pd.Series([10, 12], index=datas)\nsoma = serie.resample('MS').sum(min_count=1)\nprint(soma.index[soma.isna()].strftime('%Y-%m').tolist())",
         output: "['2026-02']",
+        table: visualTable('Reamostragem mensal preservando o mês sem dados', ['mês', 'total'], [
+          ['2026-01', 10],
+          ['2026-02', null],
+          ['2026-03', 12],
+        ]),
       },
     ],
     mission: 'Agrupe uma série de eventos por semana ou mês e exporte o resultado com datas em formato ISO.',
@@ -398,7 +501,7 @@ print(f"Figura: histograma com {len(notas)} notas; boxplot resume a mesma distri
         label: "Conte notas em duas faixas escolhidas",
         code: "import matplotlib.pyplot as plt\n\nnotas = [1, 3, 4, 6, 8, 9]\nfig, ax = plt.subplots()\ncontagens, _, _ = ax.hist(notas, bins=[1, 5, 9], edgecolor='black')\nax.set(title='Notas em duas faixas', xlabel='Nota', ylabel='Frequência')\nprint(contagens.astype(int).tolist())\nplt.show()",
         output: "[3, 3]",
-        chart: {"type":"histogram","title":"Notas em duas faixas","values":[1,3,4,6,8,9],"bins":2,"xLabel":"Nota","yLabel":"Frequência"},
+        chart: {"type":"histogram","title":"Notas em duas faixas","values":[1,3,4,6,8,9],"binEdges":[1,5,9],"xLabel":"Nota","yLabel":"Frequência"},
       },
     ],
     mission: "Conte quantas notas ficam abaixo de 7. A mediana é 7. Troque `bins=3` por `bins=6` e explique por que o histograma muda e a mediana permanece igual.",
@@ -421,10 +524,10 @@ fig.tight_layout()
 print(f"subplots={axs.shape[0]}x{axs.shape[1]}; paineis={axs.size}; títulos={titulos}")`,
     output: "subplots=2x2; paineis=4; títulos=['Manhã', 'Tarde', 'Noite', 'Madrugada']",
     chart: { panels: [
-      { type: 'line', title: 'Manhã', x: [1, 2, 3], y: [1, 4, 6], xLabel: 'Amostra', yLabel: 'Valor' },
-      { type: 'line', title: 'Tarde', x: [1, 2, 3], y: [2, 6, 3], xLabel: 'Amostra', yLabel: 'Valor' },
-      { type: 'line', title: 'Noite', x: [1, 2, 3], y: [5, 1, 6], xLabel: 'Amostra', yLabel: 'Valor' },
-      { type: 'line', title: 'Madrugada', x: [1, 2, 3], y: [6, 2, 4], xLabel: 'Amostra', yLabel: 'Valor' },
+      { type: 'line', title: 'Manhã', x: [1, 2, 3], y: [1, 4, 6], xLabel: 'Amostra', yLabel: 'Valor', yLimits: [0, 6] },
+      { type: 'line', title: 'Tarde', x: [1, 2, 3], y: [2, 6, 3], xLabel: 'Amostra', yLabel: 'Valor', yLimits: [0, 6] },
+      { type: 'line', title: 'Noite', x: [1, 2, 3], y: [5, 1, 6], xLabel: 'Amostra', yLabel: 'Valor', yLimits: [0, 6] },
+      { type: 'line', title: 'Madrugada', x: [1, 2, 3], y: [6, 2, 4], xLabel: 'Amostra', yLabel: 'Valor', yLimits: [0, 6] },
     ] },
     examples: [
       {
@@ -512,11 +615,24 @@ for mes, linha in resumo.iterrows():
     receita = linha['receita_conhecida']
     print(f"{mes}: R$ {receita:.2f} conhecidos em {linha['conhecidos']}/{linha['pedidos']} pedidos.")`,
     output: "Importados: 7 registros; pedidos únicos: 6.\n2026-01: R$ 100.00 conhecidos em 2/2 pedidos.\n2026-02: R$ 90.00 conhecidos em 1/2 pedidos.\n2026-03: R$ 80.00 conhecidos em 2/2 pedidos.",
+    table: visualTable('Resumo mensal dos pedidos após remover o reenvio duplicado', ['mês', 'pedidos', 'valores conhecidos', 'receita conhecida (R$)', 'completo'], [
+      ['2026-01', 2, 2, 100, true],
+      ['2026-02', 2, 1, 90, false],
+      ['2026-03', 2, 2, 80, true],
+    ]),
     examples: [
       {
         label: "Encontre o pedido pendente depois da limpeza",
         code: pedidosLivraria + "\n\nprint('Linhas arquivadas sem alteração:', len(bruto))\nprint('Pedidos pendentes:', dados.loc[dados['receita_rs'].isna(), 'pedido'].tolist())\nprint('Pedidos gratuitos:', dados.loc[dados['receita_rs'].eq(0), 'pedido'].tolist())",
         output: "Linhas arquivadas sem alteração: 7\nPedidos pendentes: [104]\nPedidos gratuitos: [105]",
+        table: visualTable('Pedidos únicos após a limpeza; o bruto continua com sete linhas', ['pedido', 'data', 'receita (R$)', 'mês'], [
+          [101, '2026-01-03', 60, '2026-01'],
+          [102, '2026-01-10', 40, '2026-01'],
+          [103, '2026-02-02', 90, '2026-02'],
+          [104, '2026-02-10', null, '2026-02'],
+          [105, '2026-03-02', 0, '2026-03'],
+          [106, '2026-03-10', 80, '2026-03'],
+        ]),
       },
     ],
     mission: "Quanto a receita de fevereiro aumentaria se o reenvio fosse contado duas vezes? E quanto mudaria a quantidade de pedidos com valor conhecido se você tratasse a pendência como zero? Explique as duas decisões de limpeza em uma célula de texto.",
@@ -539,11 +655,21 @@ taxa_conjunta = 100 * validos['receita_conhecida'].sum() / validos['meta'].sum()
 print(f"Meta combinada: {taxa_conjunta:.1f}%")
 print(f"Média das taxas mensais: {taxas.mean():.1f}%")`,
     output: "2026-01: 80.0%\n2026-03: 100.0%\nMeta combinada: 87.8%\nMédia das taxas mensais: 90.0%",
+    table: visualTable('Atingimento mensal com a pendência indicada', ['mês', 'receita conhecida (R$)', 'meta (R$)', 'situação', 'atingimento'], [
+      ['2026-01', 100, 125, 'Completo', '80.0%'],
+      ['2026-02', 90, 100, 'Pendente; não calcular', '—'],
+      ['2026-03', 80, 80, 'Completo', '100.0%'],
+    ]),
     examples: [
       {
         label: "Mude o cenário e recalcule as três taxas",
         code: pedidosLivraria + "\n\nsimulacao = dados.copy()\nsimulacao.loc[simulacao['pedido'].eq(104), 'receita_rs'] = 20\nreceitas = simulacao.groupby('mes')['receita_rs'].sum(min_count=1)\nmetas = pd.Series({'2026-01': 125, '2026-02': 100, '2026-03': 80})\nfor mes, taxa in (100 * receitas / metas).items():\n    print(f'{mes}: {taxa:.1f}%')",
         output: "2026-01: 80.0%\n2026-02: 110.0%\n2026-03: 100.0%",
+        table: visualTable('Atingimento após confirmar R$ 20 no pedido pendente', ['mês', 'receita (R$)', 'meta (R$)', 'atingimento'], [
+          ['2026-01', 100, 125, '80.0%'],
+          ['2026-02', 110, 100, '110.0%'],
+          ['2026-03', 80, 80, '100.0%'],
+        ]),
       },
     ],
     mission: "Mostre como 180 ÷ 205 produz o resultado conjunto. Suponha que a receita do pedido 104 seja confirmada em R$ 20. Recalcule os três meses e explique por que a lista de meses incluídos mudou.",
@@ -570,12 +696,22 @@ print('Meses com receita pendente:', list(incompletos.index))
 plt.show()`,
     output: "Meses com receita pendente: ['2026-02']",
     chart: { type: 'bar', title: 'Receita conhecida dos pedidos registrados', x: ['01/2026 (2/2)', '02/2026 (1/2)', '03/2026 (2/2)'], y: [100, 90, 80], xLabel: 'Mês (pedidos com valor / registrados)', yLabel: 'Receita conhecida (R$)' },
+    table: visualTable('Valores que alimentam o gráfico de receita', ['mês', 'receita conhecida (R$)', 'pedidos com valor', 'pedidos registrados'], [
+      ['2026-01', 100, 2, 2],
+      ['2026-02', 90, 1, 2],
+      ['2026-03', 80, 2, 2],
+    ]),
     examples: [
       {
         label: "Mostre a cobertura em um gráfico separado",
         code: resumoLivraria + "\n\nimport matplotlib.pyplot as plt\n\ncobertura = 100 * resumo['conhecidos'] / resumo['pedidos']\nfig, ax = plt.subplots()\nax.bar(cobertura.index, cobertura)\nax.set(title='Pedidos com valor registrado', xlabel='Mês', ylabel='Cobertura (%)', ylim=(0, 110))\nprint('Cobertura abaixo de 100%:', cobertura.index[cobertura < 100].tolist())\nplt.show()",
         output: "Cobertura abaixo de 100%: ['2026-02']",
         chart: {"type":"bar","title":"Pedidos com valor registrado","x":["2026-01","2026-02","2026-03"],"y":[100,50,100],"xLabel":"Mês","yLabel":"Cobertura (%)"},
+        table: visualTable('Cobertura dos valores usados no gráfico', ['mês', 'com valores', 'pedidos', 'cobertura'], [
+          ['2026-01', 2, 2, '100%'],
+          ['2026-02', 1, 2, '50%'],
+          ['2026-03', 2, 2, '100%'],
+        ]),
       },
     ],
     mission: "Um colega diz que a receita caiu durante três meses seguidos. Responda com os números do gráfico, a pendência de fevereiro e uma informação que você pediria antes de aceitar essa conclusão.",
@@ -608,11 +744,24 @@ print(f"Conferido: R$ {valores.sum():.2f} em {len(valores)} de {len(dados)} pedi
 print("Pedidos com valor pendente:", pendentes)
 print("Meses com todos os valores registrados:", int(resumo['completo'].sum()))`,
     output: "Conferido: R$ 270.00 em 5 de 6 pedidos; 6/6 esperados.\nPedidos com valor pendente: [104]\nMeses com todos os valores registrados: 2",
+    table: visualTable('Conferência do resumo mensal contra a origem', ['mês', 'pedidos', 'com valor', 'receita conhecida (R$)', 'completo'], [
+      ['2026-01', 2, 2, 100, true],
+      ['2026-02', 2, 1, 90, false],
+      ['2026-03', 2, 2, 80, true],
+    ]),
     examples: [
       {
         label: "Compare os identificadores presentes e esperados",
         code: pedidosLivraria + "\n\nesperados = {101, 102, 103, 104, 105, 106}\nencontrados = set(dados['pedido'])\nprint('Arquivo completo:', sorted(esperados - encontrados))\nsimulados = encontrados - {106}\nprint('Após simular perda:', sorted(esperados - simulados))",
         output: "Arquivo completo: []\nApós simular perda: [106]",
+        table: visualTable('Registros presentes após a limpeza para conferir os identificadores', ['pedido', 'data', 'receita (R$)', 'mês'], [
+          [101, '2026-01-03', 60, '2026-01'],
+          [102, '2026-01-10', 40, '2026-01'],
+          [103, '2026-02-02', 90, '2026-02'],
+          [104, '2026-02-10', null, '2026-02'],
+          [105, '2026-03-02', 0, '2026-03'],
+          [106, '2026-03-10', 80, '2026-03'],
+        ]),
       },
     ],
     mission: "Remova o pedido 106 da tabela e execute novamente: a validação deve apontar o pedido ausente. Restaure-o. Em três frases, diga em quais meses já podemos avaliar a meta, qual atingiu a meta e quem precisa conferir o pedido 104 antes do fechamento.",
@@ -637,11 +786,19 @@ print(json_saida.getvalue())
 # produtos.to_parquet('produtos.parquet', index=False)
 # lidos_parquet = pd.read_parquet('produtos.parquet')`,
     output: '[{"produto":"Caderno","preco":12.5},{"produto":"Lápis","preco":3.0}]',
+    table: visualTable('Dados relidos e serializados como JSON', ['produto', 'preco'], [
+      ['Caderno', 12.5],
+      ['Lápis', 3.0],
+    ]),
     examples: [
       {
         label: "Confira a quantidade e o valor depois de reler o JSON",
         code: "from io import StringIO\nimport pandas as pd\n\noriginal = pd.DataFrame({'item': ['Borracha', 'Régua'], 'qtd': [4, 2]})\ntexto = original.to_json(orient='records', force_ascii=False)\nrecuperado = pd.read_json(StringIO(texto), orient='records')\nprint('Linhas:', len(recuperado))\nprint('Unidades:', recuperado['qtd'].sum())",
         output: "Linhas: 2\nUnidades: 6",
+        table: visualTable('Tabela recuperada após gravar e reler o JSON', ['item', 'qtd'], [
+          ['Borracha', 4],
+          ['Régua', 2],
+        ]),
       },
     ],
     mission: 'Leia JSON com StringIO, acrescente uma coluna e escreva o resultado. Depois instale um engine opcional, grave uma cópia em Excel e outra em Parquet e compare dimensões e tipos após ler os arquivos.',

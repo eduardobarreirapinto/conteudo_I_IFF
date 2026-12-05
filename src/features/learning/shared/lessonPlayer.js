@@ -93,19 +93,23 @@ function renderChartPanel(panel, panelIndex) {
 
     if (type === 'histogram') {
         const values = (panel.values || []).map(Number);
-        const bins = Math.max(1, Number(panel.bins) || 5);
+        const requestedEdges = Array.isArray(panel.binEdges) ? panel.binEdges.map(Number) : [];
+        const bins = Math.max(1, requestedEdges.length > 1 ? requestedEdges.length - 1 : Number(panel.bins) || 5);
         let min = Math.min(...values);
         let max = Math.max(...values);
         if (min === max) max = min + 1;
-        const binWidth = (max - min) / bins;
+        const edges = requestedEdges.length > 1 ? requestedEdges : Array.from({ length: bins + 1 }, (_, index) => min + ((max - min) * index) / bins);
         const frequencies = Array(bins).fill(0);
         values.forEach((value) => {
-            const index = Math.min(bins - 1, Math.floor((value - min) / binWidth));
-            frequencies[index] += 1;
+            if (value < edges[0] || value > edges.at(-1)) return;
+            const index = value === edges.at(-1)
+                ? bins - 1
+                : edges.findIndex((edge, edgeIndex) => edgeIndex < bins && value >= edge && value < edges[edgeIndex + 1]);
+            if (index >= 0 && index < bins) frequencies[index] += 1;
         });
         categoryLabels = frequencies.map((_, index) => {
-            const start = min + index * binWidth;
-            const end = min + (index + 1) * binWidth;
+            const start = edges[index];
+            const end = edges[index + 1];
             return `${formatTick(start)}–${formatTick(end)}`;
         });
         xValues = frequencies.map((_, index) => index);
@@ -294,6 +298,29 @@ function renderChart(chart) {
     return `<div class="chart-preview${panels.length > 1 ? ' chart-preview--grid' : ''}">${panels.map(renderChartPanel).join('')}</div>`;
 }
 
+function renderTable(table) {
+    if (!table || !Array.isArray(table.headers) || !Array.isArray(table.rows)) return '';
+
+    const headers = table.headers.map((header) => String(header));
+    const rows = table.rows.map((row) => Array.isArray(row)
+        ? row
+        : headers.map((header) => row?.[header] ?? null));
+    const caption = String(table.caption ?? 'Tabela do exemplo');
+    const head = headers.map((header) => `<th scope="col">${escapeHtml(header)}</th>`).join('');
+    const body = rows.map((row) => `<tr>${headers.map((_, index) => {
+        const value = row[index];
+        const isMissing = value === null || value === undefined;
+        return `<td${isMissing ? ' class="visual-table-missing"' : ''}>${isMissing ? 'NaN' : escapeHtml(value)}</td>`;
+    }).join('')}</tr>`).join('');
+
+    return `<div class="visual-table-scroll" role="region" aria-label="${escapeHtml(caption)}" tabindex="0"><table class="visual-table"><caption>${escapeHtml(caption)}<span>${rows.length} ${rows.length === 1 ? 'linha' : 'linhas'}</span></caption><thead><tr>${head}</tr></thead><tbody>${body}</tbody></table></div>`;
+}
+
+function renderExpectedVisuals({ table, chart } = {}) {
+    const tables = Array.isArray(table) ? table : table ? [table] : [];
+    return `${tables.map(renderTable).join('')}${chart ? renderChart(chart) : ''}`;
+}
+
 function renderSolvedExercises(exercises = []) {
     const cards = exercises.map((exercise, index) => {
         const code = String(exercise.code ?? '');
@@ -311,7 +338,7 @@ function renderSolvedExercises(exercises = []) {
                 <pre class="lesson-exercise-code" tabindex="0"><code>${isPython ? highlightPython(code) : escapeHtml(code)}</code></pre>
                 <div class="lesson-exercise-output">
                     <span class="lesson-exercise-output-prompt" aria-hidden="true">Out&nbsp;[${index + 1}]:</span>
-                    <div><h3>Saída esperada</h3><pre>${escapeHtml(output)}</pre></div>
+                    <div><h3>${exercise.table || exercise.chart ? 'Resultado visual e saída' : 'Saída esperada'}</h3>${renderExpectedVisuals(exercise)}<pre>${escapeHtml(output)}</pre></div>
                 </div>
             </article>` : `<div class="lesson-exercise-solution">${escapeHtml(exercise.solution ?? output)}</div>`;
         return `
@@ -380,7 +407,8 @@ export function initializeLessonPlayer(lessons, { guidance = '' } = {}) {
         const code = `${commentLine}${rawCode}`;
         const output = String(example.output ?? '');
         const chart = example.chart ?? (index === 0 ? lesson.chart : null);
-        const isVisual = Boolean(chart) || /\b(?:gráfico|figura|visualização)\b|\[plot/i.test(output);
+        const table = example.table ?? (index === 0 ? lesson.table : null);
+        const isVisual = Boolean(chart || table) || /\b(?:gráfico|figura|visualização)\b|\[plot/i.test(output);
         const codeLabel = String(example.label ?? (index === 0 ? lesson.codeLabel ?? (codeLanguage === 'python' ? 'Exemplo de código Python' : `Exemplo de código ${codeLanguage}`) : `Exemplo ${index + 1}`));
         const highlightedCode = codeLanguage.toLowerCase() === 'python' ? highlightPython(code) : escapeHtml(code);
 
@@ -394,7 +422,7 @@ export function initializeLessonPlayer(lessons, { guidance = '' } = {}) {
                 ${comment && !isPython ? `<p class="lesson-example-note">${escapeHtml(comment)}</p>` : ''}
                 <div class="expected-output" aria-label="Saída esperada do exemplo">
                     <h2 class="output-heading">${isVisual ? 'Visualização esperada' : 'Resultado esperado'}</h2>
-                    ${chart ? renderChart(chart) : ''}
+                    ${renderExpectedVisuals({ table, chart })}
                     <pre class="output-text${isVisual ? ' is-visual' : ''}">${escapeHtml(output)}</pre>
                 </div>
             </article>`;
@@ -403,8 +431,8 @@ export function initializeLessonPlayer(lessons, { guidance = '' } = {}) {
     function renderLesson(lesson, index) {
         const isExerciseLesson = Array.isArray(lesson.exercises);
         document.body.classList.toggle('exercise-only-view', isExerciseLesson);
-        const firstExample = lesson.code !== undefined || lesson.output !== undefined || lesson.chart
-            ? { code: lesson.code, output: lesson.output, chart: lesson.chart, codeLabel: lesson.codeLabel, codeLanguage: lesson.codeLanguage }
+        const firstExample = lesson.code !== undefined || lesson.output !== undefined || lesson.chart || lesson.table
+            ? { code: lesson.code, output: lesson.output, chart: lesson.chart, table: lesson.table, codeLabel: lesson.codeLabel, codeLanguage: lesson.codeLanguage }
             : null;
         const examples = isExerciseLesson ? [] : [firstExample, ...(Array.isArray(lesson.examples) ? lesson.examples : [])].filter(Boolean);
 

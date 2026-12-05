@@ -1,12 +1,33 @@
 import { appPath } from '../navigation/routes.js';
 
-const PORTRAITS = [
-  { image: 'elon-musk.png', x: -2.45 },
-  { image: 'alan-turing.png', x: 0 },
-  { image: 'professor-girafales.png', x: 2.45 },
-];
+const PREVIEWS = Object.freeze({
+  library: {
+    id: 'library-preview',
+    portraits: [
+      { image: 'bill-gates.png', x: -2.45 },
+      { image: 'stephen-hawking.png', x: 0 },
+      { image: 'nikola-tesla.png', x: 2.45 },
+    ],
+  },
+  laboratory: {
+    id: 'lab-preview',
+    portraits: [
+      { image: 'elon-musk.png', x: -2.45 },
+      { image: 'alan-turing.png', x: 0 },
+      { image: 'professor-girafales.png', x: 2.45 },
+    ],
+  },
+});
+
+export function createLibraryPreview(scene, houseRoot) {
+  createInteriorPreview(scene, houseRoot, PREVIEWS.library);
+}
 
 export function createLaboratoryPreview(scene, houseRoot) {
+  createInteriorPreview(scene, houseRoot, PREVIEWS.laboratory);
+}
+
+function createInteriorPreview(scene, houseRoot, { id, portraits }) {
   const sharedAssets = appPath('src/assets/shared/');
   const portraitAssets = appPath('src/features/salao_jogos/assets/portraits/');
 
@@ -32,27 +53,27 @@ export function createLaboratoryPreview(scene, houseRoot) {
     place(BABYLON.MeshBuilder.CreateBox(name, dimensions, scene), material, x, y, z)
   );
 
-  const floorMaterial = texturedMaterial('lab-preview-tiles', `${sharedAssets}chao.jpg`, 6.5);
-  const wallMaterial = texturedMaterial('lab-preview-plaster', `${sharedAssets}textura_parede.jpg`);
-  const ceilingMaterial = texturedMaterial('lab-preview-ceiling-tiles', `${sharedAssets}teto.jpg`, 20);
+  const floorMaterial = texturedMaterial(`${id}-tiles`, `${sharedAssets}chao.jpg`, 6.5);
+  const wallMaterial = texturedMaterial(`${id}-plaster`, `${sharedAssets}textura_parede.jpg`);
+  const ceilingMaterial = texturedMaterial(`${id}-ceiling-tiles`, `${sharedAssets}teto.jpg`, 20);
   const floor = place(
-    BABYLON.MeshBuilder.CreateGround('lab-preview-floor', { width: 10, height: 10.11 }, scene),
+    BABYLON.MeshBuilder.CreateGround(`${id}-floor`, { width: 10, height: 10.11 }, scene),
     floorMaterial, 0, 0, -0.055,
   );
   floor.receiveShadows = true;
 
   for (const side of [-1, 1]) {
-    addBox(`lab-preview-side-wall-${side}`, { width: 0.1, height: 3.5, depth: 10 }, wallMaterial, side * 5, 1, 0);
+    addBox(`${id}-side-wall-${side}`, { width: 0.1, height: 3.5, depth: 10 }, wallMaterial, side * 5, 1, 0);
   }
-  addBox('lab-preview-end-wall', { width: 10, height: 3.5, depth: 0.1 }, wallMaterial, 0, 1, 5);
-  addBox('lab-preview-ceiling', { width: 10, height: 0.1, depth: 10 }, ceilingMaterial, 0, 2.7, 0);
+  addBox(`${id}-end-wall`, { width: 10, height: 3.5, depth: 0.1 }, wallMaterial, 0, 1, 5);
+  addBox(`${id}-ceiling`, { width: 10, height: 0.1, depth: 10 }, ceilingMaterial, 0, 2.7, 0);
 
-  const frameMaterial = new BABYLON.StandardMaterial('lab-preview-portrait-frame', scene);
+  const frameMaterial = new BABYLON.StandardMaterial(`${id}-portrait-frame`, scene);
   frameMaterial.diffuseColor = new BABYLON.Color3(0.12, 0.22, 0.22);
   frameMaterial.specularColor = new BABYLON.Color3(0.35, 0.35, 0.35);
 
-  PORTRAITS.forEach(({ image, x }, index) => {
-    const prefix = `lab-preview-portrait-${index}`;
+  portraits.forEach(({ image, x }, index) => {
+    const prefix = `${id}-portrait-${index}`;
     addBox(`${prefix}-frame`, { width: 1.56, height: 2.18, depth: 0.08 }, frameMaterial, x, 1.53, 4.92);
 
     const portraitMaterial = texturedMaterial(`${prefix}-image`, `${portraitAssets}${image}`);
@@ -62,6 +83,5 @@ export function createLaboratoryPreview(scene, houseRoot) {
       portraitMaterial, x, 1.53, 4.865,
     );
     portrait.rotation.y = Math.PI;
-
   });
 }

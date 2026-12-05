@@ -1,4 +1,5 @@
 import { getWebBook } from './web_books.js';
+import { buildWebPreview } from './web_previews.js';
 
 const content = document.querySelector('#web-course-content');
 const progress = document.querySelector('#course-progress');
@@ -135,7 +136,35 @@ function codeLocation(code, file, kind) {
   return { label: file || defaultFile, mode: 'editor', expected };
 }
 
-function renderCodePanel({ code, output, index, kind, file }) {
+function renderWebPreview(code, title, index, kind) {
+  const lesson = route.book.lessons[route.lessonIndex];
+  const preview = buildWebPreview({ book: route.book.id, lesson, code, title });
+  if (!preview) return '';
+
+  const frameTitle = `Prévia de ${title}`;
+  const sizes = preview.responsive
+    ? `<fieldset class="web-preview-widths"><legend>Largura da janela</legend>
+        <label><input type="radio" name="preview-${kind}-${index}" value="fit" checked> Disponível</label>
+        <label><input type="radio" name="preview-${kind}-${index}" value="narrow"> Estreita</label>
+        <label><input type="radio" name="preview-${kind}-${index}" value="wide"> Larga</label>
+      </fieldset>`
+    : '';
+
+  return `<figure class="web-preview">
+    <figcaption><strong>${escapeHtml(preview.label)}</strong>${preview.tab ? ` <span class="web-preview-tab">Aba: ${escapeHtml(preview.tab)}</span>` : ''}</figcaption>
+    ${preview.note ? `<p>${escapeHtml(preview.note)}</p>` : ''}
+    ${preview.document ? `${sizes}<div class="web-preview-viewport"><iframe
+      title="${escapeHtml(frameTitle)}"
+      class="${preview.tall ? 'web-preview-tall' : ''}"
+      loading="lazy"
+      sandbox="allow-scripts allow-forms"
+      referrerpolicy="no-referrer"
+      srcdoc="${escapeHtml(preview.document)}"
+    ></iframe></div>` : ''}
+  </figure>`;
+}
+
+function renderCodePanel({ code, output, index, kind, file, title }) {
   const { label, mode, expected } = codeLocation(code, file, kind);
   const isExample = kind === 'example';
   const copyLabel = isExample ? 'Copiar código' : 'Copiar solução';
@@ -157,6 +186,7 @@ function renderCodePanel({ code, output, index, kind, file }) {
     </div>
     <div class="web-code-result">
       <h4>Resultado esperado${expected ? ` · ${expected}` : ''}</h4>
+      ${renderWebPreview(code, title, index, kind)}
       <pre>${escapeHtml(output)}</pre>
     </div>
   </div>`;
@@ -169,7 +199,7 @@ function renderVsCodeGuide() {
 function renderExample(example, index) {
   return `<article class="web-example" aria-label="Exemplo ${index + 1}: ${escapeHtml(example.title)}">
     <h3 class="web-example-title">Exemplo ${index + 1} · ${escapeHtml(example.title)}</h3>
-    ${renderCodePanel({ code: example.code, output: example.output, index, kind: 'example', file: example.file })}
+    ${renderCodePanel({ code: example.code, output: example.output, index, kind: 'example', file: example.file, title: example.title })}
     <p class="web-example-comment">${escapeHtml(example.comment)}</p>
   </article>`;
 }
@@ -184,7 +214,7 @@ function renderExercises(lesson) {
     </summary>
     <div class="exercise-answer">
       <h3 class="exercise-answer-title">Resolução comentada</h3>
-      ${renderCodePanel({ code: exercise.solution, output: exercise.output, index, kind: 'exercise', file: exercise.file })}
+      ${renderCodePanel({ code: exercise.solution, output: exercise.output, index, kind: 'exercise', file: exercise.file, title: exercise.title })}
       <aside class="exercise-comment"><strong>Comentário</strong><p>${escapeHtml(exercise.commentary)}</p></aside>
     </div>
   </details>`).join('');

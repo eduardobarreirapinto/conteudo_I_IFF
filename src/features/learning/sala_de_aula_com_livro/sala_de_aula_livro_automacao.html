@@ -7,32 +7,33 @@
     <title>Livro Digital - Automação</title>
     <link rel="stylesheet" href="./css/sala_de_aula_livro_automacao.css">
     <script src="https://kit.fontawesome.com/b0f29e9bfe.js" crossorigin="anonymous"></script>
-    <script type="module" src="./js/sala_de_aula_livro_python.js"></script>
+    <script type="module" src="./js/book_navigation.js"></script>
 </head>
 <body>
+    <main class="book-section automation-book" data-book="automacao" aria-label="Livro de introdução à automação">
     <div class = "logos">
-        <img id="iff_logo" src="./img/book-mark-i.svg" alt="Marca IFF"></a>
+        <img src="./img/book-mark-i.svg" alt="Marca IFF">
     </div>
-    <input type="text" class="searchbar"></input>
-    <button id="prev-btn">
+    <input type="text" class="searchbar" aria-label="Busca no livro">
+    <button id="prev-btn" class="prev-btn" type="button" aria-label="Página anterior">
         <i class="fas fa-arrow-circle-left"></i>
     </button>
     <!-- The Book -->
     <div id="book" class="book">
-        <div id="cont_pag" >0</div>
+        <div id="cont_pag" class="cont-pag" role="status" aria-label="Página atual">1</div>
         <!-- Paper 1 -->
         <div id="p1" class="paper">
             <div class="front">
                 <div id="f1" class="front-content">
                     <h2 class="book-title">Introdução à Automação</h2>
-                    <img class="cover-img" src="./img/gpib.jpg" alt="Introdução à Programação com Python">
+                    <img class="cover-img" src="./img/gpib.jpg" alt="Introdução à Automação">
                 </div>
             </div>
             <div class="back">
                 <div id="b1" class="back-content">
-                    <h2>"Automatize seus sistemas e tenha mais tempo para tomar café" </h2>
+                    <h2>Conceitos de automação e eletrônica</h2>
                     <div class="content">
-                        <p></p>
+                        <p>Veja como a automação organiza tarefas repetitivas e onde a eletrônica entra no controle de sistemas.</p>
                     </div>
                 </div>
             </div>
@@ -43,14 +44,8 @@
                 <div id="f2" class="front-content">
                     <div class="flex">
                         <h2>Conceitos Básicos</h2>
-                        <!--<div class="itens"><a href="#"><h3>Sendo preparado...</h3></a></div>-->
-                                       
+                        <p>A automação permite que tarefas e processos sejam executados de forma mais rápida e precisa, reduzindo erros humanos e melhorando a eficiência geral.</p>
                     </div>
-                </div>
-            </div>
-            <div class="back">
-                <div id="b2" class="back-content">
-                    <h2>A automação permite que tarefas e processos sejam executados de forma mais rápida e precisa, reduzindo erros humanos e melhorando a eficiência geral.</h2>
                 </div>
             </div>
         </div>
@@ -60,28 +55,19 @@
                 <div id="f3" class="front-content">
                     <div class="flex">
                         <h2>Conceitos de Eletrônica</h2>
-                        <!--<div class="itens"><a href="#"><h3>Sendo preparado...</h3></a></div>-->
-                                  
                     </div>
-                </div>
-            </div>
-            <div class="back">
-                <div id="b3" class="back-content">
-                    <h2>Continue firme!</h2>
-                    <h2>Nunca pare de estudar!</h2>
                 </div>
             </div>
         </div>
     </div>
 
-    <button id="next-btn">
+    <button id="next-btn" class="next-btn" type="button" aria-label="Próxima página">
         <i class="fas fa-arrow-circle-right"></i>
     </button>
 
     <div class = "logos">
-        <img id="iff_logo" src="./img/book-mark-ff.svg" alt="Marca IFF"></a>
+        <img src="./img/book-mark-ff.svg" alt="Marca IFF">
     </div>
-
-
+    </main>
 </body>
 </html>

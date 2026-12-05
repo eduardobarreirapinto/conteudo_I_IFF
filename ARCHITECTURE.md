@@ -12,7 +12,9 @@ O site é uma aplicação estática multipágina (MPA), compilada com Vite. A en
 - `src/assets/shared/`: modelos e texturas 3D compartilhados entre áreas.
 - `src/navigation/routes.js`: mapa de caminhos públicos.
 - `src/navigation/bookReturn.js`: contrato para retorno da aula ao livro.
-- `src/scenes/` e `src/styles/`: cena e estilos compartilhados da página inicial.
+- `src/scenes/`: cena inicial, layout único do campus e prévias internas reutilizadas.
+- `src/styles/`: estilos compartilhados da página inicial.
+- `scripts/build-inventory.mjs`: fonte única de páginas e recursos que entram no build.
 
 Os diretórios antigos na raiz contêm apenas páginas leves de redirecionamento. Eles preservam URLs previamente compartilhadas, mas não são mais a fonte dos conteúdos. Novas páginas devem entrar na árvore canônica de `src/` e ser ligadas pelo mapa de rotas quando atravessarem áreas.
 
@@ -26,10 +28,13 @@ A navegação entre páginas usa URLs reais, compatíveis com histórico, favori
 
 ## Build de produção
 
-O Vite inclui todas as páginas HTML canônicas e os aliases, excluindo ferramentas, dependências e saída do build. Isso mantém as páginas diretas disponíveis no artefato final. `runtimeAssetsPlugin` publica arquivos carregados por nome durante o runtime, como modelos Babylon.js; sua lista explícita precisa ser atualizada ao acrescentar esses recursos.
+O inventário compartilhado inclui `index.html`, as páginas em `src/pages/` e `src/features/` e os quatro diretórios de aliases registrados no README. Novos diretórios não passam a fazer parte do build por acidente: precisam ser incluídos explicitamente no inventário. Isso preserva links públicos sem empacotar ferramentas ou arquivos gerados.
 
+`npm run build` executa `scripts/verify-production-output.mjs`, que confere páginas, rotas canônicas e recursos runtime essenciais.
 
-pm run build` executa `scripts/verify-production-output.mjs`, que confere páginas, rotas canônicas e recursos runtime essenciais.
+O plugin publica arquivos carregados por caminhos em runtime, como modelos e texturas Babylon.js. O verificador e o plugin usam o mesmo inventário, evitando que uma página ou recurso seja verificado com uma lista diferente daquela usada pelo build.
+
+As casas compartilham uma configuração de posições e rotações (`src/scenes/campusLayout.js`). A geometria das prévias internas também é comum (`src/scenes/InteriorPreview.js`); cada ambiente fornece apenas seus próprios retratos.
 
 ## Laboratórios 3D de metrologia
 
@@ -46,6 +51,7 @@ Carregue o motor e os recursos 3D apenas ao entrar no laboratório. Mantenha uni
 ## Pendências para a publicação
 
 - Inspecionar o artefato no host final, incluindo hospedagem em subcaminho.
-- Fixar e revisar scripts de terceiros e política de segurança de conteúdo.
+- Substituir ou fixar os scripts Babylon.js atualmente carregados de CDN e definir integridade e política de segurança de conteúdo.
 - Validar navegação por teclado, leitor de tela e controles 3D.
 - Configurar HTTPS, cache e cabeçalhos do provedor.
+- Adicionar verificações automatizadas para navegação, livros e interações das cenas; hoje a checagem de produção cobre estrutura e recursos publicados.

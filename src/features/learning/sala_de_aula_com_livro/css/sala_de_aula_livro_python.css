@@ -139,6 +139,11 @@
     text-align: center;
 }
 
+.complementar-hint a {
+    color: var(--book-accent);
+    text-decoration: underline;
+}
+
 @media (prefers-reduced-motion: reduce) {
     .book-section--estatistica *,
     .book-section--matematica * {
@@ -1151,8 +1156,6 @@ color: #FFF;
     }
 }
 
-#livro-estatistica .back { display: flex; }
-
 @media only screen and (max-width: 810px) {
     * {
         margin: 0;
@@ -1244,6 +1247,10 @@ color: #FFF;
 .book-section {
     position: relative;
     perspective: 1800px;
+}
+
+.book-section[hidden] {
+    display: none;
 }
 
 .book {
@@ -1405,6 +1412,14 @@ color: #FFF;
     font-size: .72rem;
     text-align: center;
     font-variant-numeric: tabular-nums;
+}
+
+.book-section .book-last-page-on-left .cont-pag {
+    right: calc(100% + 13px);
+}
+
+.book-section .book-last-page-on-left::before {
+    display: none;
 }
 
 @media only screen and (max-width: 810px) {

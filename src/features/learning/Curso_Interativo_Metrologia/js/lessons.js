@@ -274,6 +274,14 @@ print("colunas:", ", ".join(dados.columns))
 print("linhas:", len(dados))
 print("unidades:", sorted(dados["unidade"].unique().tolist()))
 print("origem:", dados.loc[0, "origem"])`,
+    table: {
+      caption: "Registros simulados com metadados",
+      headers: ["execucao", "instante", "indicacao", "unidade", "metodo", "origem"],
+      rows: [
+        ["SIM-001", "2026-01-15T10:00:00", 20.14, "°C", "sensor_simulado_v1", "fixture didática"],
+        ["SIM-001", "2026-01-15T10:00:01", 20.16, "°C", "sensor_simulado_v1", "fixture didática"],
+      ],
+    },
     output: `colunas: execucao, instante, indicacao, unidade, metodo, origem
 linhas: 2
 unidades: ['°C']
@@ -868,6 +876,18 @@ print(f"Repetição da média: {u_rep_C:.4f} °C")
 print(f"Correção do leitor: {u_leitor_C:.4f} °C")
 print(f"Reta, incluindo a covariância: {math.sqrt(var_reta_C2):.4f} °C")
 print(f"Incerteza padrão combinada: {u_c:.4f} °C")`,
+    table: [
+      {
+        caption: "Pontos da calibração simulada",
+        headers: ["referência (°C)", "tensão (V)", "u da calibração (V)"],
+        rows: [[0, 0.5, 0.002], [10, 0.6, 0.002], [20, 0.7, 0.002]],
+      },
+      {
+        caption: "Indicações repetidas do banho",
+        headers: ["sequência", "tensão bruta (V)", "status"],
+        rows: [[1, 0.649, "OK"], [2, 0.65, "OK"], [3, 0.651, "OK"]],
+      },
+    ],
     output: "Temperatura estimada: 15.00 °C\nRepetição da média: 0.0577 °C\nCorreção do leitor: 0.2500 °C\nReta, incluindo a covariância: 0.1354 °C\nIncerteza padrão combinada: 0.2901 °C",
     mission: "Faça uma tabela com as três contribuições, suas unidades e a origem de cada valor. Qual delas diminuiria com mais repetições? Mesmo que essa parcela chegasse a zero, o dobro de u_c caberia na meia tolerância de 0,50 °C?"
   },

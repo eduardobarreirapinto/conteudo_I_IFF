@@ -38,7 +38,7 @@ function createPaper(frontContent, backContent) {
   const front = element('div', 'front');
   const back = element('div', 'back');
   front.append(frontContent);
-  back.append(backContent);
+  if (backContent) back.append(backContent);
   paper.append(front, back);
   return paper;
 }
@@ -66,7 +66,7 @@ function createCover(book, volume) {
   return cover;
 }
 
-function createStudyGuide() {
+function createStudyGuide(book) {
   const guide = element('div', 'back-content web-book-note');
   const steps = element('ol', 'web-study-steps');
   [
@@ -79,7 +79,11 @@ function createStudyGuide() {
     step.append(element('strong', '', action), description);
     steps.append(step);
   });
-  guide.append(element('h2', '', 'Como estudar'), steps);
+  guide.append(
+    element('h2', '', book.title),
+    element('p', '', book.subtitle),
+    steps,
+  );
   return guide;
 }
 
@@ -104,22 +108,12 @@ function createLessonPaper(book, lesson, index) {
   if (index === 0) {
     const mobileGuide = element('details', 'web-mobile-guide');
     mobileGuide.append(element('summary', '', 'Como estudar'));
-    mobileGuide.append(createStudyGuide().querySelector('ol'));
+    mobileGuide.append(createStudyGuide(book).querySelector('ol'));
     topic.append(mobileGuide);
   }
 
-  const back = element('div', 'back-content web-book-note');
-  if (lesson.mission) {
-    const mission = element('p', '', lesson.mission);
-    back.append(element('h2', '', 'Missão prática'), mission);
-    const mobileMission = element('p', 'web-mobile-mission');
-    mobileMission.append(element('strong', '', 'Missão prática'), ' · ' + lesson.mission);
-    topic.append(mobileMission);
-  } else {
-    back.append(element('h2', '', 'Revise o tópico'), element('p', '', 'Explique o que aprendeu e confira as resoluções dos exercícios.'));
-  }
   front.append(topic);
-  return createPaper(front, back);
+  return createPaper(front);
 }
 
 function renderBook(book) {
@@ -137,7 +131,6 @@ function renderBook(book) {
   const section = element('section', 'book-section web-book-section');
   section.id = 'conteudo';
   section.dataset.book = book.id;
-  section.dataset.manageBookFaces = '';
   section.setAttribute('aria-label', 'Livro digital de ' + book.title);
 
   const requestedTopic = new URLSearchParams(window.location.search).get('topico');
@@ -154,7 +147,7 @@ function renderBook(book) {
   counter.setAttribute('aria-live', 'polite');
   counter.setAttribute('aria-atomic', 'true');
   counter.setAttribute('aria-label', 'Página atual do livro');
-  pages.append(counter, createPaper(createCover(book, volume), createStudyGuide()));
+  pages.append(counter, createPaper(createCover(book, volume), createStudyGuide(book)));
   book.lessons.forEach((lesson, index) => pages.append(createLessonPaper(book, lesson, index)));
 
   section.append(

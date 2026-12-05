@@ -1,6 +1,7 @@
 import { appPath, routeHref } from '../navigation/routes.js';
-import { createLaboratoryPreview } from './LaboratoryPreview.js';
-import { createLibraryPreview } from './LibraryPreview.js';
+import { createLaboratoryPreview, createLibraryPreview } from './InteriorPreview.js';
+import { CAMPUS_HOUSES } from './campusLayout.js';
+import { MOUSE_PITCH_SENSITIVITY, MOUSE_YAW_SENSITIVITY } from './cameraControls.js';
 
 const SITE_ASSETS = appPath('src/assets/site/');
 const WALK_KEYS = new Set(['ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight', 'w', 'a', 's', 'd']);
@@ -22,25 +23,13 @@ export function initHomeScene(canvasId) {
   camera.setTarget(new BABYLON.Vector3(0, 2.15, 2.5));
   scene.activeCamera = camera;
 
-  const salaoJogosEntry = createEntryState(
+  const entries = CAMPUS_HOUSES.map(({ id, worldX, worldZ, worldYaw }) => createEntryState(
     scene,
-    'salaoJogos',
-    new BABYLON.Vector3(14, 0, 11.8),
-    -Math.PI / 2,
-  );
-  const libraryEntry = createEntryState(
-    scene,
-    'library',
-    new BABYLON.Vector3(0, 0, 0),
-    0,
-  );
-  const laboratoryEntry = createEntryState(
-    scene,
-    'laboratory',
-    new BABYLON.Vector3(-14, 0, 11.8),
-    Math.PI / 2,
-  );
-  const entries = [salaoJogosEntry, libraryEntry, laboratoryEntry];
+    id,
+    new BABYLON.Vector3(worldX, 0, worldZ),
+    worldYaw,
+  ));
+  const [salaoJogosEntry, libraryEntry, laboratoryEntry] = entries;
 
   createCloudySky(scene);
   createLawn(scene);
@@ -250,8 +239,12 @@ export function initHomeScene(canvasId) {
     const dy = event.clientY - lastPointerY;
     lastPointerX = event.clientX;
     lastPointerY = event.clientY;
-    camera.rotation.y += dx * 0.003;
-    camera.rotation.x = BABYLON.Scalar.Clamp(camera.rotation.x + dy * 0.002, -0.42, 0.48);
+    camera.rotation.y -= dx * MOUSE_YAW_SENSITIVITY;
+    camera.rotation.x = BABYLON.Scalar.Clamp(
+      camera.rotation.x + dy * MOUSE_PITCH_SENSITIVITY,
+      -0.42,
+      0.48,
+    );
   });
   canvas.addEventListener('pointerleave', () => {
     if (!dragging) canvas.style.cursor = 'grab';
