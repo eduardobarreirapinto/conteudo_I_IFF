@@ -26,10 +26,9 @@ function link(label, href, className) {
   return anchor;
 }
 
-function courseUrl(bookId, lessonId, exercise = false) {
+function courseUrl(bookId, lessonId) {
   const path = appPath('src/features/learning/Curso_Interativo_Desenvolvimento_Web/web_course.html');
   const parameters = new URLSearchParams({ livro: bookId, aula: lessonId });
-  if (exercise) parameters.set('tipo', 'exercicios');
   return path + '?' + parameters;
 }
 
@@ -95,15 +94,6 @@ function createLessonPaper(book, lesson, index) {
   lessonLink.setAttribute('aria-label', 'Abrir tópico: ' + lesson.title);
   lessonItem.append(lessonLink);
   topic.append(lessonItem);
-
-  if (lesson.exercises?.length) {
-    const exercisesItem = element('div', 'itens');
-    const exercisesLabel = 'Exercícios · ' + lesson.exercises.length + ' resolvidos';
-    const exercisesLink = link(exercisesLabel, courseUrl(book.id, lesson.id, true));
-    exercisesLink.setAttribute('aria-label', exercisesLabel + ' · ' + lesson.title);
-    exercisesItem.append(exercisesLink);
-    topic.append(exercisesItem);
-  }
 
   if (index === 0) {
     const mobileGuide = element('details', 'web-mobile-guide');

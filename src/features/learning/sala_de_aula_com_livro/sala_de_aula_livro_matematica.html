@@ -1,125 +1,79 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="pt-BR">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="theme-color" content="#f5f4dc">
-    <title>Livro de Matemática · Ambiente Virtual</title>
+    <meta name="theme-color" content="#f4f5f1">
+    <meta name="description" content="Livro interativo de Cálculo I: limites, derivadas, integrais e aplicações com gráficos manipuláveis.">
+    <title>Cálculo I Interativo | Educação</title>
     <link rel="stylesheet" href="./css/sala_de_aula_livro_python.css">
-    <script src="https://kit.fontawesome.com/112d97f960.js" crossorigin="anonymous"></script>
-    <script type="module" src="./js/book_navigation.js"></script>
+    <link rel="stylesheet" href="./css/sala_de_aula_livro_calculo.css">
+    <script type="module" src="./js/calculo1_book.js"></script>
 </head>
-<body>
-    <div class="anterior">
-        <a href="./sala_de_aula_catalogo_matematica.html" aria-label="Voltar aos livros de Matemática">
-            <i class="fa-solid fa-arrow-left" aria-hidden="true"></i>
-            <h3>Voltar aos livros</h3>
+<body class="calculo-book-page">
+    <div class="anterior calculo-back-link">
+        <a href="./sala_de_aula_catalogo_matematica.html" aria-label="Voltar ao catálogo de Matemática">
+            <span aria-hidden="true">←</span>
+            <span>Voltar ao catálogo</span>
         </a>
     </div>
 
-    <section id="livro-matematica" class="book-section book-section--matematica" data-book="matematica" aria-label="Sala de aula de Matemática">
-        <div class="logos-I">
-            <img class="iff-logo" src="./img/book-mark-i.svg" alt="Marca IFF">
-        </div>
-
-        <button class="prev-btn" type="button" aria-label="Página anterior do livro de Matemática">
-            <i class="fa-solid fa-circle-arrow-left" aria-hidden="true"></i>
-        </button>
-
-        <div class="book">
-            <div class="cont-pag" role="status" aria-live="polite" aria-atomic="true" aria-label="Página atual do livro de Matemática">1</div>
-
-            <div class="paper">
-                <div class="front">
-                    <div class="front-content matematica-capa">
-                        <p class="complementar-kicker">MATEMÁTICA · COLEÇÃO COMPLEMENTAR</p>
-                        <h1 class="book-title">Matemática para medir</h1>
-                        <p class="complementar-subtitle">Modelos · Medições · Sensores</p>
-                        <img class="cover-img complementar-cover" src="./img/capa-matematica.svg" alt="Ilustração de eixos cartesianos, uma reta e um ponto de medição">
-                    </div>
-                </div>
-                <div class="back">
-                    <div class="back-content book-quote complementary-note">
-                        <p class="complementar-kicker">BEM-VINDA, BEM-VINDO</p>
-                        <h2>A matemática ajuda a explicar como os dados se relacionam.</h2>
-                        <p class="quote-source">Nesta sala, ideias matemáticas ganharão forma em modelos, gráficos e aplicações à medição.</p>
-                    </div>
-                </div>
+    <main>
+        <section id="livro-calculo-i" class="book-section book-section--calculo" data-book="calculo-i" aria-label="Livro interativo de Cálculo I">
+            <div class="calculo-toolbar" aria-label="Atalhos do livro">
+                <span class="calculo-toolbar-title">CÁLCULO I · LIVRO INTERATIVO</span>
+                <button class="calculo-open-toc" type="button" data-open-toc>Índice de tópicos</button>
             </div>
 
-            <div class="paper">
-                <div class="front">
-                    <div class="front-content">
-                        <div class="flex">
-                            <h2>1 · Medidas e números</h2>
-                            <p>Comece entendendo unidades, frações, decimais e razões. Cada assunto tem exemplos resolvidos e dez exercícios comentados.</p>
-                            <div class="itens"><a href="../Curso_Interativo_Matematica/matematica.html?aula=mat_unidades"><h3>Grandezas, medidas e unidades</h3></a></div>
-                            <div class="itens"><a href="../Curso_Interativo_Matematica/matematica.html?aula=mat_unidades_exercicios"><h3>Exercícios · 10 resolvidos</h3></a></div>
-                            <div class="itens"><a href="../Curso_Interativo_Matematica/matematica.html?aula=mat_decimais"><h3>Frações, decimais e arredondamento</h3></a></div>
-                            <div class="itens"><a href="../Curso_Interativo_Matematica/matematica.html?aula=mat_decimais_exercicios"><h3>Exercícios · 10 resolvidos</h3></a></div>
-                            <div class="itens"><a href="../Curso_Interativo_Matematica/matematica.html?aula=mat_razoes"><h3>Razões, proporções e taxas</h3></a></div>
-                            <div class="itens"><a href="../Curso_Interativo_Matematica/matematica.html?aula=mat_razoes_exercicios"><h3>Exercícios · 10 resolvidos</h3></a></div>
+            <button class="prev-btn calculo-page-arrow" type="button" aria-label="Voltar uma abertura do livro">
+                <span aria-hidden="true">←</span>
+            </button>
+
+            <div class="book" aria-label="Páginas do livro">
+                <div class="cont-pag" role="status" aria-live="polite" aria-atomic="true" aria-label="Paginação do livro">1</div>
+                <div class="paper calculo-cover-paper">
+                    <div class="front">
+                        <div class="front-content calculo-cover">
+                            <span class="calculo-cover-kicker">MATEMÁTICA · CIÊNCIAS · ENGENHARIA</span>
+                            <h1>Cálculo I</h1>
+                            <p class="calculo-cover-subtitle">Variação, acumulação e mudança</p>
+                            <svg class="calculo-cover-art" viewBox="0 0 520 260" role="img" aria-label="Uma curva, sua tangente e a área acumulada sob o gráfico">
+                                <defs>
+                                    <linearGradient id="cover-area" x1="0" y1="0" x2="0" y2="1">
+                                        <stop offset="0" stop-color="#45c6b6" stop-opacity=".45" />
+                                        <stop offset="1" stop-color="#45c6b6" stop-opacity=".04" />
+                                    </linearGradient>
+                                </defs>
+                                <path d="M55 214H474M80 232V28" fill="none" stroke="#dbe6f0" stroke-width="2" />
+                                <path d="M80 214C155 202 184 170 229 144C293 108 342 73 450 48L450 214Z" fill="url(#cover-area)" />
+                                <path d="M80 214C155 202 184 170 229 144C293 108 342 73 450 48" fill="none" stroke="#46c6b6" stroke-width="5" stroke-linecap="round" />
+                                <path d="M151 209L310 104" fill="none" stroke="#ffbe73" stroke-width="3" stroke-dasharray="8 8" />
+                                <circle cx="229" cy="144" r="8" fill="#fff" stroke="#ffbe73" stroke-width="4" />
+                                <text x="320" y="45" fill="#e7f1fb" font-size="20" font-family="Segoe UI, sans-serif">f(x)</text>
+                                <text x="283" y="129" fill="#ffcb91" font-size="18" font-family="Segoe UI, sans-serif">tangente</text>
+                            </svg>
+                            <div class="calculo-cover-footer"><span><span data-topic-total>21</span> t&#243;picos &#183; &#237;ndice paginado</span><span>escolha uma ideia</span></div>
+                        </div>
+                    </div>
+                    <div class="back">
+                        <div class="back-content calculo-cover-note">
+                            <span class="calculo-overline">ÍNDICE DE TÓPICOS</span>
+                            <h2>Escolha um assunto nas páginas seguintes.</h2>
+                            <p>Escolha um dos <span data-topic-total>21</span> t&#243;picos. Cada aula continua neste livro em uma abertura com explica&#231;&#227;o e laborat&#243;rio visual.</p>
+                            <p class="calculo-cover-note-end">As folhas viram em sequ&ecirc;ncia; use as setas laterais ou as teclas &larr; e &rarr;.</p>
                         </div>
                     </div>
                 </div>
-                <div class="back">
-                    <div class="back-content book-quote complementary-note">
-                        <p class="complementar-kicker">COMO ESTUDAR</p>
-                        <h2>Resolva no papel e depois confira o raciocínio.</h2>
-                        <p class="quote-source">Observe as unidades, escreva as etapas e só então abra a solução comentada.</p>
-                    </div>
-                </div>
             </div>
 
-            <div class="paper">
-                <div class="front"><div class="front-content"><div class="flex">
-                    <h2>2 · Escalas, potências e equações</h2>
-                    <p>Aprenda a trabalhar com porcentagens, números muito grandes ou pequenos e fórmulas com valores desconhecidos.</p>
-                    <div class="itens"><a href="../Curso_Interativo_Matematica/matematica.html?aula=mat_porcentagem"><h3>Porcentagens e escalas</h3></a></div>
-                    <div class="itens"><a href="../Curso_Interativo_Matematica/matematica.html?aula=mat_porcentagem_exercicios"><h3>Exercícios · 10 resolvidos</h3></a></div>
-                    <div class="itens"><a href="../Curso_Interativo_Matematica/matematica.html?aula=mat_potencias"><h3>Potências e notação científica</h3></a></div>
-                    <div class="itens"><a href="../Curso_Interativo_Matematica/matematica.html?aula=mat_potencias_exercicios"><h3>Exercícios · 10 resolvidos</h3></a></div>
-                    <div class="itens"><a href="../Curso_Interativo_Matematica/matematica.html?aula=mat_equacoes"><h3>Álgebra, fórmulas e equações</h3></a></div>
-                    <div class="itens"><a href="../Curso_Interativo_Matematica/matematica.html?aula=mat_equacoes_exercicios"><h3>Exercícios · 10 resolvidos</h3></a></div>
-                </div></div></div>
-                <div class="back"><div class="back-content book-quote complementary-note"><h2>Uma fórmula é uma história sobre como as grandezas se relacionam.</h2><p class="quote-source">Tente explicar cada símbolo em palavras.</p></div></div>
-            </div>
+            <button class="next-btn calculo-page-arrow" type="button" aria-label="Avançar uma abertura do livro">
+                <span aria-hidden="true">→</span>
+            </button>
 
-            <div class="paper">
-                <div class="front"><div class="front-content"><div class="flex">
-                    <h2>3 · Funções, gráficos e formas</h2>
-                    <p>Use tabelas e figuras para entender relações. Depois calcule comprimentos, áreas e volumes com a unidade adequada.</p>
-                    <div class="itens"><a href="../Curso_Interativo_Matematica/matematica.html?aula=mat_funcoes"><h3>Funções e modelos lineares</h3></a></div>
-                    <div class="itens"><a href="../Curso_Interativo_Matematica/matematica.html?aula=mat_funcoes_exercicios"><h3>Exercícios · 10 resolvidos</h3></a></div>
-                    <div class="itens"><a href="../Curso_Interativo_Matematica/matematica.html?aula=mat_graficos"><h3>Plano cartesiano e leitura de gráficos</h3></a></div>
-                    <div class="itens"><a href="../Curso_Interativo_Matematica/matematica.html?aula=mat_graficos_exercicios"><h3>Exercícios · 10 resolvidos</h3></a></div>
-                    <div class="itens"><a href="../Curso_Interativo_Matematica/matematica.html?aula=mat_geometria"><h3>Geometria para medir</h3></a></div>
-                    <div class="itens"><a href="../Curso_Interativo_Matematica/matematica.html?aula=mat_geometria_exercicios"><h3>Exercícios · 10 resolvidos</h3></a></div>
-                </div></div></div>
-                <div class="back"><div class="back-content book-quote complementary-note"><h2>Um gráfico também é uma escolha sobre como mostrar os dados.</h2><p class="quote-source">Confira eixos, escala e unidades.</p></div></div>
-            </div>
 
-            <div class="paper">
-                <div class="front"><div class="front-content"><div class="flex">
-                    <h2>4 · Triângulos e sistemas</h2>
-                    <p>Feche o livro usando relações geométricas e várias equações ao mesmo tempo, com aplicações simples a medições.</p>
-                    <div class="itens"><a href="../Curso_Interativo_Matematica/matematica.html?aula=mat_trigonometria"><h3>Ângulos e trigonometria</h3></a></div>
-                    <div class="itens"><a href="../Curso_Interativo_Matematica/matematica.html?aula=mat_trigonometria_exercicios"><h3>Exercícios · 10 resolvidos</h3></a></div>
-                    <div class="itens"><a href="../Curso_Interativo_Matematica/matematica.html?aula=mat_sistemas"><h3>Sistemas lineares e matrizes</h3></a></div>
-                    <div class="itens"><a href="../Curso_Interativo_Matematica/matematica.html?aula=mat_sistemas_exercicios"><h3>Exercícios · 10 resolvidos</h3></a></div>
-                    <p class="complementar-hint">O curso prioriza matemática. Python aparece como apoio opcional nos próximos livros da coleção.</p>
-                    <p class="complementar-hint"><a href="./sala_de_aula_livro_python.html#livro-metrologia">Veja também o livro de Python aplicado à Metrologia.</a></p>
-                </div></div></div>
-            </div>
-        </div>
+        </section>
 
-        <button class="next-btn" type="button" aria-label="Próxima página do livro de Matemática">
-            <i class="fa-solid fa-circle-arrow-right" aria-hidden="true"></i>
-        </button>
 
-        <div class="logos-FF">
-            <img class="iff-logo" src="./img/book-mark-ff.svg" alt="IFF">
-        </div>
-    </section>
+    </main>
 </body>
 </html>

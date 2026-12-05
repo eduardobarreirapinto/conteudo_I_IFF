@@ -66,6 +66,7 @@ body {
 .web-volume--metrologia { --book-deep: #6a470d; --book-bright: #8b601a; --book-paper: #fff2ce; }
 .web-volume--aplicacoes { --book-deep: #6a283c; --book-bright: #943950; --book-paper: #ffe9ef; }
 .web-volume--matematica { --book-deep: #3b235c; --book-bright: #673b80; --book-paper: #f5e9ff; }
+.web-volume--calculo { --book-deep: #19334f; --book-bright: #286f78; --book-paper: #e2f5f1; }
 .web-volume--estatistica { --book-deep: #16483e; --book-bright: #277364; --book-paper: #e5fbf2; }
 
 .web-book {

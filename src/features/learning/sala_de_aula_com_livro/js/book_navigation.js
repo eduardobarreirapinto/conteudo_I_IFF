@@ -46,11 +46,12 @@ function createBookController(section) {
     let position = 0;
     let lastPosition = 0;
     let readingPage = 1;
+    let navigationSequence = 0;
 
     function pageAtCurrentPosition() {
         const left = papers[position - 1]?.back.dataset.contentPage;
         const right = papers[position]?.front.dataset.contentPage;
-        return Number(left ?? right) || 1;
+        return Number(right ?? left) || 1;
     }
 
     function render(turningPaper) {
@@ -86,13 +87,61 @@ function createBookController(section) {
             const right = front?.front.dataset.contentPage;
             pageNumber.textContent = left && right ? `${left}–${right}` : left ?? right ?? '';
         }
+
+        const visiblePage = Number(front?.front.dataset.contentPage ?? back?.back.dataset.contentPage ?? readingPage) || 1;
+        window.dispatchEvent(new CustomEvent('edu-book:pagechange', {
+            detail: { bookId: section.dataset.book, page: visiblePage, position, singlePage }
+        }));
     }
 
     function restore(page) {
+        navigationSequence += 1;
         readingPage = Math.max(1, Math.min(pages.length, Math.trunc(Number(page)) || 1));
-        // The cover is displayed alone. The introduction and topic 1 open together.
+        // The cover stands alone; its inner cover faces the first index page.
         position = singlePage || readingPage === 1 ? readingPage - 1 : Math.floor((readingPage + 1) / 2);
         render();
+    }
+
+    function transitionDurationMs() {
+        const element = papers[position]?.front;
+        if (!element || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return 0;
+        return getComputedStyle(element).transitionDuration.split(',').reduce((longest, duration) => {
+            const value = Number.parseFloat(duration) || 0;
+            return Math.max(longest, duration.trim().endsWith('ms') ? value : value * 1000);
+        }, 0);
+    }
+
+    async function navigateTo(page, { animate = true } = {}) {
+        const targetPage = Math.max(1, Math.min(pages.length, Math.trunc(Number(page)) || 1));
+        const targetPosition = singlePage || targetPage === 1
+            ? targetPage - 1
+            : Math.floor((targetPage + 1) / 2);
+        const sequence = ++navigationSequence;
+
+        if (!animate || targetPosition === position) {
+            readingPage = targetPage;
+            render();
+            return true;
+        }
+
+        const fastTurns = Math.abs(targetPosition - position) > 2;
+        if (fastTurns) section.classList.add('book--fast-turn');
+
+        try {
+            while (position !== targetPosition && sequence === navigationSequence) {
+                if (position < targetPosition) goNext();
+                else goPrevious();
+                const duration = transitionDurationMs();
+                await new Promise((resolve) => setTimeout(resolve, duration ? duration + 36 : 0));
+            }
+            if (sequence === navigationSequence) {
+                readingPage = targetPage;
+                render();
+            }
+        } finally {
+            if (sequence === navigationSequence) section.classList.remove('book--fast-turn');
+        }
+        return sequence === navigationSequence;
     }
 
     function arrangePapers() {
@@ -135,11 +184,26 @@ function createBookController(section) {
         return link?.closest('[data-content-page]')?.dataset.contentPage ?? readingPage;
     });
 
-    return { section, goNext, goPrevious, restore };
+    return { section, goNext, goPrevious, restore, navigateTo };
 }
 
 const controllers = bookSections.map(createBookController).filter(Boolean);
 let activeBook = controllers[0] || null;
+
+// Permite que um índice editorial leve diretamente a uma página do livro.
+window.addEventListener('edu-book:navigate', async (event) => {
+    const { bookId, page } = event.detail ?? {};
+    const controller = controllers.find(({ section }) => section.dataset.book === bookId);
+    if (!controller) return;
+    activeBook = controller;
+    const completed = event.detail?.animate
+        ? await controller.navigateTo(page, { animate: true })
+        : (controller.restore(page), true);
+    if (!completed) return;
+    window.dispatchEvent(new CustomEvent('edu-book:navigationcomplete', {
+        detail: { bookId, page: Number(page) }
+    }));
+});
 
 function selectVolumeFromHash() {
     const selectedBook = controllers.find(({ section }) => window.location.hash === `#${section.id}`);
@@ -183,6 +247,7 @@ if (pendingReturnState) {
 }
 
 window.addEventListener('keydown', (event) => {
+    if (document.body.classList.contains('calculo-reader-active')) return;
     if (!activeBook || event.altKey || event.ctrlKey || event.metaKey) return;
     if (event.target instanceof HTMLElement && event.target.matches('input, textarea, select, [contenteditable="true"]')) return;
     if (event.key === 'ArrowLeft') {

@@ -39,7 +39,7 @@ const exampleImages = {
 };
 
 const markupStart = /^(?:<!|<[a-z])/i;
-const visibleTag = /<(?:a|article|aside|audio|blockquote|button|canvas|caption|details|div|dl|fieldset|figure|footer|form|h[1-6]|header|img|input|label|main|nav|ol|p|section|select|span|table|tbody|tr|textarea|ul|video)\b/i;
+const visibleTag = /<(?:a|article|aside|audio|blockquote|button|canvas|caption|details|div|dl|fieldset|figcaption|figure|footer|form|h[1-6]|header|img|input|label|main|nav|ol|output|p|picture|section|select|span|svg|table|tbody|tr|textarea|ul|video)\b/i;
 
 function markupPreview(code, extraStyles = '', extraScript = '') {
   const tab = code.match(/<title>([^<]*)<\/title>/i)?.[1];
@@ -84,6 +84,8 @@ const agenda = '<ol class="agenda"><li><time datetime="09:00">9 h</time> · Aber
 const samplePage = pageHeader + '<main class="container">' + projects + '</main>';
 const sampleArticle = '<article class="artigo"><h1>Jardim da escola</h1><h2>Projeto de cultivo</h2><p>As turmas acompanham a germinação das sementes e registram as mudanças durante a semana. Depois, cada grupo apresenta suas observações.</p><p class="apoio">Encontro na quarta-feira, às 15 h.</p><p class="aviso">Traga o caderno de anotações.</p><a href="#agenda">Ver agenda</a></article>';
 const layoutCss = '.card,.container,.painel,main { background: #e8eff5; } .card,.painel { border: 1px dashed #7691a6; } .lista > li,.cards > *, .conteudo > * { background: #e5eef5; padding: .65rem; } nav a { display: inline-block; }';
+const projectPage = pageHeader + '<main class="container"><section id="agenda"><h2>Programação</h2>' + agenda + '</section>' + projects + '<section id="inscricao"><h2>Inscrição</h2>' + form + '</section></main>';
+const genericCssPage = '<header class="site-header"><div class="container"><h1>Mostra de Ideias</h1><nav class="site-nav"><a href="#agenda">Agenda</a><a href="#projetos">Projetos</a></nav></div></header><main class="container"><section class="conteudo"><article class="card projeto"><h2>Robótica</h2><p>Oficina da escola</p><button type="button">Ver detalhes</button></article><article class="card projeto"><h2>Ciência</h2><p>Experimento aberto</p></article></section><ul class="agenda"><li>9 h · Abertura</li><li>10 h · Oficinas</li></ul>' + form + '</main>';
 
 const cssContext = {
   'ligar-css': {
@@ -108,8 +110,8 @@ const cssContext = {
     responsive: true,
   },
   projeto: {
-    html: samplePage,
-    css: '.projeto img { max-width: 100%; }',
+    html: projectPage,
+    css: '.projeto img { max-width: 100%; } .agenda { padding-inline-start: 1.3rem; } .formulario { display: grid; gap: .5rem; }',
     tall: true,
     responsive: true,
   },
@@ -134,19 +136,23 @@ const cssSpecific = {
 };
 
 function cssPreview(lessonId, code, title) {
-  const context = cssContext[lessonId];
-  if (!context) return null;
   const parts = code.split('/* styles.css */');
   if (parts.length === 1 && markupStart.test(code)) {
-    return markupPreview(code, title === '03 · Use a classe' ? '.destaque { color: seagreen; }' : '');
+    const preview = markupPreview(code, title === '03 · Use a classe' ? '.destaque { color: seagreen; }' : '');
+    if (preview && /@media\b/.test(code)) {
+      preview.responsive = true;
+      preview.note = 'Use as larguras para comparar o mesmo layout em telas estreitas e largas.';
+    }
+    return preview;
   }
   const css = (parts[1] ?? code).trim();
   if (!/^[^{}]*\{/.test(css)) return null;
+  const context = cssContext[lessonId] ?? { html: genericCssPage, responsive: true };
   const fixture = { ...context, ...cssSpecific[title] };
   return {
     ...fixture,
     css: (fixture.css ?? '') + '\n' + css,
-    note: 'As regras do exemplo foram aplicadas a um HTML de apoio.',
+    note: 'As regras foram aplicadas a uma página de apoio com os elementos e classes usados ao longo do curso. Ajuste a largura para observar regras responsivas.',
   };
 }
 
@@ -165,9 +171,14 @@ const domFixtures = {
   'Trate um formulário': '<form id="cadastro"><label for="nome">Nome</label> <input id="nome" required> <button>Enviar</button></form><p id="estado" aria-live="polite"></p>',
   'Combine várias ações': '<button id="ganhar">Ganhar ponto</button><p id="painel" aria-live="polite">Pontos: 0</p>',
   'Mostre mensagem por formulário': '<form id="inscricao"><label for="email">E-mail</label> <input id="email" type="email"> <button>Conferir</button></form><p id="estado" aria-live="polite"></p>',
+  'Veja o clique subir do botão ao cartão': '<section id="cartao" class="event-card"><h2>Cartão da oficina</h2><button id="acao" type="button">Escolher oficina</button></section><p id="saida" role="status">Clique no botão dentro do cartão.</p>',
+  'Use um ouvinte para todos os botões da lista': '<ul id="opcoes" class="event-list"><li><button data-acao="Ver agenda">Ver agenda</button></li><li><button data-acao="Conhecer oficinas">Conhecer oficinas</button></li></ul><p id="escolha" role="status">A escolha aparecerá aqui.</p>',
+  'Valide uma escolha no formulário': '<form id="oficina"><label for="nome">Seu nome</label><input id="nome" required value=" Lila "><button type="submit">Confirmar</button></form><p id="mensagem" role="status"></p>',
+  'Leia os campos pelo nome': '<form id="preferencias"><label for="turno">Turno</label><select id="turno" name="turno"><option value="manhã">Manhã</option><option value="tarde">Tarde</option></select><button type="submit">Ver escolha</button></form><p id="resumo" role="status"></p>',
 };
 
 function plannerPreview(lesson, code, title) {
+  if (title === 'Etapa 10 · sugestões e estados de rede') return fetchPreview(code, title);
   if (title === 'Salve as tarefas' || title === 'Carregue com proteção') {
     return storagePreview(code, title);
   }
@@ -262,6 +273,16 @@ function plannerPreview(lesson, code, title) {
 function javascriptPreview(lesson, code, title) {
   if (lesson.id === 'projeto') return plannerPreview(lesson, code, title);
   if (/\blocalStorage\s*\./.test(code)) return storagePreview(code, title);
+  if (title === 'Rastreie três passagens' || title === 'Some os tempos de estudo'
+    || title === 'Retorne um resultado reutilizável' || title === 'Compare os escopos'
+    || title === 'Percorra com map' || title === 'Filtre tarefas'
+    || title === 'Observe uma lista mudar em duas etapas' || title === 'Some durações com acumulador'
+    || title === 'Compare a ordem antes e depois de await') {
+    return tracePreview(code, title);
+  }
+  if (title === 'Busque oficinas em um arquivo JSON' || title === 'Etapa 10 · sugestões e estados de rede') {
+    return fetchPreview(code, title);
+  }
   if (title === 'Verifique campo vazio') {
     return {
       html: '<label for="nome">Nome</label> <input id="nome"> <button>Verificar</button><p>Console: <output aria-live="polite"></output></p>',
@@ -273,11 +294,60 @@ function javascriptPreview(lesson, code, title) {
     };
   }
   const html = domFixtures[title];
-  if (!html) return null;
+  if (!html) {
+    const example = lesson.examples?.find((item) => item.title === title);
+    if (example) return resultPreview(example.output, /terminal|console/i.test(example.comment) ? 'Resultado no terminal' : 'Saída prevista do programa');
+    const exercise = lesson.exercises?.find((item) => item.title === title);
+    if (exercise) return resultPreview(exercise.output, 'Resultado esperado');
+    return null;
+  }
   const result = title === 'Encontre um título'
     ? '\ndocument.querySelector("#estado").textContent = resumo ? "Título encontrado na página." : "Título não encontrado.";'
     : '';
   return { html, css: domCss, js: code + result, note: 'Experimente o trecho no HTML de apoio.' };
+}
+
+function resultPreview(output, label, note = 'Representação do resultado declarado no exemplo; este painel não executa Node.js nem faz chamadas externas.') {
+  return {
+    html: '<section class="visual-result"><h2>Saída</h2><ol id="result-lines" aria-live="polite"></ol></section>',
+    css: '.visual-result { font: 1rem/1.5 system-ui,sans-serif; color: #243b53; } .visual-result h2 { font-size: 1rem; } .visual-result ol { padding-left: 1.5rem; } .visual-result li { margin-block: .3rem; padding: .4rem .55rem; background: #eef4f7; border-radius: .35rem; overflow-wrap: anywhere; }',
+    js: 'const lines = ' + JSON.stringify(String(output ?? '').split('\n')) + '; const list = document.querySelector("#result-lines"); for (const line of lines) { const item = document.createElement("li"); item.textContent = line || "(linha em branco)"; list.append(item); }',
+    label,
+    note,
+  };
+}
+
+function tracePreview(code, title) {
+  const mode = title === 'Compare a ordem antes e depois de await' ? 'ordem assíncrona' : 'passo a passo do programa';
+  return {
+    html: '<section class="trace-preview"><h2>Registro de execução · ' + mode + '</h2><ol id="trace-lines" aria-live="polite"></ol></section>',
+    css: '.trace-preview { font: 1rem/1.5 system-ui,sans-serif; color: #243b53; } .trace-preview h2 { font-size: 1rem; } .trace-preview ol { padding-left: 1.65rem; } .trace-preview li { margin-block: .4rem; padding: .45rem .65rem; border-left: 3px solid #5976ca; background: #f0f3ff; border-radius: .3rem; white-space: pre-wrap; }',
+    js: [
+      'const trace = document.querySelector("#trace-lines");',
+      'globalThis.console = { log: (...values) => { const item = document.createElement("li"); item.textContent = values.map(value => typeof value === "string" ? value : JSON.stringify(value)).join(" "); trace.append(item); } };',
+      code,
+    ].join('\n'),
+    label: 'Prévia passo a passo',
+    note: 'O código didático é executado isolado no quadro da prévia; veja a ordem em que cada saída aparece.',
+  };
+}
+
+function fetchPreview(code, title) {
+  const isProject = title === 'Etapa 10 · sugestões e estados de rede';
+  return {
+    html: isProject
+      ? '<main class="network-preview"><h2>Meu plano de estudos</h2><ul><li>☐ Ler HTML</li><li>☑ Praticar CSS</li></ul><section><h3>Próximo passo</h3><label for="network-case">Resposta simulada</label><select id="network-case"><option value="ok">Sucesso com sugestão</option><option value="empty">Sem sugestões</option><option value="error">Falha de rede</option></select><button type="button" id="sugerir" hidden>Buscar sugestão</button><p id="sugestao" role="status">Escolha um cenário.</p></section></main>'
+      : '<section class="network-preview"><h2>Simular uma resposta da API</h2><label for="network-case">Resposta de demonstração</label><select id="network-case"><option value="ok">Sucesso com dados</option><option value="empty">Sucesso sem resultados</option><option value="error">Falha de rede</option></select><button type="button" id="buscar">Buscar oficinas</button><p id="estado" role="status">Escolha um cenário e inicie a busca.</p></section>',
+    css: '.network-preview { font: 1rem/1.5 system-ui,sans-serif; color: #243b53; display: grid; gap: .6rem; max-width: 32rem; } .network-preview h2 { margin: 0; font-size: 1.05rem; } .network-preview h3 { margin: .4rem 0 0; font-size: .95rem; } .network-preview button,.network-preview select { font: inherit; padding: .45rem .65rem; } .network-preview p { min-height: 2.2rem; padding: .65rem; background: #eef4f7; border-radius: .45rem; } .network-preview button:disabled { opacity: .65; }',
+    js: [
+      'const caso = document.querySelector("#network-case");',
+      'const pausado = ms => new Promise(resolve => setTimeout(resolve, ms));',
+      'globalThis.fetch = async () => { await pausado(250); if (caso.value === "error") throw new Error("Falha simulada"); const dados = caso.value === "empty" ? [] : ' + JSON.stringify(isProject ? ['Releia suas anotações', 'Pratique um formulário'] : ['HTML', 'CSS', 'JavaScript']) + '; return new Response(JSON.stringify(dados), { status: 200, headers: { "Content-Type": "application/json" } }); };',
+      code,
+    ].join('\n'),
+    label: 'Demonstração interativa de estados de rede',
+    note: 'A rede é simulada localmente. Troque sucesso, vazio e falha para comparar a mensagem; nenhum servidor ou arquivo externo é acessado.',
+  };
 }
 
 function storagePreview(code, title) {
@@ -368,6 +438,42 @@ const filteredCourses = {
     'input.addEventListener("input", draw); draw();',
   ].join('\n'),
 };
+const stateTaskDemo = {
+  html: '<main class="preview-card"><h2>Plano de estudos</h2><label><input type="checkbox" id="done"> Ler JSX</label><p id="status" role="status">Pendente</p><p>Total: 1 · Concluídas: <output>0</output></p></main>',
+  js: 'const check = document.querySelector("#done"); check.onchange = () => { document.querySelector("#status").textContent = check.checked ? "Concluída" : "Pendente"; document.querySelector("output").value = Number(check.checked); };',
+};
+const validationDemo = {
+  html: '<form id="react-form"><label for="react-email">E-mail</label><input id="react-email" type="email" required value="aluno@escola.edu.br"><p id="form-help">Use um endereço que você acompanha.</p><button type="submit">Validar inscrição</button></form><p id="form-status" role="status"></p>',
+  js: 'document.querySelector("#react-form").onsubmit = event => { event.preventDefault(); document.querySelector("#form-status").textContent = "Inscrição validada para " + document.querySelector("#react-email").value; };',
+};
+const catalogFormDemo = {
+  html: '<form id="catalog-form"><label for="catalog-title">Título do curso</label><input id="catalog-title" required minlength="3"><button type="submit">Adicionar curso</button></form><p id="catalog-status" role="status"></p><ul id="catalog-list"><li>HTML</li><li>CSS</li></ul>',
+  js: 'const form = document.querySelector("#catalog-form"); const field = document.querySelector("#catalog-title"); const list = document.querySelector("#catalog-list"); const status = document.querySelector("#catalog-status"); form.onsubmit = event => { event.preventDefault(); if (!field.reportValidity()) { status.textContent = "Revise o título antes de adicionar."; return; } const item = document.createElement("li"); item.textContent = field.value.trim(); list.append(item); status.textContent = "Curso adicionado à lista."; form.reset(); field.focus(); };',
+};
+const apiStatesDemo = {
+  html: '<main class="preview-card"><h2>Estado do catálogo</h2><label for="api-state">Escolha uma resposta</label><select id="api-state"><option value="loading">Carregando</option><option value="success">Dados recebidos</option><option value="empty">Sem resultados</option><option value="error">Erro</option></select><section id="api-message" role="status">Carregando cursos…</section></main>',
+  js: 'const messages = { loading: "Carregando cursos…", success: "React · HTML · CSS", empty: "Nenhum curso publicado ainda.", error: "Não foi possível carregar. Tente novamente." }; const state = document.querySelector("#api-state"); const message = document.querySelector("#api-message"); state.onchange = () => { message.textContent = messages[state.value]; message.setAttribute("role", state.value === "error" ? "alert" : "status"); };',
+};
+const testReportDemo = simple('<section class="test-report"><h2>Catálogo · testes de comportamento</h2><ul><li>✓ mostra a lista de cursos</li><li>✓ filtra pelo texto digitado</li><li>✓ avisa quando o título está vazio</li><li>✓ adiciona curso válido</li></ul><p>Os exemplos de teste são roteiro; rode a suíte no projeto do VS Code.</p></section>');
+const releaseSteps = simple('<ol class="release-steps"><li>Vite cria a pasta dist</li><li>Prévia local confirma a build</li><li>Hospedagem usa HTTPS e fallback de rotas</li><li>Backend guarda segredos e valida dados</li></ol>');
+const courseRoutes = {
+  html: '<nav aria-label="Catálogo"><button type="button" data-path="/cursos">Cursos</button> <button type="button" data-path="/cursos/7">Ver detalhe</button></nav><p>Rota: <output>/cursos</output></p><main aria-live="polite"><h2>Cursos</h2><p>Angular e TypeScript</p></main>',
+  js: [
+    'const path = document.querySelector("output");',
+    'const content = document.querySelector("main");',
+    'for (const button of document.querySelectorAll("button")) {',
+    '  button.onclick = () => {',
+    '    path.value = button.dataset.path;',
+    '    const title = document.createElement("h2");',
+    '    const text = document.createElement("p");',
+    '    const list = path.value === "/cursos";',
+    '    title.textContent = list ? "Cursos" : "Detalhe do curso 7";',
+    '    text.textContent = list ? "Angular e TypeScript" : "Angular · Curso de desenvolvimento Web";',
+    '    content.replaceChildren(title, text);',
+    '  };',
+    '}',
+  ].join('\n'),
+};
 
 const reactFixtures = {
   'Componente simples': simple('<h1>Olá!</h1>'),
@@ -406,35 +512,54 @@ const reactFixtures = {
     js: 'let count = 0; document.querySelector("button").onclick = () => { document.title = "Contagem: " + ++count; document.querySelector("output").value = document.title; };',
   },
   'Dados e cartões': reactCard,
+  'Modelo e cartão do catálogo': reactCard,
   'Filtrar coleção': filteredCourses,
+  'Busca derivada e lista vazia': filteredCourses,
+  'Cadastro com validação e retorno': catalogFormDemo,
+  'Estados da busca remota': apiStatesDemo,
   'Etapa 3: componente cartão': simple('<article class="preview-card"><h2>React</h2></article>'),
   'Etapa 4: renderizar lista': simple('<article class="preview-card"><h2>HTML</h2></article><article class="preview-card"><h2>React</h2></article>'),
   'Etapa 6: campo de busca': controlled('Buscar curso'),
   'Etapa 7: filtrar dados': filteredCourses,
   'Etapa 8: formulário': requiredForm('Nome do curso'),
   'Etapa 9: confirmar vazio': simple('<p>Nenhum curso encontrado.</p>'),
+  'Etapa 8: rotas de lista e detalhe': courseRoutes,
+  'Etapa 9: revisar comportamento': testReportDemo,
+  'Etapa 10: entregar': releaseSteps,
+  'Atualizar item sem mutação': stateTaskDemo,
+  'Calcular lista visível': filteredCourses,
+  'Validar antes de salvar': validationDemo,
+  'Associar erro ao campo': validationDemo,
+  'Carregar e tratar resposta HTTP': apiStatesDemo,
+  'Mostrar quatro estados': apiStatesDemo,
+  'Lista e detalhe por rota': courseRoutes,
+  'Ler o parâmetro': courseRoutes,
+  'Estado anunciado': validationDemo,
+  'Ação e navegação': simple('<nav aria-label="Catálogo de cursos"><a href="#cursos">Ver cursos</a></nav><button type="button">Limpar filtro</button>'),
+  'Verificar adição por formulário': testReportDemo,
+  'Testar validação observável': testReportDemo,
+  'Build e prévia local': releaseSteps,
+  'Variável pública não é segredo': simple('<aside class="preview-card"><h2>Configuração da interface</h2><p>URL pública da API: https://api.exemplo.edu.br</p><p>Chave privada: mantida no servidor</p></aside>'),
 };
 
-const courseRoutes = {
-  html: '<nav aria-label="Catálogo"><button type="button" data-path="/cursos">Cursos</button> <button type="button" data-path="/curso/7">Ver detalhe</button></nav><p>Rota: <output>/cursos</output></p><main aria-live="polite"><h2>Cursos</h2><p>Angular e TypeScript</p></main>',
-  js: [
-    'const path = document.querySelector("output");',
-    'const content = document.querySelector("main");',
-    'for (const button of document.querySelectorAll("button")) {',
-    '  button.onclick = () => {',
-    '    path.value = button.dataset.path;',
-    '    const title = document.createElement("h2");',
-    '    const text = document.createElement("p");',
-    '    const list = path.value === "/cursos";',
-    '    title.textContent = list ? "Cursos" : "Detalhe do curso 7";',
-    '    text.textContent = list ? "Angular e TypeScript" : "Angular · Curso de desenvolvimento Web";',
-    '    content.replaceChildren(title, text);',
-    '  };',
-    '}',
-  ].join('\n'),
-};
 const angularList = simple('<p>Angular</p><p>TypeScript</p>');
 const angularCard = simple('<article class="preview-card"><h2>Angular</h2><p>Desenvolvimento Web</p></article>');
+const angularModel = simple('<article class="preview-card"><h2>Curso</h2><dl><dt>id</dt><dd>1 · número</dd><dt>título</dt><dd>HTML · texto</dd><dt>status</dt><dd>publicado · valor permitido</dd></dl></article>');
+const angularSignalDemo = {
+  html: '<main class="preview-card"><h2>Cursos publicados</h2><label><input type="checkbox" id="angular-publish"> Publicar curso HTML</label><p id="angular-count" role="status">1 publicado</p><ul id="angular-list"><li>JavaScript</li></ul></main>',
+  js: 'const check = document.querySelector("#angular-publish"); check.onchange = () => { document.querySelector("#angular-count").textContent = check.checked ? "2 publicados" : "1 publicado"; document.querySelector("#angular-list").innerHTML = check.checked ? "<li>HTML</li><li>JavaScript</li>" : "<li>JavaScript</li>"; };',
+};
+const angularFormDemo = {
+  html: '<form id="angular-form"><label for="angular-title">Título do curso</label><input id="angular-title" required minlength="3" value="HTML" aria-describedby="angular-help angular-error"><small id="angular-help">Use pelo menos três caracteres.</small><p id="angular-error" role="status"></p><button type="submit">Salvar curso</button></form>',
+  js: 'const form = document.querySelector("#angular-form"); const field = document.querySelector("#angular-title"); const error = document.querySelector("#angular-error"); field.oninput = () => { error.textContent = field.validity.valid ? "" : "Digite três caracteres ou mais."; field.setAttribute("aria-invalid", String(!field.validity.valid)); }; form.onsubmit = event => { event.preventDefault(); field.reportValidity(); error.textContent = field.validity.valid ? "Curso pronto para salvar." : "Revise o título do curso."; };',
+};
+const angularHttpDemo = {
+  html: '<main class="preview-card"><h2>Resposta da API</h2><label for="angular-http-state">Simular estado</label><select id="angular-http-state"><option value="loading">Carregando</option><option value="success">Dados recebidos</option><option value="empty">Sem resultados</option><option value="error">Falha na chamada</option></select><p id="angular-http-result" role="status">Carregando cursos…</p></main>',
+  js: 'const select = document.querySelector("#angular-http-state"); const result = document.querySelector("#angular-http-result"); const message = { loading: "Carregando cursos…", success: "HTML · CSS · Angular", empty: "Nenhum curso publicado ainda.", error: "Não foi possível carregar. Tente novamente." }; select.onchange = () => { result.textContent = message[select.value]; };',
+};
+const routeLoading = simple('<section class="release-steps"><h2>Rota /relatorios</h2><ol><li>Aplicação abre sem carregar relatório</li><li>Pessoa acessa /relatorios</li><li>CLI baixa o componente necessário</li><li>router-outlet mostra a tela</li></ol></section>');
+const angularTestReport = simple('<section class="test-report"><h2>Catálogo · testes de componente</h2><ul><li>✓ renderiza o título recebido</li><li>✓ mostra mensagem com lista vazia</li><li>✓ não salva formulário inválido</li></ul><p>Roteiro ilustrativo; a suíte roda no projeto Angular local.</p></section>');
+const angularBuildFlow = simple('<ol class="release-steps"><li>ng build · compila e otimiza</li><li>Hospedagem serve os arquivos</li><li>Rotas diretas voltam à SPA</li><li>HTTPS e API de produção</li></ol>');
 const angularFixtures = {
   'Componente standalone': simple('<h1>Olá</h1>'),
   'Property e event binding': {
@@ -470,6 +595,36 @@ const angularFixtures = {
   'Etapa 7: rotas': courseRoutes,
   'Etapa 8: outlet': courseRoutes,
   'Etapa 9: formulário': requiredForm('Título'),
+  'Definir domínio e união': angularModel,
+  'Narrowing de estado': angularModel,
+  'Sinal e cálculo': angularSignalDemo,
+  'Atualização imutável': angularSignalDemo,
+  'FormGroup com regras': angularFormDemo,
+  'Erro ligado ao campo': angularFormDemo,
+  'Serviço de leitura': angularCard,
+  'Converter resposta em estado': angularHttpDemo,
+  'Rota filha com parâmetro': courseRoutes,
+  'Carregar detalhe quando solicitado': routeLoading,
+  'Formulário com descrição de erro': angularFormDemo,
+  'Resultado anunciado sem roubar foco': angularFormDemo,
+  'Testar título renderizado': angularTestReport,
+  'Testar resultado do serviço': angularTestReport,
+  'Criar build': angularBuildFlow,
+  'Modelo TypeScript e dado validado': angularModel,
+  'Signals e filtro derivado': angularSignalDemo,
+  'Rotas e formulário validado': angularFormDemo,
+  'Estados de uma chamada HTTP': angularHttpDemo,
+  'Etapa 1: preparar ambiente': angularBuildFlow,
+  'Etapa 2: modelar domínio': angularModel,
+  'Etapa 3: criar serviço': angularSignalDemo,
+  'Etapa 4: construir cartões': angularCard,
+  'Etapa 5: busca derivada': angularSignalDemo,
+  'Etapa 6: rotas e detalhe': courseRoutes,
+  'Etapa 7: formulário': angularFormDemo,
+  'Etapa 8: integrar HTTP': angularHttpDemo,
+  'Etapa 9: testar e revisar': angularTestReport,
+  'Etapa 10: build e aceite': angularBuildFlow,
+  'Ambiente público e segredo': simple('<aside class="preview-card"><h2>Configuração da publicação</h2><p>URL de API pública: https://api.exemplo.edu.br</p><p>Token privado: fica no backend</p></aside>'),
 };
 
 const frameworkCss = [
@@ -477,6 +632,10 @@ const frameworkCss = [
   '.preview-card,.preview-states > section { padding: .55rem .8rem; border: 1px solid #ced9e4; border-radius: .4rem; margin-block: .45rem; }',
   '.preview-card h2 { margin: 0; } .preview-states { display: flex; flex-wrap: wrap; gap: .65rem; }',
   '.preview-states > * { flex: 1 0 9rem; } output { font-weight: bold; }',
+  '.event-card,.event-list,.test-report,.release-steps { padding: .65rem; border: 1px solid #ced9e4; border-radius: .5rem; margin-block: .45rem; }',
+  '.event-card { background: #eef4ff; } .event-list { display: flex; flex-wrap: wrap; gap: .5rem; list-style: none; padding: .65rem; }',
+  '.test-report ul,.release-steps { line-height: 1.8; } .test-report li { color: #276247; }',
+  '.release-steps li { margin-block: .25rem; } form { display: grid; gap: .55rem; max-width: 26rem; } input,select,button { font: inherit; padding: .4rem .55rem; }',
 ].join('\n');
 
 function previewDocument({ html, css = '', js = '' }) {
@@ -511,12 +670,19 @@ export function buildWebPreview({ book, lesson, code, title }) {
     view = javascriptPreview(lesson, snippet, title);
   } else {
     const fixture = (book === 'react' ? reactFixtures : angularFixtures)[title];
+    const expected = lesson.examples?.find((item) => item.title === title)
+      ?? lesson.exercises?.find((item) => item.title === title);
     if (fixture) view = {
       ...fixture,
       css: frameworkCss,
       label: 'Representação visual',
       note: 'Demonstração do resultado esperado. Execute o código no projeto local para usar o framework.',
     };
+    else if (expected) view = resultPreview(
+      expected.output,
+      'Resultado esperado do framework',
+      'Painel de resultado didático. O trecho React/Angular é demonstrativo e deve ser executado no projeto local do VS Code.',
+    );
   }
   if (!view) return null;
   return {

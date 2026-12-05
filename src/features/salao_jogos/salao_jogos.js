@@ -1,5 +1,6 @@
 import { appPath, routeHref } from '../../navigation/routes.js';
 import { createLibraryPreview } from '../../scenes/InteriorPreview.js';
+import { addLibraryStudyArea } from '../biblioteca/libraryStudyArea.js';
 import { CAMPUS_HOUSES } from '../../scenes/campusLayout.js';
 import { MOUSE_PITCH_SENSITIVITY, MOUSE_YAW_SENSITIVITY } from '../../scenes/cameraControls.js';
 
@@ -7,6 +8,102 @@ const BABYLON = window.BABYLON;
 const isLibraryRoom = /\/biblioteca\.html$/i.test(window.location.pathname);
 const isLaboratoryRoom = /\/laboratorios\.html$/i.test(window.location.pathname);
 const isDedicatedRoom = isLibraryRoom || isLaboratoryRoom;
+
+function addLibraryBookshelves(scene) {
+    const siteAssets = appPath('src/assets/site/');
+    const shelfRoot = new BABYLON.TransformNode('libraryBookshelvesRoot', scene);
+    shelfRoot.position.set(-4.54, 0.08, 0);
+    // GLB local X maps to the wall's Z axis; this keeps the requested left-to-right order.
+    shelfRoot.scaling.x = -1;
+    shelfRoot.rotation.y = -Math.PI / 2;
+
+    const bayBottom = 0.145;
+    const bayTop = 2.045;
+    const bayHeight = (bayTop - bayBottom) / 5;
+    const sectionWidth = 5.28 / 3;
+    const moduleCenters = {
+        // O GLB é espelhado no eixo X pelo root da estante; TI fica em X negativo após a conversão.
+        informationTechnology: -sectionWidth,
+        exactSciences: 0,
+    };
+    const activeBookRows = [
+        { section: 'informationTechnology', row: 4, route: 'pythonCollection', widths: [0.22, 0.20, 0.23, 0.21, 0.19] },
+        { section: 'informationTechnology', row: 3, route: 'webBook', widths: [0.22, 0.20, 0.23, 0.21, 0.19] },
+        { section: 'exactSciences', row: 4, route: 'mathematicsCollection', widths: [0.22] },
+        { section: 'exactSciences', row: 3, route: 'statisticsCollection', widths: [0.22] },
+    ];
+
+    scene.metadata ??= {};
+    scene.metadata.libraryBookPicker = { shelfRoot, moduleCenters, bayBottom, bayHeight, activeBookRows };
+
+    BABYLON.SceneLoader.ImportMeshAsync('', siteAssets, 'library-bookshelves.glb', scene).then(({ meshes }) => {
+        if (scene.isDisposed) return;
+        const importedRoot = meshes.find((mesh) => mesh.name === '__root__')
+            || meshes.find((mesh) => !mesh.parent);
+        if (!importedRoot) throw new Error('O modelo da estante não contém o nó principal do GLB.');
+        importedRoot.parent = shelfRoot;
+        for (const mesh of meshes) {
+            const isGeometryMesh = mesh.getTotalVertices?.() > 0;
+            mesh.isPickable = isGeometryMesh;
+            mesh.checkCollisions = false;
+            mesh.receiveShadows = true;
+            if (isGeometryMesh) {
+                mesh.metadata = { ...mesh.metadata, libraryBookshelfSurface: true };
+            }
+        }
+    }).catch((error) => {
+        if (!scene.isDisposed) shelfRoot.dispose(false, true);
+        console.error('Não foi possível carregar as estantes da biblioteca:', error);
+    });
+}
+
+function findLibraryBookRouteAtPointer(scene) {
+    const picker = scene.metadata?.libraryBookPicker;
+    if (!picker) return null;
+
+    const picks = scene.multiPick(
+        scene.pointerX,
+        scene.pointerY,
+        (mesh) => Boolean(mesh?.metadata?.libraryBookshelfSurface)
+    ) ?? [];
+    if (!picks.length) return null;
+
+    picker.shelfRoot.computeWorldMatrix(true);
+    const inverseShelfMatrix = picker.shelfRoot.getWorldMatrix().clone().invert();
+    const points = picks
+        .filter((pick) => pick?.hit && pick.pickedPoint)
+        .map((pick) => BABYLON.Vector3.TransformCoordinates(pick.pickedPoint, inverseShelfMatrix));
+    const board = 0.055;
+    let matchedRoute = null;
+    for (const { section, row, route, widths } of picker.activeBookRows) {
+        const rowBottom = picker.bayBottom + row * picker.bayHeight;
+        const bookBottom = rowBottom + board * 0.5;
+        const rowTop = picker.bayBottom + (row + 1) * picker.bayHeight;
+        const availableHeight = rowTop - board * 0.42 - bookBottom;
+        const heights = [
+            availableHeight * 0.88,
+            availableHeight * (0.75 + 0.025 * (row % 2)),
+            availableHeight * 0.82,
+            availableHeight * 0.91,
+            availableHeight * 0.78,
+        ];
+        const totalWidth = widths.reduce((sum, width) => sum + width, 0) + (widths.length - 1) * 0.024;
+        let cursorX = picker.moduleCenters[section] - totalWidth / 2;
+
+        for (const [bookIndex, width] of widths.entries()) {
+            const height = heights[bookIndex];
+            const centerY = bookBottom + height / 2;
+            const hitsBook = points.some((point) =>
+                point.x >= cursorX - 0.035 && point.x <= cursorX + width + 0.035
+                && point.y >= centerY - height / 2 - 0.035
+                && point.y <= centerY + height / 2 + 0.035
+            );
+            if (hitsBook) matchedRoute = route;
+            cursorX += width + 0.024;
+        }
+    }
+    return matchedRoute;
+}
 
 function createExteriorHousePeek(scene, houseRoot, id, assetFolder, portraits) {
     const portraitAssets = appPath(assetFolder);
@@ -624,248 +721,8 @@ function createRoomExit(scene, wallMaterial, currentHouse, exitRoute) {
             createRoomExit(scene, paredeMaterial, currentHouse, 'home');
 
             if (isLibraryRoom) {
-                // Estante procedural: peças simples mantêm o modelo leve e fácil de ajustar no código.
-                const shelfMaterial = new BABYLON.StandardMaterial("libraryShelfWhite", scene);
-                shelfMaterial.diffuseColor = new BABYLON.Color3(0.94, 0.95, 0.96);
-                shelfMaterial.specularColor = new BABYLON.Color3(0.18, 0.18, 0.18);
-
-                const shelfBackMaterial = new BABYLON.StandardMaterial("libraryShelfBack", scene);
-                shelfBackMaterial.diffuseColor = new BABYLON.Color3(0.82, 0.84, 0.85);
-
-                const bookColors = [
-                    new BABYLON.Color3(0.12, 0.25, 0.42), // azul-marinho
-                    new BABYLON.Color3(0.12, 0.38, 0.34), // verde-petróleo
-                    new BABYLON.Color3(0.55, 0.18, 0.20), // vinho
-                    new BABYLON.Color3(0.78, 0.48, 0.12), // ocre
-                    new BABYLON.Color3(0.28, 0.39, 0.25), // verde
-                    new BABYLON.Color3(0.37, 0.27, 0.48), // roxo
-                    new BABYLON.Color3(0.72, 0.30, 0.38)  // rosa queimado
-                ];
-                const bookPalette = bookColors.map((color, index) => {
-                    const cover = new BABYLON.StandardMaterial(`libraryBookCover${index}`, scene);
-                    cover.diffuseColor = color;
-                    cover.specularColor = new BABYLON.Color3(0.08, 0.08, 0.08);
-
-                    const spine = new BABYLON.StandardMaterial(`libraryBookSpine${index}`, scene);
-                    spine.diffuseColor = new BABYLON.Color3(
-                        Math.min(color.r * 1.18 + 0.04, 1),
-                        Math.min(color.g * 1.18 + 0.04, 1),
-                        Math.min(color.b * 1.18 + 0.04, 1)
-                    );
-                    spine.specularColor = new BABYLON.Color3(0.12, 0.12, 0.12);
-                    return { cover, spine };
-                });
-
-                const bookDetailMaterial = new BABYLON.StandardMaterial("libraryBookDetail", scene);
-                bookDetailMaterial.diffuseColor = new BABYLON.Color3(0.76, 0.64, 0.38);
-                bookDetailMaterial.specularColor = BABYLON.Color3.Black();
-
-                const shelfCenterX = 4.69;
-                const shelfCenterY = 1.30;
-                const shelfWidthZ = 2.75;
-                const shelfHeight = 2.34;
-                const shelfDepthX = 0.48;
-                // A estante fica no lugar da porta Programação em Python, um pouco afastada da parede.
-                const shelfRoot = new BABYLON.TransformNode("libraryBookshelfRoot", scene);
-                shelfRoot.position = new BABYLON.Vector3(-4.54, shelfCenterY, 0);
-                shelfRoot.rotation.y = Math.PI;
-
-                const createShelfPart = (name, size, position, material) => {
-                    const part = BABYLON.MeshBuilder.CreateBox(name, size, scene);
-                    part.parent = shelfRoot;
-                    part.position = new BABYLON.Vector3(
-                        position.x - shelfCenterX,
-                        position.y - shelfCenterY,
-                        position.z
-                    );
-                    part.material = material;
-                    part.isPickable = false;
-                    return part;
-                };
-
-                // Laterais e tampos definem o contorno branco da estante.
-                [-1, 1].forEach((side) => {
-                    createShelfPart(
-                        `libraryShelfSide${side}`,
-                        { width: shelfDepthX, height: shelfHeight, depth: 0.075 },
-                        { x: shelfCenterX, y: shelfCenterY, z: side * (shelfWidthZ / 2 - 0.0375) },
-                        shelfMaterial
-                    );
-                });
-
-                [0, shelfHeight - 0.07].forEach((offset, index) => {
-                    createShelfPart(
-                        `libraryShelfCap${index}`,
-                        { width: shelfDepthX, height: 0.07, depth: shelfWidthZ },
-                        { x: shelfCenterX, y: 0.13 + offset + 0.035, z: 0 },
-                        shelfMaterial
-                    );
-                });
-
-                // O painel traseiro claro dá profundidade sem esconder as lombadas dos livros.
-                createShelfPart(
-                    "libraryShelfBackPanel",
-                    { width: 0.035, height: shelfHeight - 0.07, depth: shelfWidthZ - 0.15 },
-                    { x: shelfCenterX + shelfDepthX / 2 - 0.025, y: shelfCenterY, z: 0 },
-                    shelfBackMaterial
-                );
-
-                const shelfBottomY = 0.13;
-                const shelfUsableHeight = shelfHeight - 0.14;
-                const compartmentHeight = shelfUsableHeight / 4;
-                for (let row = 1; row < 4; row += 1) {
-                    const y = shelfBottomY + row * compartmentHeight;
-                    createShelfPart(
-                        `libraryShelfHorizontal${row}`,
-                        { width: shelfDepthX, height: 0.055, depth: shelfWidthZ - 0.12 },
-                        { x: shelfCenterX, y, z: 0 },
-                        shelfMaterial
-                    );
-                }
-
-                // Duas divisórias criam três colunas, como na referência enviada.
-                [-1, 1].forEach((side) => {
-                    createShelfPart(
-                        `libraryShelfDivider${side}`,
-                        { width: shelfDepthX, height: shelfHeight - 0.14, depth: 0.055 },
-                        { x: shelfCenterX, y: shelfCenterY, z: side * 0.45 },
-                        shelfMaterial
-                    );
-                });
-
-                // Cada seção ativa ocupa um nicho. Os demais ficam disponíveis.
-                const columnCenters = [-0.88, 0, 0.88];
-                const catalogs = [
-                    { route: "mathematicsCollection", title: "Matemática", color: [0.32, 0.19, 0.42], row: 3, column: 0, bookCount: 1 },
-                    { route: "pythonCollection", title: "Livros de Python", color: [0.12, 0.20, 0.38], row: 3, column: 1, bookCount: 5 },
-                    { route: "statisticsCollection", title: "Estatística", color: [0.10, 0.33, 0.28], row: 3, column: 2, bookCount: 1 },
-                    { route: "webBook", title: "WEB", color: [0.16, 0.32, 0.48], row: 2, column: 1, bookCount: 5 }
-                ];
-                for (const { row, column, bookCount } of catalogs) {
-                    const bookWidths = Array.from({ length: bookCount }, (_, index) =>
-                        0.105 + ((index + row + column) % 3) * 0.012
-                    );
-                    const groupWidth = bookWidths.reduce((total, width) => total + width, 0);
-                    let cursorZ = columnCenters[column] - groupWidth / 2;
-
-                    for (let index = 0; index < bookCount; index += 1) {
-                        const bookWidth = bookWidths[index];
-                        const bookHeight = 0.34 + ((index * 2 + row + column) % 4) * 0.035;
-                        const baseY = shelfBottomY + row * compartmentHeight + 0.0275;
-                        const bookMaterials = bookPalette[(row * 5 + column * 2 + index) % bookPalette.length];
-                        const bookCenterX = shelfCenterX - 0.095;
-                        const bookCenterY = baseY + bookHeight / 2;
-                        const bookCenterZ = cursorZ + bookWidth / 2;
-
-                        createShelfPart(
-                            `libraryBookCoverR${row}C${column}N${index}`,
-                            { width: 0.19, height: bookHeight, depth: bookWidth },
-                            {
-                                x: bookCenterX,
-                                y: bookCenterY,
-                                z: bookCenterZ
-                            },
-                            bookMaterials.cover
-                        );
-
-                        // A lombada recebe relevo claro, pequenas faixas e uma etiqueta.
-                        createShelfPart(
-                            `libraryBookSpineR${row}C${column}N${index}`,
-                            { width: 0.009, height: bookHeight * 0.92, depth: bookWidth * 0.82 },
-                            { x: bookCenterX - 0.0995, y: bookCenterY, z: bookCenterZ },
-                            bookMaterials.spine
-                        );
-                        [0.12, 0.88].forEach((heightRatio, detailIndex) => {
-                            createShelfPart(
-                                `libraryBookBandR${row}C${column}N${index}D${detailIndex}`,
-                                { width: 0.012, height: 0.012, depth: bookWidth * 0.68 },
-                                {
-                                    x: bookCenterX - 0.105,
-                                    y: baseY + bookHeight * heightRatio,
-                                    z: bookCenterZ
-                                },
-                                bookDetailMaterial
-                            );
-                        });
-                        createShelfPart(
-                            `libraryBookLabelR${row}C${column}N${index}`,
-                            { width: 0.012, height: 0.055, depth: bookWidth * 0.64 },
-                            { x: bookCenterX - 0.105, y: baseY + bookHeight * 0.52, z: bookCenterZ },
-                            bookDetailMaterial
-                        );
-                        cursorZ += bookWidth;
-                    }
-                }
-
-                const shelfFrontX = shelfCenterX - shelfDepthX / 2;
-                const catalogHitMaterial = new BABYLON.StandardMaterial("libraryCatalogHitboxMaterial", scene);
-                catalogHitMaterial.alpha = 0;
-                catalogHitMaterial.disableDepthWrite = true;
-
-                catalogs.forEach(({ route, title, color, row, column }) => {
-                    const z = columnCenters[column];
-                    const compartmentCenterY = shelfBottomY + compartmentHeight * (row + 0.5);
-                    const plaqueY = shelfBottomY + shelfHeight - 0.135 - compartmentHeight * (3 - row);
-                    const hitbox = createShelfPart(
-                        `${route}Hitbox`,
-                        { width: shelfDepthX, height: compartmentHeight, depth: 0.84 },
-                        { x: shelfCenterX, y: compartmentCenterY, z },
-                        catalogHitMaterial
-                    );
-
-                    const plaqueMaterial = new BABYLON.StandardMaterial(`${route}PlaqueMaterial`, scene);
-                    plaqueMaterial.diffuseColor = new BABYLON.Color3(...color);
-                    plaqueMaterial.specularColor = new BABYLON.Color3(0.16, 0.16, 0.16);
-                    createShelfPart(
-                        `${route}PlaqueBack`,
-                        { width: 0.035, height: 0.12, depth: 0.80 },
-                        { x: shelfFrontX - 0.005, y: plaqueY, z },
-                        plaqueMaterial
-                    );
-
-                    const plaque = BABYLON.MeshBuilder.CreatePlane(
-                        `${route}Plaque`,
-                        { width: 0.76, height: 0.105 },
-                        scene
-                    );
-                    plaque.parent = shelfRoot;
-                    plaque.position = new BABYLON.Vector3(shelfFrontX - 0.030 - shelfCenterX, plaqueY - shelfCenterY, z);
-                    plaque.rotation.y = -Math.PI / 2;
-
-                    const plaqueTexture = BABYLON.GUI.AdvancedDynamicTexture.CreateForMesh(plaque, 1024, 144);
-                    // A estante está girada. Espelhar a textura mantém o texto legível de frente.
-                    plaqueTexture.uScale = -1;
-                    plaqueTexture.uOffset = 1;
-                    const plaqueText = new BABYLON.GUI.TextBlock();
-                    plaqueText.text = title;
-                    plaqueText.color = "white";
-                    plaqueText.fontFamily = "Arial";
-                    plaqueText.fontSize = 72;
-                    plaqueText.fontWeight = "bold";
-                    plaqueText.textHorizontalAlignment = BABYLON.GUI.Control.HORIZONTAL_ALIGNMENT_CENTER;
-                    plaqueText.textVerticalAlignment = BABYLON.GUI.Control.VERTICAL_ALIGNMENT_CENTER;
-                    plaqueTexture.addControl(plaqueText);
-
-                    [hitbox, plaque].forEach((mesh) => {
-                        mesh.isPickable = true;
-                        mesh.actionManager = new BABYLON.ActionManager(scene);
-                        mesh.actionManager.registerAction(
-                            new BABYLON.ExecuteCodeAction(BABYLON.ActionManager.OnPickTrigger, () => {
-                                window.location.href = routeHref(route);
-                            })
-                        );
-                        mesh.actionManager.registerAction(
-                            new BABYLON.ExecuteCodeAction(BABYLON.ActionManager.OnPointerOverTrigger, () => {
-                                canvas.style.cursor = "pointer";
-                            })
-                        );
-                        mesh.actionManager.registerAction(
-                            new BABYLON.ExecuteCodeAction(BABYLON.ActionManager.OnPointerOutTrigger, () => {
-                                canvas.style.cursor = "default";
-                            })
-                        );
-                    });
-                });
+                addLibraryBookshelves(scene);
+                addLibraryStudyArea(scene);
             }
 
             if (isLibraryRoom || isLaboratoryRoom) {
@@ -971,6 +828,9 @@ function createRoomExit(scene, wallMaterial, currentHouse, exitRoute) {
             var dragPointerId = null;
             var previousPointerX = null;
             var previousPointerY = null;
+            var pendingBookRoute = null;
+            var bookClickStartX = null;
+            var bookClickStartY = null;
             canvas.tabIndex = 0;
             canvas.style.touchAction = "none";
 
@@ -1000,6 +860,9 @@ function createRoomExit(scene, wallMaterial, currentHouse, exitRoute) {
                 dragPointerId = null;
                 previousPointerX = null;
                 previousPointerY = null;
+                pendingBookRoute = null;
+                bookClickStartX = null;
+                bookClickStartY = null;
             };
             window.addEventListener("keydown", onKeyDown, { passive: false });
             window.addEventListener("keyup", onKeyUp);
@@ -1041,6 +904,9 @@ function createRoomExit(scene, wallMaterial, currentHouse, exitRoute) {
             // Captura o ponteiro no canvas para continuar recebendo movimento ao arrastar.
             var onPointerDown = function (event) {
                 if (event.button !== 0 || event.isPrimary === false) return;
+                pendingBookRoute = findLibraryBookRouteAtPointer(scene);
+                bookClickStartX = event.clientX;
+                bookClickStartY = event.clientY;
                 isDragging = true;
                 dragPointerId = event.pointerId;
                 previousPointerX = event.clientX;
@@ -1050,7 +916,18 @@ function createRoomExit(scene, wallMaterial, currentHouse, exitRoute) {
                 event.preventDefault();
             };
             var onPointerMove = function (event) {
-                if (!isDragging || event.pointerId !== dragPointerId) return;
+                if (!isDragging) {
+                    canvas.style.cursor = findLibraryBookRouteAtPointer(scene) ? 'pointer' : 'default';
+                    return;
+                }
+                if (event.pointerId !== dragPointerId) return;
+                if (pendingBookRoute) {
+                    const clickDistance = Math.hypot(
+                        event.clientX - bookClickStartX,
+                        event.clientY - bookClickStartY
+                    );
+                    if (clickDistance > 6) pendingBookRoute = null;
+                }
                 var deltaX = Number.isFinite(event.movementX) ? event.movementX : 0;
                 if (deltaX === 0 && previousPointerX !== null) deltaX = event.clientX - previousPointerX;
                 var deltaY = Number.isFinite(event.movementY) ? event.movementY : 0;
@@ -1070,10 +947,27 @@ function createRoomExit(scene, wallMaterial, currentHouse, exitRoute) {
                 dragPointerId = null;
                 previousPointerX = null;
                 previousPointerY = null;
+                pendingBookRoute = null;
+                bookClickStartX = null;
+                bookClickStartY = null;
+            };
+            var onPointerUp = function (event) {
+                if (dragPointerId !== null && event.pointerId !== dragPointerId) return;
+                const route = pendingBookRoute;
+                const clickDistance = bookClickStartX === null
+                    ? Infinity
+                    : Math.hypot(
+                        event.clientX - bookClickStartX,
+                        event.clientY - bookClickStartY
+                    );
+                finishPointerDrag(event);
+                if (route && clickDistance <= 6) {
+                    window.location.href = routeHref(route);
+                }
             };
             canvas.addEventListener("pointerdown", onPointerDown);
             canvas.addEventListener("pointermove", onPointerMove);
-            canvas.addEventListener("pointerup", finishPointerDrag);
+            canvas.addEventListener("pointerup", onPointerUp);
             canvas.addEventListener("pointercancel", finishPointerDrag);
             canvas.addEventListener("lostpointercapture", finishPointerDrag);
 

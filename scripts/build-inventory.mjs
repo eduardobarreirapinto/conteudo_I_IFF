@@ -52,6 +52,7 @@ export function collectRuntimeAssets() {
   return [
     'src/assets/site/iff-modern.svg',
     'src/assets/site/entrada-fachada.glb',
+    'src/assets/site/library-bookshelves.glb',
     ...ambientCgRuntimeAssets,
     'src/assets/shared/chao.jpg',
     'src/assets/shared/textura_parede.jpg',

@@ -1,5 +1,6 @@
 import { getWebBook } from './web_books.js';
 import { buildWebPreview } from './web_previews.js';
+import { downloadLessonSource } from './web_source_download.js';
 
 const content = document.querySelector('#web-course-content');
 const progress = document.querySelector('#course-progress');
@@ -40,6 +41,209 @@ const escapeHtml = (value) => String(value ?? '').replace(/[&<>"']/g, (character
   '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;',
 }[character]));
 
+const syntaxToken = (name, value) => `<span class="web-token web-token--${name}">${escapeHtml(value)}</span>`;
+const codeKeywords = new Set([
+  'as', 'async', 'await', 'break', 'case', 'catch', 'class', 'const', 'continue',
+  'default', 'delete', 'do', 'else', 'export', 'extends', 'false', 'finally',
+  'for', 'from', 'function', 'if', 'implements', 'import', 'in', 'instanceof',
+  'interface', 'let', 'new', 'null', 'of', 'private', 'protected', 'public',
+  'return', 'static', 'super', 'switch', 'this', 'throw', 'true', 'try', 'type',
+  'typeof', 'undefined', 'var', 'void', 'while', 'yield',
+]);
+const codeTypes = new Set([
+  'Array', 'Boolean', 'Date', 'Error', 'Function', 'Map', 'Number', 'Object',
+  'Promise', 'Record', 'Set', 'String', 'Observable', 'HttpClient', 'FormControl',
+  'FormGroup', 'Validators', 'Curso', 'StatusCurso', 'Routes', 'TestBed',
+]);
+
+function highlightHtml(source) {
+  const tokens = source.match(/<!--[\s\S]*?-->|<!doctype\b[^>]*>|<style\b[^>]*>[\s\S]*?<\/style\s*>|<script\b[^>]*>[\s\S]*?<\/script\s*>|<\/?[a-z][\w:-]*|\/?>|\{\{[\s\S]*?\}\}|@[\w-]+|"(?:\\.|[^"\\])*"|'(?:\\.|[^'\\])*'|&(?:#\d+|#x[\da-f]+|[\w]+);|[^<>&=\s]+|=|\s+|[\s\S]/gi) ?? [];
+  let insideTag = false;
+
+  return tokens.map((part) => {
+    if (/^<!--[\s\S]*-->$/.test(part)) return syntaxToken('comment', part);
+    if (/^<!doctype\b/i.test(part)) return syntaxToken('keyword', part);
+    if (/^<style\b/i.test(part)) {
+      const match = part.match(/^(<style\b[^>]*>)([\s\S]*)(<\/style\s*>)$/i);
+      return match ? `${highlightHtml(match[1])}${highlightCss(match[2])}${highlightHtml(match[3])}` : escapeHtml(part);
+    }
+    if (/^<script\b/i.test(part)) {
+      const match = part.match(/^(<script\b[^>]*>)([\s\S]*)(<\/script\s*>)$/i);
+      return match ? `${highlightHtml(match[1])}${highlightJavaScript(match[2], false)}${highlightHtml(match[3])}` : escapeHtml(part);
+    }
+    if (/^<\/?[a-z]/i.test(part)) {
+      const prefix = part.startsWith('</') ? '</' : '<';
+      const name = part.slice(prefix.length);
+      insideTag = prefix === '<';
+      return `${syntaxToken('punctuation', prefix)}${syntaxToken('tag', name)}`;
+    }
+    if (part === '>' || part === '/>') {
+      insideTag = false;
+      return syntaxToken('punctuation', part);
+    }
+    if (part.startsWith('{{') && part.endsWith('}}')) {
+      return `${syntaxToken('punctuation', '{{')}${highlightJavaScript(part.slice(2, -2), false)}${syntaxToken('punctuation', '}}')}`;
+    }
+    if (/^@(if|for|switch|else|empty|case)\b/i.test(part)) return syntaxToken('keyword', part);
+    if (/^&(?:#\d+|#x[\da-f]+|[\w]+);$/i.test(part)) return syntaxToken('constant', part);
+    if (part === '=') return syntaxToken('operator', part);
+    if (/^(?:"|')/.test(part)) return syntaxToken('string', part);
+    if (insideTag && !/^\s+$/.test(part)) return syntaxToken('attribute', part);
+    return escapeHtml(part);
+  }).join('');
+}
+
+function highlightCss(source) {
+  const tokens = source.match(/\/\*[\s\S]*?\*\/|"(?:\\.|[^"\\])*"|'(?:\\.|[^'\\])*'|@[\w-]+|!important|--[\w-]+|[-+]?(?:\d*\.)?\d+(?:%|[a-zA-Z]+)?|#[\da-f]{3,8}\b|[.#][\w-]+|[a-zA-Z_-][\w-]*|[{}:;,()]|\s+|[\s\S]/g) ?? [];
+  let depth = 0;
+  let expectsProperty = false;
+  let inValue = false;
+
+  return tokens.map((part) => {
+    if (part.startsWith('/*')) return syntaxToken('comment', part);
+    if (/^['"]/.test(part)) return syntaxToken('string', part);
+    if (/^@[\w-]+$/.test(part)) return syntaxToken('keyword', part);
+    if (part === '!important') return syntaxToken('keyword', part);
+    if (/^[-+]?(?:\d*\.)?\d+(?:%|[a-zA-Z]+)?$/.test(part)) return syntaxToken('number', part);
+    if (/^[{}:;,()]$/.test(part)) {
+      if (part === '{') { depth += 1; expectsProperty = true; inValue = false; }
+      else if (part === '}') { depth = Math.max(0, depth - 1); expectsProperty = depth > 0; inValue = false; }
+      else if (part === ';') { expectsProperty = depth > 0; inValue = false; }
+      else if (part === ':' && depth > 0) inValue = true;
+      return syntaxToken('punctuation', part);
+    }
+    if (/^#[\da-f]{3,8}$/i.test(part)) return syntaxToken(inValue ? 'constant' : 'selector', part);
+    if (/^[.#][\w-]+$/.test(part)) return syntaxToken('selector', part);
+    if (/^[a-zA-Z_-][\w-]*$/.test(part)) {
+      if (depth > 0 && expectsProperty) {
+        expectsProperty = false;
+        return syntaxToken('property', part);
+      }
+      if (/^(?:rgb|rgba|hsl|hsla|url|calc|var|clamp|min|max)$/i.test(part)) return syntaxToken('function', part);
+      if (depth === 0) return syntaxToken('selector', part);
+      if (inValue && /^(?:auto|block|flex|grid|none|solid|relative|absolute|center|cover|inherit|initial|unset)$/i.test(part)) return syntaxToken('keyword', part);
+      return inValue ? syntaxToken('string', part) : escapeHtml(part);
+    }
+    return escapeHtml(part);
+  }).join('');
+}
+
+function highlightJavaScript(source, jsx = false) {
+  const tokens = source.match(/\/\*[\s\S]*?\*\/|\/\/[^\n]*|`(?:\\.|[^`\\])*`|"(?:\\.|[^"\\])*"|'(?:\\.|[^'\\])*'|<>|<\/>|<\/?[A-Za-z][\w:.-]*|[A-Za-z_$][\w$]*|\b\d+(?:\.\d+)?(?:n)?\b|\s+|===|!==|=>|==|!=|<=|>=|\?\.|&&|\|\||\+\+|--|\+=|-=|\*\*|\/>|[{}()[\].,;:?<>]|[^\s]/g) ?? [];
+  const nextSignificantTokens = Array(tokens.length);
+  let nextSignificant = '';
+  for (let cursor = tokens.length - 1; cursor >= 0; cursor -= 1) {
+    nextSignificantTokens[cursor] = nextSignificant;
+    if (!/^\s+$/.test(tokens[cursor])) nextSignificant = tokens[cursor];
+  }
+  let inJsxTag = false;
+  let jsxClosingTag = false;
+  let jsxText = false;
+  let jsxExpressionDepth = 0;
+  let expressionReturn = '';
+
+  return tokens.map((part, index) => {
+    if (part.startsWith('/*') || part.startsWith('//')) return syntaxToken('comment', part);
+    if (/^(?:`|"|')/.test(part)) return syntaxToken('string', part);
+    if (jsx && part === '<>') {
+      jsxText = true;
+      jsxClosingTag = false;
+      return syntaxToken('punctuation', part);
+    }
+    if (jsx && part === '</>') {
+      jsxText = false;
+      return syntaxToken('punctuation', part);
+    }
+    if (jsx && /^<\/?[A-Za-z]/.test(part)) {
+      const prefix = part.startsWith('</') ? '</' : '<';
+      jsxClosingTag = prefix === '</';
+      inJsxTag = true;
+      jsxText = false;
+      return `${syntaxToken('punctuation', prefix)}${syntaxToken('tag', part.slice(prefix.length))}`;
+    }
+
+    if (jsxExpressionDepth > 0) {
+      if (part === '{') jsxExpressionDepth += 1;
+      if (part === '}') {
+        jsxExpressionDepth -= 1;
+        if (jsxExpressionDepth === 0) {
+          inJsxTag = expressionReturn === 'tag';
+          jsxText = expressionReturn === 'text';
+          return syntaxToken('punctuation', part);
+        }
+      }
+    } else if (jsx && (inJsxTag || jsxText) && part === '{') {
+      expressionReturn = inJsxTag ? 'tag' : 'text';
+      inJsxTag = false;
+      jsxText = false;
+      jsxExpressionDepth = 1;
+      return syntaxToken('punctuation', part);
+    }
+
+    if (jsx && inJsxTag && (part === '>' || part === '/>')) {
+      inJsxTag = false;
+      jsxText = !jsxClosingTag && part === '>';
+      return syntaxToken('punctuation', part);
+    }
+    if (jsx && inJsxTag && /^[A-Za-z_$][\w$.-]*$/.test(part)) return syntaxToken('attribute', part);
+    if (jsx && jsxText) return escapeHtml(part);
+
+    if (/^[A-Za-z_$][\w$]*$/.test(part)) {
+      if (codeKeywords.has(part)) return syntaxToken('keyword', part);
+      if (/^(?:NaN|Infinity)$/.test(part)) return syntaxToken('constant', part);
+      if (codeTypes.has(part) || /^[A-Z][A-Za-z\d_$]*$/.test(part)) return syntaxToken('type', part);
+      if (nextSignificantTokens[index] === '(' || tokens[index - 1] === 'function') return syntaxToken('function', part);
+      return syntaxToken('variable', part);
+    }
+    if (/^\d/.test(part)) return syntaxToken('number', part);
+    if (/^(?:=>|===|!==|==|!=|<=|>=|\?\.|&&|\|\||\+\+|--|\+=|-=|\*\*)$/.test(part)) return syntaxToken('operator', part);
+    if (/^[{}()[\].,;:?]$/.test(part)) return syntaxToken('punctuation', part);
+    return escapeHtml(part);
+  }).join('');
+}
+
+function resolveCodeLanguage(code, file, mode, book) {
+  if (mode === 'notes' || mode === 'explorer') return 'plain';
+  if (mode === 'terminal') return 'shell';
+  const filename = String(file ?? '').toLowerCase();
+  if (/\.css$/.test(filename)) return 'css';
+  if (/\.(?:tsx|jsx)$/.test(filename)) return 'jsx';
+  if (/\.tsx?$/.test(filename)) return 'typescript';
+  if (/\.jsx?$/.test(filename)) return 'javascript';
+  if (/\.html?$/.test(filename) || /^\s*(?:<!doctype|<\/?[a-z]|@(?:if|for|switch)\b)/i.test(code)) return 'html';
+  if (book === 'css' || /^(?:\/\*[^\n]*\*\/\s*)?(?:[.#][\w-]+|[a-z][\w-]*)[^\n]*\{/i.test(code)) return 'css';
+  if (book === 'html') return 'html';
+  if (book === 'react') return 'jsx';
+  if (book === 'angular') return 'typescript';
+  if (book === 'javascript') return 'javascript';
+  return 'plain';
+}
+
+function highlightShell(source) {
+  return source.split('\n').map((line) => {
+    if (/^\s*#/.test(line)) return syntaxToken('comment', line);
+    const parts = line.match(/"(?:\\.|[^"\\])*"|'(?:\\.|[^'\\])*'|\s+|[^\s]+/g) ?? [];
+    let firstCommand = true;
+    return parts.map((part) => {
+      if (/^\s+$/.test(part)) return escapeHtml(part);
+      if (/^(?:"|')/.test(part)) return syntaxToken('string', part);
+      if (firstCommand) { firstCommand = false; return syntaxToken('function', part); }
+      if (/^--?[\w-]+$/.test(part)) return syntaxToken('attribute', part);
+      return escapeHtml(part);
+    }).join('');
+  }).join('\n');
+}
+
+function highlightCode(source, file, mode, book) {
+  const language = resolveCodeLanguage(source, file, mode, book);
+  if (language === 'html') return highlightHtml(source);
+  if (language === 'css') return highlightCss(source);
+  if (language === 'jsx') return highlightJavaScript(source, true);
+  if (language === 'javascript' || language === 'typescript') return highlightJavaScript(source);
+  if (language === 'shell') return highlightShell(source);
+  return escapeHtml(source);
+}
+
 function formatInline(value) {
   return escapeHtml(value)
     .replace(/&lt;code&gt;([\s\S]*?)&lt;\/code&gt;/g, '<code>$1</code>')
@@ -50,26 +254,24 @@ function currentRoute() {
   const parameters = new URLSearchParams(window.location.search);
   const book = getWebBook(parameters.get('livro'));
   const lessonId = parameters.get('aula');
-  const view = parameters.get('tipo') === 'exercicios' ? 'exercicios' : 'conteudo';
   const lessonIndex = book?.lessons.findIndex((lesson) => lesson.id === lessonId) ?? -1;
-  return { book, lessonIndex: lessonIndex >= 0 ? lessonIndex : 0, view };
+  return { book, lessonIndex: lessonIndex >= 0 ? lessonIndex : 0 };
 }
 
 let route = currentRoute();
 
-function routeUrl(lesson, view = 'conteudo') {
+function routeUrl(lesson) {
   const url = new URL(window.location.href);
   url.searchParams.set('aula', lesson.id);
-  if (view === 'exercicios') url.searchParams.set('tipo', 'exercicios');
-  else url.searchParams.delete('tipo');
+  url.searchParams.delete('tipo');
   return url;
 }
 
-function setRoute(lessonIndex, view = 'conteudo', replace = false) {
+function setRoute(lessonIndex, replace = false) {
   const lesson = route.book.lessons[lessonIndex];
   if (!lesson) return;
-  route = { ...route, lessonIndex, view };
-  const url = routeUrl(lesson, view);
+  route = { ...route, lessonIndex };
+  const url = routeUrl(lesson);
   window.history[replace ? 'replaceState' : 'pushState']({}, '', url);
   render();
   window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -110,10 +312,6 @@ function codeLocation(code, file, kind) {
   if (/^src\/\s*\n/.test(snippet) || /^(?:[\w-]+\/)+[\w.-]+\.[\w]+$/.test(snippet)) {
     return { label: 'Explorador de arquivos', mode: 'explorer', expected: 'Na pasta do projeto' };
   }
-  if (kind === 'exercise' && !file && /^(?!.*\n)\p{Lu}[\p{L}\p{N}].*\s.*\.$/u.test(snippet)) {
-    return { label: 'Anotações', mode: 'notes', expected: '' };
-  }
-
   let defaultFile = vscodeFiles[book];
   const markup = /^(?:<!|<[a-z]|@(?:if|for|switch)\s*\()/i.test(snippet);
   if (book === 'angular' && markup) defaultFile = 'template do componente (.html)';
@@ -169,6 +367,7 @@ function renderCodePanel({ code, output, index, kind, file, title }) {
   const isExample = kind === 'example';
   const copyLabel = isExample ? 'Copiar código' : 'Copiar solução';
   const copyName = isExample ? `${copyLabel} do exemplo ${index + 1}` : `${copyLabel} do exercício ${index + 1}`;
+  const highlightedCode = highlightCode(code, label, mode, route.book.id);
   const lineNumbers = mode === 'editor'
     ? `<span class="web-code-line-numbers" aria-hidden="true">${code.split('\n').map((_, line) => line + 1).join('\n')}</span>`
     : '';
@@ -182,7 +381,7 @@ function renderCodePanel({ code, output, index, kind, file, title }) {
       </div>
     </div>
     <div class="web-code-body" tabindex="0" role="region" aria-label="${escapeHtml(label)}">
-      ${lineNumbers}<pre>${mode === 'notes' ? escapeHtml(code) : `<code>${escapeHtml(code)}</code>`}</pre>
+      ${lineNumbers}<pre>${mode === 'notes' ? escapeHtml(code) : `<code class="web-code-syntax">${highlightedCode}</code>`}</pre>
     </div>
     <div class="web-code-result">
       <h4>Resultado esperado${expected ? ` · ${expected}` : ''}</h4>
@@ -204,28 +403,6 @@ function renderExample(example, index) {
   </article>`;
 }
 
-function renderExercises(lesson) {
-  const exercises = Array.isArray(lesson.exercises) ? lesson.exercises : [];
-  const items = exercises.map((exercise, index) => `<details class="exercise-key">
-    <summary aria-label="Exercício ${index + 1}: ${escapeHtml(exercise.title)}. Enunciado: ${escapeHtml(exercise.prompt)}">
-      <span class="exercise-key-number">${String(index + 1).padStart(2, '0')}</span>
-      <span class="exercise-key-text"><span class="exercise-key-title">Nível ${index + 1} · ${escapeHtml(exercise.title)}</span><span class="exercise-key-prompt">${escapeHtml(exercise.prompt)}</span></span>
-      <span class="exercise-key-icon" aria-hidden="true"></span>
-    </summary>
-    <div class="exercise-answer">
-      <h3 class="exercise-answer-title">Resolução comentada</h3>
-      ${renderCodePanel({ code: exercise.solution, output: exercise.output, index, kind: 'exercise', file: exercise.file, title: exercise.title })}
-      <aside class="exercise-comment"><strong>Comentário</strong><p>${escapeHtml(exercise.commentary)}</p></aside>
-    </div>
-  </details>`).join('');
-
-  return `<section class="exercise-section" aria-labelledby="exercise-section-title">
-    <h2 id="exercise-section-title">Exercícios</h2>
-    <p class="exercise-section-note">Tente resolver antes de abrir cada tecla azul. Clique no + para ver a solução e o comentário. A dificuldade aumenta aos poucos.</p>
-    <div class="exercise-key-list">${items}</div>
-  </section>`;
-}
-
 function attachCopyHandlers(selector, sourceItems, getText) {
   content.querySelectorAll(selector).forEach((button) => {
     button.addEventListener('click', async () => {
@@ -243,29 +420,32 @@ function attachCopyHandlers(selector, sourceItems, getText) {
 
 function renderLesson(lesson) {
   const examples = Array.isArray(lesson.examples) ? lesson.examples : [];
-  const exerciseUrl = routeUrl(lesson, 'exercicios');
+  const sourceFiles = Array.isArray(lesson.sourceFiles) ? lesson.sourceFiles : [];
+  const hasGuideFile = sourceFiles.some((file) => /^(?:leia-me|readme)\.md$/i.test(file.path));
+  const packageFileCount = sourceFiles.length + (hasGuideFile ? 0 : 1);
   content.innerHTML = `<article class="lesson-page web-lesson-page" aria-labelledby="web-lesson-title">
     <header class="lesson-heading"><p class="lesson-section">${escapeHtml(lesson.section)}</p><h1 id="web-lesson-title">${escapeHtml(lesson.title)}</h1></header>
     <section class="lesson-explanation" aria-label="Explicação">${renderExplanation(lesson.explanation)}</section>
     ${examples.length ? `<section class="web-examples" aria-label="Exemplos de código"><h2>Vamos observar</h2>${renderVsCodeGuide()}${examples.map(renderExample).join('')}</section>` : ''}
     ${lesson.mission ? `<aside class="mission-card"><strong>Missão prática</strong><span>${escapeHtml(lesson.mission)}</span></aside>` : ''}
-    ${lesson.exercises?.length ? `<a class="web-exercises-cta" href="${escapeHtml(exerciseUrl.href)}">Exercícios <span>10 resolvidos e comentados</span><span aria-hidden="true">→</span></a>` : ''}
+    ${sourceFiles.length ? `<aside class="web-source-download" aria-label="Arquivos de código da aula">
+      <div class="web-source-download-copy"><strong>Pratique esta aula no VS Code</strong><span>${packageFileCount} arquivos completos para abrir, executar e modificar.</span></div>
+      <button type="button" data-download-source>Baixar projeto da aula (.zip) <span aria-hidden="true">↓</span></button>
+      <span class="web-source-download-status" role="status" aria-live="polite"></span>
+    </aside>` : ''}
     ${renderReferences(lesson.references)}
   </article>`;
 
   attachCopyHandlers('[data-copy-example]', examples, (item) => item.code);
-}
-
-function renderExercisePage(lesson) {
-  const exercises = Array.isArray(lesson.exercises) ? lesson.exercises : [];
-  content.innerHTML = `<article class="lesson-page web-exercise-page" aria-labelledby="web-lesson-title">
-    <header class="lesson-heading"><p class="lesson-section">${escapeHtml(lesson.section)}</p><h1 id="web-lesson-title">Exercícios · ${escapeHtml(lesson.title)}</h1></header>
-    <section class="lesson-explanation" aria-label="Orientação"><p>Resolva cada desafio antes de abrir a resposta. As soluções comentadas mostram um caminho possível; depois, compare com a sua.</p></section>
-    ${renderVsCodeGuide()}
-    ${renderExercises(lesson)}
-    ${renderReferences(lesson.references)}
-  </article>`;
-  attachCopyHandlers('[data-copy-exercise]', exercises, (item) => item.solution);
+  content.querySelector('[data-download-source]')?.addEventListener('click', (event) => {
+    const status = event.currentTarget.parentElement.querySelector('.web-source-download-status');
+    try {
+      const count = downloadLessonSource(route.book, lesson, route.lessonIndex + 1);
+      status.textContent = `Projeto baixado com ${count} arquivos.`;
+    } catch (error) {
+      status.textContent = error instanceof Error ? error.message : 'Não foi possível preparar o download.';
+    }
+  });
 }
 
 function render() {
@@ -277,22 +457,12 @@ function render() {
   }
 
   const lesson = route.book.lessons[route.lessonIndex];
-  const exerciseView = route.view === 'exercicios' && Array.isArray(lesson.exercises) && lesson.exercises.length > 0;
-  document.body.classList.toggle('web-exercise-only', exerciseView);
+  document.body.classList.remove('web-exercise-only');
   titleElement.textContent = `${route.book.title} · Educação Interativa`;
   backLink.href = `../sala_de_aula_com_livro/${bookFiles[route.book.id]}#conteudo`;
-  document.title = `${exerciseView ? 'Exercícios · ' : ''}${lesson.title} · ${route.book.title}`;
-  countElement.textContent = exerciseView ? '' : `${route.lessonIndex + 1} / ${route.book.lessons.length}`;
-  announcement.textContent = exerciseView
-    ? `Exercícios de ${lesson.title}: ${lesson.exercises.length} resoluções comentadas.`
-    : `Aula ${route.lessonIndex + 1} de ${route.book.lessons.length}: ${lesson.title}`;
-
-  if (exerciseView) {
-    progress.hidden = true;
-    footer.hidden = true;
-    renderExercisePage(lesson);
-    return;
-  }
+  document.title = `${lesson.title} · ${route.book.title}`;
+  countElement.textContent = `${route.lessonIndex + 1} / ${route.book.lessons.length}`;
+  announcement.textContent = `Aula ${route.lessonIndex + 1} de ${route.book.lessons.length}: ${lesson.title}`;
 
   progress.hidden = false;
   footer.hidden = false;
@@ -314,7 +484,7 @@ window.addEventListener('popstate', () => {
   render();
 });
 window.addEventListener('keydown', (event) => {
-  if (!route.book || route.view === 'exercicios' || event.altKey || event.ctrlKey || event.metaKey) return;
+  if (!route.book || event.altKey || event.ctrlKey || event.metaKey) return;
   if (event.target instanceof HTMLElement && event.target.matches('input, textarea, select, button, a, [contenteditable="true"]')) return;
   if (event.key === 'ArrowLeft' && route.lessonIndex > 0) setRoute(route.lessonIndex - 1);
   if (event.key === 'ArrowRight' && route.lessonIndex < route.book.lessons.length - 1) setRoute(route.lessonIndex + 1);
@@ -323,8 +493,9 @@ window.addEventListener('keydown', (event) => {
 if (route.book) {
   const params = new URLSearchParams(window.location.search);
   if (!params.has('aula') || !route.book.lessons.some((lesson) => lesson.id === params.get('aula'))) {
-    setRoute(0, route.view, true);
+    setRoute(0, true);
   } else {
+    if (params.has('tipo')) window.history.replaceState({}, '', routeUrl(route.book.lessons[route.lessonIndex]));
     render();
   }
 } else {
