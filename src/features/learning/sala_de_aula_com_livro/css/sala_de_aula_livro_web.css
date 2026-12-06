@@ -55,6 +55,11 @@ body {
     grid-template-columns: minmax(0, 14rem);
 }
 
+.web-volumes--matematica {
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 14rem));
+    justify-content: start;
+}
+
 .web-volume--html { --book-deep: #71352a; --book-bright: #9e4435; --book-paper: #fff1e4; }
 .web-volume--css { --book-deep: #2c4488; --book-bright: #415fb4; --book-paper: #eaf0ff; }
 .web-volume--javascript { --book-deep: #5b450e; --book-bright: #826414; --book-paper: #fff3ce; }

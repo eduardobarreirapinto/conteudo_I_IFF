@@ -9,6 +9,43 @@ const isLibraryRoom = /\/biblioteca\.html$/i.test(window.location.pathname);
 const isLaboratoryRoom = /\/laboratorios\.html$/i.test(window.location.pathname);
 const isDedicatedRoom = isLibraryRoom || isLaboratoryRoom;
 
+function addCalculusCoverTitle(shelfRoot, scene) {
+    const texture = new BABYLON.DynamicTexture('libraryCalculusCoverTitleTexture', { width: 512, height: 256 }, scene, false);
+    const context = texture.getContext();
+    context.fillStyle = '#d1bd8f';
+    context.fillRect(0, 0, 512, 256);
+    context.strokeStyle = '#a58e63';
+    context.lineWidth = 5;
+    context.strokeRect(4, 4, 504, 248);
+    context.fillStyle = '#281a12';
+    context.textAlign = 'center';
+    context.textBaseline = 'middle';
+    let fontSize = 128;
+    context.font = `700 ${fontSize}px "Segoe UI", Arial, sans-serif`;
+    while (context.measureText('Cálculo I').width > 470 && fontSize > 72) {
+        fontSize -= 4;
+        context.font = `700 ${fontSize}px "Segoe UI", Arial, sans-serif`;
+    }
+    context.fillText('Cálculo I', 256, 130);
+    texture.update();
+
+    const material = new BABYLON.StandardMaterial('libraryCalculusCoverTitleMaterial', scene);
+    material.diffuseTexture = texture;
+    material.specularColor = BABYLON.Color3.Black();
+    material.backFaceCulling = false;
+
+    const titlePlate = BABYLON.MeshBuilder.CreatePlane('libraryCalculusCoverTitle', {
+        width: 0.176,
+        height: 0.092,
+    }, scene);
+    titlePlate.parent = shelfRoot;
+    titlePlate.position.set(0, 1.772, -0.274);
+    titlePlate.rotation.y = Math.PI;
+    titlePlate.material = material;
+    titlePlate.isPickable = false;
+    titlePlate.checkCollisions = false;
+}
+
 function addLibraryBookshelves(scene) {
     const siteAssets = appPath('src/assets/site/');
     const shelfRoot = new BABYLON.TransformNode('libraryBookshelvesRoot', scene);
@@ -42,6 +79,7 @@ function addLibraryBookshelves(scene) {
             || meshes.find((mesh) => !mesh.parent);
         if (!importedRoot) throw new Error('O modelo da estante não contém o nó principal do GLB.');
         importedRoot.parent = shelfRoot;
+        addCalculusCoverTitle(shelfRoot, scene);
         for (const mesh of meshes) {
             const isGeometryMesh = mesh.getTotalVertices?.() > 0;
             mesh.isPickable = isGeometryMesh;

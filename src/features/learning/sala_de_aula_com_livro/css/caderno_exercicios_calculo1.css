@@ -214,6 +214,9 @@ body.calculo-notebook-page {
 .notebook-answer { display: grid; grid-template-columns: auto 1fr; align-items: center; gap: 10px; padding: 8px 11px; border: 1px dashed #8ab4a9; border-radius: 9px; background: #eff8f2; }
 .notebook-answer span { color: #357d70; font-size: .65rem; font-weight: 850; letter-spacing: .12em; text-transform: uppercase; }
 .notebook-answer strong { color: #1e527c; font: 700 .98rem/1.4 "Segoe Print", "Bradley Hand", "Comic Sans MS", cursive; }
+.notebook-fraction { display: inline-grid; grid-template-rows: auto auto; justify-items: stretch; margin: 0 .08em; vertical-align: middle; text-align: center; line-height: 1.05; }
+.notebook-fraction__numerator { padding: 0 .12em .08em; border-bottom: 1px solid currentColor; }
+.notebook-fraction__denominator { padding: .08em .12em 0; }
 .notebook-margin-note { position: relative; display: flex; gap: 9px; padding: 10px 12px; border-left: 3px solid #8170bd; border-radius: 0 9px 9px 0; background: #f3effb; }
 .notebook-note-pin { flex: 0 0 auto; color: #8b6d31; font-size: .72rem; }
 .notebook-margin-note p { margin: 0; color: #4c4d69; font-size: .79rem; line-height: 1.5; }
@@ -222,6 +225,8 @@ body.calculo-notebook-page {
 
 .book-section--notebook > .notebook-page-arrow {
     top: 49%;
+    left: auto;
+    right: auto;
     display: grid;
     width: 48px;
     height: 48px;
@@ -232,16 +237,13 @@ body.calculo-notebook-page {
     color: var(--notebook-ink);
     font-size: 1.2rem;
     box-shadow: 0 5px 15px rgba(46, 51, 87, .12);
+    transform: translateY(-50%);
 }
-.book-section--notebook > .prev-btn.notebook-page-arrow { left: max(12px, calc(50% - 370px)); }
-.book-section--notebook > .next-btn.notebook-page-arrow { right: max(12px, calc(50% - 370px)); }
 .book-section--notebook > .notebook-page-arrow[aria-disabled="true"] { opacity: .38; }
 .notebook-page-arrow span { color: inherit; font: inherit; }
 
 @media (max-width: 1100px) and (min-width: 811px) {
     .book-section--notebook .book { width: min(490px, 44vw); height: min(710px, 76svh); min-height: 540px; }
-    .book-section--notebook > .prev-btn.notebook-page-arrow { left: 10px; }
-    .book-section--notebook > .next-btn.notebook-page-arrow { right: 10px; }
 }
 
 @media (max-width: 810px) {
