@@ -1,0 +1,182 @@
+.checkers-menu,
+.checkers-hud,
+.checkers-keyboard-launcher {
+  --damas-ink: #f6e9d3;
+  --damas-muted: #d2c1ac;
+  --damas-gold: #eac78b;
+  --damas-line: #bb976254;
+  --damas-background: #221a16;
+  color: var(--damas-ink);
+  font: 500 1rem/1.4 system-ui, sans-serif;
+}
+
+.checkers-menu {
+  box-sizing: border-box;
+  width: min(32rem, calc(100% - 1.5rem));
+  max-height: calc(100dvh - 1.5rem);
+  padding: clamp(1rem, 5vw, 2rem);
+  overflow: auto;
+  border: 1px solid var(--damas-line);
+  border-radius: 1rem;
+  background: radial-gradient(ellipse at top right, #493427, var(--damas-background) 73%);
+  box-shadow: 0 1.6rem 4rem #120d0bb3;
+}
+
+.checkers-menu::backdrop {
+  background: #14100cc2;
+}
+
+.checkers-menu h1 {
+  margin: .45rem 0;
+  font: 600 clamp(1.55rem, 7vw, 2.25rem)/1.1 Georgia, serif;
+}
+
+.checkers-menu p {
+  margin: .4rem 0 1rem;
+  color: var(--damas-muted);
+}
+
+.checkers-menu-top,
+.checkers-score,
+.checkers-actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: .6rem;
+}
+
+.checkers-menu-top p {
+  margin: 0;
+  color: var(--damas-gold);
+  font-weight: 700;
+}
+
+.checkers-menu button,
+.checkers-hud button,
+.checkers-keyboard-launcher {
+  padding: .5rem .75rem;
+  border: 1px solid var(--damas-line);
+  border-radius: .55rem;
+  background: #3c2c23;
+  color: var(--damas-ink);
+  font: inherit;
+  cursor: pointer;
+}
+
+.checkers-menu button:hover,
+.checkers-hud button:hover {
+  background: #574132;
+  border-color: var(--damas-gold);
+}
+
+.checkers-menu button:focus-visible,
+.checkers-hud button:focus-visible,
+.checkers-keyboard-launcher:focus-visible {
+  outline: 2px solid var(--damas-gold);
+  outline-offset: 3px;
+}
+
+.checkers-levels {
+  display: grid;
+  gap: .55rem;
+}
+
+.checkers-levels button {
+  padding: .65rem .85rem;
+  text-align: left;
+}
+
+.checkers-levels button strong,
+.checkers-levels button small {
+  display: block;
+}
+
+.checkers-levels button small {
+  color: var(--damas-muted);
+  margin-top: .1rem;
+  font-size: .85rem;
+}
+
+.checkers-hud {
+  position: fixed;
+  bottom: 0;
+  left: 50%;
+  box-sizing: border-box;
+  transform: translateX(-50%);
+  width: min(calc(100% - 1rem), 38rem);
+  padding: .65rem 1rem max(.65rem, env(safe-area-inset-bottom));
+  border: 1px solid var(--damas-line);
+  border-radius: .85rem .85rem 0 0;
+  background: #221a16f5;
+  box-shadow: 0 -.3rem 1.6rem #0004;
+  z-index: 10;
+}
+
+.checkers-hud [data-status] {
+  margin: .35rem 0 .5rem;
+  text-align: center;
+  font-size: .94rem;
+}
+
+.checkers-score {
+  font-size: .85rem;
+}
+
+.checkers-score strong {
+  color: var(--damas-gold);
+}
+
+.checkers-score b {
+  padding-left: .2rem;
+}
+
+.checkers-score span::before {
+  content: '';
+  display: inline-block;
+  width: .65rem;
+  aspect-ratio: 1;
+  margin-right: .35rem;
+  border: 1px solid #fff7;
+  border-radius: 50%;
+  vertical-align: -.01em;
+}
+
+.checkers-ivory::before {
+  background: #fff0c9;
+}
+
+.checkers-wine::before {
+  background: #b33e60;
+}
+
+.checkers-actions {
+  justify-content: center;
+}
+
+.checkers-actions button {
+  min-height: 2.5rem;
+  font-size: .85rem;
+}
+
+.checkers-keyboard-launcher {
+  position: fixed;
+  top: .75rem;
+  left: .75rem;
+  z-index: 10;
+}
+
+.checkers-keyboard-launcher:not(:focus) {
+  clip-path: inset(50%);
+  pointer-events: none;
+}
+
+.checkers-sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}

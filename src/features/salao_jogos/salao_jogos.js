@@ -1,4 +1,5 @@
 import { appPath, routeHref } from '../../navigation/routes.js';
+import checkersTableSetUrl from './assets/checkers-table-set.glb?url';
 import { addLibraryStudyArea } from '../biblioteca/libraryStudyArea.js';
 import { CAMPUS_HOUSES } from '../../scenes/campusLayout.js';
 import { MOUSE_PITCH_SENSITIVITY, MOUSE_YAW_SENSITIVITY } from '../../scenes/cameraControls.js';
@@ -9,50 +10,321 @@ const isLibraryRoom = /\/biblioteca\.html$/i.test(window.location.pathname);
 const isLaboratoryRoom = /\/laboratorios\.html$/i.test(window.location.pathname);
 const isDedicatedRoom = isLibraryRoom || isLaboratoryRoom;
 
-function addCalculusCoverTitle(shelfRoot, scene) {
-    const texture = new BABYLON.DynamicTexture('libraryCalculusCoverTitleTexture', { width: 512, height: 256 }, scene, false);
+function addLibraryShelfBook(shelfRoot, scene, centerX, bayBottom, bayHeight, {
+    bookId = 'metrologia',
+    theme = 'measurement',
+    title = theme === 'python' ? 'Python para Metrologia' : 'Metrologia B\u00e1sica',
+    accent = theme === 'python' ? '#55c9b1' : '#62b7d4',
+    coverTheme = theme === 'python' ? 'code' : 'measurement',
+    route = null,
+    width = 0.28,
+} = {}) {
+    const row = 4;
+    const shelfBoard = 0.055;
+    const depth = 0.30;
+    const rowBottom = bayBottom + row * bayHeight;
+    const bookBottom = rowBottom - 0.0375;
+    const height = (bayHeight - shelfBoard * 0.92) * 0.88;
+    const centerY = bookBottom + height / 2;
+    const centerZ = -0.11;
+
+    const pagesMaterial = new BABYLON.StandardMaterial(`library-${bookId}-pages`, scene);
+    pagesMaterial.diffuseColor = BABYLON.Color3.FromHexString('#eee7d6');
+    pagesMaterial.specularColor = BABYLON.Color3.Black();
+
+    const bookBlock = BABYLON.MeshBuilder.CreateBox(`library-${bookId}-block`, {
+        width,
+        height,
+        depth,
+    }, scene);
+    bookBlock.parent = shelfRoot;
+    bookBlock.position.set(centerX, centerY, centerZ);
+    bookBlock.material = pagesMaterial;
+    bookBlock.isPickable = true;
+    bookBlock.checkCollisions = false;
+    bookBlock.metadata = { libraryBookshelfSurface: true, libraryBook: bookId, ...(route ? { libraryBookRoute: route } : {}) };
+
+    const coverMaterial = createModernShelfCoverMaterial(scene, { title, accent, theme: coverTheme, flipU: false });
+    const cover = BABYLON.MeshBuilder.CreatePlane(`library-${bookId}-cover`, { width, height }, scene);
+    cover.parent = shelfRoot;
+    cover.position.set(centerX, centerY, centerZ - depth * 0.5 - 0.004);
+    cover.rotation.y = Math.PI;
+    cover.material = coverMaterial;
+    cover.isPickable = true;
+    cover.checkCollisions = false;
+    cover.metadata = { libraryBookshelfSurface: true, libraryBook: bookId, ...(route ? { libraryBookRoute: route } : {}) };
+}
+
+function createModernShelfCoverMaterial(scene, { title, accent, theme, flipU = true }) {
+    const texture = new BABYLON.DynamicTexture(`modern-cover-${title.replace(/\W+/g, '-').toLowerCase()}`, { width: 512, height: 768 }, scene, false);
     const context = texture.getContext();
-    context.fillStyle = '#d1bd8f';
-    context.fillRect(0, 0, 512, 256);
-    context.strokeStyle = '#a58e63';
-    context.lineWidth = 5;
-    context.strokeRect(4, 4, 504, 248);
-    context.fillStyle = '#281a12';
+    const palettes = {
+        calculus: ['#122b46', '#135c6b', '#123d59'],
+        measurement: ['#123d4d', '#11746d', '#14534f'],
+        code: ['#1b2d59', '#344b84', '#243b69'],
+        data: ['#17354d', '#246d7b', '#1b4a65'],
+        statistics: ['#2c285d', '#594a91', '#333b77'],
+        web: ['#153b53', '#1d7180', '#1d4f68'],
+        instrument: ['#1c3348', '#14746f', '#17535c'],
+    };
+    const [topColor, middleColor, bottomColor] = palettes[theme] ?? palettes.measurement;
+    const gradient = context.createLinearGradient(0, 0, 512, 768);
+    gradient.addColorStop(0, topColor);
+    gradient.addColorStop(0.56, middleColor);
+    gradient.addColorStop(1, bottomColor);
+    context.fillStyle = gradient;
+    context.fillRect(0, 0, 512, 768);
+
+    context.globalAlpha = 0.14;
+    context.fillStyle = '#ffffff';
+    context.beginPath();
+    context.arc(422, 116, 185, 0, Math.PI * 2);
+    context.closePath();
+    context.fill();
+    context.globalAlpha = 1;
+
     context.textAlign = 'center';
     context.textBaseline = 'middle';
-    let fontSize = 128;
-    context.font = `700 ${fontSize}px "Segoe UI", Arial, sans-serif`;
-    while (context.measureText('Cálculo I').width > 470 && fontSize > 72) {
-        fontSize -= 4;
+    let fontSize = title.length > 18 ? 66 : 88;
+    let lines = [];
+    while (fontSize >= 42) {
         context.font = `700 ${fontSize}px "Segoe UI", Arial, sans-serif`;
+        lines = [];
+        let current = '';
+        for (const word of title.split(/\s+/)) {
+            const next = current ? `${current} ${word}` : word;
+            if (context.measureText(next).width > 450 && current) {
+                lines.push(current);
+                current = word;
+            } else current = next;
+        }
+        if (current) lines.push(current);
+        if (lines.length <= 4) break;
+        fontSize -= 4;
     }
-    context.fillText('Cálculo I', 256, 130);
-    texture.update();
+    context.fillStyle = '#ffffff';
+    context.shadowColor = 'rgba(0, 0, 0, 0.38)';
+    context.shadowBlur = 8;
+    context.shadowOffsetY = 3;
+    context.font = `700 ${fontSize}px "Segoe UI", Arial, sans-serif`;
+    const lineHeight = fontSize * 1.04;
+    const firstLineY = 285 - ((lines.length - 1) * lineHeight) / 2;
+    lines.forEach((line, index) => context.fillText(line, 256, firstLineY + index * lineHeight, 450));
+    context.shadowColor = 'transparent';
+    context.shadowBlur = 0;
+    context.shadowOffsetY = 0;
 
-    const material = new BABYLON.StandardMaterial('libraryCalculusCoverTitleMaterial', scene);
+    context.strokeStyle = 'rgba(255, 255, 255, 0.88)';
+    context.lineWidth = 7;
+    context.lineCap = 'round';
+    context.lineJoin = 'round';
+    context.beginPath();
+    context.moveTo(94, 638);
+    context.lineTo(418, 638);
+    context.strokeStyle = accent;
+    context.lineWidth = 12;
+    context.fillStyle = '#ffffff';
+    if (theme === 'code') {
+        context.font = '700 126px Consolas, monospace';
+        context.textAlign = 'center';
+        context.fillText('{ }', 256, 554);
+    } else if (theme === 'data' || theme === 'statistics') {
+        for (const [x, top, width] of [[142, 574, 42], [214, 528, 42], [286, 588, 42], [358, 498, 42]]) {
+            context.fillStyle = accent;
+            context.fillRect(x, top, width, 638 - top);
+        }
+        context.strokeStyle = '#ffffff';
+        context.lineWidth = 8;
+        context.beginPath();
+        context.moveTo(142, 548);
+        context.lineTo(235, 496);
+        context.lineTo(306, 518);
+        context.lineTo(380, 474);
+        context.stroke();
+    } else if (theme === 'web') {
+        const nodes = [[140, 530], [256, 492], [374, 530], [196, 620], [316, 620]];
+        for (const [from, to] of [[0, 1], [1, 2], [0, 3], [1, 3], [1, 4], [2, 4], [3, 4]]) {
+            context.beginPath();
+            context.moveTo(...nodes[from]);
+            context.lineTo(...nodes[to]);
+            context.stroke();
+        }
+        context.fillStyle = '#ffffff';
+        for (const [x, y] of nodes) {
+            context.beginPath();
+            context.arc(x, y, 17, 0, Math.PI * 2);
+            context.fill();
+        }
+    } else if (theme === 'calculus') {
+        context.beginPath();
+        context.moveTo(116, 628);
+        context.bezierCurveTo(170, 614, 188, 478, 258, 540);
+        context.bezierCurveTo(318, 600, 354, 484, 410, 468);
+        context.stroke();
+        context.fillStyle = '#ffffff';
+        context.beginPath();
+        context.arc(258, 540, 14, 0, Math.PI * 2);
+        context.fill();
+        context.strokeStyle = '#ffffff';
+        context.lineWidth = 6;
+        context.setLineDash([10, 12]);
+        context.beginPath();
+        context.moveTo(150, 624);
+        context.lineTo(360, 506);
+        context.stroke();
+        context.setLineDash([]);
+    } else {
+        context.beginPath();
+        context.arc(256, 566, 74, 0, Math.PI * 2);
+        context.moveTo(256, 466);
+        context.lineTo(256, 666);
+        context.moveTo(156, 566);
+        context.lineTo(356, 566);
+        context.stroke();
+        context.beginPath();
+        context.arc(256, 566, 12, 0, Math.PI * 2);
+        context.fill();
+    }
+
+    texture.update();
+    const material = new BABYLON.StandardMaterial(`modern-cover-material-${title.replace(/\W+/g, '-').toLowerCase()}`, scene);
     material.diffuseTexture = texture;
+    // The book's front plane is rotated to face the room; compensate for the UV reversal.
+    texture.uScale = flipU ? -1 : 1;
+    texture.uOffset = flipU ? 1 : 0;
+    material.emissiveColor = new BABYLON.Color3(0.16, 0.16, 0.16);
     material.specularColor = BABYLON.Color3.Black();
     material.backFaceCulling = false;
+    return material;
+}
+function filterLibraryShelfGeometry(mesh, removeBookBounds = []) {
+    const originalIndices = mesh.getIndices?.();
+    const positions = mesh.getVerticesData?.(BABYLON.VertexBuffer.PositionKind);
+    const originalSubMeshes = [...(mesh.subMeshes ?? [])];
+    const subMaterials = mesh.material?.subMaterials ?? [];
+    if (!originalIndices || !positions || !originalSubMeshes.length) return;
 
-    const titlePlate = BABYLON.MeshBuilder.CreatePlane('libraryCalculusCoverTitle', {
-        width: 0.176,
-        height: 0.092,
-    }, scene);
-    titlePlate.parent = shelfRoot;
-    titlePlate.position.set(0, 1.772, -0.274);
-    titlePlate.rotation.y = Math.PI;
-    titlePlate.material = material;
-    titlePlate.isPickable = false;
-    titlePlate.checkCollisions = false;
+    const removeBounds = Array.isArray(removeBookBounds) ? removeBookBounds : (removeBookBounds ? [removeBookBounds] : []);
+    const bookPart = /ivory book paper|page edge lines|cloth cover/i;
+    const labelPart = /book spine label|book label lettering/i;
+    const filtered = [];
+    const ranges = [];
+    for (const subMesh of originalSubMeshes) {
+        const name = subMaterials[subMesh.materialIndex]?.name ?? mesh.material?.name ?? '';
+        const removeLabels = labelPart.test(name);
+        const removeTargetCover = removeBounds.length > 0 && /^cloth cover 2$/i.test(name);
+        const removeTargetBook = removeBounds.length > 0 && bookPart.test(name);
+        const removeBrassDecoration = /brushed brass foil/i.test(name);
+        const start = filtered.length;
+        if (!removeLabels && !removeTargetCover && !removeBrassDecoration) {
+            const end = subMesh.indexStart + subMesh.indexCount;
+            for (let index = subMesh.indexStart; index < end; index += 3) {
+                const triangle = [originalIndices[index], originalIndices[index + 1], originalIndices[index + 2]];
+                const center = [0, 0, 0];
+                for (const vertexIndex of triangle) {
+                    center[0] += positions[vertexIndex * 3] / 3;
+                    center[1] += positions[vertexIndex * 3 + 1] / 3;
+                    center[2] += positions[vertexIndex * 3 + 2] / 3;
+                }
+                const insideTarget = removeTargetBook && removeBounds.some((bounds) =>
+                    center[0] >= bounds.minX && center[0] <= bounds.maxX
+                    && center[1] >= bounds.minY && center[1] <= bounds.maxY
+                    && center[2] >= bounds.minZ && center[2] <= bounds.maxZ
+                );
+                if (!insideTarget) filtered.push(...triangle);
+            }
+        }
+        if (filtered.length > start) ranges.push({ materialIndex: subMesh.materialIndex, indexStart: start, indexCount: filtered.length - start });
+    }
+
+    mesh.releaseSubMeshes?.();
+    mesh.setIndices(filtered, null, false);
+    for (const range of ranges) {
+        new BABYLON.SubMesh(range.materialIndex, 0, mesh.getTotalVertices(), range.indexStart, range.indexCount, mesh);
+    }
+    mesh.refreshBoundingInfo?.(true);
+}
+
+function addModernLibraryBookCovers(importedRoot, scene, meshes, shelfKind = 'primary') {
+    const oldMetrologyBookBounds = { minX: 1.895, maxX: 2.132, minY: 1.62, maxY: 1.94, minZ: -0.27, maxZ: 0.06 };
+    const removedApplicationsBookBounds = { minX: 2.13, maxX: 2.34, minY: 1.63, maxY: 1.91, minZ: -0.31, maxZ: 0.07 };
+    const removedBookBounds = [oldMetrologyBookBounds, removedApplicationsBookBounds];
+    const scienceShelf = shelfKind === 'science';
+    meshes.filter((mesh) => mesh.getTotalVertices?.() > 0).forEach((mesh) => {
+        filterLibraryShelfGeometry(mesh, scienceShelf ? [] : removedBookBounds);
+    });
+    const rows = [
+        { y: 1.3925, books: [
+            { x: 0, width: 0.22, height: 0.29, title: 'Estatística Básica', category: 'Ciências exatas', route: 'statisticsCollection', accent: '#d06a93', theme: 'statistics' },
+            { x: 1.297, width: 0.22, height: 0.29, title: 'HTML', category: 'Desenvolvimento web', route: 'webBook', accent: '#e27557', theme: 'web' },
+            { x: 1.531, width: 0.20, height: 0.255, title: 'CSS', category: 'Desenvolvimento web', route: 'webBook', accent: '#4a91e9', theme: 'web' },
+            { x: 1.77, width: 0.23, height: 0.27, title: 'JavaScript', category: 'Desenvolvimento web', route: 'webBook', accent: '#e8b54a', theme: 'code' },
+            { x: 2.014, width: 0.21, height: 0.30, title: 'React', category: 'Desenvolvimento web', route: 'webBook', accent: '#59c8d5', theme: 'web' },
+            { x: 2.238, width: 0.19, height: 0.257, title: 'Angular', category: 'Desenvolvimento web', route: 'webBook', accent: '#d4687f', theme: 'web' },
+        ] },
+        { y: 1.7725, books: [
+            { x: 0, width: 0.22, height: 0.29, title: 'C\u00e1lculo I', category: 'Ciências exatas', route: 'mathematicsCollection', accent: '#6089ee', theme: 'calculus' },
+            { x: 0.28, width: 0.27, height: 0.29, title: 'Caderno de Exerc\u00edcios de C\u00e1lculo I', category: 'Ci\u00eancias exatas', route: 'mathematicsCollection', accent: '#9b83f4', theme: 'calculus' },
+            { x: 1.297, width: 0.22, height: 0.29, title: 'Python básico', category: 'Programação', route: 'pythonCollection', accent: '#29b99a', theme: 'code' },
+            { x: 1.531, width: 0.20, height: 0.255, title: 'Python intermediário', category: 'Programação', route: 'pythonCollection', accent: '#9b83f4', theme: 'code' },
+            { x: 1.77, width: 0.23, height: 0.27, title: 'Análise de Dados', category: 'Dados e ciência', route: 'pythonCollection', accent: '#48a7c5', theme: 'data' },
+        ] },
+    ];
+
+    if (scienceShelf) {
+        const exercisePagesMaterial = new BABYLON.StandardMaterial('library-calculus-exercises-pages', scene);
+        exercisePagesMaterial.diffuseColor = BABYLON.Color3.FromHexString('#eee7d6');
+        exercisePagesMaterial.specularColor = BABYLON.Color3.Black();
+        const exercisePages = BABYLON.MeshBuilder.CreateBox('library-calculus-exercises-pages-block', {
+            width: 0.27,
+            height: 0.29,
+            depth: 0.30,
+        }, scene);
+        exercisePages.parent = importedRoot;
+        exercisePages.position.set(0.28, 1.7725, -0.11);
+        exercisePages.material = exercisePagesMaterial;
+        exercisePages.isPickable = true;
+        exercisePages.checkCollisions = false;
+        exercisePages.metadata = {
+            libraryBookshelfSurface: true,
+            libraryBook: 'calculus-exercises',
+            libraryBookRoute: 'mathematicsCollection',
+        };
+    }
+    rows.forEach(({ y, books }) => books
+        .filter((book) => (book.category === 'Ciências exatas') === scienceShelf)
+        .forEach((book) => {
+        const material = createModernShelfCoverMaterial(scene, book);
+        const cover = BABYLON.MeshBuilder.CreatePlane(`libraryModernCover-${book.title.replace(/\W+/g, '-')}`, {
+            width: book.width - 0.008,
+            height: book.height - 0.008,
+        }, scene);
+        cover.parent = importedRoot;
+        cover.position.set(book.x, y, -0.264);
+        cover.rotation.y = Math.PI;
+        cover.material = material;
+        cover.isPickable = true;
+        cover.checkCollisions = false;
+        cover.metadata = {
+            libraryBookshelfSurface: true,
+            libraryBookCover: book.title,
+            ...(book.route ? { libraryBookRoute: book.route } : {}),
+        };
+    }));
 }
 
 function addLibraryBookshelves(scene) {
     const siteAssets = appPath('src/assets/site/');
-    const shelfRoot = new BABYLON.TransformNode('libraryBookshelvesRoot', scene);
-    shelfRoot.position.set(-4.54, 0.08, 0);
-    // GLB local X maps to the wall's Z axis; this keeps the requested left-to-right order.
-    shelfRoot.scaling.x = -1;
-    shelfRoot.rotation.y = -Math.PI / 2;
+    const createShelfRoot = (name, x, rotationY) => {
+        const root = new BABYLON.TransformNode(name, scene);
+        root.position.set(x, 0.08, 0);
+        // GLB local X maps to the wall's Z axis; the mirror keeps plaque text legible.
+        root.scaling.x = -1;
+        root.rotation.y = rotationY;
+        return root;
+    };
+    const shelfRoot = createShelfRoot('libraryBookshelvesRoot', -4.54, -Math.PI / 2);
+    const oppositeShelfRoot = createShelfRoot('libraryBookshelvesOppositeRoot', 4.54, Math.PI / 2);
 
     const bayBottom = 0.145;
     const bayTop = 2.045;
@@ -62,37 +334,78 @@ function addLibraryBookshelves(scene) {
         // O GLB é espelhado no eixo X pelo root da estante; TI fica em X negativo após a conversão.
         informationTechnology: -sectionWidth,
         exactSciences: 0,
+        technicalAreas: sectionWidth,
     };
     const activeBookRows = [
-        { section: 'informationTechnology', row: 4, route: 'pythonCollection', widths: [0.22, 0.20, 0.23, 0.21, 0.19] },
+        { section: 'informationTechnology', row: 4, route: 'pythonCollection', widths: [0.19, 0.23, 0.20, 0.22], gaps: [0.258, 0.024, 0.024], heightFactors: [0.78, 0.82, 0.75, 0.88] },
         { section: 'informationTechnology', row: 3, route: 'webBook', widths: [0.22, 0.20, 0.23, 0.21, 0.19] },
-        { section: 'exactSciences', row: 4, route: 'mathematicsCollection', widths: [0.22] },
-        { section: 'exactSciences', row: 3, route: 'statisticsCollection', widths: [0.22] },
+        { section: 'technicalAreas', row: 4, route: 'metrologyCollection', routes: ['metrologyCollection', 'metrologyCollection'], widths: [0.28, 0.28], gap: 0.12 },
     ];
 
     scene.metadata ??= {};
-    scene.metadata.libraryBookPicker = { shelfRoot, moduleCenters, bayBottom, bayHeight, activeBookRows };
-
-    BABYLON.SceneLoader.ImportMeshAsync('', siteAssets, 'library-bookshelves.glb', scene).then(({ meshes }) => {
-        if (scene.isDisposed) return;
-        const importedRoot = meshes.find((mesh) => mesh.name === '__root__')
-            || meshes.find((mesh) => !mesh.parent);
-        if (!importedRoot) throw new Error('O modelo da estante não contém o nó principal do GLB.');
-        importedRoot.parent = shelfRoot;
-        addCalculusCoverTitle(shelfRoot, scene);
-        for (const mesh of meshes) {
-            const isGeometryMesh = mesh.getTotalVertices?.() > 0;
-            mesh.isPickable = isGeometryMesh;
-            mesh.checkCollisions = false;
-            mesh.receiveShadows = true;
-            if (isGeometryMesh) {
-                mesh.metadata = { ...mesh.metadata, libraryBookshelfSurface: true };
-            }
-        }
-    }).catch((error) => {
-        if (!scene.isDisposed) shelfRoot.dispose(false, true);
-        console.error('Não foi possível carregar as estantes da biblioteca:', error);
+    scene.metadata.libraryBookPicker = { shelfRoot, moduleCenters, bayBottom, bayHeight, bookRestOffset: 0.0375, activeBookRows };
+    addLibraryShelfBook(shelfRoot, scene, moduleCenters.technicalAreas - 0.20, bayBottom, bayHeight, {
+        route: 'metrologyCollection',
     });
+    addLibraryShelfBook(shelfRoot, scene, moduleCenters.technicalAreas + 0.20, bayBottom, bayHeight, {
+        bookId: 'python-metrologia',
+        theme: 'python',
+        route: 'metrologyCollection',
+    });
+    const manualsCenter = moduleCenters.exactSciences;
+    addLibraryShelfBook(shelfRoot, scene, manualsCenter - 0.31, bayBottom, bayHeight, {
+        bookId: 'ds360',
+        title: 'Gerador DS360',
+        theme: 'instrument',
+        accent: '#64d3b5',
+        coverTheme: 'instrument',
+        route: 'manualsCollection',
+        width: 0.42,
+    });
+    addLibraryShelfBook(shelfRoot, scene, manualsCenter + 0.31, bayBottom, bayHeight, {
+        bookId: 'python-sonometros',
+        title: 'Python para Calibração de Sonômetros',
+        accent: '#f1cd74',
+        coverTheme: 'code',
+        route: 'manualsCollection',
+        width: 0.54,
+    });
+
+    const loadShelf = (assetName, root, shelfKind) => {
+        BABYLON.SceneLoader.ImportMeshAsync('', siteAssets, assetName, scene).then(({ meshes }) => {
+            if (scene.isDisposed) return;
+            const importedRoot = meshes.find((mesh) => mesh.name === '__root__')
+                || meshes.find((mesh) => !mesh.parent);
+            if (!importedRoot) throw new Error('O modelo da estante não contém o nó principal do GLB.');
+            importedRoot.parent = root;
+            addModernLibraryBookCovers(importedRoot, scene, meshes, shelfKind);
+            for (const mesh of meshes) {
+                const isGeometryMesh = mesh.getTotalVertices?.() > 0;
+                mesh.isPickable = isGeometryMesh;
+                mesh.checkCollisions = false;
+                mesh.receiveShadows = true;
+                if (isGeometryMesh) {
+                    mesh.metadata = { ...mesh.metadata, libraryBookshelfSurface: true };
+                }
+            }
+        }).catch((error) => {
+            if (scene.isDisposed) return;
+            console.error('Não foi possível carregar a estante ' + assetName + ':', error);
+        });
+    };
+    loadShelf('library-bookshelves.glb', shelfRoot, 'primary');
+    loadShelf('library-bookshelves-opposite.glb', oppositeShelfRoot, 'science');
+}
+
+function hasPickActionAtPointer(scene) {
+    const pick = scene.pick(
+        scene.pointerX,
+        scene.pointerY,
+        (mesh) => Boolean(mesh?.isPickable && mesh.actionManager?.actions?.some(
+            (action) => action.trigger === BABYLON.ActionManager.OnPickTrigger
+        ))
+    );
+    return Boolean(pick?.hit);
 }
 
 function findLibraryBookRouteAtPointer(scene) {
@@ -105,6 +418,9 @@ function findLibraryBookRouteAtPointer(scene) {
         (mesh) => Boolean(mesh?.metadata?.libraryBookshelfSurface)
     ) ?? [];
     if (!picks.length) return null;
+    const directBookRoute = picks.find((pick) => pick?.hit && pick.pickedMesh?.metadata?.libraryBookRoute)
+        ?.pickedMesh.metadata.libraryBookRoute;
+    if (directBookRoute) return directBookRoute;
 
     picker.shelfRoot.computeWorldMatrix(true);
     const inverseShelfMatrix = picker.shelfRoot.getWorldMatrix().clone().invert();
@@ -113,20 +429,22 @@ function findLibraryBookRouteAtPointer(scene) {
         .map((pick) => BABYLON.Vector3.TransformCoordinates(pick.pickedPoint, inverseShelfMatrix));
     const board = 0.055;
     let matchedRoute = null;
-    for (const { section, row, route, widths } of picker.activeBookRows) {
+    for (const { section, row, route, routes, widths, gap: configuredGap, gaps: configuredGaps, heightFactors, centerOffsetX = 0 } of picker.activeBookRows) {
+        const gap = configuredGap ?? 0.024;
+        const gaps = configuredGaps ?? widths.slice(1).map(() => gap);
         const rowBottom = picker.bayBottom + row * picker.bayHeight;
-        const bookBottom = rowBottom + board * 0.5;
+        const bookBottom = rowBottom - (picker.bookRestOffset ?? 0);
         const rowTop = picker.bayBottom + (row + 1) * picker.bayHeight;
-        const availableHeight = rowTop - board * 0.42 - bookBottom;
-        const heights = [
+        const availableHeight = rowTop - board * 0.42 - (rowBottom + board * 0.5);
+        const heights = heightFactors?.map((factor) => availableHeight * factor) ?? [
             availableHeight * 0.88,
             availableHeight * (0.75 + 0.025 * (row % 2)),
             availableHeight * 0.82,
             availableHeight * 0.91,
             availableHeight * 0.78,
         ];
-        const totalWidth = widths.reduce((sum, width) => sum + width, 0) + (widths.length - 1) * 0.024;
-        let cursorX = picker.moduleCenters[section] - totalWidth / 2;
+        const totalWidth = widths.reduce((sum, width) => sum + width, 0) + gaps.reduce((sum, width) => sum + width, 0);
+        let cursorX = picker.moduleCenters[section] + centerOffsetX - totalWidth / 2;
 
         for (const [bookIndex, width] of widths.entries()) {
             const height = heights[bookIndex];
@@ -136,8 +454,8 @@ function findLibraryBookRouteAtPointer(scene) {
                 && point.y >= centerY - height / 2 - 0.035
                 && point.y <= centerY + height / 2 + 0.035
             );
-            if (hitsBook) matchedRoute = route;
-            cursorX += width + 0.024;
+            if (hitsBook) matchedRoute = routes?.[bookIndex] ?? route;
+            cursorX += width + (gaps[bookIndex] ?? 0);
         }
     }
     return matchedRoute;
@@ -505,6 +823,7 @@ function createRoomExit(scene, wallMaterial, currentHouse, exitRoute) {
 
       var createScene = function () {
             var scene = new BABYLON.Scene(engine);
+            let checkersGame;
             scene.enablePhysics(new BABYLON.Vector3(0, -9.81, 0), new BABYLON.CannonJSPlugin());
             // Habilitar detecção de colisão na cena
             scene.collisionsEnabled = true;
@@ -559,7 +878,7 @@ function createRoomExit(scene, wallMaterial, currentHouse, exitRoute) {
             }
 
             if (!isDedicatedRoom) {
-            // Plantas, cachorro e mesas decoram o salão de jogos inicial, não a sala Biblioteca.
+            // Plantas, móveis e computadores decoram o Salão de Jogos.
             // Importe o modelo 
             const planta1Promise = BABYLON.SceneLoader.ImportMeshAsync("", "../assets/shared/", "planta1.glb", scene);
 
@@ -611,31 +930,33 @@ function createRoomExit(scene, wallMaterial, currentHouse, exitRoute) {
             });               
 
 
-            // Importe o modelo  usando ImportMeshAsync
-            const petPromise = BABYLON.SceneLoader.ImportMeshAsync("", "../features/salao_jogos/assets/", "pet.glb", scene);
+            BABYLON.SceneLoader.ImportMeshAsync('', '', checkersTableSetUrl, scene)
+                .then(async ({ meshes }) => {
+                    if (scene.isDisposed) return;
 
-            // Quando o modelo for carregado (a promessa for resolvida), você pode acessar os meshes carregados
-            petPromise.then((result) => {
-              // O resultado é um objeto que contém informações sobre os meshes carregados, como 'meshes', 'particleSystems', etc.
-              const meshes = result.meshes;
+                    const importedRoot = meshes[0];
+                    if (!importedRoot) throw new Error('O modelo da mesa de damas não tem um nó principal.');
 
-              // Certifique-se de que o modelo foi carregado corretamente e contenha meshes
-              if (meshes.length > 0) {
-                  // Neste exemplo, iremos posicionar  no ponto (0, 0, 0) da cena
-                  meshes[0].position = new BABYLON.Vector3(-6.3,2, 3.7);
+                    // A origem do conjunto fica no piso, no centro da mesa.
+                    const checkersTable = new BABYLON.TransformNode('checkersTableSet', scene);
+                    checkersTable.position.set(-4.24, 0, 0.55);
+                    checkersTable.rotation.y = Math.PI / 2;
+                    importedRoot.parent = checkersTable;
 
-                  // Você também pode rotacionar o mesh, se necessário
-                  meshes[0].rotation = new BABYLON.Vector3(0, 0, 0);
-                  
-                  // Você pode escalar o mesh se necessário
-                  meshes[0].scaling = new BABYLON.Vector3(1.0, 1.0, 1.0);
+                    for (const mesh of meshes) {
+                        // As malhas do tabuleiro recebem o clique que abre a partida.
+                        // Peças decorativas e móveis seguem sem interceptar a câmera.
+                        mesh.isPickable = mesh.name.startsWith('Tabuleiro |');
+                        mesh.checkCollisions = false;
+                    }
 
-              } else {
-                  console.error("Nenhum mesh foi carregado. Verifique o caminho do arquivo .glb ou o conteúdo do modelo.");
-              }
-            }).catch((error) => {
-              console.error("Ocorreu um erro ao carregar o modelo: ", error);
-            }); 
+                    const { createCheckersGame } = await import('./checkersGame.js');
+                    if (!scene.isDisposed) checkersGame = createCheckersGame({ scene, canvas, meshes });
+                })
+                .catch((error) => {
+                    if (!scene.isDisposed) console.error('Não foi possível carregar a mesa de damas:', error);
+                });
+
             // Importe o modelo  usando ImportMeshAsync
             const computador1Promise = BABYLON.SceneLoader.ImportMeshAsync("", "../assets/shared/", "computador1.glb", scene);
 
@@ -800,7 +1121,7 @@ function createRoomExit(scene, wallMaterial, currentHouse, exitRoute) {
             camera.ellipsoid = new BABYLON.Vector3(0.32, 0.72, 0.32);
             camera.ellipsoidOffset.y = 0.12;
 
-            // As setas caminham e viram; WASD complementa o controle.
+            // Setas e WASD deslocam o personagem em primeira pessoa.
             var cameraSpeed = 2.8;
             var pressedKeys = new Set();
             var isDragging = false;
@@ -808,10 +1129,26 @@ function createRoomExit(scene, wallMaterial, currentHouse, exitRoute) {
             var previousPointerX = null;
             var previousPointerY = null;
             var pendingBookRoute = null;
+            let pendingCheckersBoard = false;
+            let pendingPickAction = false;
             var bookClickStartX = null;
             var bookClickStartY = null;
             canvas.tabIndex = 0;
             canvas.style.touchAction = "none";
+            canvas.style.cursor = "grab";
+
+            var updateRoomCursor = function (event) {
+                if (!event || !Number.isFinite(event.clientX) || !Number.isFinite(event.clientY)) {
+                    canvas.style.cursor = "grab";
+                    return;
+                }
+                canvas.style.cursor = (
+                    findLibraryBookRouteAtPointer(scene)
+                    || checkersGame?.hitsBoard(event)
+                    || hasPickActionAtPointer(scene)
+                )
+                    ? "pointer" : "grab";
+            };
 
             var movementKeys = new Set(["ArrowUp", "ArrowDown", "ArrowLeft", "ArrowRight", "w", "a", "s", "d"]);
             var resolveMovementKey = function (event) {
@@ -824,6 +1161,7 @@ function createRoomExit(scene, wallMaterial, currentHouse, exitRoute) {
                 return movementKeys.has(key) ? key : null;
             };
             var onKeyDown = function (event) {
+                if (checkersGame?.blocksRoomInput()) return;
                 var key = resolveMovementKey(event);
                 if (!key) return;
                 event.preventDefault();
@@ -840,8 +1178,11 @@ function createRoomExit(scene, wallMaterial, currentHouse, exitRoute) {
                 previousPointerX = null;
                 previousPointerY = null;
                 pendingBookRoute = null;
+                pendingCheckersBoard = false;
+                pendingPickAction = false;
                 bookClickStartX = null;
                 bookClickStartY = null;
+                canvas.style.cursor = "grab";
             };
             window.addEventListener("keydown", onKeyDown, { passive: false });
             window.addEventListener("keyup", onKeyUp);
@@ -849,22 +1190,21 @@ function createRoomExit(scene, wallMaterial, currentHouse, exitRoute) {
 
             // Movimento por tempo de quadro, para a velocidade não depender do computador.
             function updateCameraMovement() {
+                if (checkersGame?.blocksRoomInput()) {
+                    pressedKeys.clear();
+                    camera.cameraDirection.setAll(0);
+                    return;
+                }
                 var delta = Math.min(engine.getDeltaTime() / 1000, 0.05);
-                var turn = 0;
-                if (pressedKeys.has("ArrowLeft")) turn -= 1;
-                if (pressedKeys.has("ArrowRight")) turn += 1;
-                camera.rotation.y += turn * 1.65 * delta;
-
-                // Calcula os vetores a partir do yaw atual, sem depender do world matrix
-                // da câmera estar atualizado no mesmo quadro da rotação.
+                // Calcula os vetores de deslocamento pela orientação atual da camera.
                 var yaw = camera.rotation.y;
                 var forward = new BABYLON.Vector3(Math.sin(yaw), 0, Math.cos(yaw));
                 var side = new BABYLON.Vector3(Math.cos(yaw), 0, -Math.sin(yaw));
                 var movement = BABYLON.Vector3.Zero();
                 if (pressedKeys.has("ArrowUp") || pressedKeys.has("w")) movement.addInPlace(forward);
                 if (pressedKeys.has("ArrowDown") || pressedKeys.has("s")) movement.subtractInPlace(forward);
-                if (pressedKeys.has("a")) movement.subtractInPlace(side);
-                if (pressedKeys.has("d")) movement.addInPlace(side);
+                if (pressedKeys.has("ArrowLeft") || pressedKeys.has("a")) movement.subtractInPlace(side);
+                if (pressedKeys.has("ArrowRight") || pressedKeys.has("d")) movement.addInPlace(side);
                 if (movement.lengthSquared() > 0) {
                     movement.normalize().scaleInPlace(cameraSpeed * delta);
                 }
@@ -883,9 +1223,17 @@ function createRoomExit(scene, wallMaterial, currentHouse, exitRoute) {
             // Captura o ponteiro no canvas para continuar recebendo movimento ao arrastar.
             var onPointerDown = function (event) {
                 if (event.button !== 0 || event.isPrimary === false) return;
+                if (checkersGame?.isPlaying()) {
+                    checkersGame.handleBoardPointer(event);
+                    return;
+                }
                 pendingBookRoute = findLibraryBookRouteAtPointer(scene);
+                pendingCheckersBoard = checkersGame?.hitsBoard(event) ?? false;
+                pendingPickAction = hasPickActionAtPointer(scene);
                 bookClickStartX = event.clientX;
                 bookClickStartY = event.clientY;
+                canvas.style.cursor = (pendingBookRoute || pendingCheckersBoard || pendingPickAction)
+                    ? "pointer" : "grabbing";
                 isDragging = true;
                 dragPointerId = event.pointerId;
                 previousPointerX = event.clientX;
@@ -895,17 +1243,26 @@ function createRoomExit(scene, wallMaterial, currentHouse, exitRoute) {
                 event.preventDefault();
             };
             var onPointerMove = function (event) {
+                if (checkersGame?.isPlaying()) {
+                    checkersGame.updateBoardCursor(event);
+                    return;
+                }
                 if (!isDragging) {
-                    canvas.style.cursor = findLibraryBookRouteAtPointer(scene) ? 'pointer' : 'default';
+                    updateRoomCursor(event);
                     return;
                 }
                 if (event.pointerId !== dragPointerId) return;
-                if (pendingBookRoute) {
+                if (pendingBookRoute || pendingCheckersBoard || pendingPickAction) {
                     const clickDistance = Math.hypot(
                         event.clientX - bookClickStartX,
                         event.clientY - bookClickStartY
                     );
-                    if (clickDistance > 6) pendingBookRoute = null;
+                    if (clickDistance > 6) {
+                        pendingBookRoute = null;
+                        pendingCheckersBoard = false;
+                        pendingPickAction = false;
+                        canvas.style.cursor = "grabbing";
+                    }
                 }
                 var deltaX = Number.isFinite(event.movementX) ? event.movementX : 0;
                 if (deltaX === 0 && previousPointerX !== null) deltaX = event.clientX - previousPointerX;
@@ -927,12 +1284,16 @@ function createRoomExit(scene, wallMaterial, currentHouse, exitRoute) {
                 previousPointerX = null;
                 previousPointerY = null;
                 pendingBookRoute = null;
+                pendingCheckersBoard = false;
+                pendingPickAction = false;
                 bookClickStartX = null;
                 bookClickStartY = null;
+                updateRoomCursor(event);
             };
             var onPointerUp = function (event) {
                 if (dragPointerId !== null && event.pointerId !== dragPointerId) return;
                 const route = pendingBookRoute;
+                const clickedCheckersBoard = pendingCheckersBoard;
                 const clickDistance = bookClickStartX === null
                     ? Infinity
                     : Math.hypot(
@@ -940,7 +1301,9 @@ function createRoomExit(scene, wallMaterial, currentHouse, exitRoute) {
                         event.clientY - bookClickStartY
                     );
                 finishPointerDrag(event);
-                if (route && clickDistance <= 6) {
+                if (clickedCheckersBoard && clickDistance <= 6 && checkersGame.hitsBoard(event)) {
+                    checkersGame.activateBoard();
+                } else if (route && clickDistance <= 6) {
                     window.location.href = routeHref(route);
                 }
             };

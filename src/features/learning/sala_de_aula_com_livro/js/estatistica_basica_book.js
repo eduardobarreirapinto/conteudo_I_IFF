@@ -5,8 +5,8 @@ const book = section?.querySelector('.book');
 document.querySelectorAll('[data-topic-total]').forEach((node) => { node.textContent = String(lessons.length); });
 
 const minimumIndexPages = Math.ceil(lessons.length / 5);
-// Um número par de páginas do índice mantém cada conceito e laboratório na mesma abertura.
-const indexPageCount = minimumIndexPages % 2 === 0 ? minimumIndexPages : minimumIndexPages + 1;
+// Um número ímpar de páginas de índice faz o conceito cair à esquerda e o laboratório à direita.
+const indexPageCount = minimumIndexPages % 2 === 0 ? minimumIndexPages + 1 : minimumIndexPages;
 const topicsPerIndexPage = Math.floor(lessons.length / indexPageCount);
 const extraTopics = lessons.length % indexPageCount;
 const topicGroups = Array.from({ length: indexPageCount }, (_, pageIndex) => {
@@ -76,20 +76,21 @@ if (section && book) {
         return `<div class="estatistica-module-label">MÓDULO ${number} · LABORATÓRIO DE DADOS</div>
             <div class="estatistica-lab-title"><h2>${lesson.labTitle}</h2><span class="estatistica-lab-badge">INTERATIVO</span></div>
             <p class="estatistica-page-lead">${lesson.labIntro}</p>
-            <div class="estatistica-plot-card"><svg class="estatistica-plot" viewBox="0 0 600 310" role="img" aria-label="Gráfico interativo: ${lesson.labTitle}"></svg>
+            <div class="estatistica-plot-card"><svg class="estatistica-plot" viewBox="0 0 600 310" role="img" aria-label="Gráfico interativo: ${lesson.labTitle}" aria-describedby="estatistica-caption-${index} estatistica-meaning-${index}"></svg>
                 <div class="estatistica-chart-legend"><span class="estatistica-legend-item"><i class="estatistica-legend-dot"></i>dados observados</span><span class="estatistica-legend-item"><i class="estatistica-legend-dot estatistica-legend-dot--violet"></i>resumo ou referência</span><span class="estatistica-legend-item"><i class="estatistica-legend-dot estatistica-legend-dot--coral"></i>valor em exploração</span></div>
             </div>
             <div class="estatistica-controls" data-lesson-index="${index}">
-                <div class="estatistica-control-line"><label for="${sliderId}">${slider.label}</label><input id="${sliderId}" type="range" min="${slider.min}" max="${slider.max}" step="${slider.step}" value="${slider.value}" data-slider><output for="${sliderId}" data-slider-value></output></div>
-                <div class="estatistica-control-actions"><button type="button" data-animate>Animar variação</button><button type="button" data-reset>Restaurar</button></div>
-                <output class="estatistica-readout" data-readout aria-live="polite"></output>
+                <div class="estatistica-control-line"><label for="${sliderId}">${slider.label}</label><input id="${sliderId}" type="range" min="${slider.min}" max="${slider.max}" step="${slider.step}" value="${slider.value}" data-slider aria-describedby="${sliderId}-value"><output id="${sliderId}-value" for="${sliderId}" data-slider-value></output></div>
+                <div class="estatistica-control-actions"><button type="button" data-animate aria-pressed="false">Animar variação</button><button type="button" data-reset>Restaurar</button></div>
+                <div class="estatistica-readout" data-readout aria-live="off"></div>
+                <span class="estatistica-sr-only" data-readout-status role="status" aria-live="polite"></span>
             </div>
             <section class="estatistica-table-card" aria-label="Tabela interativa de dados">
                 <div class="estatistica-table-heading"><div><span class="estatistica-overline">EXPLORADOR DE TABELAS</span><h3>${lesson.variable}</h3></div><button type="button" data-sort aria-pressed="false">Ordenar valores</button></div>
                 <div class="estatistica-table-tabs" role="tablist" aria-label="Formato da tabela"><button type="button" role="tab" aria-selected="true" data-table-mode="raw">${tableLabels[0]}</button><button type="button" role="tab" aria-selected="false" data-table-mode="frequency">${tableLabels[1]}</button><button type="button" role="tab" aria-selected="false" data-table-mode="summary">${tableLabels[2]}</button></div>
-                <div class="estatistica-table-scroll"><table><caption data-table-caption>Dados observados</caption><thead data-table-head></thead><tbody data-table-body></tbody></table></div>
+                <div class="estatistica-table-scroll"><table><caption id="estatistica-caption-${index}" data-table-caption>Dados observados</caption><thead data-table-head></thead><tbody data-table-body></tbody></table></div>
             </section>
-            <p class="estatistica-note" data-lab-meaning><strong>O que observar:</strong> ${lesson.labMeaning}</p>
+            <p class="estatistica-note" id="estatistica-meaning-${index}" data-lab-meaning><strong>O que observar:</strong> ${lesson.labMeaning}</p>
             <details class="estatistica-lab-question"><summary>${lesson.challenge}</summary><p>${lesson.answer}</p></details>`;
     }
 
@@ -131,6 +132,11 @@ if (section && book) {
     const variance = (values) => values.length > 1
         ? values.reduce((sum, value) => sum + (value - mean(values)) ** 2, 0) / (values.length - 1)
         : 0;
+    const populationStandardDeviation = (values) => {
+        if (!values.length) return 0;
+        const center = mean(values);
+        return Math.sqrt(values.reduce((sum, value) => sum + (value - center) ** 2, 0) / values.length);
+    };
     const scaleCounts = (counts, total) => {
         const originalTotal = counts.reduce((sum, value) => sum + value, 0) || 1;
         const exact = counts.map((value) => (value / originalTotal) * total);
@@ -276,24 +282,42 @@ if (section && book) {
         svg.append(svgElement('text', { x: frame.plot.left + 8, y: frame.plot.top + 15, class: 'estatistica-value-label' }, hypothesis ? `efeito ${fmt(marker)} erros padrão` : `z = ${fmt(marker)}`));
     }
 
-    function drawSampling(svg, values, sampleSize) {
-        const means = Array.from({ length: 40 }, (_, replicate) => {
-            const sample = Array.from({ length: Math.max(1, Math.round(sampleSize)) }, (_, index) => values[(replicate * 7 + index * 3) % values.length]);
+    function drawSampling(svg, values, sampleSize, unit = '') {
+        if (!values.length) return;
+        const n = Math.max(1, Math.round(sampleSize));
+        const populationSd = populationStandardDeviation(values);
+        let seed = 2166136261;
+        for (const character of `${values.join('|')}|${n}`) seed = Math.imul(seed ^ character.charCodeAt(0), 16777619) >>> 0;
+        const random = () => {
+            seed = (Math.imul(seed, 1664525) + 1013904223) >>> 0;
+            return seed / 4294967296;
+        };
+        const replicateCount = 200;
+        const means = Array.from({ length: replicateCount }, () => {
+            const sample = Array.from({ length: n }, () => values[Math.floor(random() * values.length)]);
             return mean(sample);
         });
-        const min = Math.min(...means);
-        const max = Math.max(...means);
+        const min = Math.min(...values);
+        const max = Math.max(...values);
+        const domainMin = min === max ? min - 1 : min;
+        const domainMax = min === max ? max + 1 : max;
         const bins = 8;
-        const span = max - min || 1;
+        const span = domainMax - domainMin;
+        const binWidth = span / bins;
         const counts = Array(bins).fill(0);
-        means.forEach((value) => counts[Math.min(bins - 1, Math.floor(((value - min) / span) * bins))] += 1);
-        const frame = plotFrame(svg, 0, bins, Math.max(...counts) * 1.15, 'média em amostras simuladas', 'frequência');
+        means.forEach((value) => counts[Math.min(bins - 1, Math.floor(((value - domainMin) / span) * bins))] += 1);
+        const frame = plotFrame(svg, 0, bins, Math.max(...counts) * 1.15, `média da amostra${unit ? ` (${unit})` : ''}`, 'amostras simuladas');
         const slot = frame.plot.width / bins;
         counts.forEach((count, index) => {
             const y = frame.y(count);
-            svg.append(svgElement('rect', { x: frame.x(index), y, width: slot - 2, height: frame.y(0) - y, class: index > bins / 2 ? 'estatistica-bar estatistica-bar--violet' : 'estatistica-bar' }));
+            const x = frame.x(index + 0.08);
+            svg.append(svgElement('rect', { x, y, width: slot * 0.84, height: frame.y(0) - y, class: index > bins / 2 ? 'estatistica-bar estatistica-bar--violet' : 'estatistica-bar' }));
+            svg.append(svgElement('text', { x: x + slot * 0.42, y: Math.max(frame.plot.top + 12, y - 5), class: 'estatistica-value-label', 'text-anchor': 'middle' }, String(count)));
+            const binStart = domainMin + index * binWidth;
+            const binEnd = binStart + binWidth;
+            svg.append(svgElement('text', { x: x + slot * 0.42, y: frame.plot.top + frame.plot.height + 18, class: 'estatistica-axis-label', 'text-anchor': 'middle' }, `${fmt(binStart, 1)}–${fmt(binEnd, 1)}`));
         });
-        svg.append(svgElement('text', { x: frame.plot.left + 7, y: frame.plot.top + 16, class: 'estatistica-value-label' }, `n=${Math.round(sampleSize)} · erro padrão teórico diminui como 1/√n`));
+        svg.append(svgElement('text', { x: frame.plot.left + 7, y: frame.plot.top + 15, class: 'estatistica-value-label' }, `${replicateCount} amostras com reposição · erro-padrão teórico ≈ ${fmt(populationSd / Math.sqrt(n), 2)}`));
     }
 
     function drawIntervals(svg, sampleSize, estimate, isMargin = false) {
@@ -401,7 +425,7 @@ if (section && book) {
         if (lesson.visual === 'boxplot') return drawBoxplot(svg, data.values);
         if (lesson.visual === 'normal') return drawNormal(svg, Number(parameter));
         if (lesson.visual === 'hypothesis') return drawNormal(svg, Number(parameter), true);
-        if (lesson.visual === 'sampling') return drawSampling(svg, lesson.data.values, Number(parameter));
+        if (lesson.visual === 'sampling') return drawSampling(svg, lesson.data.values, Number(parameter), lesson.data.unit);
         if (lesson.visual === 'sample-error') return drawIntervals(svg, Number(parameter), 0.5, true);
         if (lesson.visual === 'interval') return drawIntervals(svg, Number(parameter), 0.52, false);
         if (lesson.visual === 'scatter') return drawScatter(svg, lesson, parameter, false);
@@ -658,6 +682,18 @@ if (section && book) {
         const chart = section.querySelector(`[data-lesson-index="${index}"]`)?.closest('.estatistica-lab-page')?.querySelector('.estatistica-plot');
         if (!slider || !sliderOutput || !chart) return;
         let animationFrame = 0;
+        const animateButton = lab.querySelector('[data-animate]');
+        const readout = lab.querySelector('[data-readout]');
+        const readoutStatus = lab.querySelector('[data-readout-status]');
+        const announceReadout = (prefix = '') => {
+            if (readoutStatus && readout) readoutStatus.textContent = `${prefix}${readout.textContent}`;
+        };
+        const stopAnimation = (label = 'Animar variação') => {
+            if (animationFrame) cancelAnimationFrame(animationFrame);
+            animationFrame = 0;
+            animateButton?.setAttribute('aria-pressed', 'false');
+            if (animateButton) animateButton.textContent = label;
+        };
         const update = () => {
             const parameter = Number(slider.value);
             const mode = lesson.slider.mode;
@@ -665,14 +701,13 @@ if (section && book) {
             sliderOutput.textContent = fmt(parameter, 2) + (mode === 'spread' || mode === 'group-spread' ? '×' : '');
             drawChart(chart, lesson, data, parameter);
             fillTable(lab, lesson, data, parameter);
-            const readout = lab.querySelector('[data-readout]');
             if (data.kind === 'categorical') {
                 const total = data.counts.reduce((sum, count) => sum + count, 0);
                 const largest = Math.max(...data.counts);
                 readout.textContent = total + ' respostas · categoria mais frequente: ' + data.labels[data.counts.indexOf(largest)] + ' (' + fmt(largest * 100 / (total || 1), 1) + '%)';
             } else if (mode === 'sample-size' && lesson.visual === 'sampling') {
-                const error = Math.sqrt(variance(lesson.data.values)) / Math.sqrt(parameter);
-                readout.textContent = 'n em cada amostra = ' + Math.round(parameter) + ' · erro padrão ilustrativo ≈ ' + fmt(error);
+                const error = populationStandardDeviation(lesson.data.values) / Math.sqrt(parameter);
+                readout.textContent = 'n em cada amostra = ' + Math.round(parameter) + ' · erro padrão ilustrativo ≈ ' + fmt(error) + (lesson.data.unit ? ' ' + lesson.data.unit : '');
             } else if (mode === 'sample-size' && lesson.visual === 'sample-error') {
                 const margin = 1.96 * Math.sqrt(0.25 / parameter);
                 readout.textContent = 'n = ' + Math.round(parameter) + ' · margem aproximada de 95% no caso conservador: ±' + fmt(margin * 100, 1) + ' pontos percentuais';
@@ -699,15 +734,26 @@ if (section && book) {
                 readout.textContent = 'n = ' + data.values.length + ' · média ' + fmt(mean(data.values)) + ' ' + (lesson.data.unit || '') + ' · mediana ' + fmt(median(data.values)) + ' ' + (lesson.data.unit || '') + ' · desvio padrão s = ' + fmt(Math.sqrt(variance(data.values)));
             }
         };
-        slider.addEventListener('input', update);
+        slider.addEventListener('input', () => { if (animationFrame) stopAnimation(); update(); });
+        slider.addEventListener('change', () => announceReadout('Parâmetro atualizado. '));
         table.querySelectorAll('[data-table-mode]').forEach((button) => button.addEventListener('click', () => { lab.dataset.tableMode = button.dataset.tableMode; update(); }));
         table.querySelector('[data-sort]')?.addEventListener('click', () => { lab.dataset.sorted = String(lab.dataset.sorted !== 'true'); update(); });
-        lab.querySelector('[data-reset]')?.addEventListener('click', () => { slider.value = lesson.slider.value; lab.dataset.sorted = 'false'; update(); });
+        lab.querySelector('[data-reset]')?.addEventListener('click', () => { stopAnimation(); slider.value = lesson.slider.value; lab.dataset.sorted = 'false'; update(); announceReadout('Valores restaurados. '); });
         lab.querySelector('[data-animate]')?.addEventListener('click', (event) => {
-            if (animationFrame) { cancelAnimationFrame(animationFrame); animationFrame = 0; event.target.textContent = 'Animar variação'; return; }
+            const button = event.currentTarget;
+            const motionPreference = window.matchMedia('(prefers-reduced-motion: reduce)');
+            if (animationFrame) { stopAnimation(motionPreference.matches ? 'Alternar extremos' : 'Animar variação'); announceReadout('Animação interrompida. '); return; }
             const start = Number(slider.value);
             const min = Number(slider.min);
             const max = Number(slider.max);
+            if (motionPreference.matches) {
+                slider.value = String(start === max ? min : max);
+                update();
+                button.textContent = 'Alternar extremos';
+                button.setAttribute('aria-pressed', 'false');
+                announceReadout('Movimento reduzido: extremo alternado sem animação. ');
+                return;
+            }
             const began = performance.now();
             const tick = (now) => {
                 const progress = Math.min(1, (now - began) / 2600);
@@ -715,9 +761,10 @@ if (section && book) {
                 slider.value = String(min + (max - min) * wave);
                 update();
                 if (progress < 1) animationFrame = requestAnimationFrame(tick);
-                else { slider.value = String(start); update(); animationFrame = 0; event.target.textContent = 'Animar variação'; }
+                else { slider.value = String(start); update(); stopAnimation(motionPreference.matches ? 'Alternar extremos' : 'Animar variação'); announceReadout('Animação concluída; valor inicial restaurado. '); }
             };
-            event.target.textContent = 'Parar animação';
+            button.textContent = 'Parar animação';
+            button.setAttribute('aria-pressed', 'true');
             animationFrame = requestAnimationFrame(tick);
         });
         update();

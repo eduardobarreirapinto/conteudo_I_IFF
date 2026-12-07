@@ -1,4 +1,4 @@
-export const lessons = [
+const lessonCollection = [
     {
         title: 'Velocidade instantânea e derivadas',
         subtitle: 'Da média em um intervalo à mudança em um instante.',
@@ -449,4 +449,11 @@ export const lessons = [
         challenge: 'Qual é a área entre y=x e y=x² de 0 a 1?',
         answer: 'Como x≥x² nesse intervalo, A=∫₀¹(x−x²)dx=[x²/2−x³/3]₀¹=1/6 unidade².'
     }
+];
+
+// Apresente limites antes de formalizar a derivada e suas regras.
+export const lessons = [
+    ...lessonCollection.slice(3, 5),
+    ...lessonCollection.slice(0, 3),
+    ...lessonCollection.slice(5)
 ];

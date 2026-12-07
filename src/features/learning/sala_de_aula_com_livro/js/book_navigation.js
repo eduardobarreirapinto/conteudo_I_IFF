@@ -1,4 +1,5 @@
 import { attachBookReturnCapture, consumeBookReturnContext } from '../../../../navigation/bookReturn.js';
+import { getLessonArrowDirection } from '../../shared/lessonKeyboard.js';
 
 const singlePageLayout = window.matchMedia('(max-width: 810px)');
 const bookSections = [...document.querySelectorAll('.book-section[data-book]')];
@@ -85,7 +86,8 @@ function createBookController(section) {
         if (pageNumber) {
             const left = back?.back.dataset.contentPage;
             const right = front?.front.dataset.contentPage;
-            pageNumber.textContent = left && right ? `${left}–${right}` : left ?? right ?? '';
+            const label = left && right ? `${left}–${right}` : left ?? right ?? '';
+            if (pageNumber.textContent !== label) pageNumber.textContent = label;
         }
 
         const visiblePage = Number(front?.front.dataset.contentPage ?? back?.back.dataset.contentPage ?? readingPage) || 1;
@@ -161,18 +163,20 @@ function createBookController(section) {
     }
 
     function goNext() {
-        if (position >= lastPosition) return;
+        if (position >= lastPosition) return false;
         const turningPaper = position;
         position += 1;
         readingPage = pageAtCurrentPosition();
         render(turningPaper);
+        return true;
     }
 
     function goPrevious() {
-        if (position <= 0) return;
+        if (position <= 0) return false;
         position -= 1;
         readingPage = pageAtCurrentPosition();
         render(position);
+        return true;
     }
 
     if (section.dataset.initialPage) readingPage = section.dataset.initialPage;
@@ -248,13 +252,8 @@ if (pendingReturnState) {
 
 window.addEventListener('keydown', (event) => {
     if (document.body.classList.contains('calculo-reader-active')) return;
-    if (!activeBook || event.altKey || event.ctrlKey || event.metaKey) return;
-    if (event.target instanceof HTMLElement && event.target.matches('input, textarea, select, [contenteditable="true"]')) return;
-    if (event.key === 'ArrowLeft') {
-        event.preventDefault();
-        activeBook.goPrevious();
-    } else if (event.key === 'ArrowRight') {
-        event.preventDefault();
-        activeBook.goNext();
-    }
+    if (!activeBook || activeBook.section.hidden) return;
+    const direction = getLessonArrowDirection(event);
+    if (direction === -1 && activeBook.goPrevious()) event.preventDefault();
+    if (direction === 1 && activeBook.goNext()) event.preventDefault();
 });

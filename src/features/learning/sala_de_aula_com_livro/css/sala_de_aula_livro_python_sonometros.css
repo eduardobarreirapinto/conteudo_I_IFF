@@ -1,0 +1,89 @@
+.sonometer-book-page {
+    --ds360-accent: #147f75;
+    --ds360-accent-dark: #075e60;
+    --sonometer-blue: #183149;
+    --sonometer-tint: #eaf5f1;
+    background: radial-gradient(ellipse at 50% 38%, #fff 0%, #f7f7f2 50%, #edf0eb 100%);
+}
+.sonometer-book-page .book-section--ds360 { --estatistica-teal: #147f75; --estatistica-teal-light: #eaf5f1; }
+.sonometer-book-page .estatistica-toolbar { gap: 12px; }
+.sonometer-toolbar-actions { display: flex; align-items: center; gap: 9px; }
+.sonometer-download { display: inline-flex; min-height: 36px; align-items: center; padding: 0 12px; border: 1px solid #9bc9bc; border-radius: 8px; color: #075e60; background: #f5fbf7; font-size: .76rem; font-weight: 800; text-decoration: none; }
+.sonometer-download:hover, .sonometer-download:focus-visible { background: #e1f3eb; outline: 2px solid #238c79; outline-offset: 2px; }
+.sonometer-book-page .estatistica-cover { background: radial-gradient(circle at 82% 10%, #58b39b65, transparent 32%), linear-gradient(145deg, #152a3f 0%, #1b4c59 57%, #137b72 100%); }
+.sonometer-cover h1 { max-width: 14ch !important; font-size: clamp(1.8rem, 3.7vw, 2.8rem) !important; line-height: 1.05; }
+.sonometer-cover .estatistica-cover-subtitle { margin-top: -2px; }
+.sonometer-cover-art { display: block; width: min(100%, 690px); height: auto; max-height: 285px; margin: 0 auto; object-fit: contain; }
+.sonometer-opening { gap: 14px; }
+.sonometer-opening h2 { max-width: 20ch; }
+.sonometer-opening p { font-size: .85rem; line-height: 1.58; }
+.sonometer-page { overflow-y: auto; scrollbar-color: #a3c5b9 transparent; }
+.sonometer-page .ds360-page-head { padding-bottom: 7px; }
+.sonometer-page .ds360-page-head p { max-width: 68ch; }
+.sonometer-concept-page .ds360-concept-card { padding: 10px 12px; }
+.sonometer-concept-page .ds360-concept-card p,
+.sonometer-concept-page .sonometer-card p,
+.sonometer-concept-page .ds360-worked p { font-size: .77rem; line-height: 1.48; }
+.sonometer-card { padding: 10px 11px; border: 1px solid #dfe8e2; border-radius: 9px; background: #fff; }
+.sonometer-card--objective { background: #f1f7f4; border-color: #cbded5; }
+.sonometer-eyebrow { display: block; margin-bottom: 5px; color: #58726d; font-size: .68rem; font-weight: 850; letter-spacing: .08em; }
+.sonometer-bench-figure { margin: 2px 0; padding: 8px 10px 5px; border-radius: 10px; background: #142c40; }
+.sonometer-bench-figure img { display: block; width: 100%; max-height: 142px; object-fit: contain; }
+.sonometer-bench-figure figcaption { padding-top: 3px; color: #d9e8e8; font-size: .64rem; text-align: center; }
+.sonometer-actual-device { display: grid; justify-items: center; gap: 3px; margin-top: 7px; padding-top: 6px; border-top: 1px solid #ffffff2c; color: #b7d6d0; font-size: .68rem; font-weight: 800; letter-spacing: .06em; }
+.sonometer-actual-device img { width: min(100%, 345px); max-height: 84px; object-fit: contain; border-radius: 4px; }
+.sonometer-external-sources { display: flex; flex-wrap: wrap; gap: 4px 9px; margin: 5px 0 0 !important; color: #5a7371; font-size: .68rem !important; line-height: 1.45 !important; }
+.sonometer-external-sources a { color: #126d68; text-underline-offset: 2px; }
+.sonometer-practice-grid { display: grid; grid-template-columns: minmax(0, 1fr); align-items: start; gap: 10px; }
+.sonometer-practice-grid.preparation-only { grid-template-columns: minmax(0, 1fr); }
+.sonometer-code-card,
+.sonometer-scope-card { min-width: 0; padding: 11px; border: 1px solid #d9e5e0; border-radius: 11px; background: #fff; }
+.sonometer-code-card { background: #f8faf8; }
+.sonometer-code-heading { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 8px; color: #58726c; font-size: .65rem; font-weight: 850; letter-spacing: .06em; }
+.sonometer-code-explanation { margin-top: 8px; padding: 8px 9px; border-left: 3px solid #147f75; border-radius: 5px; background: #eaf4ef; color: #274b43; font-size: .76rem; line-height: 1.48; }
+.sonometer-code-explanation strong { display: block; margin-bottom: 2px; color: #164552; }
+.sonometer-code-explanation p { margin: 0; }
+.sonometer-code-card pre { margin: 8px 0; padding: 9px; overflow: hidden; border-radius: 7px; background: #142332; color: #d9f4e7; font-size: .7rem; line-height: 1.55; }
+.sonometer-code-card pre code { font: inherit; white-space: pre-wrap; overflow-wrap: anywhere; }
+.sonometer-code-card .code-keyword { color: #c792ea; font-weight: 700; }
+.sonometer-code-card .code-string { color: #c3e88d; }
+.sonometer-code-card .code-number { color: #f78c6c; }
+.sonometer-code-card .code-comment { color: #90a4ae; font-style: italic; }
+.sonometer-code-card .code-function { color: #82aaff; }
+.sonometer-scope-card { background: linear-gradient(145deg, #142838, #1c3d4b); color: #e9f5ef; }
+.sonometer-scope-heading { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 6px 8px; color: #b4d0cc; font-size: .66rem; font-weight: 850; letter-spacing: .05em; }
+.sonometer-scope-heading span { display: flex; align-items: center; gap: 6px; }
+.sonometer-scope-heading i { width: 7px; height: 7px; border-radius: 50%; background: #50d4ad; box-shadow: 0 0 8px #50d4ad; }
+.sonometer-scope-heading b { color: #ffc96e; font-size: .66rem; }
+.sonometer-scope { display: block; width: 100%; height: auto; margin: 4px 0; overflow: visible; }
+.sonometer-grid-lines { fill: none; stroke: #34515d; stroke-width: 1; }
+.sonometer-wave-line { fill: none; stroke: #72e0c0; stroke-width: 3.4; stroke-linecap: round; stroke-linejoin: round; filter: drop-shadow(0 0 4px #4bd6ad85); }
+.sonometer-trigger-line { stroke: #ffc96e; stroke-width: 2; stroke-dasharray: 5 6; opacity: .58; }
+.sonometer-scope-readouts { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 5px; color: #a5e7ce; font-size: .68rem; font-weight: 750; }
+.sonometer-simulation-controls { display: grid; grid-template-columns: 1fr 1fr; gap: 9px; margin-top: 8px; }
+.sonometer-simulation-controls label { display: grid; gap: 3px; color: #d1e2dd; font-size: .68rem; font-weight: 700; }
+.sonometer-simulation-controls input { width: 100%; accent-color: #52c7a5; }
+.sonometer-simulation-controls select { min-width: 0; width: 100%; color: #e9f5ef; background: #183448; border: 1px solid #66868b; border-radius: 4px; padding: 4px; font: inherit; }
+.sonometer-simulation-controls output { color: #f7d792; font-variant-numeric: tabular-nums; }
+.sonometer-sim-warning { margin-top: 7px !important; color: #d7e2d8 !important; font-size: .68rem !important; line-height: 1.45 !important; }
+.sonometer-toc-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.sonometer-toc-item { display: grid; grid-template-columns: 29px minmax(0,1fr) 12px; align-items: center; gap: 7px; min-height: 48px; padding: 7px; border: 1px solid #dae6e1; border-radius: 8px; background: #fff; text-align: left; cursor: pointer; transition: transform .16s ease, border-color .16s ease, box-shadow .16s ease; }
+.sonometer-toc-item:hover, .sonometer-toc-item:focus-visible { transform: translateY(-1px); border-color: #7eb8a5; box-shadow: 0 3px 9px #18314918; outline: none; }
+.sonometer-toc-number { color: #148074; font-size: .68rem; font-weight: 900; }
+.sonometer-toc-text { display: grid; gap: 2px; min-width: 0; }
+.sonometer-toc-text strong { color: #183c4a; font-size: .72rem; line-height: 1.35; overflow-wrap: anywhere; }
+.sonometer-toc-text small { color: #70817d; font-size: .66rem; line-height: 1.35; overflow-wrap: anywhere; }
+.sonometer-toc-item > span:last-child { color: #147f75; font-weight: 900; }
+.sonometer-footnote { margin-top: 10px !important; padding: 8px 10px; border-radius: 7px; background: #f1f7f3; font-size: .63rem !important; }
+@media (max-width: 810px) {
+    .sonometer-toolbar-actions { gap: 6px; }
+    .sonometer-download { min-height: 32px; padding-inline: 8px; font-size: .66rem; }
+    .sonometer-page .ds360-page-head h2 { font-size: 1.14rem; }
+}
+@media (max-width: 620px) {
+    .sonometer-toolbar-actions { flex-wrap: wrap; justify-content: flex-end; }
+    .sonometer-cover-art { max-height: 230px; }
+}
+@media (prefers-reduced-motion: reduce) {
+    .sonometer-toc-item { transition: none; }
+}

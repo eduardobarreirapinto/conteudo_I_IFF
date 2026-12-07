@@ -519,4 +519,11 @@ const lessons = [
   }
 ];
 
+// Coloque uma execução curta antes do tour completo das ferramentas.
+const firstProgramIndex = lessons.findIndex(({ id }) => id === 'inicio_print');
+if (firstProgramIndex >= 0) {
+  const [firstProgram] = lessons.splice(firstProgramIndex, 1);
+  lessons.splice(2, 0, firstProgram);
+}
+
 export default [...lessons, ...coreExerciseLessons, ...appliedExerciseLessons];

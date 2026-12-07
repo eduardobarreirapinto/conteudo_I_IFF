@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1240 470" role="img" aria-labelledby="title desc">
+  <title id="title">Bancada didática para ensaios elétricos de sonômetros</title>
+  <desc id="desc">Computador conectado por GPIB ao gerador DS360. A saída BNC do gerador passa pelo adaptador de entrada elétrica e chega ao sonômetro.</desc>
+  <defs>
+    <linearGradient id="card" x2="0" y2="1"><stop stop-color="#f9fffd"/><stop offset="1" stop-color="#dcefe9"/></linearGradient>
+    <linearGradient id="device" x2="0" y2="1"><stop stop-color="#cad5d8"/><stop offset=".18" stop-color="#f2f5f3"/><stop offset="1" stop-color="#82969c"/></linearGradient>
+    <filter id="shadow" x="-10%" y="-10%" width="120%" height="140%"><feDropShadow dx="0" dy="9" stdDeviation="8" flood-color="#0c2230" flood-opacity=".24"/></filter>
+    <marker id="arrowTeal" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto"><path d="M1 1 11 6 1 11" fill="none" stroke="#36d6b0" stroke-width="2"/></marker>
+    <marker id="arrowGold" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto"><path d="M1 1 11 6 1 11" fill="none" stroke="#ffc96e" stroke-width="2"/></marker>
+  </defs>
+  <rect x="10" y="12" width="1220" height="446" rx="28" fill="#122c40" opacity=".42"/>
+  <g filter="url(#shadow)">
+    <rect x="38" y="55" width="300" height="286" rx="24" fill="url(#card)"/>
+    <rect x="63" y="82" width="250" height="176" rx="12" fill="#10263a"/>
+    <rect x="74" y="94" width="228" height="151" rx="7" fill="#d6ede4"/>
+    <path d="M88 218h200M112 258v33m124-33v33M87 295h200" fill="none" stroke="#193c51" stroke-width="11" stroke-linecap="round"/>
+    <path d="M92 224c15-42 31-72 46-72s31 63 46 63 31-47 46-47 30 39 49 39" fill="none" stroke="#128d7d" stroke-width="7" stroke-linecap="round"/>
+    <text x="188" y="322" text-anchor="middle" font-family="Arial,sans-serif" font-size="24" font-weight="700" fill="#18394c">COMPUTADOR</text>
+    <text x="188" y="368" text-anchor="middle" font-family="Arial,sans-serif" font-size="19" fill="#d3e7e7">Python + PyVISA</text>
+  </g>
+  <path d="M356 156H493" fill="none" stroke="#36d6b0" stroke-width="8" stroke-dasharray="15 12" marker-end="url(#arrowTeal)"/>
+  <text x="426" y="125" text-anchor="middle" font-family="Arial,sans-serif" font-size="20" font-weight="700" fill="#b4fff0">GPIB · COMANDO</text>
+  <text x="426" y="204" text-anchor="middle" font-family="Arial,sans-serif" font-size="17" fill="#d8e7ea">VISA · endereço</text>
+  <g filter="url(#shadow)">
+    <rect x="516" y="95" width="346" height="205" rx="23" fill="url(#device)" stroke="#fff" stroke-width="4"/>
+    <rect x="538" y="112" width="301" height="165" rx="13" fill="#273b49"/>
+    <rect x="555" y="128" width="115" height="75" rx="8" fill="#0e2737" stroke="#819aa5" stroke-width="3"/>
+    <path d="M565 175c12-31 22-35 32-12s19 21 28 0 17-20 29 1" fill="none" stroke="#77dfbd" stroke-width="4"/>
+    <rect x="684" y="128" width="138" height="43" rx="7" fill="#091720"/>
+    <text x="697" y="154" font-family="monospace" font-size="18" fill="#7fe4ca">DS360 READY</text>
+    <g fill="#d8e4e2" stroke="#405b66" stroke-width="3"><circle cx="711" cy="214" r="17"/><circle cx="760" cy="214" r="17"/><circle cx="809" cy="214" r="17"/></g>
+    <text x="689" y="268" font-family="Arial,sans-serif" font-size="14" fill="#d3dfdf">FREQ</text><text x="745" y="268" font-family="Arial,sans-serif" font-size="14" fill="#d3dfdf">AMPL</text><text x="795" y="268" font-family="Arial,sans-serif" font-size="14" fill="#d3dfdf">OUTPUT</text>
+    <text x="688" y="331" text-anchor="middle" font-family="Arial,sans-serif" font-size="24" font-weight="700" fill="#18394c">GERADOR SRS DS360</text>
+  </g>
+  <path d="M864 236H933" fill="none" stroke="#ffc96e" stroke-width="9" marker-end="url(#arrowGold)"/>
+  <text x="900" y="205" text-anchor="middle" font-family="Arial,sans-serif" font-size="19" font-weight="700" fill="#ffe3ad">BNC · SINAL</text>
+  <g filter="url(#shadow)">
+    <rect x="951" y="128" width="75" height="141" rx="15" fill="#f0dfbf" stroke="#a98754" stroke-width="5"/>
+    <rect x="965" y="145" width="47" height="52" rx="8" fill="#315a62"/>
+    <circle cx="988" cy="224" r="12" fill="#937c50"/>
+    <text x="988" y="305" text-anchor="middle" font-family="Arial,sans-serif" font-size="15" font-weight="700" fill="#fff3d8">ADAPTADOR</text>
+    <path d="M1030 235H1084" fill="none" stroke="#ffc96e" stroke-width="9" marker-end="url(#arrowGold)"/>
+    <rect x="1098" y="118" width="105" height="173" rx="25" fill="#e9f2ed" stroke="#fff" stroke-width="4"/>
+    <rect x="1114" y="136" width="73" height="49" rx="8" fill="#173648"/>
+    <text x="1150" y="168" text-anchor="middle" font-family="monospace" font-size="15" fill="#8df0d3">dB</text>
+    <circle cx="1150" cy="224" r="24" fill="#cedbd4" stroke="#6c8582" stroke-width="4"/>
+    <path d="M1150 224 1164 213" stroke="#345861" stroke-width="4" stroke-linecap="round"/>
+    <text x="1150" y="323" text-anchor="middle" font-family="Arial,sans-serif" font-size="18" font-weight="700" fill="#fff3d8">SONÔMETRO</text>
+  </g>
+  <text x="620" y="424" text-anchor="middle" font-family="Arial,sans-serif" font-size="18" fill="#d4e6e9">O computador configura o gerador; a leitura do sonômetro é registrada conforme o método.</text>
+</svg>

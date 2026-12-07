@@ -460,6 +460,8 @@ export const javascriptBook = {
       ex('Combine os conceitos', 'Calcule o preço de 2 ingressos de 15 reais e uma taxa única de 4 reais. Mostre o total formatado.', 'const quantidade = 2;\nconst preco = 15;\nconst taxa = 4;\nconst total = quantidade * preco + taxa;\nconsole.log(`Total: R$ ${total.toFixed(2)}`);', 'Total: R$ 34.00', 'A multiplicação calcula os ingressos; depois a taxa é somada. toFixed formata casas decimais como texto, mas dinheiro real exige cuidado adicional com centavos inteiros.'),
     ], [{ label: 'Guia de JavaScript (MDN)', url: jsGuide }]),
 
+    funcoes,
+
     lesson('decisoes_funcoes', 'Condições, funções e formulários', 'Lógica no navegador', [
       'Uma condição permite escolher um caminho. Em if (nota >= 6), o bloco seguinte é executado quando a expressão é verdadeira. Se ela for falsa, o bloco else é executado quando existe.',
       'Use === para igualdade estrita e !== para diferença estrita. Teste os limites: se a regra aceita a idade 16, confira 15, 16 e 17.',
@@ -484,8 +486,6 @@ export const javascriptBook = {
     ], [{ label: 'Funções em JavaScript (MDN)', url: 'https://developer.mozilla.org/pt-BR/docs/Web/JavaScript/Guide/Functions' }]),
 
     lacos,
-
-    funcoes,
 
     lesson('colecoes', 'Arrays, objetos e transformação de dados', 'Organização de dados', [
       'Um array mantém valores em sequência. Em ["Lia", "Ravi"], o índice 0 aponta para Lia e o índice 1 aponta para Ravi. length representa a quantidade de itens. Ler o índice 2 nesse array devolve undefined.',

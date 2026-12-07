@@ -1,11 +1,15 @@
 import { appPath, routeHref } from '../navigation/routes.js';
+import { addLibraryStudyArea } from '../features/biblioteca/libraryStudyArea.js';
 import { createLaboratoryPreview, createLibraryPreview } from './InteriorPreview.js';
 import { CAMPUS_HOUSES } from './campusLayout.js';
+import { addCampusStudents } from './campusStudents.js';
 import { MOUSE_PITCH_SENSITIVITY, MOUSE_YAW_SENSITIVITY } from './cameraControls.js';
 import { ROOM_PORTRAITS, ROOM_PORTRAIT_SPACING } from './portraitCatalog.js';
 
 const SITE_ASSETS = appPath('src/assets/site/');
 const WALK_KEYS = new Set(['ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight', 'w', 'a', 's', 'd']);
+// Reative para voltar a carregar os NPCs que circulam pelo pátio.
+const ENABLE_CAMPUS_STUDENTS = false;
 
 /** Cena externa do campus, com entradas independentes para três ambientes internos. */
 export function initHomeScene(canvasId) {
@@ -38,11 +42,22 @@ export function initHomeScene(canvasId) {
   createFlyingBirds(scene);
   createSalaoJogosPreview(scene, salaoJogosEntry.root);
   createLibraryPreview(scene, libraryEntry.root);
+  // Replica a área de leitura dentro da fachada para que os estudantes e as
+  // mesas apareçam através das portas transparentes antes de entrar na casa.
+  addLibraryStudyArea(scene, {
+    parent: libraryEntry.root,
+    position: new BABYLON.Vector3(0, 0.29, -2.455),
+    rotationY: Math.PI,
+    // Coloca as duas mesas de leitura dentro do vão das portas, mantendo a
+    // altura real dos estudantes e deixando cada um visível da área externa.
+    horizontalScale: 0.58,
+  });
   createLaboratoryPreview(scene, laboratoryEntry.root);
 
   const transition = document.getElementById('entry-transition');
   const keys = new Set();
   let entryStarted = false;
+  let hoveredDoor = null;
 
   createTouchControls(keys);
 
@@ -178,9 +193,14 @@ export function initHomeScene(canvasId) {
     }
 
     entries.forEach((entry) => createAnimatedDoors(scene, entry));
+    return true;
   }).catch((error) => {
     console.error('Não foi possível carregar a fachada 3D:', error);
+    return false;
   });
+  const campusStudents = ENABLE_CAMPUS_STUDENTS
+    ? addCampusStudents(scene, modelPromise, holdDoorForStudent)
+    : { dispose() {} };
 
   const onKeyDown = (event) => {
     if (event.target instanceof HTMLElement && event.target.closest('input, textarea, select, [contenteditable="true"]')) return;
@@ -229,6 +249,7 @@ export function initHomeScene(canvasId) {
   canvas.addEventListener('pointermove', (event) => {
     const hoveredEntry = pickEntryAt(event);
     if (event.pointerType === 'mouse' || event.pointerType === 'pen') {
+      hoveredDoor = hoveredEntry;
       canvas.style.cursor = hoveredEntry ? 'pointer' : (dragging ? 'grabbing' : 'grab');
       entries.forEach((entry) => {
         if (entry === hoveredEntry) openDoors(entry);
@@ -248,9 +269,23 @@ export function initHomeScene(canvasId) {
     );
   });
   canvas.addEventListener('pointerleave', () => {
+    hoveredDoor = null;
     if (!dragging) canvas.style.cursor = 'grab';
     entries.forEach(closeDoors);
   });
+
+  function holdDoorForStudent(id) {
+    const entry = entries.find((candidate) => candidate.id === id);
+    entry.studentDoorHolds += 1;
+    openDoors(entry);
+    return {
+      get ready() { return entry.open; },
+      release() {
+        entry.studentDoorHolds -= 1;
+        closeDoors(entry);
+      },
+    };
+  }
 
   function openDoors(entry) {
     if (entry.opening || entry.open || entry.leaves.length !== 2) return;
@@ -295,6 +330,7 @@ export function initHomeScene(canvasId) {
   }
 
   function closeDoors(entry) {
+    if (entry === hoveredDoor || entry.studentDoorHolds > 0) return;
     if (entryStarted || entry.closing || entry.leaves.length !== 2 || (!entry.opening && !entry.open)) return;
     entry.leaves.forEach(({ pivot }) => scene.stopAnimation(pivot));
     entry.animationVersion += 1;
@@ -425,6 +461,7 @@ export function initHomeScene(canvasId) {
       window.removeEventListener('keyup', onKeyUp);
       window.removeEventListener('blur', clearKeys);
       window.removeEventListener('resize', resize);
+      campusStudents.dispose();
       engine.dispose();
     },
   };
@@ -441,6 +478,7 @@ function createEntryState(scene, id, position, rotationY) {
     leaves: [],
     opening: false,
     closing: false,
+    studentDoorHolds: 0,
     open: false,
     animationVersion: 0,
   };

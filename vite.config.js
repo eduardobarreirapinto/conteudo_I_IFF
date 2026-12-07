@@ -24,11 +24,29 @@ function runtimeAssetsPlugin() {
   };
 }
 
+function stableSlidingPuzzlePagePlugin() {
+  const puzzlePage = resolve(projectRoot, 'src/features/salao_jogos/jogos/raciocinio.html');
+
+  return {
+    name: 'stable-sliding-puzzle-page',
+    apply: 'serve',
+    transformIndexHtml: {
+      order: 'post',
+      handler(html, context) {
+        if (resolve(context.filename) !== puzzlePage) return html;
+
+        // Keep Vite's dev client from forcing a page reload while a puzzle is in progress.
+        return html.replace(/<script\b[^>]*\bsrc=["'][^"']*\/@vite\/client(?:[?#][^"']*)?["'][^>]*>\s*<\/script>/i, '');
+      },
+    },
+  };
+}
+
 export default defineConfig({
   root: projectRoot,
   base: process.env.VITE_BASE_PATH || '/',
   publicDir: 'public',
-  plugins: [runtimeAssetsPlugin()],
+  plugins: [runtimeAssetsPlugin(), stableSlidingPuzzlePagePlugin()],
   build: {
     outDir: 'dist',
     emptyOutDir: true,

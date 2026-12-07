@@ -60,6 +60,11 @@ body {
     justify-content: start;
 }
 
+.web-volumes--metrologia {
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 14rem));
+    justify-content: start;
+}
+
 .web-volume--html { --book-deep: #71352a; --book-bright: #9e4435; --book-paper: #fff1e4; }
 .web-volume--css { --book-deep: #2c4488; --book-bright: #415fb4; --book-paper: #eaf0ff; }
 .web-volume--javascript { --book-deep: #5b450e; --book-bright: #826414; --book-paper: #fff3ce; }
@@ -68,8 +73,8 @@ body {
 .web-volume--basico { --book-deep: #233f7d; --book-bright: #4163ab; --book-paper: #edf4ff; }
 .web-volume--intermediario { --book-deep: #2f2767; --book-bright: #56468f; --book-paper: #f1ecff; }
 .web-volume--dados { --book-deep: #145451; --book-bright: #1e766f; --book-paper: #e4faf2; }
-.web-volume--metrologia { --book-deep: #6a470d; --book-bright: #8b601a; --book-paper: #fff2ce; }
-.web-volume--aplicacoes { --book-deep: #6a283c; --book-bright: #943950; --book-paper: #ffe9ef; }
+.web-volume--metrologia { --book-deep: #19334f; --book-bright: #277d79; --book-paper: #e3f4ee; }
+.web-volume--python-metrologia { --book-deep: #102b41; --book-bright: #167b79; --book-paper: #dff5ed; }
 .web-volume--matematica { --book-deep: #3b235c; --book-bright: #673b80; --book-paper: #f5e9ff; }
 .web-volume--calculo { --book-deep: #19334f; --book-bright: #286f78; --book-paper: #e2f5f1; }
 .web-volume--caderno-calculo { --book-deep: #34274d; --book-bright: #5b4a84; --book-paper: #f7edc9; }
@@ -112,10 +117,6 @@ body {
 .web-book-cover strong {
     font-size: clamp(1.25rem, 3vw, 1.5rem);
     overflow-wrap: anywhere;
-}
-
-.web-volume--aplicacoes .web-book-cover strong {
-    font-size: 1.2rem;
 }
 
 .web-book-description {

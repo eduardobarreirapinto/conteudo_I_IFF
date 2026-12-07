@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 260" role="img" aria-labelledby="title desc">
+  <title id="title">Cadeia de medição e rastreabilidade</title>
+  <desc id="desc">Um indicador de medição ligado a pontos de referência, com uma curva de calibração.</desc>
+  <defs>
+    <linearGradient id="panel" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#e7f5f1"/>
+      <stop offset="1" stop-color="#e9effb"/>
+    </linearGradient>
+    <linearGradient id="trace" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#258b84"/>
+      <stop offset="1" stop-color="#6557b6"/>
+    </linearGradient>
+  </defs>
+  <rect x="8" y="8" width="504" height="244" rx="26" fill="url(#panel)"/>
+  <path d="M54 202H465M73 222V42" fill="none" stroke="#52667a" stroke-width="3" stroke-linecap="round"/>
+  <path d="M93 183C164 170 195 152 246 125S353 89 432 56" fill="none" stroke="url(#trace)" stroke-width="7" stroke-linecap="round"/>
+  <path d="M93 196L175 162L258 137L340 104L432 66" fill="none" stroke="#e9a447" stroke-width="2" stroke-dasharray="6 7"/>
+  <g fill="#fff" stroke="#258b84" stroke-width="5">
+    <circle cx="93" cy="183" r="8"/><circle cx="175" cy="157" r="8"/><circle cx="258" cy="120" r="8"/><circle cx="340" cy="94" r="8"/><circle cx="432" cy="56" r="8"/>
+  </g>
+  <g fill="#344b62" font-family="Segoe UI,Arial,sans-serif" font-size="14" font-weight="700">
+    <text x="79" y="231">padrão</text><text x="219" y="231">comparação</text><text x="390" y="231">resultado</text>
+    <text x="97" y="57">referência</text><text x="342" y="80">indicação</text>
+  </g>
+  <g transform="translate(392 116)">
+    <rect x="-7" y="-2" width="75" height="52" rx="12" fill="#19334f"/>
+    <rect x="0" y="5" width="61" height="29" rx="5" fill="#d9f1e9"/>
+    <path d="M12 20h37" stroke="#258b84" stroke-width="4" stroke-linecap="round"/>
+    <circle cx="31" cy="20" r="5" fill="#e9a447"/>
+    <path d="M18 50v8m27-8v8M9 59h45" stroke="#19334f" stroke-width="4" stroke-linecap="round"/>
+  </g>
+</svg>

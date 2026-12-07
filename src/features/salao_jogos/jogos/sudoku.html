@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#eef4ef">
+    <meta name="description" content="Complete um Sudoku em três níveis de dificuldade.">
+    <title>Sudoku · IFF</title>
+    <link rel="stylesheet" href="./sudoku.css">
+    <script type="module" src="./sudoku.js"></script>
+</head>
+<body>
+    <main class="page-shell">
+        <header class="page-header">
+            <a class="back-link" href="./jogos.html"><span aria-hidden="true">←</span> Voltar aos jogos</a>
+            <h1>Sudoku</h1>
+            <p>Preencha cada linha, coluna e bloco de 3 × 3 com os números de 1 a 9, sem repetir.</p>
+        </header>
+
+        <div class="game-layout">
+            <section class="board-panel" aria-label="Sudoku e teclado numérico">
+                <div class="board-stage">
+                    <div class="board" id="sudoku-board" role="grid" aria-label="Tabuleiro de Sudoku"
+                         aria-describedby="sudoku-instructions" aria-rowcount="9" aria-colcount="9"></div>
+                </div>
+                <div class="entry-controls" role="group" aria-label="Preencher célula selecionada">
+                    <div class="number-pad" id="number-pad">
+                        <button type="button" data-digit="1">1</button>
+                        <button type="button" data-digit="2">2</button>
+                        <button type="button" data-digit="3">3</button>
+                        <button type="button" data-digit="4">4</button>
+                        <button type="button" data-digit="5">5</button>
+                        <button type="button" data-digit="6">6</button>
+                        <button type="button" data-digit="7">7</button>
+                        <button type="button" data-digit="8">8</button>
+                        <button type="button" data-digit="9">9</button>
+                    </div>
+                    <button class="secondary-button" id="erase-button" type="button">Apagar número</button>
+                </div>
+                <p class="game-message" id="game-message" role="status" aria-live="polite" aria-atomic="true"></p>
+                <p class="instructions" id="sudoku-instructions">
+                    Selecione uma célula e escolha um número. No teclado, use as setas para navegar,
+                    1 a 9 para preencher e Backspace ou Delete para apagar.
+                </p>
+            </section>
+
+            <aside class="control-panel" aria-label="Controles e progresso">
+                <fieldset class="difficulty">
+                    <legend>Dificuldade</legend>
+                    <div class="level-list">
+                        <label><input type="radio" name="difficulty" value="easy" checked><span>Fácil</span></label>
+                        <label><input type="radio" name="difficulty" value="intermediate"><span>Intermediário</span></label>
+                        <label><input type="radio" name="difficulty" value="advanced"><span>Avançado</span></label>
+                    </div>
+                </fieldset>
+
+                <dl class="stats">
+                    <div><dt>Tempo</dt><dd id="elapsed-time">00:00</dd></div>
+                    <div><dt>Movimentos</dt><dd id="moves-count">0</dd></div>
+                </dl>
+
+                <div class="action-buttons">
+                    <button class="primary-button" id="new-game-button" type="button">Novo jogo</button>
+                    <button class="secondary-button" id="restart-button" type="button">Reiniciar tabuleiro</button>
+                    <button class="secondary-button" id="hint-button" type="button" aria-describedby="hint-description">Usar dica</button>
+                </div>
+                <p class="instructions" id="hint-description">A dica preenche ou corrige uma célula.</p>
+            </aside>
+        </div>
+    </main>
+</body>
+</html>

@@ -10,8 +10,21 @@
 .web-course-body .course-progress { min-height: 34px; }
 .web-course-body .botoes { flex-wrap: wrap; max-width: 100%; gap: 10px; }
 .web-course-body .botoes button { width: clamp(26px, 4vw, 48px); }
-.web-course-body .lesson-page { gap: 17px; }
-.web-course-body .lesson-explanation { font-size: .96rem; line-height: 1.72; }
+.web-course-body .lesson-page {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 17px;
+  align-items: start;
+}
+.web-course-body .lesson-explanation {
+  min-width: 0;
+  padding: 17px 20px;
+  border: 1px solid #d9dfeb;
+  border-radius: 11px;
+  background: #fff;
+  font-size: .96rem;
+  line-height: 1.72;
+}
 .web-course-body .lesson-explanation p { margin: .62em 0; }
 .web-course-body .lesson-explanation p + p { margin-top: .8em; }
 .web-course-body .lesson-explanation code { padding: .08em .32em; border-radius: 4px; background: rgba(60, 64, 67, .09); font: 500 .88em Consolas, monospace; }
@@ -72,6 +85,7 @@
 .web-preview:has(input[value="wide"]:checked) iframe { width: 52rem; }
 .web-example-comment { margin: 0 0 5px; padding-inline: 2px; color: #5a6272; font-size: .83rem; line-height: 1.55; }
 .web-source-download { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 8px 18px; padding: 14px 16px; border: 1px solid #bddccf; border-left: 5px solid #4d9a7a; border-radius: 9px; background: #eff8f3; color: #254b3d; }
+.web-course-body .mission-card { min-width: 0; }
 .web-source-download-copy { display: grid; gap: 3px; }
 .web-source-download-copy strong { font-size: .92rem; }
 .web-source-download-copy span { color: #49665b; font-size: .82rem; line-height: 1.45; }
@@ -85,6 +99,24 @@
 .web-course-body .web-references ul { margin: 0; padding-left: 20px; display: grid; gap: 7px; }
 .web-course-body .web-references a { color: #3937a5; font-size: .84rem; line-height: 1.5; text-underline-offset: 3px; }
 .web-course-body .footer-container button:focus-visible { outline: 3px solid #17144f; outline-offset: 3px; }
+
+@media (min-width: 900px) {
+  .web-course-body .lesson-page {
+    grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr);
+    grid-template-areas:
+      "heading heading"
+      "explanation examples"
+      "mission mission"
+      "download download"
+      "references references";
+  }
+  .web-course-body .lesson-heading { grid-area: heading; }
+  .web-course-body .lesson-explanation { grid-area: explanation; }
+  .web-course-body .web-examples { grid-area: examples; }
+  .web-course-body .mission-card { grid-area: mission; }
+  .web-course-body .web-source-download { grid-area: download; }
+  .web-course-body .web-references { grid-area: references; }
+}
 
 @media (max-width: 600px) {
   .web-course-body .course-header-inner { padding: 7px 12px; grid-template-columns: minmax(0,1fr) auto; gap: 8px; }

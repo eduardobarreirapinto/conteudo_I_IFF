@@ -9,7 +9,6 @@ const BOOKS = Object.freeze({
   intermediario: { sectionId: 'livro-intermediario', label: 'Livro Intermediário' },
   dados: { sectionId: 'livro-dados', label: 'Livro de Ciência de Dados' },
   metrologia: { sectionId: 'livro-metrologia', label: 'Livro de Metrologia' },
-  aplicacoes: { sectionId: 'livro-aplicacoes', label: 'Livro de Desenvolvimento de Aplicações' },
   estatistica: { sectionId: 'livro-estatistica', label: 'Livro de Estatística' },
   matematica: { sectionId: 'livro-matematica', label: 'Livro de Matemática' },
   html: { sectionId: 'conteudo', label: 'Livro de HTML', web: true },
@@ -22,7 +21,7 @@ const BOOKS = Object.freeze({
 function isLessonUrl(href) {
   try {
     const pathname = new URL(href, window.location.href).pathname.toLowerCase();
-    return /\/curso_interativo(?:_(?:web|dados|metrologia|aplicacoes|estatistica|matematica|desenvolvimento_web))?\//.test(pathname);
+    return /\/curso_interativo(?:_(?:web|dados|metrologia|estatistica|matematica|desenvolvimento_web))?\//.test(pathname);
   } catch {
     return false;
   }

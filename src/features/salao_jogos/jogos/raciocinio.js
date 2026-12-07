@@ -15,6 +15,7 @@ const restartButton = document.querySelector('#restart-button');
 const celebrationBanner = document.querySelector('#puzzle-celebration');
 const celebrationOverlay = document.querySelector('#puzzle-celebration-overlay');
 const confettiLayer = document.querySelector('#puzzle-confetti');
+const SAVE_KEY = 'educacao3.sliding-puzzle.session.v1';
 
 let currentLevel = 'basic';
 let board = [];
@@ -24,6 +25,82 @@ let elapsedSeconds = 0;
 let hasStarted = false;
 let isComplete = false;
 let timerId = null;
+
+function isValidBoard(candidate, size) {
+    if (!Array.isArray(candidate) || candidate.length !== size * size) return false;
+    if (candidate.filter((value) => value === null).length !== 1) return false;
+
+    const numbers = candidate.filter((value) => value !== null);
+    return numbers.length === size * size - 1
+        && new Set(numbers).size === numbers.length
+        && numbers.every((value) => Number.isInteger(value) && value >= 1 && value < size * size);
+}
+
+function readSavedGame() {
+    try {
+        const saved = JSON.parse(window.sessionStorage.getItem(SAVE_KEY) || 'null');
+        if (!saved || saved.version !== 1 || !LEVELS[saved.level]) return null;
+
+        const { size } = LEVELS[saved.level];
+        if (!isValidBoard(saved.board, size) || !isValidBoard(saved.startingBoard, size)) return null;
+        if (!Number.isInteger(saved.moveCount) || saved.moveCount < 0) return null;
+        if (!Number.isInteger(saved.elapsedSeconds) || saved.elapsedSeconds < 0) return null;
+        if (typeof saved.hasStarted !== 'boolean' || typeof saved.isComplete !== 'boolean') return null;
+        if (saved.isComplete && (!saved.hasStarted || saved.moveCount === 0)) return null;
+        if (saved.isComplete && !saved.board.every((value, index) => value === (index === saved.board.length - 1 ? null : index + 1))) return null;
+
+        return saved;
+    } catch {
+        return null;
+    }
+}
+
+function saveGame() {
+    if (board.length === 0) return;
+
+    try {
+        window.sessionStorage.setItem(SAVE_KEY, JSON.stringify({
+            version: 1,
+            level: currentLevel,
+            board,
+            startingBoard,
+            moveCount,
+            elapsedSeconds,
+            hasStarted,
+            isComplete,
+        }));
+    } catch {
+        // Storage can be unavailable in restricted browsing modes; gameplay still works.
+    }
+}
+
+function restoreSavedGame() {
+    const saved = readSavedGame();
+    if (!saved) return false;
+
+    currentLevel = saved.level;
+    board = [...saved.board];
+    startingBoard = [...saved.startingBoard];
+    moveCount = saved.moveCount;
+    elapsedSeconds = saved.elapsedSeconds;
+    hasStarted = saved.hasStarted;
+    isComplete = saved.isComplete;
+
+    updateLevelControls();
+    updateStats();
+    renderBoard();
+
+    if (isComplete) {
+        celebrationBanner.hidden = false;
+        celebrationOverlay.hidden = false;
+        setMessage('Desafio concluído. Sua partida foi restaurada!', true);
+    } else {
+        setMessage('Partida recuperada. Continue de onde parou.');
+        if (hasStarted) startTimer();
+    }
+
+    return true;
+}
 
 function goalBoard(size) {
     return Array.from({ length: size * size }, (_, index) => index === size * size - 1 ? null : index + 1);
@@ -180,6 +257,7 @@ function startTimer() {
     timerId = window.setInterval(() => {
         elapsedSeconds += 1;
         updateStats();
+        saveGame();
     }, 1000);
 }
 
@@ -199,6 +277,7 @@ function startNewGame(message = 'Encontre o espaço vazio e comece a organizar.'
     updateStats();
     setMessage(message);
     renderBoard();
+    saveGame();
 }
 
 function restartCurrentBoard() {
@@ -214,6 +293,7 @@ function restartCurrentBoard() {
     updateStats();
     setMessage('Tabuleiro reiniciado. Tente uma nova estratégia.');
     renderBoard();
+    saveGame();
 }
 
 function checkWin() {
@@ -226,6 +306,7 @@ function completeGame() {
     const moveText = moveCount === 1 ? 'movimento' : 'movimentos';
     setMessage(`🎉 Muito bem! Você resolveu o nível ${LEVELS[currentLevel].label.toLowerCase()} em ${moveCount} ${moveText} e ${formatTime(elapsedSeconds)}!`, true);
     celebrate();
+    saveGame();
 }
 
 function commitMove(blankIndex, destinationIndex, focusValue = null) {
@@ -238,7 +319,11 @@ function commitMove(blankIndex, destinationIndex, focusValue = null) {
     }
     updateStats();
     renderBoard(focusValue);
-    if (checkWin()) completeGame();
+    if (checkWin()) {
+        completeGame();
+        return;
+    }
+    saveGame();
 }
 
 function moveTile(index) {
@@ -273,10 +358,11 @@ for (const button of levelButtons) {
 
 newGameButton.addEventListener('click', () => startNewGame('Novo tabuleiro embaralhado. Boa partida!'));
 restartButton.addEventListener('click', restartCurrentBoard);
+window.addEventListener('pagehide', saveGame);
 boardElement.addEventListener('keydown', (event) => {
     if (!['ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight'].includes(event.key)) return;
     event.preventDefault();
     moveBlank(event.key);
 });
 
-startNewGame();
+if (!restoreSavedGame()) startNewGame();

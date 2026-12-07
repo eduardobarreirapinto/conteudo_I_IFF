@@ -6,8 +6,8 @@ document.querySelectorAll('[data-topic-total]').forEach((counter) => {
     counter.textContent = String(lessons.length);
 });
 const minimumIndexPages = Math.ceil(lessons.length / 5);
-// Mantém conceito e laboratório de cada módulo na mesma abertura do livro.
-const indexPageCount = minimumIndexPages % 2 === 0 ? minimumIndexPages : minimumIndexPages + 1;
+// Um número ímpar de páginas de índice faz o conceito cair à esquerda e o laboratório à direita.
+const indexPageCount = minimumIndexPages % 2 === 0 ? minimumIndexPages + 1 : minimumIndexPages;
 const topicsPerIndexPage = Math.floor(lessons.length / indexPageCount);
 const extraTopics = lessons.length % indexPageCount;
 const topicGroups = Array.from({ length: indexPageCount }, (_, pageIndex) => {
@@ -94,7 +94,7 @@ if (section && book) {
             <div class="calculo-lab-title"><h2>${lesson.labTitle}</h2><span class="calculo-lab-badge">INTERATIVO</span></div>
             <p class="calculo-page-lead">${lesson.labIntro}</p>
             <div class="calculo-plot-card">
-                <svg class="calculo-plot" viewBox="0 0 600 310" role="img" aria-label="Gráfico interativo: ${lesson.labTitle}"></svg>
+                <svg class="calculo-plot" viewBox="0 0 600 310" role="img" aria-label="Gráfico interativo: ${lesson.labTitle}" aria-describedby="calculo-meaning-${index}"></svg>
                 <div class="calculo-chart-legend" aria-label="Legenda do gráfico">
                     <span class="calculo-legend-item"><span class="calculo-legend-dot"></span>função / acumulação</span>
                     <span class="calculo-legend-item"><span class="calculo-legend-dot calculo-legend-dot--violet"></span>taxa, referência ou comparação</span>
@@ -110,9 +110,10 @@ if (section && book) {
                 </div>
                 ${sideControl}
                 <div class="calculo-control-actions">${animationButton}<button type="button" data-reset>Restaurar valores</button></div>
-                <output class="calculo-readout" data-readout aria-live="polite"></output>
+                <div class="calculo-readout" data-readout aria-live="off"></div>
+                <span class="calculo-sr-only" data-readout-status role="status" aria-live="polite"></span>
             </div>
-            <p class="calculo-note" data-lab-meaning><strong>O que observar:</strong> ${lesson.labMeaning}</p>
+            <p class="calculo-note" id="calculo-meaning-${index}" data-lab-meaning><strong>O que observar:</strong> ${lesson.labMeaning}</p>
             <details class="calculo-lab-question"><summary>${lesson.challenge}</summary><p>${lesson.answer}</p></details>`;
     }
 
@@ -539,6 +540,7 @@ if (section && book) {
         const sliderValue = lab.querySelector('[data-slider-value]');
         const chart = lab.closest('.calculo-page')?.querySelector('.calculo-plot');
         const readout = lab.querySelector('[data-readout]');
+        const readoutStatus = lab.querySelector('[data-readout-status]');
         const sideSelect = lab.querySelector('[data-side]');
         const type = lab.dataset.visual;
         const lesson = lessons[Number(lab.dataset.lessonIndex)];
@@ -547,6 +549,14 @@ if (section && book) {
         let mode = 'area';
         let frame = 0;
         let hasPlayed = false;
+        const playButton = lab.querySelector('[data-play]');
+
+        function stopAnimation(label = '▶ Animar a aproximação') {
+            if (frame) cancelAnimationFrame(frame);
+            frame = 0;
+            playButton?.setAttribute('aria-pressed', 'false');
+            if (playButton) playButton.textContent = label;
+        }
 
         function update() {
             const value = Number(slider.value);
@@ -556,31 +566,40 @@ if (section && book) {
             readout.innerHTML = config.readout;
         }
 
-        slider.addEventListener('input', update);
-        sideSelect?.addEventListener('change', update);
+        function announceReadout(prefix = '') {
+            if (readoutStatus) readoutStatus.textContent = `${prefix}${readout.textContent}`;
+        }
+
+        slider.addEventListener('input', () => {
+            if (frame) stopAnimation();
+            update();
+        });
+        slider.addEventListener('change', () => announceReadout('Parâmetro atualizado. '));
+        sideSelect?.addEventListener('change', () => { update(); announceReadout('Lado atualizado. '); });
         lab.querySelectorAll('[data-mode]').forEach((button) => {
             button.addEventListener('click', () => {
                 mode = button.dataset.mode;
                 lab.querySelectorAll('[data-mode]').forEach((tab) => tab.setAttribute('aria-selected', String(tab === button)));
                 update();
+                announceReadout('Visualização atualizada. ');
             });
         });
 
         lab.querySelector('[data-reset]')?.addEventListener('click', () => {
+            stopAnimation();
+            hasPlayed = false;
             slider.value = String(lesson.slider.value);
             if (sideSelect) sideSelect.value = 'right';
             mode = 'area';
             lab.querySelectorAll('[data-mode]').forEach((tab) => tab.setAttribute('aria-selected', String(tab.dataset.mode === 'area')));
             update();
+            announceReadout('Valores restaurados. ');
         });
 
-        const playButton = lab.querySelector('[data-play]');
         playButton?.addEventListener('click', () => {
             if (frame) {
-                cancelAnimationFrame(frame);
-                frame = 0;
-                playButton.setAttribute('aria-pressed', 'false');
-                playButton.textContent = '▶ Animar a aproximação';
+                stopAnimation();
+                announceReadout('Animação interrompida. ');
                 return;
             }
 
@@ -596,6 +615,15 @@ if (section && book) {
             const target = lesson.animation === 'approach-one' ? 1
                 : lesson.animation === 'approach-zero' ? 0
                     : lesson.animation === 'approach-min' ? min : max;
+            if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+                slider.value = String(target);
+                update();
+                hasPlayed = true;
+                playButton.setAttribute('aria-pressed', 'false');
+                playButton.textContent = '↻ Mostrar aproximação novamente';
+                announceReadout('Movimento reduzido: ponto final mostrado sem animação. ');
+                return;
+            }
             const beginning = performance.now();
             const duration = lesson.animation === 'refine-max' ? 2400 : 1700;
             playButton.setAttribute('aria-pressed', 'true');
@@ -613,6 +641,7 @@ if (section && book) {
                     hasPlayed = true;
                     playButton.setAttribute('aria-pressed', 'false');
                     playButton.textContent = '↻ Animar novamente';
+                    announceReadout('Animação concluída. ');
                 }
             };
             frame = requestAnimationFrame(tick);

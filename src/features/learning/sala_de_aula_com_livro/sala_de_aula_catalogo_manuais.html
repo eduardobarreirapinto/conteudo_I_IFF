@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Catálogo de manuais e treinamentos de instrumentação da biblioteca.">
+    <title>Manuais de Instrumentação | Educação Interativa</title>
+    <link rel="stylesheet" href="./css/sala_de_aula_livro_web.css">
+</head>
+<body>
+    <main class="web-catalog">
+        <nav aria-label="Voltar à biblioteca">
+            <a class="web-back" href="../../../pages/biblioteca.html"><span aria-hidden="true">←</span> Voltar à Biblioteca</a>
+        </nav>
+        <header class="web-intro">
+            <p class="web-catalog-eyebrow">BIBLIOTECA · ÁREAS TÉCNICAS</p>
+            <h1>Manuais de Instrumentação</h1>
+            <p>Escolha o manual do instrumento ou o treinamento de automação de ensaios com Python.</p>
+        </header>
+        <ol class="web-volumes web-volumes--metrologia" role="list" aria-label="Livros da estante de manuais">
+            <li class="web-volume web-volume--metrologia">
+                <a class="web-book" href="./sala_de_aula_livro_ds360.html" aria-labelledby="ds360-number ds360-title" aria-describedby="ds360-description">
+                    <span class="web-book-cover">
+                        <span class="web-book-number" id="ds360-number">MANUAL INTERATIVO · 01</span>
+                        <span class="web-book-mark" aria-hidden="true">~ · Hz · Vpp</span>
+                        <strong id="ds360-title">Gerador DS360</strong>
+                    </span>
+                    <span class="web-book-description" id="ds360-description">Aprenda formas de onda, frequência, amplitude, burst, trigger e controle remoto do gerador.</span>
+                </a>
+            </li>
+            <li class="web-volume web-volume--python-metrologia">
+                <a class="web-book" href="./sala_de_aula_livro_python_sonometros.html" aria-labelledby="sonometro-number sonometro-title" aria-describedby="sonometro-description">
+                    <span class="web-book-cover">
+                        <span class="web-book-number" id="sonometro-number">TREINAMENTO · 02</span>
+                        <span class="web-book-mark" aria-hidden="true">Python · GPIB</span>
+                        <strong id="sonometro-title">Python para automação do DS360</strong>
+                    </span>
+                    <span class="web-book-description" id="sonometro-description">Automatize com Python e GPIB a geração de sinais no DS360 para os ensaios elétricos aplicáveis da IEC 61672-3, com código explicado e visualização das formas de onda.</span>
+                </a>
+            </li>
+        </ol>
+    </main>
+</body>
+</html>

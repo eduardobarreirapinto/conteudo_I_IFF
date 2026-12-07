@@ -16,6 +16,9 @@ AMBIENT = ASSETS / "ambientcg"
 OUTPUT_BLEND = ROOT / "tools" / "blender" / "library-bookshelves.blend"
 OUTPUT_GLB = ASSETS / "library-bookshelves.glb"
 OUTPUT_PREVIEW = ASSETS / "library-bookshelves-preview.png"
+OUTPUT_OPPOSITE_BLEND = ROOT / "tools" / "blender" / "library-bookshelves-opposite.blend"
+OUTPUT_OPPOSITE_GLB = ASSETS / "library-bookshelves-opposite.glb"
+OUTPUT_OPPOSITE_PREVIEW = ASSETS / "library-bookshelves-opposite-preview.png"
 
 SHELF_WIDTH = 5.28
 MODULE_WIDTH = SHELF_WIDTH / 3
@@ -172,7 +175,7 @@ def wrap_spine_title(title, max_chars=11):
     return "\n".join(lines)
 
 
-def add_shelf_model(model_collection):
+def add_shelf_model(model_collection, module_titles, books_by_module):
     wood = wood_material()
     inner_wood = material("Walnut | edge highlights", (0.20, 0.085, 0.035), roughness=0.44)
     brass = material("Brushed brass foil", (0.68, 0.43, 0.16), roughness=0.34, metallic=0.72)
@@ -190,21 +193,6 @@ def add_shelf_model(model_collection):
     ]
     covers = [material(f"Cloth cover {i + 1}", color, roughness=0.62) for i, color in enumerate(cover_colors)]
 
-    module_titles = ["Tecnologia da Informação", "Ciências Exatas", "Áreas Técnicas"]
-    # A prateleira espelha somente os livros que já existem no catálogo do projeto.
-    # row=4 é a prateleira superior; row=0 é a inferior. Os demais nichos ficam vazios.
-    books_by_module = [
-        {
-            4: ["Python básico", "Python intermediário", "Análise de Dados", "Metrologia", "Aplicações"],
-            3: ["HTML", "CSS", "JavaScript", "React", "Angular"],
-        },
-        {
-            4: ["Matemática para medir"],
-            3: ["Estatística Básica"],
-        },
-        {},
-    ]
-
     # Coordinate basis for labels facing the room (toward Blender +Y).
     # Module plaques read left-to-right; book titles read upward along their spines.
     header_basis = ((-1, 0, 0), (0, 0, 1), (0, 1, 0))
@@ -215,7 +203,14 @@ def add_shelf_model(model_collection):
         center_x = (1 - module_index) * MODULE_WIDTH
         left = center_x - MODULE_WIDTH / 2
         right = center_x + MODULE_WIDTH / 2
-        name = ["TI", "Exatas", "Tecnicas"][module_index]
+        name = {
+            "Tecnologia da Informação": "TI",
+            "Ciências Exatas": "Exatas",
+            "Áreas Técnicas": "Tecnicas",
+            "Manuais": "Manuais",
+            "Enem": "Enem",
+            "Livre": "Livre",
+        }.get(module_title, f"Módulo {module_index + 1}")
         # Carcass, raised plinth, cap and back panel.
         cube(f"{name} | left stile", (left + BOARD / 2, 0, SHELF_HEIGHT / 2), (BOARD, SHELF_DEPTH, SHELF_HEIGHT), wood, model_collection, 0.008)
         cube(f"{name} | right stile", (right - BOARD / 2, 0, SHELF_HEIGHT / 2), (BOARD, SHELF_DEPTH, SHELF_HEIGHT), wood, model_collection, 0.008)
@@ -369,7 +364,7 @@ def build_preview_room(context_collection):
     world.node_tree.nodes["Background"].inputs["Strength"].default_value = 0.62
 
 
-def save_and_export(model_collection):
+def save_and_export(model_collection, output_blend, output_glb, output_preview):
     scene = bpy.context.scene
     scene.render.engine = "CYCLES"
     scene.cycles.samples = 32
@@ -378,15 +373,15 @@ def save_and_export(model_collection):
     scene.render.resolution_y = 1000
     scene.render.resolution_percentage = 100
     scene.render.image_settings.file_format = "PNG"
-    scene.render.filepath = str(OUTPUT_PREVIEW)
+    scene.render.filepath = str(output_preview)
     scene.view_settings.view_transform = "AgX"
     scene.render.image_settings.color_mode = "RGBA"
     scene.render.film_transparent = False
 
     # Preview and save before applying the Babylon handedness compensation.
-    scene.render.filepath = str(OUTPUT_PREVIEW)
+    scene.render.filepath = str(output_preview)
     bpy.ops.render.render(write_still=True)
-    bpy.ops.wm.save_as_mainfile(filepath=str(OUTPUT_BLEND))
+    bpy.ops.wm.save_as_mainfile(filepath=str(output_blend))
 
     # The Babylon root mirrors the shelf's width axis to keep the final room-side
     # ordering while retaining a front normal toward the room. Reflect each text
@@ -405,7 +400,7 @@ def save_and_export(model_collection):
     export_objects = list(model_collection.objects)
     for obj in export_objects:
         obj.select_set(True)
-    active = next((obj for obj in export_objects if obj.name.startswith("TI | top cap")), export_objects[0])
+    active = next((obj for obj in export_objects if obj.name.endswith("| top cap")), export_objects[0])
     bpy.context.view_layer.objects.active = active
     bpy.ops.object.join()
     active.name = "library-bookshelves-model"
@@ -413,7 +408,7 @@ def save_and_export(model_collection):
     bpy.ops.object.origin_set(type="ORIGIN_CURSOR")
     active.select_set(True)
     bpy.ops.export_scene.gltf(
-        filepath=str(OUTPUT_GLB),
+        filepath=str(output_glb),
         export_format="GLB",
         use_selection=True,
         export_apply=True,
@@ -435,15 +430,49 @@ def save_and_export(model_collection):
 def main():
     ASSETS.mkdir(parents=True, exist_ok=True)
     OUTPUT_BLEND.parent.mkdir(parents=True, exist_ok=True)
-    clear_scene()
-    model_collection = collection("Library Bookshelves | GLB model")
-    context_collection = collection("Preview room | visual framing")
-    add_shelf_model(model_collection)
-    build_preview_room(context_collection)
-    save_and_export(model_collection)
-    print(f"CREATED_BLEND={OUTPUT_BLEND}")
-    print(f"CREATED_GLB={OUTPUT_GLB}")
-    print(f"CREATED_PREVIEW={OUTPUT_PREVIEW}")
+    shelf_variants = (
+        {
+            "blend": OUTPUT_BLEND,
+            "glb": OUTPUT_GLB,
+            "preview": OUTPUT_PREVIEW,
+            "titles": ["Tecnologia da Informação", "Manuais", "Áreas Técnicas"],
+            "books": [
+                {
+                    4: ["Python básico", "Python intermediário", "Análise de Dados", "Metrologia", "Aplicações"],
+                    3: ["HTML", "CSS", "JavaScript", "React", "Angular"],
+                },
+                {},
+                {},
+            ],
+        },
+        {
+            "blend": OUTPUT_OPPOSITE_BLEND,
+            "glb": OUTPUT_OPPOSITE_GLB,
+            "preview": OUTPUT_OPPOSITE_PREVIEW,
+            # This wall is viewed from the opposite direction, so reverse the
+            # source order to present Enem / Ciências Exatas / Livre in-room.
+            "titles": ["Livre", "Ciências Exatas", "Enem"],
+            "books": [
+                {},
+                {
+                    4: ["Matemática para medir"],
+                    3: ["Estatística Básica"],
+                },
+                {},
+            ],
+        },
+    )
+
+    for variant in shelf_variants:
+        clear_scene()
+        model_collection = collection("Library Bookshelves | GLB model")
+        context_collection = collection("Preview room | visual framing")
+        add_shelf_model(model_collection, variant["titles"], variant["books"])
+        build_preview_room(context_collection)
+        save_and_export(model_collection, variant["blend"], variant["glb"], variant["preview"])
+        print(f"CREATED_BLEND={variant['blend']}")
+        print(f"CREATED_GLB={variant['glb']}")
+        print(f"CREATED_PREVIEW={variant['preview']}")
 
 
 if __name__ == "__main__":

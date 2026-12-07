@@ -1,6 +1,7 @@
 import { getWebBook } from './web_books.js';
 import { buildWebPreview } from './web_previews.js';
 import { downloadLessonSource } from './web_source_download.js';
+import { getLessonArrowDirection } from '../shared/lessonKeyboard.js';
 
 const content = document.querySelector('#web-course-content');
 const progress = document.querySelector('#course-progress');
@@ -259,6 +260,7 @@ function currentRoute() {
 }
 
 let route = currentRoute();
+let progressBook;
 
 function routeUrl(lesson) {
   const url = new URL(window.location.href);
@@ -269,24 +271,30 @@ function routeUrl(lesson) {
 
 function setRoute(lessonIndex, replace = false) {
   const lesson = route.book.lessons[lessonIndex];
-  if (!lesson) return;
+  if (!lesson || (!replace && lessonIndex === route.lessonIndex)) return;
   route = { ...route, lessonIndex };
   const url = routeUrl(lesson);
   window.history[replace ? 'replaceState' : 'pushState']({}, '', url);
-  render();
+  render({ announce: !replace });
   window.scrollTo({ top: 0, behavior: 'smooth' });
 }
 
 function renderProgress() {
-  stepsElement.replaceChildren();
-  route.book.lessons.forEach((lesson, index) => {
-    const button = document.createElement('button');
-    button.type = 'button';
-    button.title = lesson.title;
-    button.setAttribute('aria-label', `Abrir aula ${index + 1}: ${lesson.title}`);
+  if (progressBook !== route.book) {
+    stepsElement.replaceChildren(...route.book.lessons.map((lesson, index) => {
+      const button = document.createElement('button');
+      button.type = 'button';
+      button.title = lesson.title;
+      button.setAttribute('aria-label', `Abrir aula ${index + 1}: ${lesson.title}`);
+      button.addEventListener('click', () => setRoute(index));
+      return button;
+    }));
+    progressBook = route.book;
+  }
+
+  [...stepsElement.children].forEach((button, index) => {
     if (index === route.lessonIndex) button.setAttribute('aria-current', 'step');
-    button.addEventListener('click', () => setRoute(index));
-    stepsElement.append(button);
+    else button.removeAttribute('aria-current');
   });
 }
 
@@ -424,7 +432,7 @@ function renderLesson(lesson) {
   const hasGuideFile = sourceFiles.some((file) => /^(?:leia-me|readme)\.md$/i.test(file.path));
   const packageFileCount = sourceFiles.length + (hasGuideFile ? 0 : 1);
   content.innerHTML = `<article class="lesson-page web-lesson-page" aria-labelledby="web-lesson-title">
-    <header class="lesson-heading"><p class="lesson-section">${escapeHtml(lesson.section)}</p><h1 id="web-lesson-title">${escapeHtml(lesson.title)}</h1></header>
+    <header class="lesson-heading"><p class="lesson-section">${escapeHtml(lesson.section)}</p><h1 id="web-lesson-title" tabindex="-1">${escapeHtml(lesson.title)}</h1></header>
     <section class="lesson-explanation" aria-label="Explicação">${renderExplanation(lesson.explanation)}</section>
     ${examples.length ? `<section class="web-examples" aria-label="Exemplos de código"><h2>Vamos observar</h2>${renderVsCodeGuide()}${examples.map(renderExample).join('')}</section>` : ''}
     ${lesson.mission ? `<aside class="mission-card"><strong>Missão prática</strong><span>${escapeHtml(lesson.mission)}</span></aside>` : ''}
@@ -448,11 +456,18 @@ function renderLesson(lesson) {
   });
 }
 
-function render() {
+function render({ announce = false } = {}) {
+  const focusedElement = document.activeElement;
+  const focusInLesson = content.contains(focusedElement);
+  const focusInFooter = footer.contains(focusedElement);
+  const focusInProgress = progress.contains(focusedElement);
+
   if (!route.book) {
-    content.innerHTML = '<article class="lesson-page"><h1>Livro não encontrado</h1><p>Volte ao catálogo Web e escolha um livro.</p><a href="../sala_de_aula_com_livro/sala_de_aula_livro_web.html">Abrir catálogo Web</a></article>';
+    content.innerHTML = '<article class="lesson-page"><h1 tabindex="-1">Livro não encontrado</h1><p>Volte ao catálogo Web e escolha um livro.</p><a href="../sala_de_aula_com_livro/sala_de_aula_livro_web.html">Abrir catálogo Web</a></article>';
     progress.hidden = true;
     footer.hidden = true;
+    if (focusInLesson || focusInFooter || focusInProgress) content.querySelector('h1').focus();
+    announcement.textContent = '';
     return;
   }
 
@@ -462,7 +477,6 @@ function render() {
   backLink.href = `../sala_de_aula_com_livro/${bookFiles[route.book.id]}#conteudo`;
   document.title = `${lesson.title} · ${route.book.title}`;
   countElement.textContent = `${route.lessonIndex + 1} / ${route.book.lessons.length}`;
-  announcement.textContent = `Aula ${route.lessonIndex + 1} de ${route.book.lessons.length}: ${lesson.title}`;
 
   progress.hidden = false;
   footer.hidden = false;
@@ -471,6 +485,12 @@ function render() {
   previousButton.disabled = route.lessonIndex === 0;
   nextButton.disabled = route.lessonIndex === route.book.lessons.length - 1;
   nextButton.textContent = route.lessonIndex === route.book.lessons.length - 1 ? 'Fim do livro ✓' : 'Próxima aula →';
+
+  const focusHeading = focusInLesson || focusInFooter || (focusInProgress && !focusedElement.isConnected);
+  if (focusHeading) content.querySelector('#web-lesson-title').focus({ preventScroll: true });
+  announcement.textContent = announce && !focusHeading
+    ? `Aula ${route.lessonIndex + 1} de ${route.book.lessons.length}: ${lesson.title}`
+    : '';
 }
 
 previousButton?.addEventListener('click', () => {
@@ -480,14 +500,18 @@ nextButton?.addEventListener('click', () => {
   if (route.lessonIndex < route.book.lessons.length - 1) setRoute(route.lessonIndex + 1);
 });
 window.addEventListener('popstate', () => {
-  route = currentRoute();
-  render();
+  const nextRoute = currentRoute();
+  if (nextRoute.book === route.book && nextRoute.lessonIndex === route.lessonIndex) return;
+  route = nextRoute;
+  render({ announce: true });
 });
 window.addEventListener('keydown', (event) => {
-  if (!route.book || event.altKey || event.ctrlKey || event.metaKey) return;
-  if (event.target instanceof HTMLElement && event.target.matches('input, textarea, select, button, a, [contenteditable="true"]')) return;
-  if (event.key === 'ArrowLeft' && route.lessonIndex > 0) setRoute(route.lessonIndex - 1);
-  if (event.key === 'ArrowRight' && route.lessonIndex < route.book.lessons.length - 1) setRoute(route.lessonIndex + 1);
+  if (!route.book) return;
+  const direction = getLessonArrowDirection(event);
+  const nextIndex = route.lessonIndex + direction;
+  if (!direction || nextIndex < 0 || nextIndex >= route.book.lessons.length) return;
+  event.preventDefault();
+  setRoute(nextIndex);
 });
 
 if (route.book) {

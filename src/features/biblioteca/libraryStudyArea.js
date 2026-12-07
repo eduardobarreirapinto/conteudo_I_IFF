@@ -3,8 +3,18 @@ import studyAreaUrl from '../../assets/site/library-study-area.glb?url';
 const BABYLON = window.BABYLON;
 
 /** Adds the adapted, rigged study students and furniture to the library. */
-export function addLibraryStudyArea(scene) {
+export function addLibraryStudyArea(scene, {
+  parent = null,
+  position = null,
+  rotationY = 0,
+  horizontalScale = 1,
+} = {}) {
   const studyRoot = new BABYLON.TransformNode('libraryStudyAreaRoot', scene);
+  studyRoot.parent = parent;
+  if (position) studyRoot.position.copyFrom(position);
+  studyRoot.rotation.y = rotationY;
+  studyRoot.scaling.x = horizontalScale;
+
   BABYLON.SceneLoader.ImportMeshAsync('', '', studyAreaUrl, scene)
     .then(({ meshes, animationGroups }) => {
       if (scene.isDisposed) {

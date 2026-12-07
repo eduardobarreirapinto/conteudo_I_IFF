@@ -1,5 +1,6 @@
 import { attachLessonReturnLink } from '../../../navigation/bookReturn.js';
 import { LESSON_CODE_COMMENTS } from './lessonCodeComments.js';
+import { getLessonArrowDirection } from './lessonKeyboard.js';
 
 const escapeHtml = (value) => String(value)
     .replaceAll('&', '&amp;')
@@ -444,8 +445,7 @@ export function initializeLessonPlayer(lessons, { guidance = '' } = {}) {
                         <h1 id="lesson-title">${escapeHtml(lesson.title)}</h1>
                     </div>
                 </div>
-                ${renderIntro(lesson.intro)}
-                ${isExerciseLesson ? renderSolvedExercises(lesson.exercises) : `<section class="lesson-examples" aria-labelledby="examples-heading"><h2 id="examples-heading">Vamos experimentar</h2>${examples.map((example, exampleIndex) => renderExampleCell(lesson, example, exampleIndex)).join('')}</section>`}
+                ${isExerciseLesson ? renderSolvedExercises(lesson.exercises) : `<div class="lesson-spread"><section class="lesson-reading" aria-label="Leitura do conceito"><span class="lesson-spread-label">LEITURA</span>${renderIntro(lesson.intro)}</section><section class="lesson-examples" aria-labelledby="examples-heading"><h2 id="examples-heading">Vamos experimentar</h2>${examples.map((example, exampleIndex) => renderExampleCell(lesson, example, exampleIndex)).join('')}</section></div>`}
                 ${lesson.mission ? `<aside class="mission-card"><strong>Missão prática</strong><span>${renderInlineCode(lesson.mission)}</span></aside>` : ''}
                 <p class="lesson-guidance">${escapeHtml(guidance)}</p>
             </article>`;
@@ -510,9 +510,12 @@ export function initializeLessonPlayer(lessons, { guidance = '' } = {}) {
     });
     window.addEventListener('keydown', (event) => {
         if (document.body.classList.contains('exercise-only-view')) return;
-        if (event.altKey || event.ctrlKey || event.metaKey || event.target instanceof HTMLInputElement || event.target instanceof HTMLTextAreaElement || event.target?.isContentEditable) return;
-        if (event.key === 'ArrowLeft' && currentIndex > 0) renderLesson(itemLessons[--currentIndex], currentIndex);
-        if (event.key === 'ArrowRight' && currentIndex < itemLessons.length - 1) renderLesson(itemLessons[++currentIndex], currentIndex);
+        const direction = getLessonArrowDirection(event);
+        const nextIndex = currentIndex + direction;
+        if (!direction || nextIndex < 0 || nextIndex >= itemLessons.length) return;
+        event.preventDefault();
+        currentIndex = nextIndex;
+        renderLesson(itemLessons[currentIndex], currentIndex);
     });
 
     renderLesson(itemLessons[currentIndex], currentIndex);

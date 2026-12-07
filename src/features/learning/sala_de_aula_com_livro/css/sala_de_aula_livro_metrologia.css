@@ -1,0 +1,497 @@
+.metrologia-book-page {
+    --estatistica-ink: #203447;
+    --estatistica-muted: #5c6c78;
+    --estatistica-navy: #19334f;
+    --estatistica-teal: #187b78;
+    --estatistica-teal-light: #e5f4ef;
+    --estatistica-violet: #6658b4;
+    --estatistica-violet-light: #f0edfb;
+    --estatistica-coral: #c66c50;
+    --estatistica-coral-light: #fff1e7;
+    --estatistica-gold: #a86f25;
+    --estatistica-paper: #fffefa;
+}
+
+.metrologia-book-page {
+    background: radial-gradient(ellipse at 50% 38%, #fff 0%, #f7f7f3 48%, #edf0ed 100%);
+}
+
+.metrologia-book-page .book-section--estatistica .front-content.estatistica-page {
+    scrollbar-color: #bbcfca transparent;
+}
+
+.metrologia-book-page .book-section--estatistica .front-content.estatistica-page::-webkit-scrollbar-thumb {
+    background: #bbcfca;
+}
+
+.metrologia-book-page .estatistica-toolbar {
+    justify-content: flex-end;
+}
+
+.metrologia-book-page .estatistica-toolbar-title {
+    position: absolute;
+    left: 50%;
+    white-space: nowrap;
+    transform: translateX(-50%);
+}
+
+.metrologia-book-page .estatistica-cover {
+    background: linear-gradient(148deg, #17334e 0%, #185b69 56%, #167d78 100%);
+    color: #fff;
+}
+
+.metrologia-book-page .estatistica-cover h1 {
+    max-width: 9ch;
+    margin-inline: auto;
+    color: #fff;
+    text-align: center;
+}
+
+.metrologia-book-page .estatistica-cover .estatistica-overline,
+.metrologia-book-page .estatistica-cover-subtitle,
+.metrologia-book-page .estatistica-cover-footer {
+    color: #d5eee8;
+}
+
+.metrologia-cover-art {
+    display: block;
+    width: min(100%, 420px);
+    max-height: 260px;
+    margin: 1.25rem auto;
+    border-radius: 22px;
+    box-shadow: 0 16px 36px #0c223b32;
+}
+
+.metrologia-book-page .estatistica-page-kicker,
+.metrologia-book-page .estatistica-overline {
+    color: var(--estatistica-teal);
+}
+
+.metrologia-book-page .estatistica-formula {
+    border-left-color: var(--estatistica-teal);
+    background: linear-gradient(110deg, #eaf5f1, #f2f5fa);
+}
+
+.metrologia-book-page .estatistica-lab-badge {
+    color: #146d68;
+    background: #e5f4ef;
+}
+
+.metrologia-book-page .estatistica-topic-button > span:first-child {
+    color: #176e6c;
+    background: #e4f4ef;
+}
+
+.metrologia-book-page .estatistica-topic-button:hover,
+.metrologia-book-page .estatistica-topic-button:focus-visible {
+    border-color: #83bdb4;
+    background: #f5fbf8;
+}
+
+.metrologia-book-page .estatistica-control-line input[type="range"] {
+    accent-color: var(--estatistica-teal);
+}
+
+.metrologia-book-page .estatistica-control-actions button:hover,
+.metrologia-book-page .estatistica-table-tabs button[aria-selected="true"] {
+    border-color: var(--estatistica-teal);
+    color: var(--estatistica-teal);
+    background: var(--estatistica-teal-light);
+}
+
+.metrologia-book-page .metrologia-readout {
+    display: block;
+    min-height: 38px;
+    padding: 9px 12px;
+    border-radius: 10px;
+    color: #254d4c;
+    background: #eaf6f2;
+    font-size: .83rem;
+    line-height: 1.5;
+}
+
+.metrologia-book-page .metrologia-plot-card {
+    min-height: 330px;
+}
+
+.metrologia-book-page .metrologia-plot {
+    display: block;
+    width: 100%;
+    height: auto;
+    min-height: 270px;
+}
+
+.metrologia-book-page .metrologia-grid-line {
+    stroke: #e7ecea;
+    stroke-width: 1;
+}
+
+.metrologia-book-page .metrologia-axis-line,
+.metrologia-book-page .metrologia-ruler {
+    stroke: #627687;
+    stroke-width: 2;
+}
+
+.metrologia-book-page .metrologia-axis-title {
+    fill: #657582;
+    font: 12px "Segoe UI", system-ui, sans-serif;
+}
+
+.metrologia-book-page .metrologia-visual-label {
+    fill: #294052;
+    font: 650 13px "Segoe UI", system-ui, sans-serif;
+}
+
+.metrologia-book-page .metrologia-visual-caption {
+    fill: #24545a;
+    font: 700 14px "Segoe UI", system-ui, sans-serif;
+}
+
+.metrologia-book-page .metrologia-stage {
+    fill: #f6f8f6;
+    stroke: #cddbd6;
+    stroke-width: 1.4;
+    transition: fill .22s ease, stroke .22s ease, transform .22s ease;
+}
+
+.metrologia-book-page .metrologia-stage.is-active {
+    fill: #dff2eb;
+    stroke: #21877f;
+    stroke-width: 2.5;
+}
+
+.metrologia-book-page .metrologia-stage-label {
+    fill: #31495a;
+    font: 650 13px "Segoe UI", system-ui, sans-serif;
+}
+
+.metrologia-book-page .metrologia-connector {
+    stroke: #7eaaa4;
+    stroke-width: 2;
+}
+
+.metrologia-book-page .metrologia-track {
+    fill: #edf1ef;
+}
+
+.metrologia-book-page .metrologia-bar {
+    fill: #238a82;
+    transition: width .2s ease;
+}
+
+.metrologia-book-page .metrologia-bar--violet {
+    fill: #7769bd;
+}
+
+.metrologia-book-page .metrologia-tick {
+    stroke: #687b86;
+    stroke-width: 1.5;
+}
+
+.metrologia-book-page .metrologia-marker,
+.metrologia-book-page .metrologia-mean-line {
+    stroke: #d06f55;
+    stroke-width: 2.5;
+    stroke-dasharray: 5 4;
+}
+
+.metrologia-book-page .metrologia-marker-dot {
+    fill: #fffefa;
+    stroke: #d06f55;
+    stroke-width: 4;
+}
+
+.metrologia-book-page .metrologia-point {
+    fill: #fffefa;
+    stroke: #21877f;
+    stroke-width: 3.5;
+}
+
+.metrologia-book-page .metrologia-point--coral {
+    fill: #fffefa;
+    stroke: #d06f55;
+    stroke-width: 4;
+}
+
+.metrologia-book-page .metrologia-curve,
+.metrologia-book-page .metrologia-reference-line {
+    fill: none;
+    stroke: #21877f;
+    stroke-width: 3.5;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.metrologia-book-page .metrologia-reference-line {
+    stroke: #8a80c7;
+    stroke-width: 2;
+    stroke-dasharray: 7 6;
+}
+
+.metrologia-book-page .metrologia-normal-fill {
+    fill: #21877f28;
+    stroke: none;
+}
+
+.metrologia-book-page .metrologia-uniform-shape {
+    fill: #bce4d8;
+    stroke: #21877f;
+    stroke-width: 2;
+}
+
+.metrologia-book-page .metrologia-mean-bar {
+    fill: #b9dcd4;
+    transition: fill .2s ease, transform .2s ease;
+}
+
+.metrologia-book-page .metrologia-mean-bar.is-active {
+    fill: #21877f;
+}
+
+.metrologia-book-page .metrologia-reference-card li {
+    margin: .35rem 0;
+}
+
+.metrologia-book-page .metrologia-reference-card code {
+    overflow-wrap: anywhere;
+    color: #315567;
+    font-size: .8rem;
+}
+
+.metrologia-book-page .metrologia-uncertainty {
+    stroke: #21877f;
+    stroke-width: 12;
+    stroke-linecap: round;
+    opacity: .48;
+}
+
+.metrologia-book-page .metrologia-reject-zone {
+    fill: #f6d5c9;
+}
+
+.metrologia-book-page .metrologia-tolerance-zone {
+    fill: #eee9f9;
+}
+
+.metrologia-book-page .metrologia-accept-zone {
+    fill: #b8e3d4;
+}
+
+.metrologia-book-page .metrologia-check-row {
+    fill: #f6f8f6;
+    stroke: #d6e1dd;
+}
+
+.metrologia-book-page .metrologia-check-row.is-checked {
+    fill: #e6f5ef;
+    stroke: #9bcdc0;
+}
+
+.metrologia-book-page .metrologia-check {
+    fill: #fff;
+    stroke: #8b9c9a;
+    stroke-width: 2;
+}
+
+.metrologia-book-page .metrologia-check.is-checked {
+    fill: #21877f;
+    stroke: #21877f;
+}
+
+.python-metrology-book-page .estatistica-cover h1 {
+    max-width: 11ch;
+    font-size: clamp(2.1rem, 4vw, 3rem);
+}
+
+.python-notebook-cell {
+    flex: 0 0 auto;
+    margin: 1rem 0;
+    overflow: hidden;
+    border: 1px solid #d2dedb;
+    border-radius: 13px;
+    background: #fbfcfb;
+    box-shadow: 0 3px 12px #19334f0d;
+}
+
+.python-notebook-header,
+.python-notebook-toolbar {
+    display: flex;
+    align-items: center;
+    gap: .65rem;
+    padding: .65rem .8rem;
+    border-bottom: 1px solid #e2e8e6;
+    background: #f2f6f5;
+}
+
+.python-notebook-header > div {
+    display: grid;
+    gap: .12rem;
+}
+
+.python-notebook-header strong {
+    color: #20394d;
+    font-size: .82rem;
+}
+
+.python-notebook-header > div > span,
+.python-notebook-toolbar [data-python-status] {
+    color: #536973;
+    font-size: .72rem;
+}
+
+.python-notebook-prompt {
+    display: grid;
+    width: 1.8rem;
+    height: 1.8rem;
+    place-items: center;
+    border-radius: 50%;
+    color: #14766f;
+    background: #dff2ec;
+    font: 700 .75rem ui-monospace, Consolas, monospace;
+}
+
+.python-notebook-version {
+    margin-left: auto;
+    padding: .25rem .5rem;
+    border-radius: 99px;
+    color: #11645f;
+    background: #e1f3ee;
+    font-size: .68rem;
+    font-weight: 700;
+}
+
+.python-notebook-toolbar {
+    flex-wrap: wrap;
+    border-bottom: 0;
+    background: #fff;
+}
+
+.python-notebook-toolbar button {
+    min-height: 2rem;
+    padding: .35rem .7rem;
+    border: 1px solid #237f78;
+    border-radius: 7px;
+    color: #fff;
+    background: #237f78;
+    font: 700 .76rem "Segoe UI", Arial, sans-serif;
+    cursor: pointer;
+}
+
+.python-notebook-toolbar button:hover:not(:disabled) {
+    background: #176d68;
+}
+
+.python-notebook-toolbar button:disabled {
+    cursor: progress;
+    opacity: .68;
+}
+
+.python-notebook-label {
+    display: block;
+    padding: .45rem .8rem .25rem;
+    color: #526872;
+    font-size: .7rem;
+    font-weight: 700;
+}
+
+.python-notebook-cell textarea {
+    display: block;
+    width: calc(100% - 1.6rem);
+    min-height: 7rem;
+    margin: 0 .8rem .8rem;
+    padding: .75rem .8rem;
+    resize: vertical;
+    border: 1px solid #263e54;
+    border-radius: 8px;
+    outline-color: #29a49a;
+    color: #eaf5f3;
+    background: #142c42;
+    font: 500 .76rem/1.55 "Cascadia Code", Consolas, monospace;
+    tab-size: 4;
+    white-space: pre;
+}
+
+.python-notebook-output {
+    padding: .65rem .8rem .8rem;
+    border-top: 1px solid #e1e8e5;
+    background: #f5f8f7;
+}
+
+.python-notebook-output > span {
+    color: #526872;
+    font-size: .69rem;
+    font-weight: 700;
+}
+
+.python-notebook-output pre,
+.python-notebook-reference pre {
+    margin: .4rem 0 0;
+    padding: .65rem .75rem;
+    overflow: auto;
+    border: 1px solid #e0e7e4;
+    border-radius: 7px;
+    color: #20394d;
+    background: #fff;
+    font: 500 .74rem/1.5 "Cascadia Code", Consolas, monospace;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+}
+
+.python-notebook-figures:not(:empty) {
+    margin-top: .65rem;
+    padding: .6rem;
+    border: 1px solid #e0e7e4;
+    border-radius: 8px;
+    background: #fff;
+}
+
+.python-notebook-figures img {
+    display: block;
+    width: min(100%, 38rem);
+    height: auto;
+    margin: 0 auto;
+}
+
+.python-notebook-reference {
+    padding: 0 .8rem .75rem;
+    color: #526872;
+    font-size: .73rem;
+}
+
+.python-notebook-reference summary {
+    width: fit-content;
+    cursor: pointer;
+    color: #176e6c;
+    font-weight: 650;
+}
+
+.web-volume--metrologia { --book-deep: #19334f; --book-bright: #277d79; --book-paper: #e3f4ee; }
+.web-volume--python-metrologia { --book-deep: #102b41; --book-bright: #167b79; --book-paper: #dff5ed; }
+
+.metrologia-sr-only {
+    position: absolute !important;
+    width: 1px !important;
+    height: 1px !important;
+    padding: 0 !important;
+    margin: -1px !important;
+    overflow: hidden !important;
+    clip: rect(0, 0, 0, 0) !important;
+    white-space: nowrap !important;
+    border: 0 !important;
+}
+
+@media (max-width: 810px) {
+    .metrologia-book-page .metrologia-plot-card {
+        min-height: 285px;
+    }
+
+    .metrologia-book-page .metrologia-plot {
+        min-height: 220px;
+    }
+}
+
+@media (max-width: 560px) {
+    .metrologia-book-page .estatistica-toolbar-title {
+        display: none;
+    }
+}

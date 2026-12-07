@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#f4f5f1">
+    <meta name="description" content="Livro interativo de Metrologia Básica com conceitos, exemplos, tabelas e laboratórios visuais.">
+    <title>Metrologia Básica Interativa | Educação</title>
+    <link rel="stylesheet" href="./css/sala_de_aula_livro_python.css">
+    <link rel="stylesheet" href="./css/sala_de_aula_livro_estatistica.css">
+    <link rel="stylesheet" href="./css/sala_de_aula_livro_metrologia.css">
+    <script type="module" src="./js/metrologia_basica_book.js"></script>
+</head>
+<body class="estatistica-book-page metrologia-book-page">
+    <div class="anterior estatistica-back-link">
+        <a href="./sala_de_aula_catalogo_metrologia.html" aria-label="Voltar ao catálogo de Metrologia">
+            <span aria-hidden="true">←</span>
+            <span>Voltar ao catálogo</span>
+        </a>
+    </div>
+
+    <main>
+        <section id="livro-metrologia" class="book-section book-section--estatistica" data-book="metrologia" aria-label="Livro interativo de Metrologia Básica">
+            <div class="estatistica-toolbar" aria-label="Atalhos do livro">
+                <span class="estatistica-toolbar-title">METROLOGIA BÁSICA · LIVRO INTERATIVO</span>
+                <button class="estatistica-open-toc" type="button" data-open-toc>Índice de tópicos</button>
+            </div>
+
+            <button class="prev-btn estatistica-page-arrow" type="button" aria-label="Voltar uma abertura do livro">
+                <span aria-hidden="true">←</span>
+            </button>
+
+            <div class="book" aria-label="Páginas do livro de Metrologia">
+                <div class="cont-pag" role="status" aria-live="polite" aria-atomic="true" aria-label="Paginação do livro">1</div>
+                <div class="paper estatistica-cover-paper">
+                    <div class="front">
+                        <div class="front-content estatistica-cover">
+                            <span class="estatistica-overline">MEDIR · COMPARAR · CONFIAR</span>
+                            <h1>Metrologia Básica</h1>
+                            <p class="estatistica-cover-subtitle">A ciência das medições em ação</p>
+                            <img class="metrologia-cover-art" src="./img/capa-metrologia-basica.svg" alt="Ilustração de um instrumento de medição ligado a uma cadeia de referências e comparação">
+                            <div class="estatistica-cover-footer"><span><span data-topic-total>32</span> tópicos · índice paginado</span><span>explore uma medição</span></div>
+                        </div>
+                    </div>
+                    <div class="back">
+                        <div class="back-content estatistica-cover-note">
+                            <span class="estatistica-overline">ÍNDICE DE TÓPICOS</span>
+                            <h2>Da grandeza ao resultado confiável.</h2>
+                            <p>Escolha um dos <span data-topic-total>32</span> tópicos. Cada leitura combina fundamentos, exemplo resolvido e laboratório visual com dados que você pode explorar.</p>
+                            <p class="estatistica-cover-note-end">Folheie com as setas azuis ou use as teclas ← e →. As páginas de conteúdo rolam por dentro quando necessário.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <button class="next-btn estatistica-page-arrow" type="button" aria-label="Avançar uma abertura do livro">
+                <span aria-hidden="true">→</span>
+            </button>
+        </section>
+    </main>
+</body>
+</html>
