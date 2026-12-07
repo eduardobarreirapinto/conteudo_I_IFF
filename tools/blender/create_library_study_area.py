@@ -13,6 +13,7 @@ BLEND = ROOT / "tools" / "blender" / "library-study-area.blend"
 GLB = ROOT / "src" / "assets" / "site" / "library-study-area.glb"
 PREVIEW = ROOT / "tools" / "blender" / "library-study-area-preview.png"
 ROCKETBOX_MODELS = ROOT / "tools" / "blender" / "source-assets" / "rocketbox"
+WOOD_TEXTURES = ROOT / "src" / "assets" / "site" / "ambientcg" / "Wood076"
 STUDENT_MODELS = (
     "rocketbox-female-adult-01.vrm",
     "rocketbox-male-adult-04.vrm",
@@ -64,6 +65,45 @@ def material(name, color, roughness=0.72, metallic=0.0):
     shader.inputs["Base Color"].default_value = (*color, 1.0)
     shader.inputs["Roughness"].default_value = roughness
     shader.inputs["Metallic"].default_value = metallic
+    return result
+
+
+def textured_wood_material(name):
+    """Use the same subtle, matte wood finish as the library shelves."""
+    result = bpy.data.materials.new(name)
+    result.use_nodes = True
+    nodes = result.node_tree.nodes
+    links = result.node_tree.links
+    shader = nodes.get("Principled BSDF")
+    shader.inputs["Roughness"].default_value = 0.58
+
+    coordinates = nodes.new("ShaderNodeTexCoord")
+    mapping = nodes.new("ShaderNodeMapping")
+    mapping.inputs["Scale"].default_value = (1.4, 1.4, 1.0)
+    links.new(coordinates.outputs["UV"], mapping.inputs["Vector"])
+
+    def image_node(filename, label, colorspace):
+        image = bpy.data.images.load(str(WOOD_TEXTURES / filename), check_existing=True)
+        image.colorspace_settings.name = colorspace
+        image.pack()
+        node = nodes.new("ShaderNodeTexImage")
+        node.label = label
+        node.image = image
+        node.extension = "REPEAT"
+        links.new(mapping.outputs["Vector"], node.inputs["Vector"])
+        return node
+
+    color = image_node("Wood076_1K-JPG_Color.jpg", "Walnut grain", "sRGB")
+    links.new(color.outputs["Color"], shader.inputs["Base Color"])
+
+    roughness = image_node("Wood076_1K-JPG_Roughness.jpg", "Wood roughness", "Non-Color")
+    links.new(roughness.outputs["Color"], shader.inputs["Roughness"])
+
+    normal = image_node("Wood076_1K-JPG_NormalDX.jpg", "Fine wood relief", "Non-Color")
+    normal_map = nodes.new("ShaderNodeNormalMap")
+    normal_map.inputs["Strength"].default_value = 0.24
+    links.new(normal.outputs["Color"], normal_map.inputs["Color"])
+    links.new(normal_map.outputs["Normal"], shader.inputs["Normal"])
     return result
 
 
@@ -543,9 +583,9 @@ def main():
     if missing_models:
         raise FileNotFoundError(f"Rocketbox student models not found: {', '.join(missing_models)}")
 
-    walnut = material("Walnut | warm satin", (0.22, 0.105, 0.047), 0.34)
-    walnut_edge = material("Walnut | dark end grain", (0.105, 0.042, 0.021), 0.42)
-    upholstery = material("Chair | muted teal woven fabric", (0.055, 0.18, 0.18), 0.88)
+    walnut = textured_wood_material("Walnut | softly grained matte finish")
+    walnut_edge = material("Walnut | dark end grain", (0.105, 0.042, 0.021), 0.58)
+    upholstery = material("Chair | muted teal woven fabric", (0.055, 0.18, 0.18), 0.96)
     page = material("Book | exposed edge of paper", (0.66, 0.60, 0.48), 0.94)
     pencil = material("Pencil | graphite blue", (0.11, 0.14, 0.17), 0.52, 0.08)
     # Two parallel study tables leave a clear center aisle and preserve the bookcase wall.

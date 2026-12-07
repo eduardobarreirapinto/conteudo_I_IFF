@@ -480,6 +480,90 @@
     border: 0 !important;
 }
 
+.metrologia-concept-gallery {
+    display: grid;
+    gap: 1rem;
+    margin: 1.1rem 0 1.25rem;
+}
+
+.metrologia-concept-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 10.5rem), 1fr));
+    gap: .65rem;
+    align-items: stretch;
+}
+
+.metrologia-concept-card {
+    display: grid;
+    min-height: 6rem;
+    align-content: start;
+    gap: .45rem;
+    padding: .85rem .95rem;
+    border: 1px solid #d5e2dd;
+    border-radius: 10px;
+    color: #263e50;
+    background: #f7faf8;
+    text-align: left;
+    cursor: pointer;
+    transition: border-color .16s ease, background-color .16s ease, box-shadow .16s ease;
+}
+
+.metrologia-concept-card:hover {
+    border-color: #7fb8ae;
+    background: #eff8f5;
+}
+
+.metrologia-concept-card.is-selected {
+    border: 2px solid #168c80;
+    background: #e2f3ed;
+    box-shadow: 0 0 0 2px rgb(22 140 128 / 10%);
+}
+
+.metrologia-concept-card:focus-visible {
+    outline: 3px solid #365b9b;
+    outline-offset: 2px;
+}
+
+.metrologia-concept-card-title {
+    font-size: .87rem;
+    font-weight: 750;
+    line-height: 1.3;
+}
+
+.metrologia-concept-card-summary {
+    color: #546872;
+    font-size: .75rem;
+    line-height: 1.45;
+}
+
+.metrologia-concept-detail {
+    min-height: 7.2rem;
+    padding: 1rem 1.1rem;
+    border: 1px solid #d5e2dd;
+    border-left: 4px solid #168c80;
+    border-radius: 10px;
+    background: #f4f8f6;
+}
+
+.metrologia-concept-detail h3 {
+    margin: .35rem 0 .35rem;
+    color: #233c50;
+    font-size: 1rem;
+}
+
+.metrologia-concept-detail p {
+    margin: 0;
+    color: #445b65;
+    font-size: .83rem;
+    line-height: 1.55;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .metrologia-concept-card {
+        transition: none;
+    }
+}
+
 @media (max-width: 810px) {
     .metrologia-book-page .metrologia-plot-card {
         min-height: 285px;

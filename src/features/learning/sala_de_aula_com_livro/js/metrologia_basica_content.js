@@ -490,3 +490,148 @@ export const lessons = [
     ]
   }
 ];
+
+// Galerias de conceitos independentes substituem os antigos diagramas verticais
+// que pareciam etapas obrigatórias, mesmo quando descreviam categorias ou relações.
+const conceptGalleries = {
+  0: {
+    title: 'Compare usos da medição', intro: 'Escolha um contexto para ver uma pergunta prática e o tipo de informação que ajuda a respondê-la.',
+    cards: [
+      { title: 'Produção', summary: 'Verificar dimensões de uma peça.', detail: 'Exemplo: conferir se a espessura de uma chapa está dentro do requisito definido para o produto.' },
+      { title: 'Comércio', summary: 'Determinar uma quantidade negociada.', detail: 'Exemplo: uma balança fornece a indicação de massa usada em uma transação comercial.' },
+      { title: 'Ciência', summary: 'Observar uma grandeza em um estudo.', detail: 'Exemplo: registrar temperatura e horário para comparar condições experimentais.' }
+    ]
+  },
+  1: {
+    title: 'Veja o que torna resultados comparáveis', intro: 'Estes elementos se complementam; o diagrama não representa uma sequência de execução.',
+    cards: [
+      { title: 'Unidade comum', summary: 'Expressa resultados na mesma escala.', detail: 'Exemplo: declarar dimensões em milímetros permite comparar especificações e peças produzidas em locais diferentes.' },
+      { title: 'Referências', summary: 'Realizam unidades com base compartilhada.', detail: 'Padrões e realizações das unidades ajudam a relacionar medições a referências comuns.' },
+      { title: 'Comparações', summary: 'Produzem evidência de equivalência.', detail: 'Resultados de comparações documentadas ajudam instituições a avaliar a equivalência de suas medições.' }
+    ]
+  },
+  2: {
+    title: 'As três áreas em paralelo', intro: 'Cada cartão apresenta uma finalidade diferente; nenhuma área fica “antes” das outras.',
+    cards: [
+      { title: 'Metrologia científica', summary: 'Desenvolve e realiza padrões.', detail: 'Exemplo: um instituto nacional realiza padrões de massa e participa de comparações entre institutos.' },
+      { title: 'Metrologia industrial', summary: 'Apoia processos, produtos e equipamentos.', detail: 'Exemplo: uma fábrica controla o torque aplicado em parafusos para atender aos requisitos do produto.' },
+      { title: 'Metrologia legal', summary: 'Abrange medições sujeitas a controle regulatório.', detail: 'Exemplo: instrumentos usados em certas transações comerciais podem estar sujeitos a requisitos legais.' }
+    ]
+  },
+  3: {
+    title: 'Organizações e evidências de reconhecimento', intro: 'Selecione uma organização ou mecanismo para consultar sua função; as relações são institucionais, não etapas de uma medição.',
+    cards: [
+      { title: 'CGPM', summary: 'Conferência Geral de Pesos e Medidas.', detail: 'É a instância intergovernamental em que os Estados membros tratam de decisões ligadas à Convenção do Metro.' },
+      { title: 'CIPM e BIPM', summary: 'Cooperação e apoio técnico internacional.', detail: 'O CIPM promove a cooperação metrológica; o BIPM coordena atividades e infraestrutura internacional previstas na Convenção.' },
+      { title: 'Institutos nacionais', summary: 'Mantêm capacidades metrológicas nacionais.', detail: 'Institutos participam de comparações e publicam capacidades reconhecidas em mecanismos como a base KCDB.' },
+      { title: 'SIM', summary: 'Cooperação metrológica regional.', detail: 'O Sistema Interamericano de Metrologia apoia a cooperação entre institutos da região.' }
+    ]
+  },
+  4: {
+    title: 'Diferencie indicação e resultado', intro: 'Os cartões mostram informações relacionadas, sem sugerir que um único roteiro sirva para toda medição.',
+    cards: [
+      { title: 'Mensurando', summary: 'Grandeza que se pretende medir.', detail: 'Exemplo: temperatura do banho no centro, em equilíbrio.' },
+      { title: 'Indicação', summary: 'Valor apresentado pelo sistema de medição.', detail: 'Exemplo: o sensor indica 20,14 °C.' },
+      { title: 'Correção', summary: 'Ajuste aditivo associado ao modelo.', detail: 'Exemplo: a informação de calibração pode fornecer uma correção de +0,03 °C nas condições especificadas.' },
+      { title: 'Resultado', summary: 'Valor atribuído ao mensurando com incerteza.', detail: 'Exemplo didático: 20,17 °C, acompanhado da incerteza e das condições relevantes.' }
+    ]
+  },
+  6: {
+    title: 'Explore relações entre unidades SI', intro: 'Escolha uma unidade derivada para ver como ela se escreve com unidades de base.',
+    cards: [
+      { title: 'Hertz (Hz)', summary: 'Frequência.', detail: '1 Hz = 1 s⁻¹: um ciclo por segundo.' },
+      { title: 'Newton (N)', summary: 'Força.', detail: '1 N = 1 kg·m·s⁻².' },
+      { title: 'Pascal (Pa)', summary: 'Pressão.', detail: '1 Pa = 1 N·m⁻² = 1 kg·m⁻¹·s⁻².' },
+      { title: 'Joule (J)', summary: 'Energia.', detail: '1 J = 1 N·m = 1 kg·m²·s⁻².' }
+    ]
+  },
+  8: {
+    title: 'Especifique uma medição com clareza', intro: 'Cada cartão destaca uma informação que pode ser necessária para repetir ou interpretar uma medição.',
+    cards: [
+      { title: 'Objeto e região', summary: 'O que será medido e onde.', detail: 'Exemplo: diâmetro do eixo em uma seção funcional indicada no desenho.' },
+      { title: 'Condições', summary: 'Estado e ambiente relevantes.', detail: 'Exemplo: condição térmica, orientação e instante da medição.' },
+      { title: 'Método', summary: 'Como obter e tratar indicações.', detail: 'Exemplo: pontos de contato e instrumento usados para medir o diâmetro.' },
+      { title: 'Uso do resultado', summary: 'Pergunta respondida pela medição.', detail: 'Exemplo: avaliar uma dimensão para montagem, seguindo o requisito aplicável.' }
+    ]
+  },
+  11: {
+    title: 'Compare três atividades distintas', intro: 'Calibração, verificação e ajuste têm propósitos diferentes; não são uma cadeia automática.',
+    cards: [
+      { title: 'Calibrar', summary: 'Caracterizar relações entre padrões e indicações.', detail: 'Pode produzir erros, correções e incertezas para pontos e condições definidos.' },
+      { title: 'Verificar', summary: 'Comparar evidências com um requisito.', detail: 'A decisão depende de limites e de uma regra definidos para o uso.' },
+      { title: 'Ajustar', summary: 'Modificar o instrumento.', detail: 'Um ajuste altera o estado do instrumento; novas medições podem ser necessárias para caracterizar seu desempenho.' }
+    ]
+  },
+  12: {
+    title: 'Examine evidências da rastreabilidade', intro: 'A rastreabilidade é uma propriedade documentada do resultado; estes elementos ajudam a avaliá-la.',
+    cards: [
+      { title: 'Resultado', summary: 'Valor atribuído à grandeza.', detail: 'Associe unidade, incerteza e condições relevantes ao uso pretendido.' },
+      { title: 'Certificados', summary: 'Documentam relações de calibração.', detail: 'Confira identificação, pontos, incertezas e condições cobertas.' },
+      { title: 'Padrões', summary: 'Fornecem referências nas comparações.', detail: 'Cada comparação relevante precisa de evidência e informação de incerteza.' },
+      { title: 'Adequação ao uso', summary: 'Depende do requisito e da incerteza.', detail: 'A rastreabilidade não garante por si só que qualquer instrumento seja adequado a qualquer aplicação.' }
+    ]
+  },
+  13: {
+    title: 'Distinga termos do vocabulário', intro: 'Selecione um termo para ver uma descrição curta e um exemplo de uso.',
+    cards: [
+      { title: 'Resolução', summary: 'Menor variação de indicação distinguível.', detail: 'A resolução descreve propriedades da indicação; não equivale à incerteza do resultado.' },
+      { title: 'Erro', summary: 'Diferença entre valor medido e referência.', detail: 'Erro é definido em relação a um valor de referência e ao modelo adotado.' },
+      { title: 'Correção', summary: 'Compensação aplicada ao resultado.', detail: 'Em um modelo simples, a correção tem sinal oposto ao erro estimado.' },
+      { title: 'Incerteza', summary: 'Parâmetro associado à dispersão de valores atribuíveis.', detail: 'A incerteza acompanha o resultado e expressa a qualidade do conhecimento disponível.' }
+    ]
+  },
+  25: {
+    title: 'Aspectos de competência em laboratório', intro: 'Explore dimensões diferentes da competência e das evidências; esta galeria não é uma lista de liberação.',
+    cards: [
+      { title: 'Pessoal', summary: 'Competência para tarefas atribuídas.', detail: 'A competência precisa ser demonstrada para as atividades executadas.' },
+      { title: 'Equipamentos', summary: 'Adequação, manutenção e registros.', detail: 'Condição e faixa do equipamento devem ser pertinentes ao método e ao uso.' },
+      { title: 'Métodos e dados', summary: 'Execução apropriada e validade dos resultados.', detail: 'Métodos, cálculos e dados precisam de controles que apoiem resultados tecnicamente válidos.' },
+      { title: 'Registros', summary: 'Evidências que permitem revisão.', detail: 'Dados brutos e decisões registradas ajudam a reconstruir e revisar resultados.' }
+    ]
+  },
+  26: {
+    title: 'Recursos de um sistema de melhoria', intro: 'Selecione um recurso para entender sua função; estes cartões não indicam uma sequência obrigatória.',
+    cards: [
+      { title: 'Controle de versão', summary: 'Evita o uso inadvertido de documentos obsoletos.', detail: 'Identificação de versão e acesso controlado ajudam a equipe a consultar o documento aplicável.' },
+      { title: 'Registros', summary: 'Mostram o que ocorreu.', detail: 'Um registro pode fornecer a evidência para reconstruir uma análise ou auditoria.' },
+      { title: 'Análise de causa', summary: 'Investiga condições que contribuíram para um desvio.', detail: 'A investigação deve usar evidências do caso, em vez de se limitar a corrigir o arquivo ou resultado aparente.' },
+      { title: 'Eficácia', summary: 'Avalia se a ação tratou a causa.', detail: 'Uma ação corretiva precisa ser acompanhada por evidência compatível com o risco de recorrência.' }
+    ]
+  },
+  27: {
+    title: 'Diferencie instituições do sistema brasileiro', intro: 'Os nomes representam funções distintas, não níveis de um fluxo operacional.',
+    cards: [
+      { title: 'Sinmetro', summary: 'Sistema nacional de metrologia, normalização e qualidade.', detail: 'É a estrutura sistêmica em que atuam organizações com responsabilidades distintas.' },
+      { title: 'Conmetro', summary: 'Conselho normativo do sistema.', detail: 'Exerce funções normativas e de orientação no âmbito do Sinmetro.' },
+      { title: 'Inmetro', summary: 'Instituição executiva e técnica.', detail: 'Desempenha funções executivas e técnicas previstas no sistema brasileiro.' },
+      { title: 'Serviços e laboratórios', summary: 'Atuam em áreas e competências específicas.', detail: 'Serviços de metrologia e avaliação da conformidade atendem necessidades definidas em seus escopos.' }
+    ]
+  },
+  30: {
+    title: 'Escolha um caminho de aprofundamento', intro: 'Selecione uma área para encontrar o tipo de estudo que pode ajudar em uma aplicação real.',
+    cards: [
+      { title: 'Grandeza', summary: 'Massa, temperatura, pressão, dimensão ou som.', detail: 'Procure fundamentos, unidades e comportamento da grandeza que deseja medir.' },
+      { title: 'Método', summary: 'Procedimentos e requisitos específicos.', detail: 'Consulte documentos técnicos e normas oficiais pertinentes à aplicação.' },
+      { title: 'Dados e análise', summary: 'Estatística, correções e incerteza.', detail: 'Aprofunde ferramentas para tratar dados coerentemente com o modelo de medição.' },
+      { title: 'Automação', summary: 'Python e integração de instrumentos.', detail: 'Pratique leitura, análise, visualização e comunicação com instrumentos em ambientes controlados.' }
+    ]
+  },
+  31: {
+    title: 'Fontes que apoiam esta edição', intro: 'As referências abaixo são materiais de estudo; consulte fontes oficiais atuais para requisitos normativos.',
+    cards: [
+      { title: 'Ementa e plano', summary: 'Definem os temas de estudo.', detail: 'Plano de Aulas_Ementa_Metrologia_2016.pdf' },
+      { title: 'Apostilas', summary: 'Contextualizam fundamentos metrológicos.', detail: 'Metrologia_Apostila_Mestrado.pdf e materiais de Fundamentos de Metrologia usados na disciplina.' },
+      { title: 'Exemplos autorais', summary: 'Dados sintéticos para explorar conceitos.', detail: 'Os exemplos interativos desta edição foram construídos para aprendizagem; não são certificados nem resultados reais.' },
+      { title: 'Fontes oficiais', summary: 'Devem ser consultadas para uso profissional.', detail: 'Confirme versões vigentes de normas, leis, vocabulários e requisitos nas fontes oficiais correspondentes.' }
+    ]
+  }
+};
+
+for (const [indexText, gallery] of Object.entries(conceptGalleries)) {
+  const lesson = lessons[Number(indexText)];
+  if (!lesson) continue;
+  lesson.visual = 'concepts';
+  lesson.concepts = gallery.cards;
+  lesson.labTitle = gallery.title;
+  lesson.labIntro = gallery.intro;
+}

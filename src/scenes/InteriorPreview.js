@@ -1,5 +1,10 @@
 import { appPath } from '../navigation/routes.js';
 import { ROOM_PORTRAITS, ROOM_PORTRAIT_SPACING } from './portraitCatalog.js';
+import {
+  createLibraryCeilingMaterial,
+  createLibraryFloorMaterial,
+  createLibraryWallMaterial,
+} from '../features/biblioteca/libraryMaterials.js';
 
 export function createLibraryPreview(scene, houseRoot) {
   createInteriorPreview(scene, houseRoot, 'library');
@@ -35,9 +40,15 @@ function createInteriorPreview(scene, houseRoot, roomId) {
     place(BABYLON.MeshBuilder.CreateBox(name, dimensions, scene), material, x, y, z)
   );
 
-  const floorMaterial = texturedMaterial(`${id}-tiles`, `${sharedAssets}chao.jpg`, 6.5);
-  const wallMaterial = texturedMaterial(`${id}-plaster`, `${sharedAssets}textura_parede.jpg`);
-  const ceilingMaterial = texturedMaterial(`${id}-ceiling-tiles`, `${sharedAssets}teto.jpg`, 20);
+  const floorMaterial = roomId === 'library'
+    ? createLibraryFloorMaterial(scene)
+    : texturedMaterial(`${id}-tiles`, `${sharedAssets}chao.jpg`, 6.5);
+  const wallMaterial = roomId === 'library'
+    ? createLibraryWallMaterial(scene)
+    : texturedMaterial(`${id}-plaster`, `${sharedAssets}textura_parede.jpg`);
+  const ceilingMaterial = roomId === 'library'
+    ? createLibraryCeilingMaterial(scene)
+    : texturedMaterial(`${id}-ceiling-tiles`, `${sharedAssets}teto.jpg`, 20);
   const floor = place(
     BABYLON.MeshBuilder.CreateGround(`${id}-floor`, { width: 10, height: 10.11 }, scene),
     floorMaterial, 0, 0, -0.055,

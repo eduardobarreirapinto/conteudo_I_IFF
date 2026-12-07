@@ -160,6 +160,7 @@ body{
 }
 
 .book-section {
+    --book-page-width: min(420px, 40vw);
     width: 100%;
     min-height: clamp(540px, 60vh, 720px);
     display: flex;
@@ -229,7 +230,7 @@ button:hover i {
 
 /* Book */
 .book {
-    width: 350px;
+    width: var(--book-page-width);
     height: 500px;
     position: relative;
     transition: transform 0.5s;
@@ -1254,8 +1255,8 @@ color: #FFF;
     transition: none;
 }
 
-.book-section > .logos-I { left: max(18px, calc(50% - 540px)); }
-.book-section > .logos-FF { right: max(18px, calc(50% - 540px)); }
+.book-section > .logos-I { left: max(18px, calc(50% - var(--book-page-width) - 190px)); }
+.book-section > .logos-FF { right: max(18px, calc(50% - var(--book-page-width) - 190px)); }
 
 .book-section .iff-logo {
     width: 48px;
@@ -1284,12 +1285,12 @@ color: #FFF;
 }
 
 .book-section > .prev-btn {
-    left: max(6px, calc(50% - 405px));
+    left: max(6px, calc(50% - var(--book-page-width) - 55px));
     transform: translateY(-50%);
 }
 
 .book-section > .next-btn {
-    right: max(6px, calc(50% - 405px));
+    right: max(6px, calc(50% - var(--book-page-width) - 55px));
     transform: translateY(-50%);
 }
 
@@ -1340,6 +1341,7 @@ color: #FFF;
     }
 
     .book {
+        width: 350px;
         filter: drop-shadow(0 10px 16px rgba(62, 51, 31, .1));
     }
 
@@ -1373,5 +1375,52 @@ color: #FFF;
     .book-section .prev-btn,
     .book-section .next-btn {
         transition-duration: .01ms !important;
+    }
+}
+
+
+/* Python readers use the same centered page size as Metrologia. */
+body[data-select-volume-by-hash] .book-section {
+    --book-page-width: min(600px, calc((100vw - 160px) / 2));
+    min-height: 100svh;
+    padding: 94px 0 42px;
+    background: transparent;
+}
+
+body[data-select-volume-by-hash] .book-section .book {
+    width: var(--book-page-width);
+    height: min(720px, 76svh);
+    min-height: 560px;
+}
+
+@media (max-width: 1100px) and (min-width: 811px) {
+    body[data-select-volume-by-hash] .book-section {
+        --book-page-width: min(490px, calc((100vw - 120px) / 2));
+    }
+
+    body[data-select-volume-by-hash] .book-section .book {
+        height: min(690px, 75svh);
+        min-height: 540px;
+    }
+}
+
+@media (max-width: 810px) {
+    body[data-select-volume-by-hash] .book-section {
+        min-height: 100dvh;
+        padding: 95px 0 44px;
+    }
+
+    body[data-select-volume-by-hash] .book-section .book {
+        width: min(94vw, 520px);
+        height: min(76dvh, 760px);
+        min-height: 500px;
+    }
+}
+
+@media (max-width: 430px) {
+    body[data-select-volume-by-hash] .book-section .book {
+        width: min(96vw, 520px);
+        height: min(74dvh, 720px);
+        min-height: 470px;
     }
 }

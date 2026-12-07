@@ -186,3 +186,23 @@
     color: #233942;
     background: #f3faf8;
 }
+
+
+/* Keep Python data reading and practice together on desktop. */
+.python-data-course .lesson-spread {
+    width: min(100%, 930px);
+    margin-inline: auto;
+    grid-template-columns: minmax(0, .88fr) minmax(0, 1.12fr);
+    gap: 18px;
+}
+
+.python-data-course .lesson-spread > .lesson-reading,
+.python-data-course .lesson-spread > .lesson-examples {
+    width: 100%;
+}
+
+@media (max-width: 720px) {
+    .python-data-course .lesson-spread {
+        grid-template-columns: minmax(0, 1fr);
+    }
+}

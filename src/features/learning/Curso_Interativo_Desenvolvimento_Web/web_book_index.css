@@ -4,7 +4,7 @@
 }
 
 .web-book-topbar {
-  width: min(820px, 100%);
+  width: min(840px, 88vw);
   min-height: 58px;
   margin-inline: auto;
   padding: 8px 16px;
@@ -157,4 +157,51 @@
     font-weight: 650;
   }
   .web-mobile-guide summary:focus-visible { outline: 2px solid #514cc4; }
+}
+
+
+/* Web readers use the same centered page size as Metrologia. */
+.web-book-body .web-book-section {
+  --book-page-width: min(600px, calc((100vw - 160px) / 2));
+  min-height: 100svh;
+  padding: 94px 0 42px;
+  background: transparent;
+}
+
+.web-book-body .web-book-section .book {
+  width: var(--book-page-width);
+  height: min(720px, 76svh);
+  min-height: 560px;
+}
+
+@media (max-width: 1100px) and (min-width: 811px) {
+  .web-book-body .web-book-section {
+    --book-page-width: min(490px, calc((100vw - 120px) / 2));
+  }
+
+  .web-book-body .web-book-section .book {
+    height: min(690px, 75svh);
+    min-height: 540px;
+  }
+}
+
+@media (max-width: 810px) {
+  .web-book-body .web-book-section {
+    min-height: 100dvh;
+    padding: 95px 0 44px;
+  }
+
+  .web-book-body .web-book-section .book {
+    width: min(94vw, 520px);
+    height: min(76dvh, 760px);
+    min-height: 500px;
+  }
+}
+
+@media (max-width: 430px) {
+  .web-book-body .web-book-section .book {
+    width: min(96vw, 520px);
+    height: min(74dvh, 720px);
+    min-height: 470px;
+  }
 }

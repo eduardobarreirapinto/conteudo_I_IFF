@@ -1,4 +1,9 @@
 import { appPath, routeHref } from '../../navigation/routes.js';
+import {
+    createLibraryCeilingMaterial,
+    createLibraryFloorMaterial,
+    createLibraryWallMaterial,
+} from '../biblioteca/libraryMaterials.js';
 import checkersTableSetUrl from './assets/checkers-table-set.glb?url';
 import { addLibraryStudyArea } from '../biblioteca/libraryStudyArea.js';
 import { CAMPUS_HOUSES } from '../../scenes/campusLayout.js';
@@ -840,11 +845,15 @@ function createRoomExit(scene, wallMaterial, currentHouse, exitRoute) {
             ceilingLight.intensity = 0.5;
 
             var ground = BABYLON.MeshBuilder.CreateGround("ground", { width: 10, height: 10 }, scene);
-            var groundMaterial = new BABYLON.StandardMaterial("groundMaterial", scene);
-            groundMaterial.diffuseTexture = new BABYLON.Texture("../assets/shared/chao.jpg", scene);
-            // Ajustar as coordenadas de textura (UVs)
-            groundMaterial.diffuseTexture.uScale = 6.5; // Aumenta a escala horizontal da textura
-            groundMaterial.diffuseTexture.vScale = 6.5; // Aumenta a escala vertical da textura
+            var groundMaterial;
+            if (isLibraryRoom) {
+                groundMaterial = createLibraryFloorMaterial(scene);
+            } else {
+                groundMaterial = new BABYLON.StandardMaterial("groundMaterial", scene);
+                groundMaterial.diffuseTexture = new BABYLON.Texture("../assets/shared/chao.jpg", scene);
+                groundMaterial.diffuseTexture.uScale = 6.5;
+                groundMaterial.diffuseTexture.vScale = 6.5;
+            }
             ground.material = groundMaterial;
             ground.checkCollisions = true;
             ground.physicsImpostor = new BABYLON.PhysicsImpostor(ground, BABYLON.PhysicsImpostor.BoxImpostor, { mass: 0, friction: 0.5, restitution: 0.7 }, scene);
@@ -1036,11 +1045,15 @@ function createRoomExit(scene, wallMaterial, currentHouse, exitRoute) {
             })); 
           }
  
-            var paredeMaterial = new BABYLON.StandardMaterial("paredeMaterial", scene);
-            paredeMaterial.diffuseTexture = new BABYLON.Texture("../assets/shared/textura_parede.jpg", scene);
-
-            paredeMaterial.diffuseTexture.uScale = 1; // Aumenta a escala horizontal da textura
-            paredeMaterial.diffuseTexture.vScale = 1; // Aumenta a escala vertical da textura
+            var paredeMaterial;
+            if (isLibraryRoom) {
+                paredeMaterial = createLibraryWallMaterial(scene);
+            } else {
+                paredeMaterial = new BABYLON.StandardMaterial("paredeMaterial", scene);
+                paredeMaterial.diffuseTexture = new BABYLON.Texture("../assets/shared/textura_parede.jpg", scene);
+                paredeMaterial.diffuseTexture.uScale = 1;
+                paredeMaterial.diffuseTexture.vScale = 1;
+            }
 
             var leftWall = BABYLON.MeshBuilder.CreateBox("leftWall", { width: 0.1, height: 3.5, depth: 10 }, scene);
             leftWall.material = paredeMaterial;
@@ -1100,10 +1113,15 @@ function createRoomExit(scene, wallMaterial, currentHouse, exitRoute) {
                 picture.isPickable = false;
             });
 
-            var ceilingMaterial = new BABYLON.StandardMaterial("ceilingMaterial", scene);
-            ceilingMaterial.diffuseTexture = new BABYLON.Texture("../assets/shared/teto.jpg", scene);
-            ceilingMaterial.diffuseTexture.uScale = 20; // Aumenta a escala horizontal da textura
-            ceilingMaterial.diffuseTexture.vScale = 20; // Aumenta a escala vertical da textura
+            var ceilingMaterial;
+            if (isLibraryRoom) {
+                ceilingMaterial = createLibraryCeilingMaterial(scene);
+            } else {
+                ceilingMaterial = new BABYLON.StandardMaterial("ceilingMaterial", scene);
+                ceilingMaterial.diffuseTexture = new BABYLON.Texture("../assets/shared/teto.jpg", scene);
+                ceilingMaterial.diffuseTexture.uScale = 20;
+                ceilingMaterial.diffuseTexture.vScale = 20;
+            }
 
             var ceiling = BABYLON.MeshBuilder.CreateBox("ceiling", { width: 10, height: 0.1, depth: 10 }, scene);
             ceiling.position.y = 2.7; // Posicione acima das paredes

@@ -55,6 +55,7 @@ body.calculo-book-page {
 }
 
 .book-section--calculo {
+    --book-page-width: min(600px, calc((100vw - 160px) / 2));
     min-height: 100svh;
     padding: 94px 0 42px;
     align-items: center;
@@ -67,7 +68,7 @@ body.calculo-book-page {
     top: 24px;
     left: 50%;
     display: flex;
-    width: min(1000px, 88vw);
+    width: min(1200px, 88vw);
     align-items: center;
     justify-content: space-between;
     transform: translateX(-50%);
@@ -100,7 +101,7 @@ body.calculo-book-page {
 }
 
 .book-section--calculo .book {
-    width: min(500px, 44vw);
+    width: var(--book-page-width);
     height: min(720px, 76svh);
     min-height: 560px;
     filter: drop-shadow(0 22px 28px rgba(28, 46, 58, .15));
@@ -182,11 +183,11 @@ body.calculo-book-page {
 }
 
 .book-section--calculo > .prev-btn.calculo-page-arrow {
-    left: max(12px, calc(50% - 552px));
+    left: max(12px, calc(50% - var(--book-page-width) - 52px));
 }
 
 .book-section--calculo > .next-btn.calculo-page-arrow {
-    right: max(12px, calc(50% - 552px));
+    right: max(12px, calc(50% - var(--book-page-width) - 52px));
 }
 
 .book-section--calculo > .calculo-page-arrow:hover,
@@ -787,8 +788,10 @@ body.calculo-book-page {
 }
 
 @media (max-width: 1100px) and (min-width: 811px) {
+    .book-section--calculo { --book-page-width: min(490px, calc((100vw - 120px) / 2)); }
+
     .book-section--calculo .book {
-        width: min(450px, 42vw);
+        width: var(--book-page-width);
         height: min(690px, 75svh);
         min-height: 540px;
     }

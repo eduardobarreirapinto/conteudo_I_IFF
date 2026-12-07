@@ -75,19 +75,68 @@ if (section && book) {
             ${lesson.references ? `<section class="estatistica-card metrologia-reference-card"><h3>Documentos consultados</h3><ul>${lesson.references.map((name) => `<li><code>${escapeText(name)}</code></li>`).join('')}</ul></section>` : ''}`;
     }
 
+    function renderConceptGallery(lesson, index) {
+        const cards = (lesson.concepts || []).map((concept, conceptIndex) => `
+            <button class="metrologia-concept-card${conceptIndex === 0 ? ' is-selected' : ''}" type="button"
+                data-concept-card data-concept-title="${escapeText(concept.title)}"
+                data-concept-detail="${escapeText(concept.detail)}" aria-pressed="${conceptIndex === 0}"
+                aria-controls="metrologia-concept-detail-${index}">
+                <span class="metrologia-concept-card-title">${escapeText(concept.title)}</span>
+                <span class="metrologia-concept-card-summary">${escapeText(concept.summary)}</span>
+            </button>`).join('');
+        const first = lesson.concepts?.[0] || { title: '', detail: '' };
+        return `<div class="estatistica-module-label">MÓDULO ${String(index + 1).padStart(2, '0')} · CONCEITOS EM CONTEXTO</div>
+            <div class="estatistica-lab-title"><h2>${escapeText(lesson.labTitle)}</h2><span class="estatistica-lab-badge">EXPLORE</span></div>
+            <p class="estatistica-page-lead">${escapeText(lesson.labIntro)}</p>
+            <section class="metrologia-concept-gallery" data-concept-gallery aria-label="Conceitos relacionados">
+                <div class="metrologia-concept-grid" role="group" aria-label="Selecione um conceito">${cards}</div>
+                <article class="metrologia-concept-detail" id="metrologia-concept-detail-${index}" aria-live="polite">
+                    <span class="estatistica-overline">EM FOCO</span>
+                    <h3 data-concept-detail-title>${escapeText(first.title)}</h3>
+                    <p data-concept-detail-text>${escapeText(first.detail)}</p>
+                </article>
+            </section>
+            <p class="estatistica-note"><strong>Conexão entre conceitos:</strong> ${escapeText(lesson.labMeaning)}</p>
+            <details class="estatistica-lab-question"><summary>${escapeText(lesson.challenge)}</summary><p>${escapeText(lesson.answer)}</p></details>`;
+    }
+
+    function setupConceptGallery(gallery) {
+        const detailTitle = gallery.querySelector('[data-concept-detail-title]');
+        const detailText = gallery.querySelector('[data-concept-detail-text]');
+        gallery.querySelectorAll('[data-concept-card]').forEach((button) => {
+            button.addEventListener('click', () => {
+                gallery.querySelectorAll('[data-concept-card]').forEach((card) => {
+                    const selected = card === button;
+                    card.classList.toggle('is-selected', selected);
+                    card.setAttribute('aria-pressed', String(selected));
+                });
+                detailTitle.textContent = button.dataset.conceptTitle || '';
+                detailText.textContent = button.dataset.conceptDetail || '';
+            });
+        });
+    }
+
     function renderLab(lesson, index) {
+        if (lesson.visual === 'concepts') return renderConceptGallery(lesson, index);
         const number = String(index + 1).padStart(2, '0');
         const slider = lesson.slider;
         const sliderId = `metrologia-slider-${index + 1}`;
+        const showAnimation = !['rangeFilter', 'expiry'].includes(lesson.visual);
+        const actions = `${showAnimation ? '<button type="button" data-animate aria-pressed="false">Animar variação</button>' : ''}<button type="button" data-reset>Restaurar</button>`;
+        const legend = lesson.visual === 'expiry'
+            ? '<span class="estatistica-legend-item"><i class="estatistica-legend-dot estatistica-legend-dot--coral"></i>vencido</span><span class="estatistica-legend-item"><i class="estatistica-legend-dot estatistica-legend-dot--violet"></i>dentro do aviso</span><span class="estatistica-legend-item"><i class="estatistica-legend-dot"></i>além do horizonte</span>'
+            : lesson.visual === 'rangeFilter'
+                ? '<span class="estatistica-legend-item"><i class="estatistica-legend-dot"></i>dentro do filtro</span><span class="estatistica-legend-item"><i class="estatistica-legend-dot estatistica-legend-dot--coral"></i>fora do filtro</span><span class="estatistica-legend-item"><i class="estatistica-legend-dot estatistica-legend-dot--violet"></i>limites</span>'
+                : '<span class="estatistica-legend-item"><i class="estatistica-legend-dot"></i>dados ou referência</span><span class="estatistica-legend-item"><i class="estatistica-legend-dot estatistica-legend-dot--violet"></i>modelo ou limite</span><span class="estatistica-legend-item"><i class="estatistica-legend-dot estatistica-legend-dot--coral"></i>valor explorado</span>';
         return `<div class="estatistica-module-label">MÓDULO ${number} · LABORATÓRIO METROLÓGICO</div>
             <div class="estatistica-lab-title"><h2>${lesson.labTitle}</h2><span class="estatistica-lab-badge">INTERATIVO</span></div>
             <p class="estatistica-page-lead">${lesson.labIntro}</p>
             <div class="estatistica-plot-card metrologia-plot-card"><svg class="estatistica-plot metrologia-plot" viewBox="0 0 640 330" role="img" aria-label="Visualização interativa: ${escapeText(lesson.labTitle)}" aria-describedby="metrologia-caption-${index} metrologia-meaning-${index}"></svg>
-                <div class="estatistica-chart-legend"><span class="estatistica-legend-item"><i class="estatistica-legend-dot"></i>dados ou referência</span><span class="estatistica-legend-item"><i class="estatistica-legend-dot estatistica-legend-dot--violet"></i>modelo ou limite</span><span class="estatistica-legend-item"><i class="estatistica-legend-dot estatistica-legend-dot--coral"></i>valor explorado</span></div>
+                <div class="estatistica-chart-legend">${legend}</div>
             </div>
             <div class="estatistica-controls metrologia-controls" data-lesson-index="${index}">
                 <div class="estatistica-control-line"><label for="${sliderId}">${slider.label}</label><input id="${sliderId}" type="range" min="${slider.min}" max="${slider.max}" step="${slider.step}" value="${slider.value}" data-slider aria-describedby="${sliderId}-value"><output id="${sliderId}-value" for="${sliderId}" data-slider-value></output></div>
-                <div class="estatistica-control-actions"><button type="button" data-animate aria-pressed="false">Animar variação</button><button type="button" data-reset>Restaurar</button></div>
+                <div class="estatistica-control-actions">${actions}</div>
                 <div class="estatistica-readout metrologia-readout" data-readout aria-live="off"></div>
                 <span class="metrologia-sr-only" data-readout-status role="status" aria-live="polite"></span>
             </div>
@@ -105,6 +154,7 @@ if (section && book) {
         appendPage(renderConcept(lesson, index), 'estatistica-lesson-page estatistica-content-page');
         appendPage(renderLab(lesson, index), 'estatistica-lesson-page estatistica-lab-page');
     });
+    section.querySelectorAll('[data-concept-gallery]').forEach(setupConceptGallery);
     section.dataset.initialPage = String(initialPage);
 
     // A importação da navegação é independente dos laboratórios visuais.
@@ -328,16 +378,75 @@ if (section && book) {
         svg.append(node('text', { x: 320, y: 285, class: 'metrologia-visual-caption', 'text-anchor': 'middle' }, `Erro ≈ +${format(indication - ref, 2)} °C  ·  correção ≈ −${format(indication - ref, 2)} °C`));
     }
 
-    function drawTrend(svg, value) {
-        const plot = drawAxes(svg, 'amostra', 'temperatura (°C)');
-        const values = [22.1, 22.3, 22.0, 22.4, 22.6].map((item, index) => item + (index - 2) * Number(value) * 0.035);
+    function drawTrend(svg, value, lesson) {
+        const source = lesson.data?.length ? lesson.data : [22.1, 22.3, 22.0, 22.4, 22.6];
+        const sliderLabel = lesson.slider?.label || '';
+        const count = sliderLabel.includes('Número de observações') ? clamp(Math.round(Number(value)), 2, source.length) : source.length;
+        const displayed = source.slice(0, count);
+        const center = mean(displayed);
+        const scalesVariation = sliderLabel.includes('Ampliação da variação') || sliderLabel.includes('Intensidade da tendência') || sliderLabel.includes('Escala vertical') || sliderLabel.includes('Escala de variação');
+        const values = displayed.map((item) => scalesVariation ? center + (item - center) * Number(value) : item);
+        const plot = drawAxes(svg, 'observação', lesson.unit ? `leitura (${lesson.unit})` : 'valor');
         const min = Math.min(...values) - 0.15;
         const max = Math.max(...values) + 0.15;
         const x = (i) => plot.left + i / (values.length - 1) * plot.width;
         const y = (v) => plot.top + plot.height - (v - min) / (max - min) * plot.height;
         svg.append(node('polyline', { points: values.map((v, i) => `${x(i)},${y(v)}`).join(' '), class: 'metrologia-curve' }));
         values.forEach((v, i) => svg.append(node('circle', { cx: x(i), cy: y(v), r: 7, class: 'metrologia-point' })));
-        svg.append(node('text', { x: 320, y: 282, class: 'metrologia-visual-caption', 'text-anchor': 'middle' }, `Variação simulada: ${format(Number(value) * 0.035, 2)} °C entre passos`));
+        const caption = scalesVariation
+            ? `Ampliação da dispersão: ${format(Number(value), 1)}× · ${lesson.unit || 'unidade ilustrativa'}`
+            : `${values.length} observações · ${lesson.unit || 'valores ilustrativos'}`;
+        svg.append(node('text', { x: 320, y: 282, class: 'metrologia-visual-caption', 'text-anchor': 'middle' }, caption));
+    }
+
+    function drawExpiry(svg, lesson, value) {
+        const values = lesson.data || [];
+        const min = Math.min(-15, ...values);
+        const max = Math.max(90, ...values);
+        const x = (days) => 145 + (days - min) / (max - min) * 405;
+        const axisY = 242;
+        svg.append(node('line', { x1: 145, x2: 550, y1: axisY, y2: axisY, class: 'metrologia-axis-line' }));
+        const zeroX = x(0);
+        svg.append(node('line', { x1: zeroX, x2: zeroX, y1: 72, y2: axisY + 4, class: 'metrologia-reference-line' }));
+        const warningX = x(Number(value));
+        svg.append(node('line', { x1: warningX, x2: warningX, y1: 82, y2: axisY + 5, class: 'metrologia-uncertainty' }));
+        const names = ['T-17', 'M-02', 'P-03', 'M-08', 'S-04'];
+        values.forEach((days, index) => {
+            const y = 98 + index * 31;
+            const klass = days < 0 ? 'metrologia-point metrologia-point--coral' : days <= Number(value) ? 'metrologia-point metrologia-point--violet' : 'metrologia-point';
+            svg.append(node('text', { x: 128, y: y + 4, class: 'metrologia-axis-title', 'text-anchor': 'end' }, names[index] || `Item ${index + 1}`));
+            svg.append(node('circle', { cx: x(days), cy: y, r: 8, class: klass }));
+            svg.append(node('text', { x: 605, y: y + 4, class: 'metrologia-axis-title', 'text-anchor': 'end' }, `${days} d`));
+        });
+        svg.append(node('text', { x: warningX, y: 63, class: 'metrologia-visual-caption', 'text-anchor': 'middle' }, `aviso: ${format(Number(value), 0)} dias`));
+        svg.append(node('text', { x: zeroX, y: 282, class: 'metrologia-axis-title', 'text-anchor': 'middle' }, 'validade'));
+        svg.append(node('text', { x: 320, y: 307, class: 'metrologia-visual-caption', 'text-anchor': 'middle' }, '● vencido  ·  ● aviso  ·  ● além do horizonte'));
+    }
+
+    function drawRangeFilter(svg, lesson, value) {
+        const data = lesson.data || [];
+        const center = 10;
+        const halfWidth = Number(value);
+        const lower = center - halfWidth;
+        const upper = center + halfWidth;
+        const axisMin = 9.85;
+        const axisMax = 10.15;
+        const x = (item) => 88 + (item - axisMin) / (axisMax - axisMin) * 470;
+        const yStart = 85;
+        const rowGap = 36;
+        svg.append(node('rect', { x: x(lower), y: 67, width: x(upper) - x(lower), height: data.length * rowGap + 24, rx: 9, class: 'metrologia-accept-zone' }));
+        svg.append(node('line', { x1: x(lower), x2: x(lower), y1: 61, y2: 265, class: 'metrologia-marker' }));
+        svg.append(node('line', { x1: x(upper), x2: x(upper), y1: 61, y2: 265, class: 'metrologia-marker' }));
+        data.forEach((item, index) => {
+            const y = yStart + index * rowGap;
+            const selected = item >= lower && item <= upper;
+            svg.append(node('text', { x: 72, y: y + 4, class: 'metrologia-axis-title', 'text-anchor': 'end' }, `A${index + 1}`));
+            const point = node('circle', { cx: x(item), cy: y, r: 8, class: selected ? 'metrologia-point' : 'metrologia-point metrologia-point--coral' });
+            point.append(node('title', {}, `${format(item, 3)} ${lesson.unit} · ${selected ? 'dentro' : 'fora'} do intervalo`));
+            svg.append(point);
+            svg.append(node('text', { x: 570, y: y + 4, class: 'metrologia-axis-title' }, `${format(item, 3)} ${lesson.unit}`));
+        });
+        svg.append(node('text', { x: (x(lower) + x(upper)) / 2, y: 292, class: 'metrologia-visual-caption', 'text-anchor': 'middle' }, `filtro inclusivo: ${format(lower, 2)} a ${format(upper, 2)} ${lesson.unit}`));
     }
 
     function drawChecklist(svg, value) {
@@ -430,14 +539,28 @@ if (section && book) {
         else if (lesson.visual === 'normal') drawNormal(svg, value, lesson);
         else if (lesson.visual === 'tolerance') drawTolerance(svg, value);
         else if (lesson.visual === 'calibration') drawCalibration(svg, value);
-        else if (lesson.visual === 'trend') drawTrend(svg, value);
+        else if (lesson.visual === 'trend') drawTrend(svg, value, lesson);
         else if (lesson.visual === 'checklist') drawChecklist(svg, value);
         else if (lesson.visual === 'certificate') drawCertificate(svg, value, lesson);
         else if (lesson.visual === 'correction') drawCorrection(svg, value);
+        else if (lesson.visual === 'expiry') drawExpiry(svg, lesson, value);
+        else if (lesson.visual === 'rangeFilter') drawRangeFilter(svg, lesson, value);
     }
 
     function readoutFor(lesson, value) {
         const number = Number(value);
+        if (lesson.visual === 'expiry') {
+            const expired = lesson.data.filter((days) => days < 0).length;
+            const soon = lesson.data.filter((days) => days >= 0 && days <= number).length;
+            const later = lesson.data.length - expired - soon;
+            return `Com aviso de ${format(number, 0)} dias: ${expired} vencido(s), ${soon} próximo(s) e ${later} fora do horizonte. Verifique os documentos originais.`;
+        }
+        if (lesson.visual === 'rangeFilter') {
+            const lower = 10 - number;
+            const upper = 10 + number;
+            const selected = lesson.data.filter((item) => item >= lower && item <= upper).length;
+            return `${selected} de ${lesson.data.length} leituras ficam entre ${format(lower, 2)} e ${format(upper, 2)} ${lesson.unit}. O filtro seleciona linhas; não avalia conformidade.`;
+        }
         if (bookId === 'python-metrologia' && lesson.visual === 'budget') {
             const components = lesson.title.toLowerCase().includes('combine')
                 ? [number, ...lesson.data.slice(1)]
@@ -478,6 +601,39 @@ if (section && book) {
         const caption = lab.querySelector('[data-table-caption]');
         const values = [...lesson.data];
         if (lab.dataset.sorted === 'true') values.sort((a, b) => a - b);
+        const sliderValue = Number(lab.closest('.estatistica-lab-page')?.querySelector('[data-slider]')?.value || 0);
+        if (lesson.visual === 'rangeFilter' && mode === 'raw') {
+            const low = 10 - sliderValue;
+            const high = 10 + sliderValue;
+            const rows = lesson.data.map((value, index) => ({ value, index })).sort((a, b) => lab.dataset.sorted === 'true' ? a.value - b.value : a.index - b.index);
+            caption.textContent = `Filtro inclusivo · ${format(low, 2)} a ${format(high, 2)} ${lesson.unit}`;
+            head.innerHTML = '<tr><th scope="col">Amostra</th><th scope="col">Leitura</th><th scope="col">Filtro</th></tr>';
+            body.innerHTML = rows.map(({ value, index }) => `<tr><th scope="row">A${index + 1}</th><td>${format(value, 4)} ${lesson.unit}</td><td>${value >= low && value <= high ? 'Selecionada' : 'Fora do intervalo'}</td></tr>`).join('');
+            return;
+        }
+        if (lesson.visual === 'rangeFilter' && mode === 'summary') {
+            const selected = lesson.data.filter((value) => value >= 10 - sliderValue && value <= 10 + sliderValue).length;
+            caption.textContent = 'Contagem do filtro numérico';
+            head.innerHTML = '<tr><th scope="col">Grupo</th><th scope="col">Quantidade</th></tr>';
+            body.innerHTML = `<tr><th scope="row">Dentro do intervalo</th><td>${selected}</td></tr><tr><th scope="row">Fora do intervalo</th><td>${lesson.data.length - selected}</td></tr><tr><th scope="row">Total de registros</th><td>${lesson.data.length}</td></tr>`;
+            return;
+        }
+        if (lesson.visual === 'expiry' && mode === 'raw') {
+            const labels = ['T-17', 'M-02', 'P-03', 'M-08', 'S-04'];
+            const rows = lesson.data.map((days, index) => ({ days, index })).sort((a, b) => lab.dataset.sorted === 'true' ? a.days - b.days : a.index - b.index);
+            caption.textContent = `Dias relativos à validade · horizonte de aviso ${format(sliderValue, 0)} dias`;
+            head.innerHTML = '<tr><th scope="col">Instrumento</th><th scope="col">Dias</th><th scope="col">Situação por data</th></tr>';
+            body.innerHTML = rows.map(({ days, index }) => `<tr><th scope="row">${labels[index] || `Item ${index + 1}`}</th><td>${days}</td><td>${days < 0 ? 'Vencido' : days <= sliderValue ? 'Dentro do aviso' : 'Além do horizonte'}</td></tr>`).join('');
+            return;
+        }
+        if (lesson.visual === 'expiry' && mode === 'summary') {
+            const expired = lesson.data.filter((days) => days < 0).length;
+            const soon = lesson.data.filter((days) => days >= 0 && days <= sliderValue).length;
+            caption.textContent = 'Resumo das datas em relação ao horizonte selecionado';
+            head.innerHTML = '<tr><th scope="col">Situação por data</th><th scope="col">Quantidade</th></tr>';
+            body.innerHTML = `<tr><th scope="row">Vencido</th><td>${expired}</td></tr><tr><th scope="row">Dentro do aviso</th><td>${soon}</td></tr><tr><th scope="row">Além do horizonte</th><td>${lesson.data.length - expired - soon}</td></tr>`;
+            return;
+        }
         if (mode === 'raw') {
             caption.textContent = `Série ilustrativa · ${lesson.unit}`;
             head.innerHTML = '<tr><th scope="col">Observação</th><th scope="col">Indicação</th><th scope="col">Unidade</th></tr>';
@@ -527,14 +683,18 @@ if (section && book) {
             if (animateButton) animateButton.textContent = 'Animar variação';
         };
 
-        const update = () => {
+        const update = (refreshTable = false) => {
             const value = Number(slider.value);
             sliderOutput.textContent = format(value, 3);
             readout.textContent = readoutFor(lesson, value);
             drawChart(chart, lesson, value);
+            if (refreshTable) {
+                const mode = table.querySelector('[data-table-mode][aria-selected="true"]')?.dataset.tableMode || 'raw';
+                fillTable(table, lesson, mode);
+            }
             page.querySelectorAll('[data-lab-meaning]').forEach((item) => { item.dataset.active = 'true'; });
         };
-        slider.addEventListener('input', () => { if (animation) stopAnimation(); update(); });
+        slider.addEventListener('input', () => { if (animation) stopAnimation(); update(true); });
         slider.addEventListener('change', () => announceReadout('Parâmetro atualizado. '));
         table.querySelectorAll('[data-table-mode]').forEach((button) => button.addEventListener('click', () => {
             table.querySelectorAll('[data-table-mode]').forEach((tab) => tab.setAttribute('aria-selected', String(tab === button)));
